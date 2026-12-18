@@ -1,0 +1,831 @@
+594d8b75a77bbb8c13b5beb51f081e9bdad9e375
+4cae3f4dc16bec8318fb2c0692afd166d38aabaafb18c8f24fcb945092f3f0c2  index.html
+TAP version 13
+# Subtest: U01 Z01–09 · 390 · DE/US, 0/1/2, selection, names, keyboard and actions
+ok 1 - U01 Z01–09 · 390 · DE/US, 0/1/2, selection, names, keyboard and actions
+  ---
+  duration_ms: 18729.060404
+  type: 'test'
+  ...
+# Subtest: U01 Z01–09 · 1280 · DE/US, 0/1/2, selection, names, keyboard and actions
+ok 2 - U01 Z01–09 · 1280 · DE/US, 0/1/2, selection, names, keyboard and actions
+  ---
+  duration_ms: 12486.559766
+  type: 'test'
+  ...
+# Subtest: U01 Z03–05 · later success, unmatched evidence and teacher access
+ok 3 - U01 Z03–05 · later success, unmatched evidence and teacher access
+  ---
+  duration_ms: 5651.291026
+  type: 'test'
+  ...
+# Subtest: U01 Z08 · 19 open topics, 5 locked, archive excluded, 24 after opt-in
+ok 4 - U01 Z08 · 19 open topics, 5 locked, archive excluded, 24 after opt-in
+  ---
+  duration_ms: 8790.711685
+  type: 'test'
+  ...
+# Subtest: U01 · 74 cases, 112 variants per language, including changed values in browser DOM
+ok 5 - U01 · 74 cases, 112 variants per language, including changed values in browser DOM
+  ---
+  duration_ms: 1587.720544
+  type: 'test'
+  ...
+# Subtest: U01-01.1 · missing, contradictory, stale and altered records
+ok 6 - U01-01.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 5.417625
+  type: 'test'
+  ...
+# Subtest: U01-01.2 · missing, contradictory, stale and altered records
+ok 7 - U01-01.2 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 5.358827
+  type: 'test'
+  ...
+# Subtest: U01-02.1 · missing, contradictory, stale and altered records
+ok 8 - U01-02.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.93804
+  type: 'test'
+  ...
+# Subtest: U01-03.1 · missing, contradictory, stale and altered records
+ok 9 - U01-03.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 2.003485
+  type: 'test'
+  ...
+# Subtest: U01-04.1 · missing, contradictory, stale and altered records
+ok 10 - U01-04.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 1.000645
+  type: 'test'
+  ...
+# Subtest: U01-05.1 · missing, contradictory, stale and altered records
+ok 11 - U01-05.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.839662
+  type: 'test'
+  ...
+# Subtest: U01-06.1 · missing, contradictory, stale and altered records
+ok 12 - U01-06.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.942348
+  type: 'test'
+  ...
+# Subtest: U01-07.1 · missing, contradictory, stale and altered records
+ok 13 - U01-07.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.974626
+  type: 'test'
+  ...
+# Subtest: U01-07.2 · missing, contradictory, stale and altered records
+ok 14 - U01-07.2 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 1.081618
+  type: 'test'
+  ...
+# Subtest: U01-08.1 · missing, contradictory, stale and altered records
+ok 15 - U01-08.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.933844
+  type: 'test'
+  ...
+# Subtest: U01-08.2 · missing, contradictory, stale and altered records
+ok 16 - U01-08.2 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 1.395814
+  type: 'test'
+  ...
+# Subtest: U01-09.1 · missing, contradictory, stale and altered records
+ok 17 - U01-09.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.726
+  type: 'test'
+  ...
+# Subtest: U01-10.1 · missing, contradictory, stale and altered records
+ok 18 - U01-10.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.763126
+  type: 'test'
+  ...
+# Subtest: U01-11.1 · missing, contradictory, stale and altered records
+ok 19 - U01-11.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 1.310765
+  type: 'test'
+  ...
+# Subtest: U01-11.2 · missing, contradictory, stale and altered records
+ok 20 - U01-11.2 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 1.068328
+  type: 'test'
+  ...
+# Subtest: U01-12.1 · missing, contradictory, stale and altered records
+ok 21 - U01-12.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.8784
+  type: 'test'
+  ...
+# Subtest: U01-13.1 · missing, contradictory, stale and altered records
+ok 22 - U01-13.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.754613
+  type: 'test'
+  ...
+# Subtest: U01-13.2 · missing, contradictory, stale and altered records
+ok 23 - U01-13.2 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 1.647215
+  type: 'test'
+  ...
+# Subtest: U01-14.1 · missing, contradictory, stale and altered records
+ok 24 - U01-14.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.823828
+  type: 'test'
+  ...
+# Subtest: U01-14.2 · missing, contradictory, stale and altered records
+ok 25 - U01-14.2 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 1.166987
+  type: 'test'
+  ...
+# Subtest: U01-15.1 · missing, contradictory, stale and altered records
+ok 26 - U01-15.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 1.004241
+  type: 'test'
+  ...
+# Subtest: U01-15.2 · missing, contradictory, stale and altered records
+ok 27 - U01-15.2 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 1.050892
+  type: 'test'
+  ...
+# Subtest: U01-16.1 · missing, contradictory, stale and altered records
+ok 28 - U01-16.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 1.933479
+  type: 'test'
+  ...
+# Subtest: U01-16.2 · missing, contradictory, stale and altered records
+ok 29 - U01-16.2 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 1.005683
+  type: 'test'
+  ...
+# Subtest: U01-17.1 · missing, contradictory, stale and altered records
+ok 30 - U01-17.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 1.069409
+  type: 'test'
+  ...
+# Subtest: U01-18.1 · missing, contradictory, stale and altered records
+ok 31 - U01-18.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.816927
+  type: 'test'
+  ...
+# Subtest: U01-19.1 · missing, contradictory, stale and altered records
+ok 32 - U01-19.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.69336
+  type: 'test'
+  ...
+# Subtest: U01-20.1 · missing, contradictory, stale and altered records
+ok 33 - U01-20.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 1.125064
+  type: 'test'
+  ...
+# Subtest: U01-21.1 · missing, contradictory, stale and altered records
+ok 34 - U01-21.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 1.381592
+  type: 'test'
+  ...
+# Subtest: U01-22.1 · missing, contradictory, stale and altered records
+ok 35 - U01-22.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 1.43319
+  type: 'test'
+  ...
+# Subtest: U01-22.2 · missing, contradictory, stale and altered records
+ok 36 - U01-22.2 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.958642
+  type: 'test'
+  ...
+# Subtest: U01-22.3 · missing, contradictory, stale and altered records
+ok 37 - U01-22.3 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.797428
+  type: 'test'
+  ...
+# Subtest: U01-22.4 · missing, contradictory, stale and altered records
+ok 38 - U01-22.4 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.616614
+  type: 'test'
+  ...
+# Subtest: U01-22.5 · missing, contradictory, stale and altered records
+ok 39 - U01-22.5 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.784037
+  type: 'test'
+  ...
+# Subtest: U01-23.1 · missing, contradictory, stale and altered records
+ok 40 - U01-23.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.856227
+  type: 'test'
+  ...
+# Subtest: U01-24.1 · missing, contradictory, stale and altered records
+ok 41 - U01-24.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 1.055108
+  type: 'test'
+  ...
+# Subtest: U01-25.1 · missing, contradictory, stale and altered records
+ok 42 - U01-25.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.547299
+  type: 'test'
+  ...
+# Subtest: U01-26.1 · missing, contradictory, stale and altered records
+ok 43 - U01-26.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.595592
+  type: 'test'
+  ...
+# Subtest: U01-27.1 · missing, contradictory, stale and altered records
+ok 44 - U01-27.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.989118
+  type: 'test'
+  ...
+# Subtest: U01-28.1 · missing, contradictory, stale and altered records
+ok 45 - U01-28.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.676965
+  type: 'test'
+  ...
+# Subtest: U01-29.1 · missing, contradictory, stale and altered records
+ok 46 - U01-29.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 1.258346
+  type: 'test'
+  ...
+# Subtest: U01-30.1 · missing, contradictory, stale and altered records
+ok 47 - U01-30.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 1.497118
+  type: 'test'
+  ...
+# Subtest: U01-31.1 · missing, contradictory, stale and altered records
+ok 48 - U01-31.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.787773
+  type: 'test'
+  ...
+# Subtest: U01-32.1 · missing, contradictory, stale and altered records
+ok 49 - U01-32.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.73977
+  type: 'test'
+  ...
+# Subtest: U01-33.1 · missing, contradictory, stale and altered records
+ok 50 - U01-33.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 3.715056
+  type: 'test'
+  ...
+# Subtest: U01-33.2 · missing, contradictory, stale and altered records
+ok 51 - U01-33.2 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 5.068316
+  type: 'test'
+  ...
+# Subtest: U01-34.1 · missing, contradictory, stale and altered records
+ok 52 - U01-34.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.71941
+  type: 'test'
+  ...
+# Subtest: U01-35.1 · missing, contradictory, stale and altered records
+ok 53 - U01-35.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 1.95422
+  type: 'test'
+  ...
+# Subtest: U01-35.2 · missing, contradictory, stale and altered records
+ok 54 - U01-35.2 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.857909
+  type: 'test'
+  ...
+# Subtest: U01-36.1 · missing, contradictory, stale and altered records
+ok 55 - U01-36.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.464304
+  type: 'test'
+  ...
+# Subtest: U01-36.2 · missing, contradictory, stale and altered records
+ok 56 - U01-36.2 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.659168
+  type: 'test'
+  ...
+# Subtest: U01-37.1 · missing, contradictory, stale and altered records
+ok 57 - U01-37.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 3.986894
+  type: 'test'
+  ...
+# Subtest: U01-38.1 · missing, contradictory, stale and altered records
+ok 58 - U01-38.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.941857
+  type: 'test'
+  ...
+# Subtest: U01-38.2 · missing, contradictory, stale and altered records
+ok 59 - U01-38.2 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.471755
+  type: 'test'
+  ...
+# Subtest: U01-38.3 · missing, contradictory, stale and altered records
+ok 60 - U01-38.3 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.605457
+  type: 'test'
+  ...
+# Subtest: U01-39.1 · missing, contradictory, stale and altered records
+ok 61 - U01-39.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 1.387602
+  type: 'test'
+  ...
+# Subtest: U01-39.2 · missing, contradictory, stale and altered records
+ok 62 - U01-39.2 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.857669
+  type: 'test'
+  ...
+# Subtest: U01-40.1 · missing, contradictory, stale and altered records
+ok 63 - U01-40.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.705939
+  type: 'test'
+  ...
+# Subtest: U01-41.1 · missing, contradictory, stale and altered records
+ok 64 - U01-41.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.657766
+  type: 'test'
+  ...
+# Subtest: U01-42.1 · missing, contradictory, stale and altered records
+ok 65 - U01-42.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 3.718747
+  type: 'test'
+  ...
+# Subtest: U01-42.2 · missing, contradictory, stale and altered records
+ok 66 - U01-42.2 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.573819
+  type: 'test'
+  ...
+# Subtest: U01-43.1 · missing, contradictory, stale and altered records
+ok 67 - U01-43.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.82487
+  type: 'test'
+  ...
+# Subtest: U01-44.1 · missing, contradictory, stale and altered records
+ok 68 - U01-44.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.570764
+  type: 'test'
+  ...
+# Subtest: U01-44.2 · missing, contradictory, stale and altered records
+ok 69 - U01-44.2 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.607811
+  type: 'test'
+  ...
+# Subtest: U01-44.3 · missing, contradictory, stale and altered records
+ok 70 - U01-44.3 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.530334
+  type: 'test'
+  ...
+# Subtest: U01-44.4 · missing, contradictory, stale and altered records
+ok 71 - U01-44.4 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.494018
+  type: 'test'
+  ...
+# Subtest: U01-45.1 · missing, contradictory, stale and altered records
+ok 72 - U01-45.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.599348
+  type: 'test'
+  ...
+# Subtest: U01-46.1 · missing, contradictory, stale and altered records
+ok 73 - U01-46.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 1.36633
+  type: 'test'
+  ...
+# Subtest: U01-46.2 · missing, contradictory, stale and altered records
+ok 74 - U01-46.2 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 1.272548
+  type: 'test'
+  ...
+# Subtest: U01-47.1 · missing, contradictory, stale and altered records
+ok 75 - U01-47.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.566458
+  type: 'test'
+  ...
+# Subtest: U01-47.2 · missing, contradictory, stale and altered records
+ok 76 - U01-47.2 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.568762
+  type: 'test'
+  ...
+# Subtest: U01-48.1 · missing, contradictory, stale and altered records
+ok 77 - U01-48.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 1.745664
+  type: 'test'
+  ...
+# Subtest: U01-49.1 · missing, contradictory, stale and altered records
+ok 78 - U01-49.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.705008
+  type: 'test'
+  ...
+# Subtest: U01-50.1 · missing, contradictory, stale and altered records
+ok 79 - U01-50.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 1.502315
+  type: 'test'
+  ...
+# Subtest: U01-50.2 · missing, contradictory, stale and altered records
+ok 80 - U01-50.2 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 1.540954
+  type: 'test'
+  ...
+# Subtest: U01-50.3 · missing, contradictory, stale and altered records
+ok 81 - U01-50.3 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.744548
+  type: 'test'
+  ...
+# Subtest: U01-51.1 · missing, contradictory, stale and altered records
+ok 82 - U01-51.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 1.375663
+  type: 'test'
+  ...
+# Subtest: U01-52.1 · missing, contradictory, stale and altered records
+ok 83 - U01-52.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.843828
+  type: 'test'
+  ...
+# Subtest: U01-53.1 · missing, contradictory, stale and altered records
+ok 84 - U01-53.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.814824
+  type: 'test'
+  ...
+# Subtest: U01-53.2 · missing, contradictory, stale and altered records
+ok 85 - U01-53.2 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.605998
+  type: 'test'
+  ...
+# Subtest: U01-53.3 · missing, contradictory, stale and altered records
+ok 86 - U01-53.3 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.796085
+  type: 'test'
+  ...
+# Subtest: U01-54.1 · missing, contradictory, stale and altered records
+ok 87 - U01-54.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.540578
+  type: 'test'
+  ...
+# Subtest: U01-55.1 · missing, contradictory, stale and altered records
+ok 88 - U01-55.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 2.899051
+  type: 'test'
+  ...
+# Subtest: U01-55.2 · missing, contradictory, stale and altered records
+ok 89 - U01-55.2 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.714922
+  type: 'test'
+  ...
+# Subtest: U01-56.1 · missing, contradictory, stale and altered records
+ok 90 - U01-56.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.53488
+  type: 'test'
+  ...
+# Subtest: U01-57.1 · missing, contradictory, stale and altered records
+ok 91 - U01-57.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 1.010971
+  type: 'test'
+  ...
+# Subtest: U01-58.1 · missing, contradictory, stale and altered records
+ok 92 - U01-58.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 1.037381
+  type: 'test'
+  ...
+# Subtest: U01-59.1 · missing, contradictory, stale and altered records
+ok 93 - U01-59.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 1.708617
+  type: 'test'
+  ...
+# Subtest: U01-59.2 · missing, contradictory, stale and altered records
+ok 94 - U01-59.2 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 1.422234
+  type: 'test'
+  ...
+# Subtest: U01-60.1 · missing, contradictory, stale and altered records
+ok 95 - U01-60.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.601651
+  type: 'test'
+  ...
+# Subtest: U01-61.1 · missing, contradictory, stale and altered records
+ok 96 - U01-61.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.558345
+  type: 'test'
+  ...
+# Subtest: U01-62.1 · missing, contradictory, stale and altered records
+ok 97 - U01-62.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.62707
+  type: 'test'
+  ...
+# Subtest: U01-63.1 · missing, contradictory, stale and altered records
+ok 98 - U01-63.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.565366
+  type: 'test'
+  ...
+# Subtest: U01-64.1 · missing, contradictory, stale and altered records
+ok 99 - U01-64.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.597916
+  type: 'test'
+  ...
+# Subtest: U01-64.2 · missing, contradictory, stale and altered records
+ok 100 - U01-64.2 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.546858
+  type: 'test'
+  ...
+# Subtest: U01-65.1 · missing, contradictory, stale and altered records
+ok 101 - U01-65.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 4.921775
+  type: 'test'
+  ...
+# Subtest: U01-65.2 · missing, contradictory, stale and altered records
+ok 102 - U01-65.2 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.586678
+  type: 'test'
+  ...
+# Subtest: U01-66.1 · missing, contradictory, stale and altered records
+ok 103 - U01-66.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.484875
+  type: 'test'
+  ...
+# Subtest: U01-66.2 · missing, contradictory, stale and altered records
+ok 104 - U01-66.2 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.57434
+  type: 'test'
+  ...
+# Subtest: U01-67.1 · missing, contradictory, stale and altered records
+ok 105 - U01-67.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.535712
+  type: 'test'
+  ...
+# Subtest: U01-67.2 · missing, contradictory, stale and altered records
+ok 106 - U01-67.2 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.45601
+  type: 'test'
+  ...
+# Subtest: U01-67.3 · missing, contradictory, stale and altered records
+ok 107 - U01-67.3 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.496902
+  type: 'test'
+  ...
+# Subtest: U01-68.1 · missing, contradictory, stale and altered records
+ok 108 - U01-68.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 3.583027
+  type: 'test'
+  ...
+# Subtest: U01-69.1 · missing, contradictory, stale and altered records
+ok 109 - U01-69.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.622533
+  type: 'test'
+  ...
+# Subtest: U01-69.2 · missing, contradictory, stale and altered records
+ok 110 - U01-69.2 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.928427
+  type: 'test'
+  ...
+# Subtest: U01-70.1 · missing, contradictory, stale and altered records
+ok 111 - U01-70.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.488349
+  type: 'test'
+  ...
+# Subtest: U01-71.1 · missing, contradictory, stale and altered records
+ok 112 - U01-71.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.883809
+  type: 'test'
+  ...
+# Subtest: U01-72.1 · missing, contradictory, stale and altered records
+ok 113 - U01-72.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.628392
+  type: 'test'
+  ...
+# Subtest: U01-72.2 · missing, contradictory, stale and altered records
+ok 114 - U01-72.2 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.408108
+  type: 'test'
+  ...
+# Subtest: U01-72.3 · missing, contradictory, stale and altered records
+ok 115 - U01-72.3 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.498435
+  type: 'test'
+  ...
+# Subtest: U01-73.1 · missing, contradictory, stale and altered records
+ok 116 - U01-73.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.786271
+  type: 'test'
+  ...
+# Subtest: U01-74.1 · missing, contradictory, stale and altered records
+ok 117 - U01-74.1 · missing, contradictory, stale and altered records
+  ---
+  duration_ms: 0.502041
+  type: 'test'
+  ...
+# Subtest: U01-40.1 · keep the observed experimental condition with its original solution
+ok 118 - U01-40.1 · keep the observed experimental condition with its original solution
+  ---
+  duration_ms: 2.916266
+  type: 'test'
+  ...
+# Subtest: U01 R01 de · 600/900/1000 km and 905 require the sum, not just novelty
+ok 119 - U01 R01 de · 600/900/1000 km and 905 require the sum, not just novelty
+  ---
+  duration_ms: 142.070312
+  type: 'test'
+  ...
+# Subtest: U01 R01 de · all time-of-day contexts and all ungrounded 305 choices
+ok 120 - U01 R01 de · all time-of-day contexts and all ungrounded 305 choices
+  ---
+  duration_ms: 180.07833
+  type: 'test'
+  ...
+# Subtest: U01 R01 en · 600/900/1000 km and 905 require the sum, not just novelty
+ok 121 - U01 R01 en · 600/900/1000 km and 905 require the sum, not just novelty
+  ---
+  duration_ms: 136.057715
+  type: 'test'
+  ...
+# Subtest: U01 R01 en · all time-of-day contexts and all ungrounded 305 choices
+ok 122 - U01 R01 en · all time-of-day contexts and all ungrounded 305 choices
+  ---
+  duration_ms: 122.76319
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 de · same task, solution before any new response
+ok 123 - U01 R01 08.1 de · same task, solution before any new response
+  ---
+  duration_ms: 222.85421
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 de · help after first answer, retry and later correct first attempt
+ok 124 - U01 R01 08.1 de · help after first answer, retry and later correct first attempt
+  ---
+  duration_ms: 481.498892
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 de · filter before limiting, preserve other review IDs and order
+ok 125 - U01 R01 08.1 de · filter before limiting, preserve other review IDs and order
+  ---
+  duration_ms: 180.472728
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 en · same task, solution before any new response
+ok 126 - U01 R01 08.1 en · same task, solution before any new response
+  ---
+  duration_ms: 141.991834
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 en · help after first answer, retry and later correct first attempt
+ok 127 - U01 R01 08.1 en · help after first answer, retry and later correct first attempt
+  ---
+  duration_ms: 178.825893
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 en · filter before limiting, preserve other review IDs and order
+ok 128 - U01 R01 08.1 en · filter before limiting, preserve other review IDs and order
+  ---
+  duration_ms: 165.377675
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 de · sheet result on the same task, then a fresh response
+ok 129 - U01 R01 08.1 de · sheet result on the same task, then a fresh response
+  ---
+  duration_ms: 171.717851
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 de · sheet result on another task, then a fresh response
+ok 130 - U01 R01 08.1 de · sheet result on another task, then a fresh response
+  ---
+  duration_ms: 203.486065
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 en · sheet result on the same task, then a fresh response
+ok 131 - U01 R01 08.1 en · sheet result on the same task, then a fresh response
+  ---
+  duration_ms: 130.041739
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 en · sheet result on another task, then a fresh response
+ok 132 - U01 R01 08.1 en · sheet result on another task, then a fresh response
+  ---
+  duration_ms: 210.387192
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 de · expired sheet in the same quest
+ok 133 - U01 R01 08.1 de · expired sheet in the same quest
+  ---
+  duration_ms: 255.309395
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 de · expired sheet in another quest
+ok 134 - U01 R01 08.1 de · expired sheet in another quest
+  ---
+  duration_ms: 148.108474
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 en · expired sheet in the same quest
+ok 135 - U01 R01 08.1 en · expired sheet in the same quest
+  ---
+  duration_ms: 293.97492
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 en · expired sheet in another quest
+ok 136 - U01 R01 08.1 en · expired sheet in another quest
+  ---
+  duration_ms: 267.868691
+  type: 'test'
+  ...
+1..136
+# tests 136
+# suites 0
+# pass 136
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 53306.892084
+4914710940e0580fc5091da5c182cea404a4c542cc4808a9a02bb2244349e46f  ../k01/atlas/anzeigen.json
+02f039d2ddbd9db9c427ff57c0830e06488b33378f833ea8fd4c5ba9b935c670  docs/pruefung/474/R01/anzeigen.json
+cmp: EOF on ../k01/atlas/anzeigen.json after byte 651106, in line 5936

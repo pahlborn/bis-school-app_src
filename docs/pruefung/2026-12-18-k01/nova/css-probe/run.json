@@ -1,0 +1,14 @@
+{
+  "synthetic": true,
+  "experiment": true,
+  "sha": "594d8b75a77bbb8c13b5beb51f081e9bdad9e375",
+  "appBefore": "4cae3f4dc16bec8318fb2c0692afd166d38aabaafb18c8f24fcb945092f3f0c2",
+  "script": "892a8bbd63429eecdf897ac64aad37709f54e55ddef514f37ddcaae9658d1b82",
+  "started": "2026-12-18T10:36:22.529Z",
+  "input": "bad058a5612aa5eecd43eead382286c7f5fefb81c701480ebbc64720d4eaeee9",
+  "chromium": "141.0.7390.37",
+  "complete": true,
+  "ended": "2026-12-18T10:37:22.067Z",
+  "appAfter": "4cae3f4dc16bec8318fb2c0692afd166d38aabaafb18c8f24fcb945092f3f0c2",
+  "rows": 504
+}

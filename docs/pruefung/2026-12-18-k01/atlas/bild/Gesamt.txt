@@ -1,0 +1,44 @@
+U01 Z08 32
+U01 Z07 64
+U01 Z09 96
+U01 Z12 128
+U01 Z01 160
+U01 Z02 192
+U01 Z03 224
+U01 Z04 256
+U01 Z05 288
+U01 Z10 320
+U01 Z11 352
+U01 { lang: 'de', theme: 'light', width: 390 } 380
+U01 { lang: 'de', theme: 'light', width: 320 } 392
+U01 { lang: 'de', theme: 'light', width: 820 } 404
+U01 { lang: 'de', theme: 'light', width: 1280 } 416
+U01 { lang: 'de', theme: 'dark', width: 390 } 428
+U01 { lang: 'de', theme: 'dark', width: 320 } 440
+U01 { lang: 'de', theme: 'dark', width: 820 } 452
+U01 { lang: 'de', theme: 'dark', width: 1280 } 464
+U01 { lang: 'en', theme: 'light', width: 390 } 492
+U01 { lang: 'en', theme: 'light', width: 320 } 504
+U01 { lang: 'en', theme: 'light', width: 820 } 516
+U01 { lang: 'en', theme: 'light', width: 1280 } 528
+U01 { lang: 'en', theme: 'dark', width: 390 } 540
+U01 { lang: 'en', theme: 'dark', width: 320 } 552
+U01 { lang: 'en', theme: 'dark', width: 820 } 564
+U01 { lang: 'en', theme: 'dark', width: 1280 } 576
+R07.18 672 Profile. Überhang >1 px {'US02': 28}
+Wertespalte, Wortbruch {}
+I01 640 Profile. Überhang >1 px {'F014': 64}
+Wertespalte, Wortbruch {'Angabe': 8, 'Unknown': 16}
+U01 672 Profile. Überhang >1 px {}
+Wertespalte, Wortbruch {}
+F015 R07.18 → U01 96 Paare, Abweichungen
+F016 R07.18 → U01 64 Paare, Abweichungen
+US02 R07.18 → U01 352 Paare, Abweichungen
+valWidths 42 [(('56,56,56,56,56', '64,64,64,64,64'), 8), (('68,68,68,68,68', '64,64,64,64,64'), 8), (('93,93,93,93,93', '81,81,81,81,81'), 8)]
+btnstyle 352 [(('15/normal/650', '15/22.2/650'), 176), (('22.5/normal/650', '22.5/33.3/650'), 176)]
+F014 R07.18 → U01 96 Paare, Abweichungen
+msg 96 [(('14/20.3/400', '14/21.7/400'), 48), (('21/30.45/400', '21/32.55/400'), 48)]
+text 32 [(('c3471ae3d31b', '05e30ff39241'), 16), (('17d9822bd9f8', 'c4c506c0e3b8'), 16)]
+buttons 48 [(('44x45.48', '44x47.78'), 48)]
+K1 I01 → U01 32 Paare, Abweichungen {}
+K1 I01 → U01 64 Paare, Abweichungen {}

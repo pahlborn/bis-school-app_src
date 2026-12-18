@@ -1,0 +1,91 @@
+{
+  "phase": "vor",
+  "pin": [
+    "282e0082fd0ab9bcaf782610d32a7aa04af31bcb",
+    "fb081b205599162858c15acf9af311bbd153369b28156c5302588640398a6ca8"
+  ],
+  "synthetic": true,
+  "started": "2026-12-18T10:35:14.499Z",
+  "node": "v22.24.0",
+  "script": "e9fb5a0b79a72d74af78198735942cca689292327ce4cfd9688f992800b04914",
+  "input": {
+    "D0": "b2fe33e15fb942750230654f4a51089651e9524470af0fb8809135c9e2ff6349",
+    "D1": "242ed4193280560d08efeb54da7bcc73c4a152c93cfd81a239151b1c8d762622",
+    "D2": "bad058a5612aa5eecd43eead382286c7f5fefb81c701480ebbc64720d4eaeee9",
+    "D3": "c368cfa14dcfb7399ddd7201b5ddb516ac584d24825afe05996152a7a9f28d37",
+    "X1": "d90c068f5fcb18178719b307f0be132aae03244a850e26fbda92dd2bb578bf36",
+    "C1": "3694fe2f0a28549b8af8706ae87edf357d508b4370f76a23080c74deabaeba56",
+    "M1": "16fe96a54699be7e75105585eba290b7b2428e26684a2453cff1e5e3a3415068",
+    "X2": "8a8e4a2c8e72829e3ffc612073a07809d64d54e3f26a4e1dc721652b525741b8",
+    "N0": "82fd94321f8c86e3d42e929d128a289c54b7546ab1ef97ddfbdc207699fe637f",
+    "N1": "4c6910f32371228042d303949c844dd03912e4746d14f89ae76967653608717e",
+    "N2": "81fd25c0871320094b45f64437a5643152aa2efa47fdaaad0f715057484a8851"
+  },
+  "errors": [],
+  "generators": {
+    "odd": {
+      "method": "oddEven",
+      "seed": 477,
+      "draw": 28655,
+      "source": "da30dc6b020ab9dd51116dbdea49ff24ba46c52c5d58534013deea5764e10041",
+      "prompt": "Think about odd or even. Which number is <b>odd</b>?",
+      "options": [
+        "8,150",
+        "8,148",
+        "8,149",
+        "8,152"
+      ],
+      "answer": "8,149",
+      "first": "8,150"
+    },
+    "place": {
+      "method": "placeValue",
+      "seed": 477,
+      "draw": 7841,
+      "source": "4991efb848eec6d89f88c97821e4ba54ca012183e136b0c919eb44845a322368",
+      "prompt": "What is the value of the <b>6</b> in <b>4,605</b>?",
+      "options": [
+        "60",
+        "600",
+        "6",
+        "6,000"
+      ],
+      "answer": "600",
+      "first": "60"
+    },
+    "more": {
+      "method": "placeValue",
+      "seed": 479,
+      "draw": 155303,
+      "source": "69fd74a30171a0b3f7f8d646a2eb063ca48bb5479cbb28ce5b80323e01d18d01",
+      "prompt": "What is <b>100 more than 4,052</b>?",
+      "options": [
+        "4,062",
+        "3,952",
+        "5,052",
+        "4,152"
+      ],
+      "answer": "4,152",
+      "first": "4,062"
+    },
+    "clock": {
+      "method": "clockRead",
+      "seed": 477,
+      "draw": 321,
+      "source": "b030b9a473ac2bed9d097dbeef0c8bebe4886c0cc92844a2fc465fa64831f359",
+      "prompt": "What time does the clock show?",
+      "options": [
+        "6:35",
+        "6:30",
+        "6:25",
+        "7:30"
+      ],
+      "answer": "6:30",
+      "first": "6:25"
+    }
+  },
+  "chromium": "141.0.7390.37",
+  "complete": true,
+  "ended": "2026-12-18T10:37:15.847Z",
+  "count": 352
+}

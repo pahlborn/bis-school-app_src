@@ -1,0 +1,26 @@
+vor 2026-12-18T10:32:46.699Z 2026-12-18T10:34:30.061Z 103366 ms
+worker 2026-12-18T10:32:46.790Z 2026-12-18T10:34:26.933Z 100146 ms
+nach 2026-12-18T10:34:00.910Z 2026-12-18T10:37:23.920Z 203019 ms
+vor vs nach 136 matches ['line', 'n', 'detailBody', 'counts', 'header', 'grade', 'details', 'focusDelta']
+worker vs nach 136 matches ['line', 'n', 'help', 'statusText', 'examples']
+counts Counter({1: 72, 2: 32, 0: 16, 4: 16})
+count lines 120
+details 128
+help cardinality Counter({0: 72, 1: 32, 2: 32})
+legacy examples in details 120
+legacy examples in details 0
+focus deltas Counter({('quit', 0): 8, ('back', 0): 8, ('sheet', 0): 4, ('link', 0): 4})
+grants Counter({'revoked': 4, 'expired': 4})
+weg-vor 2026-12-18T10:34:06.616Z 2026-12-18T10:34:33.610Z 26996 ms
+weg-worker 2026-12-18T10:33:54.329Z 2026-12-18T10:34:11.399Z 17071 ms
+weg-nach 2026-12-18T10:34:15.345Z 2026-12-18T10:34:41.184Z 25840 ms
+vor vs nach 20 matches ['line', 'n', 'detail', 'protectedHash', 'events']
+worker vs nach 20 matches ['line', 'n', 'help', 'pairs', 'protectedHash', 'events']
+counts Counter({1: 12, 2: 6, 3: 2})
+count lines 20
+details 20
+help cardinality Counter({1: 10, 0: 8, 2: 2})
+legacy examples in details 24
+legacy examples in details 0
+rechte 2026-12-18T10:35:24.971Z 2026-12-18T10:35:33.543Z 12803 ms
+school/learning + unauthorized child DE/US 4 checks

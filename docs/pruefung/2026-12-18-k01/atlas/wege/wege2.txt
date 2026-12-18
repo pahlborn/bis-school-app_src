@@ -1,0 +1,8 @@
+aktionen starting 10:35:19
+aktionen ok 10:37:00
+kachel starting 10:37:00
+kachel ok 10:38:18
+zusatz starting 10:38:18
+zusatz ok 10:39:23
+schutz starting 10:39:23
+schutz ok 10:41:43
