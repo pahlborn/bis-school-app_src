@@ -4434,6 +4434,16 @@ function showTreat(kind, roundKey){
 const MATHS=['numbers','round','combos','wordprob','detective','units','graphs'];
 const strip = h => String(h||'').replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
 const LETTERS='ABCDEF';
+// The printed code is a label, never a lookup key. No clock, device or account
+// data in the identifier. Keep the existing V1 sheet and sheet:index formats.
+function sheetCode(sh){
+  const match=/^s-([0-9a-f]{8})[0-9a-f]{24}$/.exec(sh.id);
+  return match?match[1].toUpperCase():'';
+}
+function sheetSuffix(sh){
+  const code=sheetCode(sh);
+  return code?' · '+code:'';
+}
 function buildSheet(only){
   const focus=focusTopics();
   const candidates=only||(focus.length?focus:SUBJECTS.flatMap(questsIn));
@@ -4448,7 +4458,7 @@ function buildSheet(only){
   const german=topics.indexOf('anleitung')>=0 || (!topics.some(k=>['opinion','sentences','examples'].includes(k)) && Math.random()<.5);
   // a running number makes paper and app match, also for two sheets on the same day
   const no=(+store.get('sheetNo',0)||0)+1; store.set('sheetNo',no);
-  const sheet={id:dayKey()+'-'+Date.now().toString(36), day:dayKey(), no, items:items.map(q=>({q:q, res:null})), writing:german?'de':'en'};
+  const sheet={id:'s-'+Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join(''), day:dayKey(), no, items:items.map(q=>({q:q, res:null})), writing:german?'de':'en'};
   const all=store.get('sheets',[]); all.push(sheet); store.set('sheets', all.slice(-8));
   eventHook('sheet_created', {sheet:sheet.id, day:sheet.day, no, writing:sheet.writing, items:sheet.items});
   return sheet;
@@ -4476,11 +4486,11 @@ function renderSheet(sheet){
   const writing=sheet.writing==='de'
     ? `<div class="task"><span class="nr">${sheet.items.length+1}.</span><b>Schreibe eine Anleitung für deine Traummaschine</b> in 4 Schritten. Benutze die Man-Form und die Satzanfänge <i>Als Erstes, Als Nächstes, Danach, Zum Schluss</i>.<div class="lines"><div></div><div></div><div></div><div></div></div></div>`
     : `<div class="task"><span class="nr">${sheet.items.length+1}.</span><b>Write an OREO paragraph:</b> Should our class have a reading corner? <i>I think… One reason is… For example… That is why…</i> Capital letters and full stops!<div class="lines"><div></div><div></div><div></div><div></div></div></div>`;
-  const page1=`<section class="sheet"><h1>My Practice Sheet</h1><div class="meta"><span>Name: ${name}</span><span>${sheet.no?'Sheet '+sheet.no+' · ':''}Date: ${sheet.day}</span><span>Be curious. Be brave. Keep growing.</span></div>
+  const page1=`<section class="sheet"><h1>My Practice Sheet</h1><div class="meta"><span>Name: ${name}</span><span>${sheet.no?'Sheet '+sheet.no+' · ':''}Date: ${sheet.day}${sheetSuffix(sheet)}</span><span>Be curious. Be brave. Keep growing.</span></div>
     ${sheet.items.map((it,i)=>paperTask(it.q, i+1, i===mathsIdx)).join('')}${writing}
     <div class="task ticks">☐ I answered every question &nbsp; ☐ I checked my units &nbsp; ☐ I explained one task to a grown-up &nbsp; ☐ I worked with someone<br>
     Today I am proud of: ______________________________ &nbsp; Next I will practise: ______________________________</div></section>`;
-  const page2=`<section class="sheet answers-page"><h1>Answers – for grown-ups</h1><div class="meta"><span>${sheet.no?'Sheet '+sheet.no+' · '+sheet.day:'Sheet of '+sheet.day}</span><span>Your child enters the answers: Practice sheet → My sheets</span></div>
+  const page2=`<section class="sheet answers-page"><h1>Answers – for grown-ups</h1><div class="meta"><span>${sheet.no?'Sheet '+sheet.no+' · '+sheet.day:'Sheet of '+sheet.day}${sheetSuffix(sheet)}</span><span>Your child enters the answers: Practice sheet → My sheets</span></div>
     <ol>${sheet.items.map(it=>`<li>${keyFor(it.q)}<br><span class="small">${esc(it.q.explain||'')}</span></li>`).join('')}<li>Writing: look for order words, complete sentences, capitals and full stops.</li></ol>
     <p class="small">Working shown and units written = what the class rubric asks for. A second way to check = the next step up.</p></section>`;
   return page1+page2;
@@ -4519,7 +4529,7 @@ async function sharePdf(){
   try{
     const bytes=await sheetPdf(sheet);
     if(!job.current()||!valid())return;
-    const name='Practice sheet '+(sheet.no?sheet.no+' ':'')+sheet.day+'.pdf', file=new File([bytes],name,{type:'application/pdf'});
+    const name='Practice sheet '+(sheet.no?sheet.no+' ':'')+sheet.day+(sheetCode(sheet)?' '+sheetCode(sheet):'')+'.pdf', file=new File([bytes],name,{type:'application/pdf'});
     job.finish();
     if(navigator.canShare && navigator.share && navigator.canShare({files:[file]})){
       if(parentAccess&&state.screen==='about'){
@@ -4622,7 +4632,7 @@ async function pdfVisual(doc, html){
 async function sheetPdf(sheet){
   const doc=new PdfDoc(), name=store.get('name','')||'________________';
   doc.text('My Practice Sheet',{size:20,bold:true,gap:6});
-  doc.text(`Name: ${name}     ${sheet.no?'Sheet '+sheet.no+'  -  ':''}Date: ${sheet.day}     Be curious. Be brave. Keep growing.`,{size:10,gap:10});
+  doc.text(`Name: ${name}     ${sheet.no?'Sheet '+sheet.no+'  -  ':''}Date: ${sheet.day}${sheetSuffix(sheet)}     Be curious. Be brave. Keep growing.`,{size:10,gap:10});
   let mathsIdx=sheet.items.findIndex(it=>MATHS.indexOf(it.q.world)>=0 && !it.q.visual); if(mathsIdx<0) mathsIdx=sheet.items.findIndex(it=>MATHS.indexOf(it.q.world)>=0);
   for(let i=0;i<sheet.items.length;i++){
     const q=sheet.items[i].q;
@@ -4642,7 +4652,7 @@ async function sheetPdf(sheet){
   doc.text('Today I am proud of: ______________________________   Next I will practise: ______________________________',{size:10});
   doc.newPage();
   doc.text('Answers – for grown-ups',{size:18,bold:true,gap:6});
-  doc.text(`${sheet.no?'Sheet '+sheet.no+' of '+sheet.day:'Sheet of '+sheet.day}. Your child enters the answers in Big Quest: Practice sheet > My sheets.`,{size:10,gap:10});
+  doc.text(`${sheet.no?'Sheet '+sheet.no+' of '+sheet.day:'Sheet of '+sheet.day}${sheetSuffix(sheet)}. Your child enters the answers in Big Quest: Practice sheet > My sheets.`,{size:10,gap:10});
   sheet.items.forEach((it,i)=>{ const q=it.q, key=q.kind==='mc'?`${LETTERS[q.answer]}${q.htmlOptions?'':' – '+strip(q.options[q.answer])}`:q.kind==='type'?String(q.answer):q.correct.map((k,j)=>`${j+1}. ${strip(q.items[k])}`).join(' · ');
     doc.text(`${i+1}. ${key}`,{size:11,bold:true}); if(q.explain) doc.text(strip(q.explain),{size:10,x:12}); doc.space(3); });
   doc.text(`${sheet.items.length+1}. Writing: look for order words, complete sentences, capitals and full stops.`,{size:11,bold:true});
@@ -6460,7 +6470,7 @@ function parentSubjectHTML(key){
 }
 
 const sheetDay = d => PL()==='de' ? d.split('-').reverse().join('.') : new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
-const sheetName = sh => (sh.no?(PL()==='de'?'Blatt ':'Sheet ')+sh.no+' · ':'')+sheetDay(sh.day);
+const sheetName = sh => (sh.no?(PL()==='de'?'Blatt ':'Sheet ')+sh.no+' · ':'')+sheetDay(sh.day)+sheetSuffix(sh);
 /* State of a sheet: open (nothing entered), part, done, or stale (open and older than 14 days). */
 function sheetState(sh){
   const n=sh.items.filter(i=>i.res).length;
@@ -6483,7 +6493,7 @@ function sheetsPageHTML(){
   }).join('');
 }
 /* A9: the child's open sheets on its start page, under "Practice sheet" (only when there is one) */
-const kidSheetName = sh => (sh.no?'Sheet '+sh.no+' · ':'Sheet · ')+new Date(sh.day+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
+const kidSheetName = sh => (sh.no?'Sheet '+sh.no+' · ':'Sheet · ')+new Date(sh.day+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'})+sheetSuffix(sh);
 function renderMySheets(){
   const box=$('#mySheets'); if(!box) return;
   const list=waitingSheets().slice().reverse();
@@ -8199,7 +8209,7 @@ const HELP={
   play:{kid:true,title:'How a question works',text:'<p>Choose or type your answer. Not right yet? You get a tip and can try again. After two tries you see how it works.</p><p>“Show me how” gives you a tip – that is always OK, it is not a mistake. Still stuck? Sometimes there is an easier example to look at first. “Show me the answer” shows the solution, and the question comes back later so you can practise it.</p>'},
   tree:{kid:true,title:'Your learning tree',text:'<p>Your knowledge tree grows from secure quests: a first branch, more leaves, and fruit for E. A flower means a solved discovery, not secure knowledge. Nothing shrinks or wilts, even after a break. Tap the tree to see every subject and your growth surprises.</p><p>Your badges show how you learn: trying a challenge, thinking hard, finishing a sheet.</p>'},
   record:{kid:true,title:'Recording yourself',text:'<p>Tap “● Aufnahme starten”, read aloud, tap “■ Stopp”. Then listen to yourself!</p><p>The last three recordings stay on this iPad. To hand one in, tap “Teilen / Sichern” together with a grown-up.</p>'},
-  sheet:{kid:true,title:'Practice sheet',text:'<p>A sheet with 6 tasks and a writing task, plus an answer page for grown-ups.</p><p>Share it as a PDF (by mail, message or into Files) or print it. When you are done on paper, tap your sheet under “My sheets” and type in your answers.</p>'},
+  sheet:{kid:true,title:'Practice sheet',text:'<p>A sheet with 6 tasks and a writing task, plus an answer page for grown-ups.</p><p>Share it as a PDF (by mail, message or into Files) or print it. Go to “My sheets.” If your paper has a code, look for the same code. Tap your sheet and enter your answers.</p>'},
   gaps:GAP_TEXT.de.help,
   overview:{title:'Wie entsteht die Einschätzung?',text:'<p>Der Elternbereich zeigt denselben <b>Quest-Stand</b> wie die Aufgabenwahl. Gezählt werden Menge und Richtigkeit der ersten Antworten, nicht Übungstage. Solange weniger als 6 eigene Antworten vorliegen, gilt eine vorhandene Schulbeurteilung als Ausgangspunkt.</p><ul><li><b>Belegumfang:</b> wenige, erste oder breitere Belege; ab etwa 20 ersten Versuchen ist die Menge breiter. Das ist keine weitere Hürde für den Quest-Stand.</li><li><b>Tendenz:</b> nur, wenn zwei Zeiträume genug Aufgaben haben.</li><li><b>Ältere Belege:</b> nach mehr als 3 Wochen Pause – Ferien ändern den Wissensstand nicht.</li></ul><p>Das ist <b>keine schulische Bewertung</b> und wird dem Kind nie gezeigt.</p><p>Big Quest weiß nicht, wer eine Aufgabe gelöst hat und mit welchen Hilfsmitteln. Die Einschätzung ist lediglich ein Hinweis; die Verantwortung für den Lernerfolg und für Entscheidungen kann Big Quest nicht übernehmen.</p>'},
   focusmode:{title:'Fokus: Automatisch oder Manuell',text:`<p><b>Automatisch:</b> Big Quest wählt selbst und passt sich von selbst an:</p><ul><li>die Areas of Development der Lehrkraft,</li><li>was laut Einschätzung Unterstützung braucht,</li><li>das aktive Learning goal.</li></ul><p>Wählen Sie in der Fokus-Auswahl eine Quest, wechselt die Wahl auf „Manuell“.</p><p><b>Manuell:</b> Sie legen selbst fest, woraus „${PARENT_PRACTICE_NAME}“ und das Übungsblatt Aufgaben nehmen – zum Beispiel vor einem Test. Mit „Automatisch“ übernimmt wieder Big Quest.</p><p>Alle Quests bleiben für das Kind spielbar; der Fokus bestimmt nur, was „${PARENT_PRACTICE_NAME}“ und das Übungsblatt bevorzugen. Mehr dazu in „📖 Das Konzept von Big Quest → Wie Big Quest einstuft“.</p>`},
@@ -8209,7 +8219,7 @@ const HELP={
   storycap:{title:'Pisolala-Geschichten',text:'<p>Hier legen Sie fest, wie spannend eine Geschichte höchstens sein darf. Das Kind wählt selbst bis zu dieser Grenze. Jede Stufe bleibt freundlich.</p>'},
   profile:{title:'Profilangaben',text:'<p>Vorname, Nachname, Geburtstag (Tag und Monat) und Emoji. Das Kind trägt sie unter „My profile“ ein, Sie können Name und Geburtstag hier ergänzen oder ändern. Name und Geburtstag (Tag und Monat) sieht eine Lehrkraft nur mit Ihrer Freigabe – so kann die Lehrkraft Kinder mit gleichem Vornamen unterscheiden. {profileStorage} Jedes Profilfeld lässt sich einzeln leeren.</p>'},
   version:{title:'Big Quest-Version',text:'<p>Zeigt den Stand von Big Quest auf diesem Gerät. Betafassungen tragen sichtbar „(Betaversion)“. Finale Freigaben erscheinen später als „V 1.0.0“. Big Quest aktualisiert sich beim Start und beim Zurückkehren selbst. „Nach neuer Version suchen“ vergleicht mit der veröffentlichten Seite.</p>'},
-    sheets:{title:'Übungsblätter',text:'<p>Ihr Kind trägt seine Antworten vom Papier selbst ein: Startseite → „My sheets“. Big Quest prüft wie gewohnt, mit Tipp und zweitem Versuch.</p><p>Hier sehen Sie je Aufgabe „Richtig“, „Mit Hilfe“ oder „Noch nicht“. „Mit Hilfe“ und „Noch nicht“ sind gut so: Big Quest bietet dann leichtere Schritte an und wiederholt die Aufgabe später. Ein Blatt, das nicht eingetragen wird, zählt einfach nicht.</p>'},
+    sheets:{title:'Übungsblätter',text:'<p>Ihr Kind trägt seine Antworten vom Papier selbst ein: Startseite → „My sheets“. Hat das Blatt einen Code, vergleichen Sie ihn mit dem Code in der Liste. Big Quest prüft wie gewohnt, mit Tipp und zweitem Versuch.</p><p>Hier sehen Sie je Aufgabe „Richtig“, „Mit Hilfe“ oder „Noch nicht“. „Mit Hilfe“ und „Noch nicht“ sind gut so: Big Quest bietet dann leichtere Schritte an und wiederholt die Aufgabe später. Ein Blatt, das nicht eingetragen wird, zählt einfach nicht.</p>'},
   testday:{noGuide:true,title:'Testkonto: +1 Tag',text:'<p><b>+1 Tag</b> stellt die Uhr von Big Quest nur für dieses Testkonto einen Tag vor. So sehen Sie sofort, was sonst erst morgen passiert:</p><ul><li>Fehler kommen als Wiederholung zurück.</li><li>Im Elternbereich bleibt sichtbar, wann geübt wurde.</li></ul><p>Die Daten des Kindes bleiben unberührt. <b>Testdaten löschen</b> setzt das Testkonto ganz zurück (auch den Tag).</p>'},
   guidance:{title:'So unterstützen Sie Ihr Kind',get text(){return `<p>Ein Vorschlag, wie oft geübt wird, und die wichtigsten Regeln. Tipps zum Thema finden Sie in der Quest unter „${parentHelpTitle(true)}“.</p>`; }},
   abgleich:{noGuide:true,title:'Abgleich',text:'<div class="bq-stack" lang="de"><p tabindex="-1" autofocus>„Zuletzt synchronisiert“ zeigt, wann Big Quest die Daten in dieser Sitzung zuletzt erfolgreich abgeglichen hat. Ihr Kind kann zu einer anderen Zeit geübt haben. Änderungen von einem anderen Gerät können später erscheinen.</p><p>Bei „Daten werden synchronisiert …“ läuft der Abgleich noch. Bei „Synchronisierung fehlgeschlagen“ kann der angezeigte Stand älter sein. Die Meldung unter der Kopfzeile nennt den Grund.</p><p>Big Quest gleicht die Daten beim Öffnen, bei der Rückkehr und regelmäßig im Hintergrund ab. Eine laufende Übung bleibt ungestört. Nicht übernommen: Einträge etwa von einem entfernten Gerät finden Sie getrennt unter „Meldungen und Lösungen“.</p></div>'}
@@ -8225,7 +8235,7 @@ const HELP_EN={
   storycap:{title:'Pisolala stories',text:'<p>Set how exciting a story may be at most. Your child chooses up to this limit. Every level stays kind.</p>'},
   profile:{title:'Profile details',text:'<p>First name, last name, birthday (day and month) and emoji. Your child enters them under “My profile”; you can add or change the name and birthday here. A teacher sees the name and birthday (day and month) only with your grant – so the teacher can tell children with the same first name apart. {profileStorage} Each profile field can be cleared separately.</p>'},
   version:{title:'Big Quest version',text:'<p>Shows the version on this device. Beta releases visibly carry “(Beta version)”. Final releases later appear as “V 1.0.0”. Big Quest updates itself when it starts and when you come back to it. “Check for a new version” compares it with the published page.</p>'},
-    sheets:{title:'Practice sheets',text:'<p>Your child types in the answers from the paper: start page → “My sheets”. Big Quest checks them as usual, with a tip and a second try.</p><p>Here you see “Correct”, “With help” or “Not yet” for each task. “With help” and “Not yet” are fine: Big Quest then offers easier steps and brings the task back later. A sheet that isn’t entered simply doesn’t count.</p>'},
+    sheets:{title:'Practice sheets',text:'<p>Your child types in the answers from the paper: start page → “My sheets”. If the sheet has a code, check that it matches the one in the list. Big Quest checks them as usual, with a tip and a second try.</p><p>Here you see “Correct”, “With help” or “Not yet” for each task. “With help” and “Not yet” are fine: Big Quest then offers easier steps and brings the task back later. A sheet that isn’t entered simply doesn’t count.</p>'},
   testday:{title:'Test account: +1 day',text:'<p><b>+1 day</b> moves Big Quest’s clock one day ahead, for this test account only. You see right away what would otherwise happen tomorrow:</p><ul><li>Mistakes come back as reviews.</li><li>The grown-ups area still shows when practice took place.</li></ul><p>Your child’s data is not touched. <b>Delete test data</b> resets the test account completely (including the day).</p>'},
   guidance:{title:'How to support your child',get text(){return `<p>A suggestion for how often to practice, and the key rules. In each quest, look under “${parentHelpTitle(false)}” for tips on that topic.</p>`; }},
   abgleich:{title:'Sync',text:'<div class="bq-stack" lang="en-US"><p tabindex="-1" autofocus>“Last synced” shows when Big Quest last synced your data successfully in this session. Your child may have practiced at a different time. Changes from another device may appear later.</p><p>“Syncing data…” means the sync is in progress. If you see “Sync failed,” the information on this device may be out of date. The message below the header explains why.</p><p>Big Quest syncs when you open it, when you return, and regularly in the background. Practice continues uninterrupted. See “Messages and solutions” for entries that were not accepted.</p></div>'}
@@ -11340,7 +11350,7 @@ const GUIDE_KID=kontoTexte(`<div class="quick"><b>Quick guide</b><ol>
 <li><b>Stars and titles:</b> each task shows whether you can earn a star. New titles come from secure quests – tap your title to see your explorer path. Your knowledge tree grows through secure quests; a flower marks a solved discovery. Tap it to see the whole tree.</li>
 <li><b>After a round:</b> if you earned at least one star, choose a joke, the Mystery Question or a Pisolala story. Growth surprises wait in your knowledge tree.</li>
 <li><b>Lese-Studio:</b> read aloud, record yourself and listen. Your grown-up can help you share the best recording with your class.</li>
-<li><b>Practice sheet:</b> make a sheet with a grown-up and work on paper. Then tap your sheet under “My sheets” and type in your answers – just like Practise Today.</li>
+<li><b>Practice sheet:</b> make a sheet with a grown-up and work on paper. Go to “My sheets.” If your paper has a code, look for the same code. Tap your sheet and enter your answers.</li>
 <li><b>My profile:</b> tap your name at the top to change your name, last name, birthday or emoji. <b>My school</b> is there too: your grade, class and school.</li>
 <li><b>Your grown-ups</b> can see what you have worked on. There are no grades in Big Quest – only learning. Other grown-ups, like a teacher, can only look if your parents allow it.</li>
 <li><b>Log out</b> when someone else wants to use this iPad. Your brother or sister then taps their own name and types their own password.</li>
