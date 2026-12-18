@@ -184,7 +184,14 @@ export function createAuswahl12Support(){
      break;
     case 'G3-DATA-VENN':{
      for(let i=0;i<p.numbers.length;i++)if(s.placements[i]>=0&&s.placements[i]!==((p.numbers[i]%2===0?2:0)+(p.numbers[i]%3===0?1:0)))return wrong(`Prüfe die Karte ${p.numbers[i]}: Passt sie zur ersten Regel, zur zweiten, zu beiden oder zu keiner?`,`Check card ${p.numbers[i]}: Does it fit the first rule, the second, both, or neither?`);
-     break;
+     const result=M.evaluate(t,r,s);
+     const message={
+      'dlc-sort-needed':{de:'Lege die übrigen Karten ab.',en:'Place the remaining cards.'},
+      'dlc-answer-needed':{de:'Trage die Zahl der Karten in der Mitte ein.',en:'Enter the number of cards in the overlap.'},
+      'dlc-revise-result':{de:'Zähle die Karten in der Mitte noch einmal.',en:'Count the cards in the overlap again.'},
+      'dlc-explain':{de:'Schreibe noch einen Satz zu einer Karte.',en:'Write one sentence about a card.'}
+     }[result.code];
+     return message?{...result,message}:result;
     }
     case 'G3-DATA-POPULATION':{
      if(!s.revealed)return need('Ergänze beide Vermutungen mit je einem Grund. Decke dann Gruppe B auf.','Add both predictions and a reason for each. Then reveal group B.');
@@ -206,7 +213,6 @@ export function createAuswahl12Support(){
     'G3-TIME-TRANSLATE':['Prüfe die Zeiger und ergänze Vormittag oder Abend.','Check the hands and add morning or evening.'],
     'G3-MEASURE-SCALE':['Markiere zwei Nachbarstriche. Ergänze den Wert eines Abstands und die Grammzahl.','Mark two neighboring lines. Add the value of one gap and the grams.'],
     'G3-DATA-GRAPH-READ':['Ergänze den Wert des Bildes oder Skalenabstands und die Zahl der Pflanzen.','Add the picture or scale-gap value and the number of plants.'],
-    'G3-DATA-VENN':['Lege jede Karte ab und ergänze die Zahl der Karten in der Mitte.','Place each card and add the number of cards in the overlap.'],
     'G3-DATA-POPULATION':['Ergänze Durchschnitt und häufigste Zahlen für beide Gruppen. Beschreibe deinen Vergleich.','Add the mean and most common numbers for both groups. Describe your comparison.']
    }[t.typeId];
    return specific?out(result.status,specific[0],specific[1]):result;

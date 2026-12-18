@@ -46,6 +46,44 @@ for(const [types,factory] of sets){
  }
 }
 const N=A.wrapModel(NM(NT)),D=A.wrapModel(DM(DT)),T=A.wrapModel(RM(RT));
+// G-1. Keep the family's verdict and name only the next missing or incorrect part.
+const vennBase=DM(DT);
+for(const variant of [0,1]){
+ const t=D.generate('G3-DATA-VENN',variant);
+ const [places,correct,incorrect]=variant===0?[[3,1,2,1],'1','2']:[[2,3,0,3],'2','1'];
+ for(const r of ['venn','two-way-table']){
+  let state=D.initial(t,r);
+  const step=action=>{state=D.reduce(t,r,state,action);};
+  const place=(index,region)=>{step({type:'select-card',index});step({type:'place',region});};
+  const check=(code,de,en)=>{
+   const base=vennBase.evaluate(t,r,state);
+   assert.equal(base.code,code);
+   assert.deepEqual(D.evaluate(t,r,state),{...base,message:{de,en}});
+  };
+  assert.deepEqual(D.evaluate(t,r,state).message,{de:'Ergänze deine Einträge oder zeige deinen ersten Schritt.',en:'Add your entries or show your first step.'});
+  for(let i=0;i<3;i++)place(i,places[i]);
+  step({type:'answer',value:correct});
+  step({type:'note',value:'Synthetic explanation.'});
+  check('dlc-sort-needed','Lege die übrigen Karten ab.','Place the remaining cards.');
+  place(3,0);
+  const wrong=D.evaluate(t,r,state);
+  assert.equal(wrong.status,'revise');
+  assert.ok(wrong.message.de.startsWith('Prüfe die Karte '+t.seed.numbers[3]+':'));
+  assert.ok(wrong.message.en.startsWith('Check card '+t.seed.numbers[3]+':'));
+  place(3,places[3]);
+  step({type:'answer',value:''});
+  check('dlc-answer-needed','Trage die Zahl der Karten in der Mitte ein.','Enter the number of cards in the overlap.');
+  step({type:'answer',value:incorrect});
+  check('dlc-revise-result','Zähle die Karten in der Mitte noch einmal.','Count the cards in the overlap again.');
+  step({type:'note',value:''});
+  check('dlc-revise-result','Zähle die Karten in der Mitte noch einmal.','Count the cards in the overlap again.');
+  step({type:'answer',value:correct});
+  check('dlc-explain','Schreibe noch einen Satz zu einer Karte.','Write one sentence about a card.');
+  step({type:'note',value:'Synthetic explanation.'});
+  assert.equal(D.evaluate(t,r,state).status,'discuss');
+  assert.deepEqual(D.evaluate(t,r,state),vennBase.evaluate(t,r,state));
+ }
+}
 for(const l of ['de','en']){
  const view=(M,F,copy)=>{const C={...COPY[l],...copy[l],routes:{...COPY[l].routes,...copy[l].routes},feedback:{...COPY[l].feedback,...copy[l].feedback}};const H=createHtmlHelpers(placeValueMaterials(),l);return A.wrapRenderer(F(M,H,C),M,H,C);};
  const d=view(D,DR,DC),n=view(N,NR,NC);

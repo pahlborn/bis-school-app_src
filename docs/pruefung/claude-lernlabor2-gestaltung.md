@@ -48,7 +48,7 @@ Kleinere Folgen:
 ## Geprüft
 
 [Sicher], Chromium 158 offline, Maus, DE:
-- Eigener Bau mit `bauen.mjs --require-all` läuft durch. HTML 3.725.997 Byte.
+- Eigener Bau mit `bauen.mjs --require-all` läuft durch. HTML 3.726.405 Byte (nach Zusammenführung mit dem G-1-Stand 315f648e).
 - Durchgang an sieben Arten × 2 Beispielen, je bei 390 und 1180 px: COMPENSATE, MONEY-CHANGE, TIME-SET, DATA-VENN, DATA-GRAPH-READ, GEO-NET, CODE-CONCURRENT. Bei jeder Art geprüft: alle Wege umschalten, Tipp öffnen und schließen, „prüfen“ ergibt eine Rückmeldung. Kein Überlauf, 0 Konsolenmeldungen.
 - Zusätzlich bei 1180 px alle 309 Katalogeinträge mit je allen Beispielen, zusammen 575 Fälle. Bei jedem Fall Wege umgeschaltet, Tipp geöffnet und geschlossen, Prüfung ausgelöst. Kein Überlauf, keine fehlende Rückmeldung, kein Absturz. Einzige Konsolenmeldungen sind die bekannten Uhr-SVG-Meldungen aus BQ main (`neuland-grundlage.mjs` Z. 65).
 - Escape schließt die Aufgabenwahl. ‹/› wechseln innerhalb des Bereichs. BQ-Verweis COMPLETE_MC → Balkendiagramm funktioniert. Englisch umschaltbar. Der HTML-Download liegt unter „Für Erwachsene“.

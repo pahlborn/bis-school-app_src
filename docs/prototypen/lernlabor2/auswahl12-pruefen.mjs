@@ -217,9 +217,68 @@ async function specialInteractions(){
  }
 }
 
+// G-1 from #487: use the visible fields and buttons, including both independent ways.
+async function vennFeedback(){
+ const id='G3-DATA-VENN';
+ for(const width of [390,1280])for(const language of ['de','en'])for(const variant of [0,1]){
+  const {context,page,errors,requests}=await pageAt(width);
+  const de=language==='de',regions=variant?[2,3,0,3]:[3,1,2,1],correct=String(variant+1),wrong=String(2-variant);
+  const explain=de?'Schreibe noch einen Satz zu einer Karte.':'Write one sentence about a card.';
+  const count=de?'Zähle die Karten in der Mitte noch einmal.':'Count the cards in the overlap again.';
+  try {
+   await choose(page,id,variant,language);
+   for(const route of ['venn','two-way-table']){
+    await page.locator('#route-switch-'+route).click();
+    const area=page.locator(`[data-way="${route}"]`),feedback=page.locator('#feedback-'+route);
+    const card=async(index,region)=>{
+     for(const a of [{type:'select-card',index},{type:'place',region}])await area.locator(`[data-model='${JSON.stringify(a)}']`).click();
+    };
+    const entry={id,variant,width,language,route,steps:[]};run.cases.push(entry);
+    async function check(code,status,expected,image){
+     const before=(await current(page)).ways[route];
+     await area.locator('[data-action=check]').click();
+     const after=await current(page),message=(await feedback.innerText()).trim();
+     assert.deepEqual(after.ways[route],before,'Checking changed the child’s work');
+     assert.equal(after.checks[route].code,code);assert.equal(await feedback.getAttribute('data-status'),status);
+     assert(await feedback.isVisible());assert(message);if(expected)assert.equal(message,expected);
+     await fits(page);
+     const step={code,status,message};entry.steps.push(step);
+     if(image&&width===390&&variant===0&&route==='venn'&&de)step.image=await picture(page,'G1-'+image,`[data-way="${route}"]`);
+     return message;
+    }
+    const answer=area.locator('[data-input=answer]'),note=area.locator('[data-input=note]');
+    await card(0,regions[0]);
+    await check('dlc-sort-needed','incomplete',de?'Lege die übrigen Karten ab.':'Place the remaining cards.');
+    for(let i=1;i<regions.length;i++)await card(i,regions[i]);
+    await check('dlc-answer-needed','incomplete',de?'Trage die Zahl der Karten in der Mitte ein.':'Enter the number of cards in the overlap.');
+    await answer.fill(correct);
+    await check('dlc-explain','incomplete',explain,'erklaerung');
+    await answer.fill(wrong);
+    await check('dlc-revise-result','revise',count,'anzahl');
+    await note.fill(de?'6 ist gerade und durch 3 teilbar.':'6 is even and divisible by 3.');
+    await check('dlc-revise-result','revise',count);
+    await answer.fill(correct);await check('dlc-discuss','discuss');
+    await card(3,0);
+    const bad=await check('auswahl12-revise','revise');
+    assert(bad.includes((de?'Prüfe die Karte ':'Check card ')+(variant?12:15)));
+    await card(3,regions[3]);await check('dlc-discuss','discuss');
+   }
+   assert.deepEqual(errors,[]);assert.deepEqual(requests,[]);
+  } finally {await context.close();}
+ }
+ assert.equal(run.cases.length,16);
+ record('G-1: Venn feedback in both routes and languages',{contexts:run.cases.length,steps:run.cases.reduce((n,x)=>n+x.steps.length,0)});
+}
+
 try{
- await scopeRegression();
- await selectedCases();await specialInteractions();
- run.status='LOCALLY_PASSED: R2 Part A full bounded Chromium mouse acceptance; Touch/iPad and external Claude not tested';
+ if(process.argv.includes('--venn-feedback')){
+  run.task='G-1 / #487';run.command+=' --venn-feedback';run.base='5c6bf27585b814099b7a68fdb5d2c33366e95184';
+  await vennFeedback();
+  run.status='LOCALLY_PASSED: G-1 only, offline Chromium with mouse';
+ }else{
+  await scopeRegression();
+  await selectedCases();await specialInteractions();
+  run.status='LOCALLY_PASSED: R2 Part A full bounded Chromium mouse acceptance; Touch/iPad and external Claude not tested';
+ }
 }catch(error){run.status='FAIL';run.error=error.stack;process.exitCode=1;}
 finally{run.finishedAt=new Date().toISOString();await fs.writeFile(path.join(out,'pruefergebnis.json'),JSON.stringify(run,null,2)+'\n');await browser.close();console.log(JSON.stringify({status:run.status,runDirectory:path.relative(root,out),checks:run.checks.length,cases:run.cases.length,screenshots:run.screenshots.length,htmlSha256:run.htmlSha256,error:run.error},null,2));}

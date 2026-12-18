@@ -1,0 +1,838 @@
+{
+  "task": "G-1 / #487",
+  "executor": "Atlas / native Codex; actual local Chromium acceptance, not Claude or iPad",
+  "runId": "lauf-20261218T124027081Z",
+  "startedAt": "2026-12-18T12:40:27.081Z",
+  "command": "node docs/prototypen/lernlabor2/auswahl12-pruefen.mjs --venn-feedback",
+  "sourceCommit": "1fdc718b465c2b388ef35a2113f6321cbabd79c7",
+  "worktreeChangesAtStart": [],
+  "base": "5c6bf27585b814099b7a68fdb5d2c33366e95184",
+  "htmlSha256": "96871ae33dbb960e0a317d0097374aea938066d340e4d69b621d9b4ee75939e8",
+  "node": "v24.22.1",
+  "cases": [
+    {
+      "id": "G3-DATA-VENN",
+      "variant": 0,
+      "width": 390,
+      "language": "de",
+      "route": "venn",
+      "steps": [
+        {
+          "code": "dlc-sort-needed",
+          "status": "incomplete",
+          "message": "Lege die übrigen Karten ab."
+        },
+        {
+          "code": "dlc-answer-needed",
+          "status": "incomplete",
+          "message": "Trage die Zahl der Karten in der Mitte ein."
+        },
+        {
+          "code": "dlc-explain",
+          "status": "incomplete",
+          "message": "Schreibe noch einen Satz zu einer Karte.",
+          "image": "G1-erklaerung.png"
+        },
+        {
+          "code": "dlc-revise-result",
+          "status": "revise",
+          "message": "Zähle die Karten in der Mitte noch einmal.",
+          "image": "G1-anzahl.png"
+        },
+        {
+          "code": "dlc-revise-result",
+          "status": "revise",
+          "message": "Zähle die Karten in der Mitte noch einmal."
+        },
+        {
+          "code": "dlc-discuss",
+          "status": "discuss",
+          "message": "Die benannten Modellangaben passen. Besprecht deine Erklärung; ihr Inhalt wurde nicht automatisch bewertet."
+        },
+        {
+          "code": "auswahl12-revise",
+          "status": "revise",
+          "message": "Prüfe die Karte 15: Passt sie zur ersten Regel, zur zweiten, zu beiden oder zu keiner?"
+        },
+        {
+          "code": "dlc-discuss",
+          "status": "discuss",
+          "message": "Die benannten Modellangaben passen. Besprecht deine Erklärung; ihr Inhalt wurde nicht automatisch bewertet."
+        }
+      ]
+    },
+    {
+      "id": "G3-DATA-VENN",
+      "variant": 0,
+      "width": 390,
+      "language": "de",
+      "route": "two-way-table",
+      "steps": [
+        {
+          "code": "dlc-sort-needed",
+          "status": "incomplete",
+          "message": "Lege die übrigen Karten ab."
+        },
+        {
+          "code": "dlc-answer-needed",
+          "status": "incomplete",
+          "message": "Trage die Zahl der Karten in der Mitte ein."
+        },
+        {
+          "code": "dlc-explain",
+          "status": "incomplete",
+          "message": "Schreibe noch einen Satz zu einer Karte."
+        },
+        {
+          "code": "dlc-revise-result",
+          "status": "revise",
+          "message": "Zähle die Karten in der Mitte noch einmal."
+        },
+        {
+          "code": "dlc-revise-result",
+          "status": "revise",
+          "message": "Zähle die Karten in der Mitte noch einmal."
+        },
+        {
+          "code": "dlc-discuss",
+          "status": "discuss",
+          "message": "Die benannten Modellangaben passen. Besprecht deine Erklärung; ihr Inhalt wurde nicht automatisch bewertet."
+        },
+        {
+          "code": "auswahl12-revise",
+          "status": "revise",
+          "message": "Prüfe die Karte 15: Passt sie zur ersten Regel, zur zweiten, zu beiden oder zu keiner?"
+        },
+        {
+          "code": "dlc-discuss",
+          "status": "discuss",
+          "message": "Die benannten Modellangaben passen. Besprecht deine Erklärung; ihr Inhalt wurde nicht automatisch bewertet."
+        }
+      ]
+    },
+    {
+      "id": "G3-DATA-VENN",
+      "variant": 1,
+      "width": 390,
+      "language": "de",
+      "route": "venn",
+      "steps": [
+        {
+          "code": "dlc-sort-needed",
+          "status": "incomplete",
+          "message": "Lege die übrigen Karten ab."
+        },
+        {
+          "code": "dlc-answer-needed",
+          "status": "incomplete",
+          "message": "Trage die Zahl der Karten in der Mitte ein."
+        },
+        {
+          "code": "dlc-explain",
+          "status": "incomplete",
+          "message": "Schreibe noch einen Satz zu einer Karte."
+        },
+        {
+          "code": "dlc-revise-result",
+          "status": "revise",
+          "message": "Zähle die Karten in der Mitte noch einmal."
+        },
+        {
+          "code": "dlc-revise-result",
+          "status": "revise",
+          "message": "Zähle die Karten in der Mitte noch einmal."
+        },
+        {
+          "code": "dlc-discuss",
+          "status": "discuss",
+          "message": "Die benannten Modellangaben passen. Besprecht deine Erklärung; ihr Inhalt wurde nicht automatisch bewertet."
+        },
+        {
+          "code": "auswahl12-revise",
+          "status": "revise",
+          "message": "Prüfe die Karte 12: Passt sie zur ersten Regel, zur zweiten, zu beiden oder zu keiner?"
+        },
+        {
+          "code": "dlc-discuss",
+          "status": "discuss",
+          "message": "Die benannten Modellangaben passen. Besprecht deine Erklärung; ihr Inhalt wurde nicht automatisch bewertet."
+        }
+      ]
+    },
+    {
+      "id": "G3-DATA-VENN",
+      "variant": 1,
+      "width": 390,
+      "language": "de",
+      "route": "two-way-table",
+      "steps": [
+        {
+          "code": "dlc-sort-needed",
+          "status": "incomplete",
+          "message": "Lege die übrigen Karten ab."
+        },
+        {
+          "code": "dlc-answer-needed",
+          "status": "incomplete",
+          "message": "Trage die Zahl der Karten in der Mitte ein."
+        },
+        {
+          "code": "dlc-explain",
+          "status": "incomplete",
+          "message": "Schreibe noch einen Satz zu einer Karte."
+        },
+        {
+          "code": "dlc-revise-result",
+          "status": "revise",
+          "message": "Zähle die Karten in der Mitte noch einmal."
+        },
+        {
+          "code": "dlc-revise-result",
+          "status": "revise",
+          "message": "Zähle die Karten in der Mitte noch einmal."
+        },
+        {
+          "code": "dlc-discuss",
+          "status": "discuss",
+          "message": "Die benannten Modellangaben passen. Besprecht deine Erklärung; ihr Inhalt wurde nicht automatisch bewertet."
+        },
+        {
+          "code": "auswahl12-revise",
+          "status": "revise",
+          "message": "Prüfe die Karte 12: Passt sie zur ersten Regel, zur zweiten, zu beiden oder zu keiner?"
+        },
+        {
+          "code": "dlc-discuss",
+          "status": "discuss",
+          "message": "Die benannten Modellangaben passen. Besprecht deine Erklärung; ihr Inhalt wurde nicht automatisch bewertet."
+        }
+      ]
+    },
+    {
+      "id": "G3-DATA-VENN",
+      "variant": 0,
+      "width": 390,
+      "language": "en",
+      "route": "venn",
+      "steps": [
+        {
+          "code": "dlc-sort-needed",
+          "status": "incomplete",
+          "message": "Place the remaining cards."
+        },
+        {
+          "code": "dlc-answer-needed",
+          "status": "incomplete",
+          "message": "Enter the number of cards in the overlap."
+        },
+        {
+          "code": "dlc-explain",
+          "status": "incomplete",
+          "message": "Write one sentence about a card."
+        },
+        {
+          "code": "dlc-revise-result",
+          "status": "revise",
+          "message": "Count the cards in the overlap again."
+        },
+        {
+          "code": "dlc-revise-result",
+          "status": "revise",
+          "message": "Count the cards in the overlap again."
+        },
+        {
+          "code": "dlc-discuss",
+          "status": "discuss",
+          "message": "The named model responses fit. Discuss your explanation; its content was not automatically graded."
+        },
+        {
+          "code": "auswahl12-revise",
+          "status": "revise",
+          "message": "Check card 15: Does it fit the first rule, the second, both, or neither?"
+        },
+        {
+          "code": "dlc-discuss",
+          "status": "discuss",
+          "message": "The named model responses fit. Discuss your explanation; its content was not automatically graded."
+        }
+      ]
+    },
+    {
+      "id": "G3-DATA-VENN",
+      "variant": 0,
+      "width": 390,
+      "language": "en",
+      "route": "two-way-table",
+      "steps": [
+        {
+          "code": "dlc-sort-needed",
+          "status": "incomplete",
+          "message": "Place the remaining cards."
+        },
+        {
+          "code": "dlc-answer-needed",
+          "status": "incomplete",
+          "message": "Enter the number of cards in the overlap."
+        },
+        {
+          "code": "dlc-explain",
+          "status": "incomplete",
+          "message": "Write one sentence about a card."
+        },
+        {
+          "code": "dlc-revise-result",
+          "status": "revise",
+          "message": "Count the cards in the overlap again."
+        },
+        {
+          "code": "dlc-revise-result",
+          "status": "revise",
+          "message": "Count the cards in the overlap again."
+        },
+        {
+          "code": "dlc-discuss",
+          "status": "discuss",
+          "message": "The named model responses fit. Discuss your explanation; its content was not automatically graded."
+        },
+        {
+          "code": "auswahl12-revise",
+          "status": "revise",
+          "message": "Check card 15: Does it fit the first rule, the second, both, or neither?"
+        },
+        {
+          "code": "dlc-discuss",
+          "status": "discuss",
+          "message": "The named model responses fit. Discuss your explanation; its content was not automatically graded."
+        }
+      ]
+    },
+    {
+      "id": "G3-DATA-VENN",
+      "variant": 1,
+      "width": 390,
+      "language": "en",
+      "route": "venn",
+      "steps": [
+        {
+          "code": "dlc-sort-needed",
+          "status": "incomplete",
+          "message": "Place the remaining cards."
+        },
+        {
+          "code": "dlc-answer-needed",
+          "status": "incomplete",
+          "message": "Enter the number of cards in the overlap."
+        },
+        {
+          "code": "dlc-explain",
+          "status": "incomplete",
+          "message": "Write one sentence about a card."
+        },
+        {
+          "code": "dlc-revise-result",
+          "status": "revise",
+          "message": "Count the cards in the overlap again."
+        },
+        {
+          "code": "dlc-revise-result",
+          "status": "revise",
+          "message": "Count the cards in the overlap again."
+        },
+        {
+          "code": "dlc-discuss",
+          "status": "discuss",
+          "message": "The named model responses fit. Discuss your explanation; its content was not automatically graded."
+        },
+        {
+          "code": "auswahl12-revise",
+          "status": "revise",
+          "message": "Check card 12: Does it fit the first rule, the second, both, or neither?"
+        },
+        {
+          "code": "dlc-discuss",
+          "status": "discuss",
+          "message": "The named model responses fit. Discuss your explanation; its content was not automatically graded."
+        }
+      ]
+    },
+    {
+      "id": "G3-DATA-VENN",
+      "variant": 1,
+      "width": 390,
+      "language": "en",
+      "route": "two-way-table",
+      "steps": [
+        {
+          "code": "dlc-sort-needed",
+          "status": "incomplete",
+          "message": "Place the remaining cards."
+        },
+        {
+          "code": "dlc-answer-needed",
+          "status": "incomplete",
+          "message": "Enter the number of cards in the overlap."
+        },
+        {
+          "code": "dlc-explain",
+          "status": "incomplete",
+          "message": "Write one sentence about a card."
+        },
+        {
+          "code": "dlc-revise-result",
+          "status": "revise",
+          "message": "Count the cards in the overlap again."
+        },
+        {
+          "code": "dlc-revise-result",
+          "status": "revise",
+          "message": "Count the cards in the overlap again."
+        },
+        {
+          "code": "dlc-discuss",
+          "status": "discuss",
+          "message": "The named model responses fit. Discuss your explanation; its content was not automatically graded."
+        },
+        {
+          "code": "auswahl12-revise",
+          "status": "revise",
+          "message": "Check card 12: Does it fit the first rule, the second, both, or neither?"
+        },
+        {
+          "code": "dlc-discuss",
+          "status": "discuss",
+          "message": "The named model responses fit. Discuss your explanation; its content was not automatically graded."
+        }
+      ]
+    },
+    {
+      "id": "G3-DATA-VENN",
+      "variant": 0,
+      "width": 1280,
+      "language": "de",
+      "route": "venn",
+      "steps": [
+        {
+          "code": "dlc-sort-needed",
+          "status": "incomplete",
+          "message": "Lege die übrigen Karten ab."
+        },
+        {
+          "code": "dlc-answer-needed",
+          "status": "incomplete",
+          "message": "Trage die Zahl der Karten in der Mitte ein."
+        },
+        {
+          "code": "dlc-explain",
+          "status": "incomplete",
+          "message": "Schreibe noch einen Satz zu einer Karte."
+        },
+        {
+          "code": "dlc-revise-result",
+          "status": "revise",
+          "message": "Zähle die Karten in der Mitte noch einmal."
+        },
+        {
+          "code": "dlc-revise-result",
+          "status": "revise",
+          "message": "Zähle die Karten in der Mitte noch einmal."
+        },
+        {
+          "code": "dlc-discuss",
+          "status": "discuss",
+          "message": "Die benannten Modellangaben passen. Besprecht deine Erklärung; ihr Inhalt wurde nicht automatisch bewertet."
+        },
+        {
+          "code": "auswahl12-revise",
+          "status": "revise",
+          "message": "Prüfe die Karte 15: Passt sie zur ersten Regel, zur zweiten, zu beiden oder zu keiner?"
+        },
+        {
+          "code": "dlc-discuss",
+          "status": "discuss",
+          "message": "Die benannten Modellangaben passen. Besprecht deine Erklärung; ihr Inhalt wurde nicht automatisch bewertet."
+        }
+      ]
+    },
+    {
+      "id": "G3-DATA-VENN",
+      "variant": 0,
+      "width": 1280,
+      "language": "de",
+      "route": "two-way-table",
+      "steps": [
+        {
+          "code": "dlc-sort-needed",
+          "status": "incomplete",
+          "message": "Lege die übrigen Karten ab."
+        },
+        {
+          "code": "dlc-answer-needed",
+          "status": "incomplete",
+          "message": "Trage die Zahl der Karten in der Mitte ein."
+        },
+        {
+          "code": "dlc-explain",
+          "status": "incomplete",
+          "message": "Schreibe noch einen Satz zu einer Karte."
+        },
+        {
+          "code": "dlc-revise-result",
+          "status": "revise",
+          "message": "Zähle die Karten in der Mitte noch einmal."
+        },
+        {
+          "code": "dlc-revise-result",
+          "status": "revise",
+          "message": "Zähle die Karten in der Mitte noch einmal."
+        },
+        {
+          "code": "dlc-discuss",
+          "status": "discuss",
+          "message": "Die benannten Modellangaben passen. Besprecht deine Erklärung; ihr Inhalt wurde nicht automatisch bewertet."
+        },
+        {
+          "code": "auswahl12-revise",
+          "status": "revise",
+          "message": "Prüfe die Karte 15: Passt sie zur ersten Regel, zur zweiten, zu beiden oder zu keiner?"
+        },
+        {
+          "code": "dlc-discuss",
+          "status": "discuss",
+          "message": "Die benannten Modellangaben passen. Besprecht deine Erklärung; ihr Inhalt wurde nicht automatisch bewertet."
+        }
+      ]
+    },
+    {
+      "id": "G3-DATA-VENN",
+      "variant": 1,
+      "width": 1280,
+      "language": "de",
+      "route": "venn",
+      "steps": [
+        {
+          "code": "dlc-sort-needed",
+          "status": "incomplete",
+          "message": "Lege die übrigen Karten ab."
+        },
+        {
+          "code": "dlc-answer-needed",
+          "status": "incomplete",
+          "message": "Trage die Zahl der Karten in der Mitte ein."
+        },
+        {
+          "code": "dlc-explain",
+          "status": "incomplete",
+          "message": "Schreibe noch einen Satz zu einer Karte."
+        },
+        {
+          "code": "dlc-revise-result",
+          "status": "revise",
+          "message": "Zähle die Karten in der Mitte noch einmal."
+        },
+        {
+          "code": "dlc-revise-result",
+          "status": "revise",
+          "message": "Zähle die Karten in der Mitte noch einmal."
+        },
+        {
+          "code": "dlc-discuss",
+          "status": "discuss",
+          "message": "Die benannten Modellangaben passen. Besprecht deine Erklärung; ihr Inhalt wurde nicht automatisch bewertet."
+        },
+        {
+          "code": "auswahl12-revise",
+          "status": "revise",
+          "message": "Prüfe die Karte 12: Passt sie zur ersten Regel, zur zweiten, zu beiden oder zu keiner?"
+        },
+        {
+          "code": "dlc-discuss",
+          "status": "discuss",
+          "message": "Die benannten Modellangaben passen. Besprecht deine Erklärung; ihr Inhalt wurde nicht automatisch bewertet."
+        }
+      ]
+    },
+    {
+      "id": "G3-DATA-VENN",
+      "variant": 1,
+      "width": 1280,
+      "language": "de",
+      "route": "two-way-table",
+      "steps": [
+        {
+          "code": "dlc-sort-needed",
+          "status": "incomplete",
+          "message": "Lege die übrigen Karten ab."
+        },
+        {
+          "code": "dlc-answer-needed",
+          "status": "incomplete",
+          "message": "Trage die Zahl der Karten in der Mitte ein."
+        },
+        {
+          "code": "dlc-explain",
+          "status": "incomplete",
+          "message": "Schreibe noch einen Satz zu einer Karte."
+        },
+        {
+          "code": "dlc-revise-result",
+          "status": "revise",
+          "message": "Zähle die Karten in der Mitte noch einmal."
+        },
+        {
+          "code": "dlc-revise-result",
+          "status": "revise",
+          "message": "Zähle die Karten in der Mitte noch einmal."
+        },
+        {
+          "code": "dlc-discuss",
+          "status": "discuss",
+          "message": "Die benannten Modellangaben passen. Besprecht deine Erklärung; ihr Inhalt wurde nicht automatisch bewertet."
+        },
+        {
+          "code": "auswahl12-revise",
+          "status": "revise",
+          "message": "Prüfe die Karte 12: Passt sie zur ersten Regel, zur zweiten, zu beiden oder zu keiner?"
+        },
+        {
+          "code": "dlc-discuss",
+          "status": "discuss",
+          "message": "Die benannten Modellangaben passen. Besprecht deine Erklärung; ihr Inhalt wurde nicht automatisch bewertet."
+        }
+      ]
+    },
+    {
+      "id": "G3-DATA-VENN",
+      "variant": 0,
+      "width": 1280,
+      "language": "en",
+      "route": "venn",
+      "steps": [
+        {
+          "code": "dlc-sort-needed",
+          "status": "incomplete",
+          "message": "Place the remaining cards."
+        },
+        {
+          "code": "dlc-answer-needed",
+          "status": "incomplete",
+          "message": "Enter the number of cards in the overlap."
+        },
+        {
+          "code": "dlc-explain",
+          "status": "incomplete",
+          "message": "Write one sentence about a card."
+        },
+        {
+          "code": "dlc-revise-result",
+          "status": "revise",
+          "message": "Count the cards in the overlap again."
+        },
+        {
+          "code": "dlc-revise-result",
+          "status": "revise",
+          "message": "Count the cards in the overlap again."
+        },
+        {
+          "code": "dlc-discuss",
+          "status": "discuss",
+          "message": "The named model responses fit. Discuss your explanation; its content was not automatically graded."
+        },
+        {
+          "code": "auswahl12-revise",
+          "status": "revise",
+          "message": "Check card 15: Does it fit the first rule, the second, both, or neither?"
+        },
+        {
+          "code": "dlc-discuss",
+          "status": "discuss",
+          "message": "The named model responses fit. Discuss your explanation; its content was not automatically graded."
+        }
+      ]
+    },
+    {
+      "id": "G3-DATA-VENN",
+      "variant": 0,
+      "width": 1280,
+      "language": "en",
+      "route": "two-way-table",
+      "steps": [
+        {
+          "code": "dlc-sort-needed",
+          "status": "incomplete",
+          "message": "Place the remaining cards."
+        },
+        {
+          "code": "dlc-answer-needed",
+          "status": "incomplete",
+          "message": "Enter the number of cards in the overlap."
+        },
+        {
+          "code": "dlc-explain",
+          "status": "incomplete",
+          "message": "Write one sentence about a card."
+        },
+        {
+          "code": "dlc-revise-result",
+          "status": "revise",
+          "message": "Count the cards in the overlap again."
+        },
+        {
+          "code": "dlc-revise-result",
+          "status": "revise",
+          "message": "Count the cards in the overlap again."
+        },
+        {
+          "code": "dlc-discuss",
+          "status": "discuss",
+          "message": "The named model responses fit. Discuss your explanation; its content was not automatically graded."
+        },
+        {
+          "code": "auswahl12-revise",
+          "status": "revise",
+          "message": "Check card 15: Does it fit the first rule, the second, both, or neither?"
+        },
+        {
+          "code": "dlc-discuss",
+          "status": "discuss",
+          "message": "The named model responses fit. Discuss your explanation; its content was not automatically graded."
+        }
+      ]
+    },
+    {
+      "id": "G3-DATA-VENN",
+      "variant": 1,
+      "width": 1280,
+      "language": "en",
+      "route": "venn",
+      "steps": [
+        {
+          "code": "dlc-sort-needed",
+          "status": "incomplete",
+          "message": "Place the remaining cards."
+        },
+        {
+          "code": "dlc-answer-needed",
+          "status": "incomplete",
+          "message": "Enter the number of cards in the overlap."
+        },
+        {
+          "code": "dlc-explain",
+          "status": "incomplete",
+          "message": "Write one sentence about a card."
+        },
+        {
+          "code": "dlc-revise-result",
+          "status": "revise",
+          "message": "Count the cards in the overlap again."
+        },
+        {
+          "code": "dlc-revise-result",
+          "status": "revise",
+          "message": "Count the cards in the overlap again."
+        },
+        {
+          "code": "dlc-discuss",
+          "status": "discuss",
+          "message": "The named model responses fit. Discuss your explanation; its content was not automatically graded."
+        },
+        {
+          "code": "auswahl12-revise",
+          "status": "revise",
+          "message": "Check card 12: Does it fit the first rule, the second, both, or neither?"
+        },
+        {
+          "code": "dlc-discuss",
+          "status": "discuss",
+          "message": "The named model responses fit. Discuss your explanation; its content was not automatically graded."
+        }
+      ]
+    },
+    {
+      "id": "G3-DATA-VENN",
+      "variant": 1,
+      "width": 1280,
+      "language": "en",
+      "route": "two-way-table",
+      "steps": [
+        {
+          "code": "dlc-sort-needed",
+          "status": "incomplete",
+          "message": "Place the remaining cards."
+        },
+        {
+          "code": "dlc-answer-needed",
+          "status": "incomplete",
+          "message": "Enter the number of cards in the overlap."
+        },
+        {
+          "code": "dlc-explain",
+          "status": "incomplete",
+          "message": "Write one sentence about a card."
+        },
+        {
+          "code": "dlc-revise-result",
+          "status": "revise",
+          "message": "Count the cards in the overlap again."
+        },
+        {
+          "code": "dlc-revise-result",
+          "status": "revise",
+          "message": "Count the cards in the overlap again."
+        },
+        {
+          "code": "dlc-discuss",
+          "status": "discuss",
+          "message": "The named model responses fit. Discuss your explanation; its content was not automatically graded."
+        },
+        {
+          "code": "auswahl12-revise",
+          "status": "revise",
+          "message": "Check card 12: Does it fit the first rule, the second, both, or neither?"
+        },
+        {
+          "code": "dlc-discuss",
+          "status": "discuss",
+          "message": "The named model responses fit. Discuss your explanation; its content was not automatically graded."
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "G-1: Venn feedback in both routes and languages",
+      "status": "LOCALLY_PASSED",
+      "observed": {
+        "contexts": 16,
+        "steps": 128
+      }
+    }
+  ],
+  "screenshots": [
+    "G1-erklaerung.png",
+    "G1-anzahl.png"
+  ],
+  "limits": [
+    "iPad, Touch and Safari NOT_TESTED: R2 requires Peter feedback; this run uses mouse only",
+    "No learning-effect evidence",
+    "Automated leak checks cover explicit complete answers; the recorded hint text also requires editorial/semantic review",
+    "Nonselected model regression is not a full visual or interaction re-test of all catalog entries",
+    "No CI, merge, publishing, or external Claude review claimed"
+  ],
+  "browser": "156.0.8078.79",
+  "captureMetadata": [
+    {
+      "file": "G1-erklaerung.png",
+      "width": 390,
+      "captureViewportHeight": 2297,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    },
+    {
+      "file": "G1-anzahl.png",
+      "width": 390,
+      "captureViewportHeight": 2297,
+      "method": "Unmodified browser element; temporary tall viewport, no CSS or image edits"
+    }
+  ],
+  "status": "LOCALLY_PASSED: G-1 only, offline Chromium with mouse",
+  "finishedAt": "2026-12-18T12:40:56.889Z"
+}

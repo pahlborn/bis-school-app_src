@@ -1,0 +1,240 @@
+{
+  "commit": "1fdc718b465c2b388ef35a2113f6321cbabd79c7",
+  "startUtc": "2026-12-18T12:42:17.010847+00:00",
+  "results": {
+    "node bauen.mjs --require-all": {
+      "scriptSha256": "92cdddaedfb55b873ab74e8ab182d3c87e9f105c6918008168541724c16588cf",
+      "exit": 0,
+      "result": {
+        "html": {
+          "file": "docs/prototypen/lernlabor2.html",
+          "bytes": 3720755,
+          "sha256": "96871ae33dbb960e0a317d0097374aea938066d340e4d69b621d9b4ee75939e8"
+        },
+        "checks": {
+          "catalogIds": "PASS",
+          "sourceOriginSeparation": "PASS",
+          "protectedDisplayWording": "PASS"
+        }
+      }
+    },
+    "node R2A-modell-pruefen.mjs": {
+      "scriptSha256": "379cf671a2b603a4024ec232fab458b2934005f59ff654b948d9dc5d2518f478",
+      "exit": 0,
+      "result": {
+        "status": "PASS",
+        "instances": 24,
+        "blankWays": 68,
+        "moneyRows": 8,
+        "changedValues": [
+          {
+            "type": "G3-MEASURE-SCALE",
+            "variant": 0,
+            "own": {
+              "maximum": 100,
+              "divisions": 4,
+              "pointer": 3,
+              "unit": "g"
+            },
+            "other": {
+              "maximum": 300,
+              "divisions": 4,
+              "pointer": 2,
+              "unit": "g"
+            }
+          },
+          {
+            "type": "G3-MEASURE-SCALE",
+            "variant": 1,
+            "own": {
+              "maximum": 200,
+              "divisions": 4,
+              "pointer": 1,
+              "unit": "g"
+            },
+            "other": {
+              "maximum": 400,
+              "divisions": 4,
+              "pointer": 2,
+              "unit": "g"
+            }
+          },
+          {
+            "type": "G3-TIME-READ",
+            "variant": 0,
+            "own": {
+              "time": 398
+            },
+            "other": {
+              "time": 553
+            }
+          },
+          {
+            "type": "G3-TIME-READ",
+            "variant": 1,
+            "own": {
+              "time": 137
+            },
+            "other": {
+              "time": 352
+            }
+          },
+          {
+            "type": "G3-TIME-SET",
+            "variant": 0,
+            "own": {
+              "time": 347
+            },
+            "other": {
+              "time": 502
+            }
+          },
+          {
+            "type": "G3-TIME-SET",
+            "variant": 1,
+            "own": {
+              "time": 195
+            },
+            "other": {
+              "time": 390
+            }
+          },
+          {
+            "type": "G3-TIME-TRANSLATE",
+            "variant": 0,
+            "own": {
+              "time": 1180,
+              "word": "twenty-to-eight-evening"
+            },
+            "other": {
+              "time": 1245,
+              "word": "generated-from-time"
+            }
+          },
+          {
+            "type": "G3-TIME-TRANSLATE",
+            "variant": 1,
+            "own": {
+              "time": 1095,
+              "word": "quarter-past-six-evening"
+            },
+            "other": {
+              "time": 1165,
+              "word": "generated-from-time"
+            }
+          },
+          {
+            "type": "G3-DATA-VENN",
+            "variant": 0,
+            "own": {
+              "numbers": [
+                6,
+                9,
+                10,
+                15
+              ],
+              "rules": [
+                "even",
+                "multiple3"
+              ]
+            },
+            "other": {
+              "numbers": [
+                17,
+                16,
+                18,
+                24
+              ],
+              "rules": [
+                "even",
+                "multiple3"
+              ]
+            }
+          },
+          {
+            "type": "G3-DATA-VENN",
+            "variant": 1,
+            "own": {
+              "numbers": [
+                4,
+                6,
+                7,
+                12
+              ],
+              "rules": [
+                "even",
+                "multiple3"
+              ]
+            },
+            "other": {
+              "numbers": [
+                21,
+                16,
+                18,
+                17
+              ],
+              "rules": [
+                "even",
+                "multiple3"
+              ]
+            }
+          },
+          {
+            "type": "G3-DATA-GRAPH-READ",
+            "variant": 0,
+            "own": {
+              "name": "mint",
+              "pictures": 3.5,
+              "key": 2
+            },
+            "other": {
+              "name": "mint",
+              "pictures": 4.5,
+              "key": 6
+            }
+          },
+          {
+            "type": "G3-DATA-GRAPH-READ",
+            "variant": 1,
+            "own": {
+              "name": "basil",
+              "pictures": 2.5,
+              "key": 4
+            },
+            "other": {
+              "name": "basil",
+              "pictures": 3.5,
+              "key": 8
+            }
+          }
+        ],
+        "limits": "Author model/renderer-string checks only. No pointer, touch, iPad, child or complete acceptance run."
+      }
+    },
+    "node auswahl12-modell-pruefen.mjs": {
+      "scriptSha256": "33d3922b3c213f8fa65c4c15cbe55144868e3165ebed490a544eea1488dc0bf7",
+      "exit": 0,
+      "result": {
+        "status": "PASS",
+        "parallelCases": 24,
+        "blankCases": 68,
+        "focusedChecks": [
+          "first wrong equation",
+          "child landing retained",
+          "invalid jump",
+          "undo",
+          "valid exchanged place-value material",
+          "clock drag model and undo",
+          "unordered modes"
+        ],
+        "limits": "Author model checks only; no pointer/browser/iPad/child proof."
+      }
+    }
+  },
+  "rebuilt": {
+    "htmlSha256": "96871ae33dbb960e0a317d0097374aea938066d340e4d69b621d9b4ee75939e8",
+    "manifestSha256": "82e92aa7a42339d54aba581631a1fbd6c013325ea7dada26ad8c96570447e84f",
+    "identical": true
+  },
+  "endUtc": "2026-12-18T12:42:18.090462+00:00"
+}
