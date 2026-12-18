@@ -1,6 +1,6 @@
 // Paket F5 (Konzept Elternbereich 7.1, R10): Ihr Kind unterstützen.
 //  „Unser Vorschlag“ oben (2–3 Runden pro Woche, je etwa 10 Minuten; Beleg in den Quellen), Link zur Kalender-
-//  Erinnerung in ⚙ (öffnet „Für <Kind>“), fünf Regeln, die letzte verweist auf „💡 So helfen Sie“; nicht in „Auf einen
+//  Erinnerung in ⚙ (öffnet „Für <Kind>“), fünf Regeln, die letzte verweist auf den sichtbaren Hilfetitel; nicht in „Auf einen
 //  Blick“; Lehrkraft ohne Link. T17 für dieses Kapitel: keine Zeitwörter, kein Druck.
 //   node --test tests/elternbereich-f5.test.mjs
 
@@ -40,7 +40,9 @@ test('T17 supporting your child: our suggestion on top, link to the calendar rem
     const v = await erstes.innerText();
     assert.match(v, lang === 'de' ? /Unser Vorschlag:.*2–3 Runden pro Woche, je etwa 10 Minuten.*Verteiltes Üben.*IES Practice Guide/s : /Our suggestion:.*2–3 rounds a week, about 10 minutes each.*Spaced practice.*IES Practice Guide/s);
     assert.equal(await body.locator('ol.bq-bullets > li').count(), 5, `${lang}: five rules`);
-    assert.match(await body.locator('ol.bq-bullets > li').last().innerText(), lang === 'de' ? /💡 So helfen Sie/ : /💡 How you can help/);
+    assert.equal(await body.locator('ol.bq-bullets > li').last().innerText(),lang==='de'
+      ?'Tipps zum Thema finden Sie in der Quest unter „So können Sie Ihrem Kind helfen“.'
+      :'In each quest, look under “How you can help your child” for tips on that topic.');
     const t = await d.innerText();
     for (const w of ZEITWOERTER) assert.ok(!t.toLowerCase().includes(w.toLowerCase()), `${lang}: no time word: ${w}`);
     assert.ok(!t.includes(lang === 'de' ? 'keinen zweiten Weg' : 'don’t add a second method'), `${lang}: the core sentence stays in "Helping the way school does" only (T6)`);

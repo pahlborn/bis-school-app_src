@@ -1,3 +1,4 @@
+import {withoutN01,invertN01Functions} from '../n01-inversen.mjs';
 import {helpPin,invertParentHelpFile,invertParentHelpFunctions} from '../parent-help-inversen.mjs';
 // I01 · Both changes start at the same application bytes and share one renderer.
 import {k01SHA256,reviewedU01,reviewedHelp,withoutK01Help,invertK01File,invertK01Functions} from '../k01-inversen.mjs';
@@ -74,7 +75,7 @@ test('#474 · only the approved parent help and its CSS differ from #475',()=>{
   assert.ok(helpPin.functions.helpHTML);
   for(const name of Object.keys(helpPin.functions)){
     const fn=app.holen(name+'.toString()');
-    const old=invertParentHelpFunctions({[name]:fn})[name];
+    const old=invertParentHelpFunctions(invertN01Functions({[name]:fn}))[name];
     if(name==='helpHTML')assert.equal(old,base.slice(help,end).trimEnd());
     else assert.equal(old,null,name);
     const changed=fn+' ';
@@ -84,7 +85,7 @@ test('#474 · only the approved parent help and its CSS differ from #475',()=>{
 
 test('K01 · #478 plus exactly the two approved #479 regions, in both directions',()=>{
   const file='index.html',before=reviewedU01(),worker=reviewedHelp();
-  const combined=readFileSync(new URL('../../index.html',import.meta.url),'utf8');
+  const combined=withoutN01(file,readFileSync(new URL('../../index.html',import.meta.url),'utf8'));
   assert.equal(sha(combined),k01SHA256);
   const base=invertU01File(file,before);
   assert.ok(base===invertParentHelpFile(file,worker));
@@ -133,7 +134,7 @@ test('K01 · mutations to either feature survive the combined function guards',(
   for(const name of ['basisHTML','helpHTML','parentPracticeExample','parentFirstAnswer','standOf'])
     functions[name]=app.holen(name+'.toString()');
   const expected=invertK01Functions(functions);
-  assert.deepEqual(expected,invertParentHelpFunctions(invertU01Functions(functions)));
+  assert.deepEqual(expected,invertParentHelpFunctions(invertU01Functions(invertN01Functions(functions))));
   for(const name of Object.keys(functions)){
     if(name==='parentFirstAnswer'||name==='standOf')assert.equal(expected[name],functions[name]);
     else assert.notEqual(expected[name],functions[name]);
