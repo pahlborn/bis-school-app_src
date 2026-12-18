@@ -5622,10 +5622,16 @@ function parentPractice(k,de){
           renewals.set(rec.key,rec.due);
       });
     }
-    rows.forEach((row,i)=>{
-      if(row?.sheet&&!row.qid&&row.ok===false&&renewals.has(row.sheet))
-        rows[i]={...row,qid:renewals.get(row.sheet)};
-    });
+    for(const [i,row] of rows.entries()){
+      if(!row?.sheet||row.skill!==k||row.qid||row.ok!==false)continue;
+      // Only eight sheets survive. If a failed item can no longer be
+      // identified, older answers for this quest have uncertain provenance.
+      if(!renewals.has(row.sheet)){
+        rows.length=i;
+        break;
+      }
+      rows[i]={...row,qid:renewals.get(row.sheet)};
+    }
   }
   for(const d of due.slice(-DUE_MAX)){
     if(d?.q?.world!==k||due.filter(x=>x?.id===d.id).length!==1)continue;

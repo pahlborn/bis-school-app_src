@@ -115,20 +115,51 @@ for(const lang of ['de','en'])for(const index of [0,1]){
     const store=get('store');
     answer(start(),'89');
     check(['89']);
-    const items=[parity.q,place].map(q=>({q:structuredClone(q),res:null}));
-    const sheet={id:'argus',day:get('dayKey')(),no:1,writing:'en',items};
-    // Prepare the same sheet in the direct store and in the test build's event projection.
-    store.set('sheets',[sheet]);
-    get('eventHook')('sheet_created',{sheet:sheet.id,day:sheet.day,no:1,writing:'en',items});
+    prepareSheet(get,[parity.q,place]);
     check(['89']);
     get('sheetResult')('argus',index,'no');
     const latest=log().at(-1),result=store.get('sheets',[])[0].items[index];
     assert.equal(latest.sheet,'argus:'+index);
     assert.equal(latest.response,undefined);
     assert.equal(result.res,'no');
-    assert.equal(result.rec.due,get('qId')(items[index].q));
+    assert.equal(result.rec.due,get('qId')([parity.q,place][index]));
     assert.equal(due().length,index?2:1);
     check(index?['89']:[]);
+    answer(start(),'87');
+    check(['87']);
+  });
+}
+
+function prepareSheet(get,questions){
+  const store=get('store');
+  const items=questions.map(q=>({q:structuredClone(q),res:null}));
+  const sheet={id:'argus',day:get('dayKey')(),no:1,writing:'en',items};
+  // Prepare the same sheet in the direct store and in the test build's event projection.
+  store.set('sheets',[sheet]);
+  get('eventHook')('sheet_created',{sheet:sheet.id,day:sheet.day,no:1,writing:'en',items});
+}
+
+// An attempt can outlive its sheet. Use real sheet generation to cross the limit.
+for(const lang of ['de','en'])for(const other of [false,true]){
+  test('U01 R01 08.1 '+lang+' · expired sheet in '+(other?'another':'the same')+' quest',()=>{
+    const {get,log,start,answer,check}=fixture(lang);
+    const sheets=()=>get('store').get('sheets',[]);
+    const original=()=>sheets().some(s=>s.id==='argus');
+    answer(start(),'89');
+    prepareSheet(get,[other?cases.find(x=>x.q.world==='round').q:parity.q]);
+    get('sheetResult')('argus',0,'no');
+    const expected=other?['89']:[];
+    check(expected);
+    for(let i=0;i<7;i++)get('buildSheet')(['round']);
+    assert.equal(sheets().length,8);
+    assert.ok(original());
+    check(expected);
+    get('buildSheet')(['round']);
+    assert.equal(sheets().length,8);
+    assert.equal(original(),false);
+    assert.equal(log().at(-1).sheet,'argus:0');
+    assert.equal(log().at(-1).skill,other?'round':'numbers');
+    check(expected);
     answer(start(),'87');
     check(['87']);
   });
