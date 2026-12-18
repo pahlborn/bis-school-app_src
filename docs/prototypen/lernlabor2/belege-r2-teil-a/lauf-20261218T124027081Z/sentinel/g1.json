@@ -1,0 +1,134 @@
+{
+  "envelope": "[BQ-LL-G3:G-1:QA:QA_REPORT:V1]",
+  "agent": "Sentinel / native Codex",
+  "spec": "V2, R2 V1, Peter G-1 after #487",
+  "target": "1fdc718b465c2b388ef35a2113f6321cbabd79c7",
+  "file": "docs/prototypen/lernlabor2.html",
+  "sha256": "96871ae33dbb960e0a317d0097374aea938066d340e4d69b621d9b4ee75939e8",
+  "startedAt": "2026-12-18T12:42:53.492Z",
+  "command": "node /tmp/ll2-g1-sentinel/g1.mjs from repository root",
+  "environment": {
+    "node": "v24.22.1",
+    "playwright": "1.56.1",
+    "viewport": {
+      "width": 1280,
+      "height": 900
+    },
+    "hasTouch": false,
+    "offline": true,
+    "browser": "156.0.8078.79"
+  },
+  "before": "",
+  "trackedHead": "1fdc718b465c2b388ef35a2113f6321cbabd79c7",
+  "cases": [
+    {
+      "id": "Wrong count before empty explanation",
+      "observed": [
+        "1",
+        "",
+        true,
+        "Zähle die Karten in der Mitte noch einmal."
+      ],
+      "expected": [
+        "1",
+        "",
+        true,
+        "Zähle die Karten in der Mitte noch einmal."
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "Wrong count preserved across route switch",
+      "observed": [
+        "1",
+        "",
+        true,
+        "Zähle die Karten in der Mitte noch einmal."
+      ],
+      "expected": [
+        "1",
+        "",
+        true,
+        "Zähle die Karten in der Mitte noch einmal."
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "Whitespace counts as missing",
+      "observed": [
+        "2",
+        "   ",
+        true,
+        "Schreibe noch einen Satz zu einer Karte."
+      ],
+      "expected": [
+        "2",
+        "   ",
+        true,
+        "Schreibe noch einen Satz zu einer Karte."
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "Missing explanation preserved across route switch",
+      "observed": [
+        "2",
+        "   ",
+        true,
+        "Schreibe noch einen Satz zu einer Karte."
+      ],
+      "expected": [
+        "2",
+        "   ",
+        true,
+        "Schreibe noch einen Satz zu einer Karte."
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "Repeated check after returning",
+      "observed": [
+        "2",
+        "   ",
+        true,
+        "Schreibe noch einen Satz zu einer Karte."
+      ],
+      "expected": [
+        "2",
+        "   ",
+        true,
+        "Schreibe noch einen Satz zu einer Karte."
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "No errors or requests",
+      "observed": [
+        [],
+        []
+      ],
+      "expected": [
+        [],
+        []
+      ],
+      "status": "passed"
+    }
+  ],
+  "errors": [],
+  "requests": [],
+  "limits": "DE only, G3-DATA-VENN, example 2, two-way table. Mouse, offline. No real data, child, iPad, Touch, Claude or live BQ. No other tasks.",
+  "synthetic": "4 even only, 6 both, 7 neither, 12 both. Thus 2 cards in the intersection. Wrong input 1, right input 2. Empty explanation or three spaces.",
+  "prompt": "Sortiere 4, 6, 7, 12: Ist die Zahl gerade? Ist sie durch 3 teilbar? Nutze auch die Mitte und den Platz außerhalb. Wie viele Zahlen passen zu beiden?",
+  "placed": [
+    "6 · 12",
+    "4",
+    "—",
+    "7"
+  ],
+  "verdict": "PASS",
+  "next": "Atlas to assess the scoped G-1 evidence. No release approval.",
+  "after": " M docs/prototypen/lernlabor2/README.md\n M docs/pruefung/2026-12-18-lernlabor2-gemeinsam.md\n",
+  "finishedAt": "2026-12-18T12:42:56.362Z",
+  "durationMs": 2870,
+  "exitStatus": 0
+}

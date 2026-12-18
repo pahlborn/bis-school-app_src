@@ -27,7 +27,7 @@
 - **Zwei Befehlsstreifen bauen** lässt nach einer falschen Vorhersage die Karten liegen. Wähle „Neue Vorhersage“, ändere eine Karte und halte zwei neue Zahlen fest. Die früheren Versuche bleiben bis zum Zurücksetzen in dieser Aufgabe sichtbar.
 - **BQ-Bestand** zeigt die ursprünglichen Tipptexte. Wo BQ ein Bild ergänzt, steht ein Hinweis darunter. „Andere Bedienwege“ öffnet eine eigene Laboraufgabe mit anderen Daten.
 
-Die gemeinsame HTML-Datei hat 3.720.347 Byte. [Bau und Prüfsumme](belege-gemeinsam/bau.json) stimmen mit dem geprüften Stand überein. Alle älteren Prüfaussagen unten betreffen ihre jeweils genannten Vorgänger.
+**Nach der gemeinsamen Prüfung** zeigt Venn bei einer falschen Anzahl „Zähle die Karten in der Mitte noch einmal.“ Stimmt die Zahl und fehlt nur die Erklärung, erscheint „Schreibe noch einen Satz zu einer Karte.“ Die [aktuelle Datei](../lernlabor2.html) hat 3.720.755 Byte. [G-1 und Nachweise](../../pruefung/2026-12-18-lernlabor2-gemeinsam.md#venn-nach-g-1) · [Bau und Prüfsumme](belege-r2-teil-a/lauf-20261218T124027081Z/modelle-und-bau.json). Die früheren [Prüfläufe](belege-gemeinsam/README.md) gelten für die Fassung vor G-1.
 
 ## Historischer Stand vom 16. Dezember
 
