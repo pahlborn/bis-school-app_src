@@ -7,6 +7,15 @@ import pin from './fixtures/n02-allowance.json' with {type:'json'};
 
 const sha=s=>createHash('sha256').update(s).digest('hex');
 const cache=new Map();
+// The EP04/05 comparison must still check every byte of the reward logic.
+// Only change the one historical sheet lookup in its expected source.
+export function withCheckedSheetLookup(name,expected){
+  if(name!=='showResults')return expected;
+  const old="store.get('sheets',[]).find(x=>x.id===state.sheet.id)";
+  assert.equal(expected.split(old).length,2);
+  return expected.replace(old,'activeSheet()');
+}
+
 export function n02Original(file){
   if(!cache.has(file)){
     const input=execFileSync('git',['show',pin.baseline+':'+file],{
