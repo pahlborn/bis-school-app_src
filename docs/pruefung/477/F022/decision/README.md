@@ -1,3 +1,5 @@
+> **Archiv D02** · Zwischenstand vor Peters Entscheidung. Für die Abnahme gilt ausschließlich [D03](D03/README.md). Der alte Hinweis zur früheren Regel bei Word Problems ist überholt.
+
 # #477 · U02 D02 · Gemeinsame Ansicht für Peter
 
 Ein synthetisches Profil „Mia“ enthält beide Grenzfälle gleichzeitig. Die Lehrkraft hat am 01.12.2026 M-N1 und M-N4 mit C eingestuft. Am 18.12.2026 hat die App zwölf richtige Erstversuche ohne Hilfe für Number Combinations verarbeitet. Die App hat daraufhin das zusätzliche Üben für M-N4 beendet. Für Word Problems liegt kein Versuch vor. Die Eltern haben das zusätzliche Üben für M-N1 in der Aufgabensteuerung ohne vorherige Übung beendet.
