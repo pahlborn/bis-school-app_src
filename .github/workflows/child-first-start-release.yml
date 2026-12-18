@@ -1,7 +1,7 @@
 name: Verify child first start release
 on:
   pull_request:
-    branches: [main]
+    branches: [main, atlas1-bq/i01-f017-f018]
     paths:
       - '.github/workflows/child-first-start-release.yml'
       - 'index.html'
