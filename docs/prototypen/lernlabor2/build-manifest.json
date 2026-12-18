@@ -12,7 +12,7 @@
     "task": "BQ-LL2-NACHARBEIT-R2-20261217",
     "source": {
       "file": "docs/prototypen/lernlabor2/r2-teil-b.mjs",
-      "sha256": "8965bf89068b78c8a9c6901bc86744548673d8de4c7bd12a1b3e93a4ee656700"
+      "sha256": "de50ebb9a8229664e7e4d8a5df7f2b06e4a1a036bdd64db47139a32055144737"
     }
   },
   "version": "R2-gemeinsam",
@@ -113,8 +113,8 @@
   },
   "html": {
     "file": "docs/prototypen/lernlabor2.html",
-    "bytes": 3720152,
-    "sha256": "a416b1312f4f72b726b769d38e06d0643d3b7e5599994063fcfdc18a2b1168f5"
+    "bytes": 3720171,
+    "sha256": "0e38f80aa550c0a15f5bbb3c10fd7b4e6fcdf260c0797c5ba2e8f5ebcaeb26bc"
   },
   "cssSourceSha256": "3efdec7043b6cb63ebe1bcb6d81dfc81a859bb92bcb921a5784a63384a3a64c6",
   "checks": {
