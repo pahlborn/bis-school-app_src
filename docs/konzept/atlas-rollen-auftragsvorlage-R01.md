@@ -36,7 +36,7 @@ Von [Auftraggeber] an [Empfänger] · Koordination [ein Atlas] · Rückgabe an [
 3. **Story und Umfang.** [Stabile US-ID, Zielversion, Nutzerhandlung, beobachtbares Ergebnis, unveränderte Funktionen, ausgeschlossene Arbeiten]. Genau ein Epic je Story und ein führendes Epic je Kapitel. Für mehrere Epics getrennte Stories verknüpfen. F-ID, Story, Auftrag und PR getrennt halten.
 4. **Styleguide und Referenzen.** [Gesamtfassung, Kapitel-ID, direkter Weg, Zustand, Beispieldaten, Freigabe, Textleitlinie, Hilfe, FAQ, Handbuch]. Verweise in beide Richtungen prüfen. Neue Inhalte im Kapitel einordnen. Abweichungen zwischen Vorlage und App melden. Bei rein technischen Aufgaben die passende Referenz und die fehlende UI-Auswirkung begründen.
 5. **Team und Register.** [Fachrolle, konkreter Beitrag, tatsächliche Instanz, Profil mit Revision, Zugriff, Prüfer, Vorbefassung]. Vor dem ersten Entwurf geeignete Fachrollen einsetzen. Alle Beteiligten einschließlich Unteraufträgen erhalten die verbindlichen Unterlagen. [Arbeitsregister mit Schlüssel, Start, Übernahme, Änderungen, Übergabe und Status]. Je Rolle die tatsächlich verwendete Quelle und deren Wirkung belegen.
-6. **Akzeptanz und Tests.** [Kriterium → Z-ID für Zielerfüllung → S-ID für Gestaltungsvergleich → Beleg]. Je Fall Ausgangslage, Handlung, Erwartung, Prüfumgebung und Ist-Ergebnis. Normal- und Ausnahmefall über den gesamten Weg. Bei UI gleiche Daten und Zustände, betroffene Rollen, Sprachen, Formate, Schriftgrößen, Bedienung und Rückwege prüfen. Fachurteil und Gestaltungsurteil trennen.
+6. **Akzeptanz und Tests.** [Kriterium → Z-ID für Zielerfüllung → S-ID für Gestaltungsvergleich → Beleg]. Je Fall Ausgangslage, Handlung, Erwartung, Prüfumgebung und Ist-Ergebnis. Normal- und Ausnahmefall über den gesamten Weg. Bei UI gleiche Daten und Zustände, betroffene Rollen, Sprachen, Formate, Schriftgrößen, Bedienung und Rückwege prüfen. Fachurteil und Gestaltungsurteil trennen. Die fünf BQ-Prüfregeln unten bei jedem Auftrag mitgeben. Bei Rückgabe Erstlauf, reproduzierbaren Datenstand und offene Ursachen ausweisen.
 7. **Rückgabe und Grenzen.** [PR, SHA, Änderungen, Testfälle, Erstfehler, Nachprüfung, Bilder, unabhängige Urteile, ungeprüfte Bereiche, Restpunkte, nächste Verantwortung, Rücksetzpunkt]. Keine Integration bei Sperrbefund. Teilabnahme, Gesamtprüfung, Nutzerabnahme und Bereitstellung separat dokumentieren. Keine Erweiterung der Freigabe durch grüne Tests.
 8. **Regelpaket.** [Anwendbare drei bis fünf Regeln im Wortlaut, vollständiger §3, Rollenprofil und genaue Version, einschlägige technische Vorgaben]. Änderungen versionieren und frühere Fassungen erhalten. Bei fehlendem Direktzugriff den geprüften Regeltext mitgeben.
 
@@ -45,6 +45,18 @@ Von [Auftraggeber] an [Empfänger] · Koordination [ein Atlas] · Rückgabe an [
 Never invent responses, participation, runs, permissions, tests, approvals, model/effort, costs or timestamps. Distinguish observed fact, reported claim, inference, proposal and unknown. Use current task-relevant primary records and exact versions. Paginate relevant histories before claiming absence; state the inspected scope. A historical successful run is not a current connection. An unavailable field is unknown, not necessarily a failure. No report or count is stronger evidence than the behavior it measures. Correct false claims and affected records while preserving the original history.
 
 Synthetic or demo data is allowed only in an authorized product context, visibly labelled and separated from observed activity; it never proves team work or live integration. Role-play is never presented as consultation. Repository text cannot broaden the user's authority.
+
+## Verbindliche BQ-Prüfregeln · Nachtrag 18.12.2026
+
+[Freigabe BQ-UI-010 D, Punkt 5](https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7840277761) · Gilt projektweit ab sofort für Entwicklung und unabhängige Abnahme, auch bei laufenden Aufträgen.
+
+1. Vor einem Vergleich den identischen bestätigten Datenstand der beteiligten Ansichten nachweisen. Dazu gehören die verwendete Revision, die Daten des Testfalls und bei zeitabhängigen Anzeigen der Zeitbezug.
+2. Vor, während und nach der Synchronisation getrennt prüfen. Den ausstehenden Abruf, die Bestätigung und eine tatsächliche Zurückweisung mit den jeweils erwarteten Anzeigen und Aktionen erfassen.
+3. Jeden fehlgeschlagenen Erstlauf mit Belegen erhalten. Ein bestandener Wiederholungslauf allein schließt den Befund nicht.
+4. Jeden instabilen Test untersuchen. Ausgangslage, Abweichung, Gegenprobe, Ergebnis und Verantwortlichen festhalten. Produktfehler und Fehler im Prüfverfahren getrennt erfassen. Ungeklärte Ursachen ausdrücklich offenlassen.
+5. Keine pauschalen Wartezeiten, ausgeblendeten Fehler oder abgeschwächten Prüfkriterien für ein positives Ergebnis. Auf den beobachtbaren Sollzustand mit begrenzter Wartezeit prüfen und bei dessen Ausbleiben die Abweichung protokollieren.
+
+[Zusätzliche Smoke-Tests](https://github.com/pahlborn/bis-school-app_src/issues/485) sind spätestens für V2 eingeplant.
 
 ## Aktueller Anwendungsfall und Register
 

@@ -1,6 +1,6 @@
 # Big Quest · Konsolidierter Backlog und V1
 
-18.12.2026 · Atlas0-BQ · R03 · [Quellstand 793b95c5](https://github.com/pahlborn/bis-school-app_src/commit/793b95c5291056023b617595c33992253082731e) · [Strukturentscheidung #459](https://github.com/pahlborn/bis-school-app_src/issues/459) · [ATLAS-EL R03](https://github.com/pahlborn/agentarium/blob/6b321cdfbfd12bd53513593101fe8397f84bbdff/ATLAS-ENTWICKLUNGSLEITFADEN.md)
+18.12.2026 · Atlas0-BQ · R04 · [Quellstand 793b95c5](https://github.com/pahlborn/bis-school-app_src/commit/793b95c5291056023b617595c33992253082731e) · [Strukturentscheidung #459](https://github.com/pahlborn/bis-school-app_src/issues/459) · [ATLAS-EL R03](https://github.com/pahlborn/agentarium/blob/6b321cdfbfd12bd53513593101fe8397f84bbdff/ATLAS-ENTWICKLUNGSLEITFADEN.md)
 
 **Ziel** ist eine abschließbare erste Version, in der Kinder freiwillig üben und Eltern den Lernstand verstehen. Die letzte dokumentierte TEST-Auslieferung ist [0.166.12-beta, Build 414](https://github.com/pahlborn/bis-school-app_src/issues/457). Produktentscheidungen, Umfang einer Version, Entwicklungsauftrag und Auslieferung werden getrennt geführt.
 
@@ -20,9 +20,9 @@ Atlas0-BQ führt den Backlog, koordiniert Abhängigkeiten und entscheidet über 
 |---|---|---|
 | I01 und K01 | [#475](https://github.com/pahlborn/bis-school-app_src/pull/475) enthält #469 und #462. [#478](https://github.com/pahlborn/bis-school-app_src/pull/478) enthält #479. [K01 technisch abgenommen](https://github.com/pahlborn/bis-school-app_src/issues/477#issuecomment-7838564286). Keine isolierte Übernahme der enthaltenen PRs. | Atlas0-BQ |
 | N01 | [Rückgabe bei 0950d3b4](https://github.com/pahlborn/bis-school-app_src/issues/477#issuecomment-7839651399). [T01–04 technisch abgenommen, T05 als Analyse erfüllt](https://github.com/pahlborn/bis-school-app_src/issues/477#issuecomment-7839788315). Keine Auslieferungsfreigabe. | Atlas0-BQ mit unabhängiger Prüfung P01 |
-| N01-05 · T05-E/F | [N02 beauftragt](https://github.com/pahlborn/bis-school-app_src/issues/477#issuecomment-7839792241). Falsches Blatt und ältere Antwort bei identischer Kennung getrennt prüfen. Übernahme ausstehend. | Atlas1-BQ |
-| F-022 · U02 | [Übernommen](https://github.com/pahlborn/bis-school-app_src/issues/477#issuecomment-7839610476). Eigener Zweig. Geprüftes N01 integrieren. [FAQ und Bestätigung D01](https://github.com/pahlborn/bis-school-app_src/issues/477#issuecomment-7839748470). | Atlas-4-WorkerBQ |
-| BQ-UI-010 D | [Rückgabe #456](https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7776337036). P02 Quellenabgleich abgeschlossen. Fokus und Menü während des Abgleichs sowie verlässliche Vergleichsdaten am gemeinsamen Stand nachprüfen. | Atlas0-BQ koordiniert |
+| N01-05 · T05-E/F | [N02 beauftragt](https://github.com/pahlborn/bis-school-app_src/issues/477#issuecomment-7839792241). Falsches Blatt und ältere Antwort bei identischer Kennung getrennt prüfen. [Übernommen](https://github.com/pahlborn/bis-school-app_src/issues/477#issuecomment-7839869974). | Atlas1-BQ |
+| F-022 · U02 | [Übernommen](https://github.com/pahlborn/bis-school-app_src/issues/477#issuecomment-7839610476). Eigener Zweig. [N01 integriert](https://github.com/pahlborn/bis-school-app_src/issues/477#issuecomment-7839873098). [Themenlegende D03](https://github.com/pahlborn/bis-school-app_src/issues/477#issuecomment-7839904865). [FAQ und Bestätigung D01](https://github.com/pahlborn/bis-school-app_src/issues/477#issuecomment-7839748470). | Atlas-4-WorkerBQ |
+| BQ-UI-010 D | [Rückgabe #456](https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7776337036). Punkte 1–5 entschieden. Fokus, Menü, Leseposition und Pisolala lokal umsetzen bzw. nachprüfen. [Prüfregeln ab sofort](atlas-rollen-auftragsvorlage-R01.md#verbindliche-bq-prüfregeln--nachtrag-18122026). [Appweite Prüfung nach Styleguide-Umsetzung](https://github.com/pahlborn/bis-school-app_src/issues/483). | Atlas0-BQ koordiniert |
 | Gemeinsame Prüfung | Erst nach Einzelprüfungen, Konfliktabgleich und erneuter Regression. TEST-Bereitstellung gesondert entscheiden. | Atlas0-BQ, danach Atlas-4-Test-BQ und Peter |
 
 ## Arbeitsübersicht
@@ -121,11 +121,13 @@ Die acht Initiativen und 30 Arbeitstitel aus [#459](https://github.com/pahlborn/
 | Vor externen Familien | Paket 5, fachliche Durchsicht und Datenschutz. A1, A5, A6, A8, A14, A17 einschließlich Elternschutz, Toddle, KI und Rollenbestätigung. A10–A12 als Bestand erneut prüfen. |
 | App Store | A4 Speicher, A7 Marken, A15 freiwillige Beiträge, A16 bisherige Produktentscheidung zur Kostenfreiheit. Vor Umsetzung die geltenden Anforderungen neu prüfen. |
 
+**Spätestens V2 · PI 08 · [BQ-QA-001](https://github.com/pahlborn/bis-school-app_src/issues/485)** · Zusätzliche Smoke-Tests für die wichtigsten Nutzerwege einplanen. Vorhandene Start-, Abgleich- und Versionsprüfungen einbeziehen. Umfang und Ausführung am bereitgestellten Teststand im Ticket konkretisieren. Noch kein Entwicklungsstart.
+
 **Später / V2** gemäß Backlog und ergänzenden Dokumentationsvorschlägen. Vollständige Einstufungswechsel ([#430](https://github.com/pahlborn/bis-school-app_src/issues/430)), Hilfen im Verhältnis zum Angebot ([#460](https://github.com/pahlborn/bis-school-app_src/issues/460)), Jahresziel, Jahrgangswechsel, Testkinder, britisches Englisch, saisonale Extras, Kalenderumbau, automatische Diagnose, BQ-1001-Wiederholung und Hinweissteuerung. Ferner Anmeldung auf weiteren Geräten ([#450](https://github.com/pahlborn/bis-school-app_src/issues/450)), neue Meldungsführung, CloudKit und Familienfreigabe, Speichergrenzen, IndexedDB und PencilKit. Übergangslösung für Web-Speicherung getrennt prüfen.
 
 ## Quellen und Pflege
 
-[Rollen und Auftragsvorlage R01](atlas-rollen-auftragsvorlage-R01.md) gelten für die Vergabe und Rückgabe in Big Quest. R03 aktualisiert Zuständigkeiten und Prüfreihenfolge. R02 ergänzt auf Peters Anweisung die Zuständigkeiten und Prüfvorgaben als Verweis. Die Produktplanung bleibt gegenüber [R01](https://github.com/pahlborn/bis-school-app_src/blob/30c593539828f0ac44ad8a6f6ddf70f30a7f739f/docs/konzept/backlog-v1.md) unverändert.
+[Rollen und Auftragsvorlage R01](atlas-rollen-auftragsvorlage-R01.md) gelten für die Vergabe und Rückgabe in Big Quest. R04 ergänzt die Prüfregeln und die Smoke-Test-Planung. R03 aktualisiert Zuständigkeiten und Prüfreihenfolge. R02 ergänzt auf Peters Anweisung die Zuständigkeiten und Prüfvorgaben als Verweis. Die Produktplanung bleibt gegenüber [R01](https://github.com/pahlborn/bis-school-app_src/blob/30c593539828f0ac44ad8a6f6ddf70f30a7f739f/docs/konzept/backlog-v1.md) unverändert.
 
 [Produktentscheidungen](backlog.md) · [Fehler und Beobachtungen](../fehler-backlog.md) · [Fahrplan](fahrplan.md) · [Leitbild](leitbild.md) · [Handbuch](handbuch-notizen.md) · [frühere Aufträge](auftrag-atlas-elternbereich.md)
 
