@@ -1550,10 +1550,12 @@
     },
     {
       "groupId": "graphs:bank:COMPLETE_MC",
-      "decision": "not-linked",
-      "typeIds": [],
-      "rationale": "Physikalische Erklärung, Versuchsplanung oder Arbeitsvollständigkeit ist hier das führende Lernziel; kein verlässlich passender G3-Mathematikweg im begrenzten Abgleich.",
-      "limits": "Eine allgemeine Daten-/Modellbeziehung ist kein belegter Ersatz für dieses Sachziel.",
+      "decision": "linked",
+      "typeIds": [
+        "G3-DATA-BAR-BUILD"
+      ],
+      "rationale": "Im Balkendiagramm erkennen, welche Namen unter den Balken fehlen, und die Achse beschriften.",
+      "limits": "Der Verweis betrifft die Diagrammfrage dieser gemischten Gruppe. Die übrigen Fragen behandeln unter anderem Maßeinheiten und Versuchsplanung.",
       "sourceRefs": [
         {
           "path": "src/module/aufgabenbanken.mjs",

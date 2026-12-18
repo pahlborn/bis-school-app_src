@@ -22,7 +22,7 @@ try{
    }
   }
   await select('G3-DATA-VENN');await page.click('#show-hint');await page.click('#show-parallel');
-  const venn=await page.locator('#support-panel .dlc-worked').innerText();assert(!/zweite Eigenschaft|second property/.test(venn));assert(language==='de'?venn.includes('durch 3 teilbar'):venn.includes('multiple of 3'));vennViews++;
+  const venn=await page.locator('#support-panel .dlc-worked').innerText();assert(!/zweite Eigenschaft|second property/.test(venn));assert(language==='de'?venn.includes('durch 3 teilbar'):venn.includes('divisible by 3'));vennViews++;
   await select('G3-MONEY-CHANGE');await page.click('#show-hint');
   for(const action of ['solution','parallel']){
    await page.click(action==='solution'?'#show-solution':'#show-parallel');

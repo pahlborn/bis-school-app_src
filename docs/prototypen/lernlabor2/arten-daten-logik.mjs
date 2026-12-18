@@ -415,8 +415,8 @@ export const DATEN_LOGIK_TYPES = [
       "en": "Sort with overlap and outside regions"
     },
     "prompt": {
-      "de": "Sortiere die Zahlen nach „gerade“ und „Vielfaches von 3“. Nutze auch Schnittmenge und Außenbereich. Wie viele gehören zu beiden? Erkläre eine Zuordnung.",
-      "en": "Sort the numbers by “even” and “multiple of 3”, including the overlap and outside. How many belong to both? Explain one placement."
+      "de": "Sortiere die Zahlen nach „gerade“ und „durch 3 teilbar“. Nutze auch Schnittmenge und Außenbereich. Wie viele gehören zu beiden? Erkläre eine Zuordnung.",
+      "en": "Sort the numbers by “even” and “divisible by 3”, including the overlap and outside. How many belong to both? Explain one placement."
     },
     "interactionRoutes": [
       "venn",

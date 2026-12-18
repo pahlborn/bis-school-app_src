@@ -404,8 +404,8 @@ export function createDatenLogikModule(typesSubset){
    }
   ],
   "prompts": [
-   "Sortiere die Zahlen nach „gerade“ und „Vielfaches von 3“. Nutze auch Schnittmenge und Außenbereich. Wie viele gehören zu beiden? Erkläre eine Zuordnung.",
-   "Sort the numbers by “even” and “multiple of 3”, including the overlap and outside. How many belong to both? Explain one placement."
+   "Sortiere die Zahlen nach „gerade“ und „durch 3 teilbar“. Nutze auch Schnittmenge und Außenbereich. Wie viele gehören zu beiden? Erkläre eine Zuordnung.",
+   "Sort the numbers by “even” and “divisible by 3”, including the overlap and outside. How many belong to both? Explain one placement."
   ]
  },
  "G3-DATA-CARROLL": {

@@ -52,7 +52,7 @@ for(const l of ['de','en']){
  for(let v=0;v<2;v++){
   const graph=D.generate('G3-DATA-GRAPH-READ',v);
   assert(!/Balken|bar graph/.test(d.worked(graph,'pictograph')));assert(/Balken|bar graph/.test(d.worked(graph,'bar-graph')));
-  const venn=D.generate('G3-DATA-VENN',v),html=d.worked(venn,'venn');assert(!/zweite Eigenschaft|second property/.test(html));assert(l==='de'?html.includes('durch 3 teilbar'):html.includes('multiple of 3'));
+  const venn=D.generate('G3-DATA-VENN',v),html=d.worked(venn,'venn');assert(!/zweite Eigenschaft|second property/.test(html));assert(l==='de'?html.includes('durch 3 teilbar'):html.includes('divisible by 3'));
   const comp=N.generate('G3-OPS-COMPENSATE',v),jump=n.route(comp,'jumps',N.initial(comp,'jumps')),equations=n.route(comp,'equations',N.initial(comp,'equations'));
   for(const label of l==='de'?['Meine Antwort prüfen','Diesen Weg neu beginnen']:['Check my answer','Restart this way']){assert(jump.includes(label));assert(equations.includes(label));}
   const number=N.generate('G3-NUM-READ',v);assert.equal(A.hints(number,l,number.routes[0])[1],l==='de'?'Hörst du Zehner im Zahlwort?':'Do you hear any tens in the number word?');

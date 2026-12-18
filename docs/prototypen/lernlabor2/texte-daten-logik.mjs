@@ -156,7 +156,7 @@ export const DATEN_LOGIK_TEXTS = {
       "G3-DATA-VENN": {
         "title": "Mit Schnittmenge und Außenbereich sortieren",
         "goal": "Mit Schnittmenge und Außenbereich sortieren",
-        "prompt": "Sortiere die Zahlen nach „gerade“ und „Vielfaches von 3“. Nutze auch Schnittmenge und Außenbereich. Wie viele gehören zu beiden? Erkläre eine Zuordnung.",
+        "prompt": "Sortiere die Zahlen nach „gerade“ und „durch 3 teilbar“. Nutze auch Schnittmenge und Außenbereich. Wie viele gehören zu beiden? Erkläre eine Zuordnung.",
         "hints": [
           "Prüfe die beiden Eigenschaften unabhängig voneinander. Eine Zahl kann beide erfüllen.",
           "Der Außenbereich bedeutet, dass keine der beiden Eigenschaften passt."
@@ -457,7 +457,7 @@ export const DATEN_LOGIK_TEXTS = {
         "mint": "Minze",
         "basil": "Basilikum",
         "even": "gerade",
-        "multiple3": "Vielfaches von 3"
+        "multiple3": "durch 3 teilbar"
       },
       "directions": {
         "E": "→ rechts",
@@ -554,6 +554,8 @@ export const DATEN_LOGIK_TEXTS = {
       "unplaced": "Noch nicht zugeordnet",
       "both": "Beide Eigenschaften",
       "onlyA": "Nur erste Eigenschaft",
+      "vennRightLines": ["durch 3", "teilbar"],
+      "vennRegions": ["weder gerade noch durch 3 teilbar", "nur durch 3 teilbar", "nur gerade", "gerade und durch 3 teilbar"],
       "onlyB": "Nur zweite Eigenschaft",
       "neither": "Keine der beiden Eigenschaften",
       "yes": "trifft zu",
@@ -845,7 +847,7 @@ export const DATEN_LOGIK_TEXTS = {
       "G3-DATA-VENN": {
         "title": "Sort with overlap and outside regions",
         "goal": "Sort with overlap and outside regions",
-        "prompt": "Sort the numbers by “even” and “multiple of 3”, including the overlap and outside. How many belong to both? Explain one placement.",
+        "prompt": "Sort the numbers by “even” and “divisible by 3”, including the overlap and outside. How many belong to both? Explain one placement.",
         "hints": [
           "Check the two properties independently. One number can satisfy both.",
           "The outside region means that neither property fits."
@@ -1146,7 +1148,7 @@ export const DATEN_LOGIK_TEXTS = {
         "mint": "mint",
         "basil": "basil",
         "even": "even",
-        "multiple3": "multiple of 3"
+        "multiple3": "divisible by 3"
       },
       "directions": {
         "E": "→ right",
@@ -1243,6 +1245,8 @@ export const DATEN_LOGIK_TEXTS = {
       "unplaced": "Not placed yet",
       "both": "Both properties",
       "onlyA": "First property only",
+      "vennRightLines": ["divisible", "by 3"],
+      "vennRegions": ["neither even nor divisible by 3", "divisible by 3 only", "even only", "even and divisible by 3"],
       "onlyB": "Second property only",
       "neither": "Neither property",
       "yes": "yes",

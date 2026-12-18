@@ -107,7 +107,15 @@ export function createBqRenderer(M,H,C,hintFunction,g3Links={}){
   const answer=Array.isArray(s.answer)?`<ol>${s.answer.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:s.html?s.answer:`<p><strong>${esc(s.answer)}</strong></p>`;
   return `${answer}<p>${esc(s.explain)}</p>`;
  }
- function hint(task){if(task.seed.studio)return `<p>${esc(task.seed.studio.tips[0])}</p>`;const value=hintFunction(q(task),task);return value===null?`<p>${esc(text('BQ zeigt zu diesem Beispiel keinen Tipp.','BQ does not show a hint for this example.'))}</p>`:`<p class='ll2-badge bqs-original-hint-badge'>${esc(text('So zeigt BQ diesen Tipp','This is how BQ shows this hint'))}</p><p class='bqs-original-hint'>${esc(value)}</p>`;}
+ function hint(task){
+  if(task.seed.studio)return `<p>${esc(task.seed.studio.tips[0])}</p>`;
+  const value=hintFunction(q(task),task);
+  if(value===null)return `<p>${esc(text('BQ zeigt zu diesem Beispiel keinen Tipp.','BQ does not show a hint for this example.'))}</p>`;
+  // The pinned BQ hint renderer returns a number line, card or table for these coaches.
+  const hasVisual=['round','round-explain','benchmark','missing-part','place-value'].includes(q(task).coach?.family);
+  const note=hasVisual?`<p class="bq-muted bqs-hint-visual-note">${esc(text('BQ zeigt dazu zusätzlich ein Bild','BQ also shows a picture with this hint.'))}</p>`:'';
+  return `<p class="ll2-badge bqs-original-hint-badge">${esc(text('So zeigt BQ diesen Tipp','This is how BQ shows this hint'))}</p><p class="bqs-original-hint">${esc(value)}</p>${note}`;
+ }
  const hintCount=task=>task.seed.studio||hintFunction(q(task),task)?1:0;
  return {given,route,worked,hint,hintCount};
 }

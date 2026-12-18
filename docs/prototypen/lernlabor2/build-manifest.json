@@ -5,14 +5,14 @@
     "previousTask": "BQ-LL2-NACHARBEIT-AUSWAHL12-20261217",
     "source": {
       "file": "docs/prototypen/lernlabor2/auswahl12.mjs",
-      "sha256": "264c2881956e772fa9f92bac358cc154334d1f8586b11eb8b5e4b57b16b92560"
+      "sha256": "6c0056a5ef114a1dcd2fd5b964a912a06dc760b4403fa5b2957e266744570549"
     }
   },
   "partB": {
     "task": "BQ-LL2-NACHARBEIT-R2-20261217",
     "source": {
       "file": "docs/prototypen/lernlabor2/r2-teil-b.mjs",
-      "sha256": "c067c9de0384b2ada229b8f26f1d9cefca2024b0747baef09f9ffe42738d8278"
+      "sha256": "8965bf89068b78c8a9c6901bc86744548673d8de4c7bd12a1b3e93a4ee656700"
     }
   },
   "version": "R2-gemeinsam",
@@ -71,19 +71,19 @@
     },
     {
       "file": "docs/prototypen/lernlabor2/familie-daten-logik.mjs",
-      "sha256": "bde90f1191b4cdeba50e91f8bbb04f8003efdc588e955ec12c92a48bbd09020d"
+      "sha256": "f1f9d11c87e09527a1070c8f0826f81288bc9cc622f6d17cf1b63e84c95b7d27"
     },
     {
       "file": "docs/prototypen/lernlabor2/renderer-daten-logik.mjs",
-      "sha256": "7deba472d5af6152d13c2f43736fe1141d1b7380fba1a8e5b9072e38fe5a1017"
+      "sha256": "ac15f590793e8106d07f9f0fecd841074e747132704898c381534f460b039d38"
     },
     {
       "file": "docs/prototypen/lernlabor2/texte-daten-logik.mjs",
-      "sha256": "e1aeabe2b25c8a5e4e98697714794a7018487c737389546c208aa6eecb3ff632"
+      "sha256": "ea725b741938e3f39d1486964fbee815930a53daf46f21210874dc35fe791a36"
     },
     {
       "file": "docs/prototypen/lernlabor2/arten-daten-logik.mjs",
-      "sha256": "e661414611b16c7f26614d078f58c0de431899d793f02ff85001364d67c314c0"
+      "sha256": "58cc1ebf06a4072ad7cb467f5d267c88f7f282bf4aaf841a225b6b421bf364b8"
     }
   ],
   "boundary": "Module presence is not independent approval or proof of learning.",
@@ -101,20 +101,20 @@
     "cases": 708,
     "withHint": 708,
     "withoutHint": 0,
-    "boundary": "Exact main guidance(q,null,false).text for the finite source fixtures; visual help components not mirrored or verified."
+    "boundary": "Exact main guidance(q,null,false).text for the finite source fixtures; the mirror indicates when the source includes a visual, without embedding that visual."
   },
   "bqG3Links": {
     "file": "docs/prototypen/lernlabor2/bq-g3-verweise-r2b.json",
-    "sha256": "873a54862167bb128c5ede952e5242e67619ed92bbf7a0a6705258d7a57eeec8",
+    "sha256": "a4551db7d77fde51be777788298335a894cd640c6384841900792c310e0a9994",
     "decisions": 177,
-    "linkedGroups": 97,
-    "unlinkedGroups": 80,
+    "linkedGroups": 98,
+    "unlinkedGroups": 79,
     "boundary": "Manually reviewed learning-action links open different lab data; partial relations do not claim identical difficulty or non-mathematics curriculum coverage."
   },
   "html": {
     "file": "docs/prototypen/lernlabor2.html",
-    "bytes": 3716154,
-    "sha256": "3e198d7caec2fdc62e067c252bd66bd2ebba757cc53d80618a4915a7cf114040"
+    "bytes": 3720152,
+    "sha256": "a416b1312f4f72b726b769d38e06d0643d3b7e5599994063fcfdc18a2b1168f5"
   },
   "cssSourceSha256": "3efdec7043b6cb63ebe1bcb6d81dfc81a859bb92bcb921a5784a63384a3a64c6",
   "checks": {
