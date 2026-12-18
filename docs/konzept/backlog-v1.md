@@ -1,6 +1,6 @@
 # Big Quest · Konsolidierter Backlog und V1
 
-17.12.2026 · Atlas0-BQ · R01 · [Quellstand 793b95c5](https://github.com/pahlborn/bis-school-app_src/commit/793b95c5291056023b617595c33992253082731e) · [Strukturentscheidung #459](https://github.com/pahlborn/bis-school-app_src/issues/459) · [ATLAS-EL R03](https://github.com/pahlborn/agentarium/blob/6b321cdfbfd12bd53513593101fe8397f84bbdff/ATLAS-ENTWICKLUNGSLEITFADEN.md)
+18.12.2026 · Atlas0-BQ · R02 · [Quellstand 793b95c5](https://github.com/pahlborn/bis-school-app_src/commit/793b95c5291056023b617595c33992253082731e) · [Strukturentscheidung #459](https://github.com/pahlborn/bis-school-app_src/issues/459) · [ATLAS-EL R03](https://github.com/pahlborn/agentarium/blob/6b321cdfbfd12bd53513593101fe8397f84bbdff/ATLAS-ENTWICKLUNGSLEITFADEN.md)
 
 **Ziel** ist eine abschließbare erste Version, in der Kinder freiwillig üben und Eltern den Lernstand verstehen. Die letzte dokumentierte TEST-Auslieferung ist [0.166.12-beta, Build 414](https://github.com/pahlborn/bis-school-app_src/issues/457). Produktentscheidungen, Umfang einer Version, Entwicklungsauftrag und Auslieferung werden getrennt geführt.
 
@@ -117,6 +117,8 @@ Die acht Initiativen und 30 Arbeitstitel aus [#459](https://github.com/pahlborn/
 **Später / V2** gemäß Backlog und ergänzenden Dokumentationsvorschlägen. Vollständige Einstufungswechsel ([#430](https://github.com/pahlborn/bis-school-app_src/issues/430)), Hilfen im Verhältnis zum Angebot ([#460](https://github.com/pahlborn/bis-school-app_src/issues/460)), Jahresziel, Jahrgangswechsel, Testkinder, britisches Englisch, saisonale Extras, Kalenderumbau, automatische Diagnose, BQ-1001-Wiederholung und Hinweissteuerung. Ferner Anmeldung auf weiteren Geräten ([#450](https://github.com/pahlborn/bis-school-app_src/issues/450)), neue Meldungsführung, CloudKit und Familienfreigabe, Speichergrenzen, IndexedDB und PencilKit. Übergangslösung für Web-Speicherung getrennt prüfen.
 
 ## Quellen und Pflege
+
+[Rollen und Auftragsvorlage R01](atlas-rollen-auftragsvorlage-R01.md) gelten für die Vergabe und Rückgabe in Big Quest. R02 ergänzt auf Peters Anweisung die Zuständigkeiten und Prüfvorgaben als Verweis. Die Produktplanung bleibt gegenüber [R01](https://github.com/pahlborn/bis-school-app_src/blob/30c593539828f0ac44ad8a6f6ddf70f30a7f739f/docs/konzept/backlog-v1.md) unverändert.
 
 [Produktentscheidungen](backlog.md) · [Fehler und Beobachtungen](../fehler-backlog.md) · [Fahrplan](fahrplan.md) · [Leitbild](leitbild.md) · [Handbuch](handbuch-notizen.md) · [frühere Aufträge](auftrag-atlas-elternbereich.md)
 
