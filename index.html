@@ -363,6 +363,7 @@ ol.steps:not(.bq-step-list):not(.bq-step-cards){padding-left:1.3em;display:flex;
 .iconbtn{place-items:center;flex:none}
 .iconbtn svg{stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round}
 .chip{font-family:var(--display);font-weight:600;font-size:.95rem;background:var(--world);color:var(--on-world);padding:6px 12px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60%}
+#worldChip[data-sheet-code]{white-space:normal;overflow-wrap:anywhere;border-radius:var(--bq-radius)}
 .roundstars{margin-left:auto;font-family:var(--display);font-weight:600;font-size:1.1rem;display:flex;align-items:center;gap:5px;font-variant-numeric:tabular-nums}
 .roundstars svg{width:22px;height:22px;fill:var(--sun)}
 .dots{display:flex;gap:5px}
@@ -3299,6 +3300,7 @@ function startRound(k){
   state.noteShown=false; state.noteNow=null;
   if(WORLDS[k].build!==buildToday && k.indexOf('mix_')!==0 && store.get('best_'+k,null)===null && !store.get('tried',[]).includes(k)){ addBadge('inquirer', k); store.set('tried', store.get('tried',[]).concat([k])); }
   state.pendingNote=maybeNote('start',.25);
+  $('#worldChip').removeAttribute('data-sheet-code');
   $('#worldChip').textContent=WORLDS[k].name;
   $('#roundStars').textContent='0';
   show('play'); renderQuestion();
@@ -3318,14 +3320,19 @@ function selectedSheet(all,id){
   if(code&&all.some(other=>other!==sh&&other.day===sh.day&&other.no===sh.no&&sheetCode(other)===code))return;
   return sh;
 }
-function sheetTaskKey(q){
-  return q&&JSON.stringify([q.world,q.dueId,qId(q),levelOf(q)]);
+function sheetBinding(sh){
+  if(!sh)return;
+  // Only for the lifetime of the button or round. Results can arrive
+  // independently; the child, paper and original ordered tasks must match.
+  return JSON.stringify([childNs(),sh.id,sh.no,sh.day,sh.writing,sh.items.map(it=>it.q)]);
+}
+function stillSelected(id,binding){
+  if(!binding)return;
+  const sh=selectedSheet(store.get('sheets',[]),id);
+  if(sheetBinding(sh)===binding)return sh;
 }
 function activeSheet(){
-  const round=state.sheet;
-  if(!round||round.child!==childNs())return;
-  const sh=selectedSheet(store.get('sheets',[]),round.id);
-  if(sh&&sh.items.length===round.n&&sh.items.every((it,i)=>sheetTaskKey(it.q)===round.keys[i]))return sh;
+  return state.sheet&&stillSelected(state.sheet.id,state.sheet.binding);
 }
 function sheetUnavailable(){
   if(!state.sheet)return false;
@@ -3340,9 +3347,10 @@ function startSheetRound(id){
   sh.items.forEach((it,i)=>{ if(it.res || !it.q) return; const q=neutralQ(it.q); if(!q) return;   // a stored copy that cannot be shown without private names stays open
     const c=JSON.parse(JSON.stringify(q)); ['challenge','accepted','warmup','bridge','bridgePart','bridgeSource','retry'].forEach(k=>delete c[k]); c.sheetIndex=i; open.push(c); });
   if(!open.length) return;
-  state.world='sheet'; state.sheet={id:sh.id, no:sh.no||0, n:sh.items.length, child:childNs(), keys:sh.items.map(it=>sheetTaskKey(it.q))};
+  state.world='sheet'; state.sheet={id:sh.id, no:sh.no||0, n:sh.items.length, binding:sheetBinding(sh)};
   state.round=open; state.idx=0; state.stars=0; state.streak=0;beginStarRound(); state.results=open.map(()=>null);
   state.noteShown=false; state.noteNow=null; state.pendingNote=null; state.back='home';
+  $('#worldChip').toggleAttribute('data-sheet-code',!!sheetCode(sh));
   $('#worldChip').textContent=kidSheetName(sh);
   $('#roundStars').textContent='0';
   show('play'); renderQuestion();
@@ -5745,6 +5753,27 @@ function parentPracticeExample(d,rows,de){
     <p data-ueh-answer><b>${de?'Lösung':'Solution'}:</b> <span lang="${language}">${answer(right)}</span>${context}</p>${transfer}
   </aside>`;
 }
+// A review can survive even when its sheet result cannot be attributed
+// (duplicate legacy ID or eviction before an offline result arrives).
+// Compare the actual merged event order, not device clocks or the delivery
+// order. Never edit the attempts, review queue or their persisted schema.
+const parentSheetCache=new WeakMap();
+function parentSheetHistory(){
+  const log=evQuelle('attempts')?.log;
+  if(!log)return null;
+  const version=log.version(),cached=parentSheetCache.get(log);
+  if(cached?.version===version)return cached.latest;
+  const latest=new Map(),events=log.liste();
+  if(events.some(e=>e?.type==='sheet_result'&&e.payload?.res==='no')){
+    for(const {type,payload:p} of mergeLog([events],Date.now()).events){
+      if(type==='restore_state'&&p.field==='learning')latest.clear();
+      if(type==='sheet_result'&&p.res==='no')latest.set(p.qid,'sheet');
+      if(type==='answer'&&!p.sheet&&parentFirstAnswer(p))latest.set(p.qid,'answer');
+    }
+  }
+  parentSheetCache.set(log,{version,latest});
+  return latest;
+}
 function parentPractice(k,de){
   const due=store.get('due',[]),attempts=store.get('attempts',[]);
   if(!Array.isArray(due)||!Array.isArray(attempts))return '';
@@ -5752,21 +5781,27 @@ function parentPractice(k,de){
   // An unsuccessful sheet entry also renews a review. Its attempt only
   // stores the sheet key. Resolve that key locally to block stale evidence
   // for this question alone. Never infer an answer from a sheet.
-  if(rows.some(x=>x?.sheet&&x.skill===k&&!x.qid&&x.ok===false)){
+  const history=parentSheetHistory();
+  if(rows.some(x=>x?.sheet&&x.skill===k&&x.ok===false)){
     const sheets=store.get('sheets',[]),renewals=new Map();
     for(const sheet of Array.isArray(sheets)?sheets:[]){
+      if(!selectedSheet(sheets,sheet?.id))continue;
       if(!Array.isArray(sheet?.items))continue;
       sheet.items.forEach((item,i)=>{
         const rec=item?.rec;
-        if(item?.q?.world===k&&item.res==='no'&&rec?.due&&rec.key===sheet.id+':'+i)
-          renewals.set(rec.key,rec.due);
+        if(item?.q?.world!==k||item.res!=='no'||!rec?.due||rec.key!==sheet.id+':'+i)return;
+        // A stored link to a different question is not evidence, even
+        // when there is just one sheet. Old opaque dueIds stay opaque.
+        try{
+          if(rec.due===(item.q.dueId||qId(item.q)))renewals.set(rec.key,rec.due);
+        }catch{ /* Unreadable legacy item: apply the same cutoff as for an expired sheet. */ }
       });
     }
     for(const [i,row] of rows.entries()){
-      if(!row?.sheet||row.skill!==k||row.qid||row.ok!==false)continue;
+      if(!row?.sheet||row.skill!==k||row.ok!==false)continue;
       // Only eight sheets survive. If a failed item can no longer be
       // identified, older answers for this quest have uncertain provenance.
-      if(!renewals.has(row.sheet)){
+      if(!renewals.has(row.sheet)||row.qid&&row.qid!==renewals.get(row.sheet)){
         rows.length=i;
         break;
       }
@@ -5774,7 +5809,7 @@ function parentPractice(k,de){
     }
   }
   for(const d of due.slice(-DUE_MAX)){
-    if(d?.q?.world!==k||due.filter(x=>x?.id===d.id).length!==1)continue;
+    if(d?.q?.world!==k||due.filter(x=>x?.id===d.id).length!==1||history?.get(d.id)==='sheet')continue;
     // A damaged legacy record must not prevent the remaining cards from opening.
     try{
       const block=parentPracticeExample(d,rows,de);
@@ -6534,10 +6569,10 @@ function renderMySheets(){
   box.hidden=!list.length;
   box.innerHTML=list.length?`<div class="eyebrow">📝 My sheets</div>`+list.map(sh=>{ const n=sh.items.filter(i=>i.res).length;
     return `<button type="button" class="bq-button btn" data-mysheet="${esc(sh.id)}">📝 ${esc(kidSheetName(sh))} – ${n?`${n} of ${sh.items.length} done, go on`:'enter my answers'}</button>`; }).join(''):'';
-  const child=childNs();
-  box.querySelectorAll('[data-mysheet]').forEach(b=>b.addEventListener('click',()=>{
-    if(child===childNs())startSheetRound(b.dataset.mysheet);
-  }));
+  box.querySelectorAll('[data-mysheet]').forEach(b=>{
+    const id=b.dataset.mysheet,binding=sheetBinding(selectedSheet(list,id));
+    b.addEventListener('click',()=>{if(stillSelected(id,binding))startSheetRound(id);});
+  });
 }
 /* The move to IDs failed on this device: grown-ups see it calmly, with a way to try again. */
 function migrCanRetry(){ const m=migrState(); return parentAccess && !isTeacher() && (!accountsOn()||canBackup()) && !!m && (!m.ok || m.audio==='fehler'); }
@@ -7821,10 +7856,21 @@ function renderSheets(){
         document.getElementById(b.id)?.focus({preventScroll:true});
     },{once:true});
   }));
-  const sheetChild=childNs();
-  body.querySelectorAll('[data-discard]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(sheetChild===childNs())discardSheet(b.dataset.discard);}));
+  body.querySelectorAll('[data-discard]').forEach(b=>{
+    const id=b.dataset.discard,binding=sheetBinding(selectedSheet(store.get('sheets',[]),id));
+    b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(stillSelected(id,binding))discardSheet(id);});
+  });
   body.querySelectorAll('details.psheet').forEach(d=>d.addEventListener('toggle',()=>{ if(d.open) state.psheetOpen=d.dataset.sheetid; else if(state.psheetOpen===d.dataset.sheetid) state.psheetOpen=null; }));
-  body.querySelectorAll('[data-opensheet]').forEach(b=>b.addEventListener('click',()=>{ if(sheetChild!==childNs()||!selectedSheet(store.get('sheets',[]),b.dataset.opensheet))return; state.psheetOpen=b.dataset.opensheet;navigateParent('#eltern/steuerung'); const d=$('#aboutBody details.psheet[data-sheetid="'+b.dataset.opensheet+'"]');openReadingTarget(d); }));
+  body.querySelectorAll('[data-opensheet]').forEach(b=>{
+    const id=b.dataset.opensheet,binding=sheetBinding(selectedSheet(store.get('sheets',[]),id));
+    b.addEventListener('click',()=>{
+      if(!stillSelected(id,binding))return;
+      state.psheetOpen=id;
+      navigateParent('#eltern/steuerung');
+      const d=[...document.querySelectorAll('#aboutBody details.psheet')].find(row=>row.dataset.sheetid===id);
+      if(d)openReadingTarget(d);
+    });
+  });
   body.querySelectorAll('[data-backup]').forEach(b=>b.addEventListener('click',makeBackup));
   body.querySelectorAll('[data-pyear]').forEach(b=>b.addEventListener('click',()=>answerSchoolYear(b.dataset.pyear)));
   const rf=$('#pRestoreFile');

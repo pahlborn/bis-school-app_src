@@ -141,14 +141,20 @@ function abApply(st, ctx, e) {
       break;
     }
     case 'sheet_created': {                                                     // index.html: buildSheet
-      if (st.sheets.some((s) => s.id === p.sheet)) break;
+      // mergeLog already collapsed retransmissions by event ID. Distinct
+      // creations sharing a legacy sheet ID are not retransmissions. Keep
+      // both V1 records as evidence; neither is an addressable target.
       st.sheets.push({ id: p.sheet, day: p.day, no: p.no, items: abClone(p.items), writing: p.writing });
-      st.sheets = st.sheets.slice(-DERIVE_LIMITS.sheets);
+      // A partial eviction must not turn a known collision into a unique ID.
+      const expired = new Set(st.sheets.slice(0, -DERIVE_LIMITS.sheets).map(s => s.id));
+      st.sheets = st.sheets.slice(-DERIVE_LIMITS.sheets).filter(s => !expired.has(s.id));
       st.sheetNo = Math.max(st.sheetNo || 0, p.no);
       break;
     }
     case 'sheet_result': {                                                      // index.html: enterResult
-      const sh = st.sheets.find((s) => s.id === p.sheet), it = sh && sh.items[p.index];
+      const matches = st.sheets.filter(s => s.id === p.sheet);
+      if (matches.length !== 1) break;
+      const sh = matches[0], it = sh.items[p.index];
       if (!it || !it.q || it.res === p.res) break;
       if (it.res && !abUndoSheetResult(st, it)) break;
       const q = it.q, key = p.sheet + ':' + p.index;
@@ -161,7 +167,10 @@ function abApply(st, ctx, e) {
       if (!sh.principled && sh.items.every((i) => i.res)) sh.principled = true; // once per sheet, also after a correction
       break;
     }
-    case 'sheet_discarded': st.sheets = st.sheets.filter((s) => s.id !== p.sheet); break;
+    case 'sheet_discarded':
+      if (st.sheets.filter(s => s.id === p.sheet).length === 1)
+        st.sheets = st.sheets.filter(s => s.id !== p.sheet);
+      break;
     case 'advent_open': {                                                       // index.html openDoor: the door is added once
       const key = 'advent' + p.year, list = Array.isArray(st[key]) ? st[key] : [];
       if (!list.includes(p.door)) list.push(p.door);
