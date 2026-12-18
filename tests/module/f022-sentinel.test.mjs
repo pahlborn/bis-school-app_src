@@ -17,6 +17,20 @@ const accounts=ausV1({users:['alpha','owner'].map((user,i)=>({
 const school=(std,date=day)=>({asOf:date,tasks:[{day:date,area:'math',std,title:'Synthetic evaluation',
   quests:['numbers'],focusNext:['numbers'],good:{de:'Synthetische Quelle',en:'Synthetic source'}}]});
 const statuses=html=>Array.from(html.matchAll(/<svg\b[^>]*data-goal-status="([^"]+)"/g),m=>m[1]);
+const topicLabel=de=>de?{
+  open:'Lernziel noch nicht in diesem Thema bestätigt.',
+  reached:'Lernziel erreicht, noch nicht in diesem Thema bestätigt.',
+  held:'Lernziel in diesem Thema bestätigt.'
+}:{
+  open:'Learning goal not yet confirmed in this topic.',
+  reached:'Learning goal reached, not yet confirmed in this topic.',
+  held:'Learning goal confirmed in this topic.'
+};
+const parentReason=lang=>lang==='de'?'Die Eltern haben das zusätzliche Üben beendet. Für dieses Thema liegt keine Bestätigung vor.':
+  'The parents ended extra practice. The learning goal hasn’t been confirmed in this topic.';
+const siblingReason=lang=>lang==='de'?'Derselbe Standard wurde in Number Combinations bestätigt. Für Word Problems fehlt der eigene Nachweis.':
+  'The same standard was confirmed in Number Combinations. The learning goal hasn’t been confirmed in Word Problems.';
+const proofText=html=>text(html.split('data-part="proof"')[1].split('</details>')[0]);
 function profile(lang,std={'M-N1':'C'},prior,date=day){
   const html=schuleEinsetzen(kontenEinsetzen(appLesen('utf8',{bauart:'live'}),accounts),
     {version:1,kinder:{alpha:school(std,date)}},accounts).toString('utf8');
@@ -77,9 +91,7 @@ for(const lang of ['de','en']){
       assert.deepEqual(statuses(svg),[status]);
       assert.match(svg,/role="img"/);
       const label=svg.match(/aria-label="([^"]+)"/)?.[1];
-      if(status==='held')assert.equal(label,lang==='de'?'Lernziel bestätigt':'Learning goal confirmed');
-      if(status==='open')assert.equal(label,lang==='de'?'Offenes Lernziel':'Open learning goal');
-      if(status==='reached')assert.match(label,lang==='de'?/erreicht.*ausstehend/i:/reached.*pending/i);
+      assert.equal(label,topicLabel(lang==='de')[status]);
       assert.match(svg,/viewBox="0 0 48 48"/);
       const rings=Array.from(svg.matchAll(/<circle\b[^>]*>/g),m=>m[0]);
       assert.equal(rings.length,5);
@@ -181,13 +193,35 @@ for(const lang of ['de','en']){
     verifyCard(card(),'reached');
   });
 
+  test('F-022 D03 '+lang+' · topic legend and subject legend have distinct scope',()=>{
+    const {get}=profile(lang),de=lang==='de';
+    const topics=get('legendHTML')(true),subjects=get('legendHTML')();
+    const subjectLine=de?'Mindestens ein Lernziel ist noch offen.':'At least one learning goal is still open.';
+    assert.deepEqual(statuses(topics),['open','held']);
+    assert.deepEqual(statuses(subjects),['open','held']);
+    for(const state of ['open','held']){
+      const label=topicLabel(de)[state];
+      assert.ok(text(topics).includes(label));
+      assert.ok(text(get('parentSubjectHTML')('maths')).includes(label));
+      assert.ok(!text(subjects).includes(label));
+    }
+    assert.ok(text(subjects).includes(subjectLine));
+    assert.ok(!text(topics).includes(subjectLine));
+  });
+
   test('F-022 T06 '+lang+' · same Standard, different quests, another open goal',()=>{
     const {get,card,observe}=profile(lang,{'M-N4':'C','M-N1':'RS'});
     observe('combos','111111111111');
     assert.equal(get('mainStd')('combos'),get('mainStd')('wordprob'));
     assert.equal(get('parentGoalProof')('combos').held,true);
     verifyCard(card('combos'),'held');
-    assert.ok(!statuses(card('wordprob')).includes('held'));
+    verifyCard(card('wordprob'),'open');
+    const sibling=proofText(card('wordprob'));
+    assert.equal(get('parentGoalProof')('wordprob').held,false);
+    assert.ok(!get('openGaps')().some(g=>g.s==='M-N4'));
+    assert.ok(sibling.includes(siblingReason(lang)),sibling);
+    assert.ok(!proofText(card('combos')).includes(siblingReason(lang)));
+    assert.equal(get('goalGroup')(['combos','wordprob']),'open');
     verifyCard(card(),'open');
     assert.equal(get('activeGap')().s,'M-N1');
     const tile=get('parentHomeHTML')().split('id="parent-subject-maths"')[1].split('</button>')[0];
@@ -215,13 +249,31 @@ for(const lang of ['de','en']){
     assert.ok(!text(card()).includes(extra));
   });
 
+  test('F-022 D03 '+lang+' · ending extra practice at M preserves partial evidence and never grants a confirmation',()=>{
+    const {get,practice,card}=profile(lang);
+    practice('11111111111');
+    get('parentAccess=true');
+    get('gapAct')('close','M-N1');
+    assert.equal(get('parentGoalProof')('numbers').v.checks.length,5);
+    verifyCard(card(),'reached');
+    assert.ok(proofText(card()).includes(parentReason(lang)),proofText(card()));
+    get('gapAct')('hold','M-N1');
+    verifyCard(card(),'reached');
+    assert.ok(!proofText(card()).includes(parentReason(lang)));
+    practice('1');
+    verifyCard(card(),'held');
+    assert.ok(!proofText(card()).includes(parentReason(lang)));
+  });
+
   test('F-022 T07 '+lang+' · parent closure, pause and reopening alone never prove confirmation',()=>{
     const {get,store,card,practice}=profile(lang);
     practice('111000');
     get('parentAccess=true');
     get('gapAct')('close','M-N1');
     assert.equal(get('gapData')().closed['M-N1'].by,'parents');
-    assert.ok(!statuses(card()).includes('held'));
+    verifyCard(card(),'open');
+    assert.ok(proofText(card()).includes(parentReason(lang)),proofText(card()));
+    assert.ok(!get('openGaps')().some(g=>g.s==='M-N1'));
     get('gapAct')('hold','M-N1');
     assert.ok(get('openGaps')().some(g=>g.s==='M-N1'&&g.held));
     verifyCard(card(),'open');
@@ -249,8 +301,14 @@ for(const lang of ['de','en']){
     const manual=get('parentManualHTML')('practice-focus');
     assert.ok(faq);
     for(const part of [faq,manual]){
-      assert.ok(statuses(part).includes('open'));
-      assert.ok(statuses(part).includes('held'));
+      assert.deepEqual(statuses(part),['open','held']);
+      for(const svg of part.match(/<svg\b[^>]*data-goal-status="[^"]+"[^>]*>/g)){
+        assert.match(svg,/aria-hidden="true"/);
+        assert.doesNotMatch(svg,/aria-label(?:ledby)?=|role="img"/);
+      }
+      for(const state of ['open','held'])assert.ok(text(part).includes(topicLabel(lang==='de')[state]));
+      assert.ok(text(part).includes(lang==='de'?'Sie sagt nicht aus, ob gerade zusätzlich geübt wird.':
+        'It doesn’t tell you whether extra practice is currently active.'));
     }
     assert.match(text(faq),lang==='de'?/4\.605/:/4,605/);
     assert.match(text(faq),/600/);
@@ -324,7 +382,7 @@ async function proofCard(p){
   const title=card.locator(':scope > summary svg[data-goal-status=held]');
   assert.equal(await title.getAttribute('role'),'img');
   const de=(await card.getAttribute('lang'))==='de';
-  assert.equal(await title.getAttribute('aria-label'),de?'Lernziel bestätigt':'Learning goal confirmed');
+  assert.equal(await title.getAttribute('aria-label'),topicLabel(de).held);
   assert.equal((await summary.innerText()).trim(),de?'Lernziel erreichen und bestätigen':'Reaching and confirming the learning goal');
   const line=card.locator('.goal-line');
   assert.equal(await line.count(),1);

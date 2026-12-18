@@ -41,6 +41,8 @@ test('#477 F-022 · exact original bodies including all untouched declarations a
   undo('#aboutBody .pquest [data-part="proof"]>summary>span{flex:1;min-width:0}\n');
   undo('// #477 F-022 · presentation only. Never close a goal while reading its status.\n');
   undo('// The existing row can also list secondary mappings. Only its main quests supply evidence.\n');
+  undo('Unter „Aufgabensteuerung“ können Sie auf „Manuell“','Unter „🎯 Aufgabensteuerung“ können Sie auf „Manuell“');
+  undo('Under “Practice settings” you can switch to “Manual”','Under “🎯 Practice settings” you can switch to “Manual”');
   for(const name of new Set([...names(before),...names(now)])){
     const a=old(name),b=current(name);
     if(a===b)continue;

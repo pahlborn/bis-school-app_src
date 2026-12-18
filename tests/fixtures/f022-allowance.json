@@ -1,10 +1,10 @@
 {
   "baseline": "0950d3b49ab1875939fa012a6770863e1f69c7dc",
   "beforeSHA256": "b0a2c7a0936305be42d33213a5f0f3a9b752a595d674334bb7c33acb1302c206",
-  "afterSHA256": "1b9c8a16aedd831bda7a8c1ef9e562a7fd444c4c6539552fbac8c24ae8147e09",
+  "afterSHA256": "9c2ca14e1592290450753e56b7e19c0f641dfdaf6a81cc7c2a8bae19ed818e8b",
   "functions": {
     "gapJourneyHTML": {
-      "afterSHA256": "3690fc16697e39bfb1cdde502ed0d9d914c89e0dc8b8a96f3ca5a8abc6934841",
+      "afterSHA256": "8935a8d2592d5635450f3e1d299020e7b0c57f64394162420616aa69a48489f9",
       "start": 224689,
       "length": 4308
     },
@@ -29,12 +29,12 @@
       "length": 2711
     },
     "parentHomeHTML": {
-      "afterSHA256": "1ad1a2fb26282c08820d425a4148e7c5ac5866f1f9cde8ba3d739d7f83698aed",
+      "afterSHA256": "c819c1b2d183c9aaf60e3d72be01e25e09fd04fb6441371e88f1a66e035710af",
       "start": 556249,
       "length": 2954
     },
     "legendHTML": {
-      "afterSHA256": "ef0a3c367baeebb394132e8ba4b9308b90afc9c513f691629767489af2bbe2cc",
+      "afterSHA256": "3ebf38b28413735a346c1e12b30776d5a09165222a84eb7e83c257f92b835c6f",
       "start": 559204,
       "length": 790
     },
@@ -49,17 +49,17 @@
       "length": 2371
     },
     "parentSubjectHTML": {
-      "afterSHA256": "b4feaecd4f8db1182eedd697259b16abe944dd456773288dc2b64b324bfa9bd9",
+      "afterSHA256": "431dfde2b7c7e24595fd8df4993dbab2e9239225f6dd45d8f2b2c61c4e4c3df8",
       "start": 574526,
       "length": 5245
     },
     "parentManualHTML": {
-      "afterSHA256": "1c0d5aa718f59a4671d0b266c50439b3d84a36345bb264ecc57fdf673b9c284d",
+      "afterSHA256": "d29cdcec68193db4575a638664e18e9ce32ad48fd553867632a923e2d6ff7c43",
       "start": 686383,
       "length": 1234
     },
     "parentHelpBody": {
-      "afterSHA256": "a6d859fc711d9ae1cc69a3f80b107f97528126da6a5f500cb6a6bde67457b9ea",
+      "afterSHA256": "0c188f37f2844d6313e17b6087f7dd715808ee6e0d803b25d69585ba48043f81",
       "start": 687618,
       "length": 21454
     },
@@ -84,12 +84,12 @@
       "length": 1520
     },
     "goalLegend": {
-      "afterSHA256": "fa066661f63e8a3c5989ba6016b5e615a952ff048fbe46fe6ea448f332973362",
+      "afterSHA256": "2562ca59509b15fdce0a16464281e7cc375646b2282c95801e06a34333b51a47",
       "start": 0,
       "length": 0
     },
     "goalSymbol": {
-      "afterSHA256": "e518296f0f7637eef8ba12d285a8ec48459161c2b897727e0486b15c61c45450",
+      "afterSHA256": "492e2eeed6daef30c5c6592eca81fa4548be8f48ae011387c31936e14d3872ec",
       "start": 0,
       "length": 0
     },

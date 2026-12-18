@@ -25,7 +25,7 @@ for(const lang of ['de','en']){
     for(const state of ['open','reached']){
       assert.equal(marker()[1],'Learning goal');
       assert.equal(marker()[0],get('goalSymbol')(state,lang==='de'));
-      const labels=lang==='de'?['Offenes Lernziel','Lernziel erreicht, Bestätigung ausstehend']:['Open learning goal','Learning goal reached, confirmation pending'];
+      const labels=lang==='de'?['Lernziel noch nicht in diesem Thema bestätigt.','Lernziel erreicht, noch nicht in diesem Thema bestätigt.']:['Learning goal not yet confirmed in this topic.','Learning goal reached, not yet confirmed in this topic.'];
       assert.ok(marker()[0].includes('aria-label="'+labels[state==='open'?0:1]+'"'));
       assert.doesNotMatch(marker()[0],/<path/);
       assert.match(panel(),new RegExp('data-goal-status="'+state+'"'));
@@ -35,7 +35,7 @@ for(const lang of ['de','en']){
     assert.equal(get('activeGap')(),null);
     assert.ok(!marker()?.[0]?.includes('<svg'));
     assert.match(panel(),/data-goal-status="held"/);
-    assert.ok(panel().includes('aria-label="'+(lang==='de'?'Lernziel bestätigt':'Learning goal confirmed')+'"'));
+    assert.ok(panel().includes('aria-label="'+(lang==='de'?'Lernziel in diesem Thema bestätigt.':'Learning goal confirmed in this topic.')+'"'));
     assert.equal(get('practiceGoalIcon')('M-N2',['numbers'],lang==='de'),'','secondary standard must not borrow a held goal');
   });
   test('F-022 '+lang+' · manual focus stays plain while extra practice pauses',()=>{

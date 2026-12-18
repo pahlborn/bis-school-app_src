@@ -95,11 +95,14 @@ test('#477 N01 T03 · use verified hands only, including elapsed time and the 12
 });
 
 test('#477 N01 T04 · no stale name, account fallback or markup in quest links',()=>{
-  const {holen}=appSandbox(),storage=holen('localStorage');
+  const {holen,bauart}=appSandbox(),storage=holen('localStorage');
   for(const de of [true,false]){
-    storage.setItem(holen('storeKey')(holen('langKey')()),JSON.stringify(de?'de':'en'));
+    if(bauart==='test')holen('setLang')(de?'de':'en');
+    else storage.setItem(holen('storeKey')(holen('langKey')()),JSON.stringify(de?'de':'en'));
     for(const first of ['Lee & <i>','','Robin']){
-      storage.setItem(holen('storeKey')('name'),JSON.stringify(first));
+      // The TEST adapter reads the event projection, not the legacy storage slot.
+      if(bauart==='test')holen('saveNameBday')(first,'',null);
+      else storage.setItem(holen('storeKey')('name'),JSON.stringify(first));
       const safe=first?first.replace('&','&amp;').replace('<','&lt;').replace('>','&gt;'):de?'Ihrem Kind':'your child';
       const title=de?'So können Sie '+safe+' helfen':'How you can help '+safe;
       const guide=holen('supportGuideHTML()'),dialog=holen((de?'HELP':'HELP_EN')+'.guidance.text');

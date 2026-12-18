@@ -59,7 +59,7 @@ async function render(page,{quest='numbers',mode='manual',focus=[],active=[],his
    const marker=root?.querySelector('.quest-marker'),svg=marker?.querySelector('svg');
    if(svg){
      if(svg.dataset.goalStatus!=='open'||svg.querySelectorAll('circle').length!==5||svg.querySelector('path')||
-        svg.getAttribute('role')!=='img'||svg.getAttribute('aria-label')!==(lang==='de'?'Offenes Lernziel':'Open learning goal'))throw new Error('Expected named open goal without arrow');
+        svg.getAttribute('role')!=='img'||svg.getAttribute('aria-label')!==(lang==='de'?'Lernziel noch nicht in diesem Thema bestätigt.':'Learning goal not yet confirmed in this topic.'))throw new Error('Expected unconfirmed topic goal without arrow');
    }
    return {badge:marker?.textContent.trim()||'',label:marker?.getAttribute('aria-label')||'',count:root?.querySelectorAll('.quest-marker').length||0,icons:marker?.querySelectorAll('svg').length||0};
  },{quest,mode,focus,active,history,lang,unlocked});
