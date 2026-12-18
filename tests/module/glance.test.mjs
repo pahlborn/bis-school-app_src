@@ -191,7 +191,9 @@ test('rank retention, direct table, actual open criterion and highest title, in 
   const ids=[...html.matchAll(/<th [^>]*id="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(new Set(ids).size,3);
   assert.deepEqual([...html.matchAll(/<td [^>]*headers="([^"]+)"/g)].map(m=>m[1]),ids);
-  assert.ok(html.indexOf('🎯')<html.indexOf('<table')&&html.indexOf('</table>')<html.indexOf('💡'));
+  assert.doesNotMatch(html,/🎯|data-goal-status/);
+  assert.match(html,/Als Nächstes bietet sich/);
+  assert.ok(html.indexOf('Als Nächstes bietet sich')<html.indexOf('<table')&&html.indexOf('</table>')<html.indexOf('💡'));
   assert.match(html,/💡[^]*\?[^?]*(?:<\/div>\s*)+$/);
   for(const lang of ['de','en']){
     if(lang==='en')english(S);

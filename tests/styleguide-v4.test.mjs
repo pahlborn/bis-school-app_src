@@ -98,7 +98,7 @@ test('V4 actual adapter preserves authored variants, independent checks and nati
   const style=getComputedStyle(e);
   return [style.fontSize,style.fontWeight,style.padding];
  }),['15px','650','5px 3px'],'#477 · R07.18 topic actions');
- const quietStatus=p.locator('#aboutBody > .pfmode.bq-card .bq-row');assert.equal(await quietStatus.locator(':scope > span > strong').count(),1);assert.equal(await quietStatus.locator(':scope > span > .bq-muted').count(),1);assert.equal((await quietStatus.innerText()).match(/🎯/g)?.length,1);assert.match((await quietStatus.innerText()).replace(/\s+/g,' '),/gilt für alle Fächer · Anpassen unter Evaluations & Aufgabensteuerung/);await capture(p,'p2-quest-source-open');
+ const quietStatus=p.locator('#aboutBody > .pfmode.bq-card .bq-row');assert.equal(await quietStatus.locator(':scope > span > strong').count(),1);assert.equal(await quietStatus.locator(':scope > span > .bq-muted').count(),1);assert.doesNotMatch(await quietStatus.innerText(),/🎯/);assert.match(await quietStatus.innerText(),/Fokus/);assert.match((await quietStatus.innerText()).replace(/\s+/g,' '),/gilt für alle Fächer · Anpassen unter Evaluations & Aufgabensteuerung/);await capture(p,'p2-quest-source-open');
  await elternSeite(p,'school');const summary=p.locator('[data-psdet]').first();
  assert.equal(await summary.evaluate(e=>e.tagName),'SUMMARY');await summary.focus();await summary.press('Enter');
  await p.locator('[data-psdetrow]').first().waitFor();

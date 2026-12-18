@@ -110,7 +110,8 @@ test('T19/T17 parents: work on it now, mark as closed, keep practising - with no
   assert.ok(!g.closed['M-N1'] && g.hold['M-N1'], 'kept open, noted');
   // stays open although the app would close it
   await mathe(page);await focusOeffnen(page);
-  assert.match(await liste(page), /🎯[^\n]*Stellenwert[\s\S]*von Ihnen offen gehalten/, 'the app does not close a gap kept open');
+  assert.equal(await page.locator('.bq-focus-row').filter({has:page.locator('[data-gapstd="M-N1"]')}).locator('svg[data-goal-status=held]').count(),1);
+  assert.match(await liste(page), /Stellenwert[\s\S]*von Ihnen offen gehalten/, 'the app does not close a gap kept open');
   // the parents close it
   await page.locator('[data-gapact="close"][data-gapstd="M-N1"]').click();
   await page.waitForSelector('[data-gapact="hold"][data-gapstd="M-N1"]');assert.match(await goalText(page,'M-N1'),/Sie haben „Nicht mehr extra üben“ gewählt\./);

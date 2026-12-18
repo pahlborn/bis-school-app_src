@@ -13,7 +13,9 @@ import { appServer, browserStarten, appOeffnen } from './app-hilfen.mjs';
 import { testbauLeser } from './testbau-leser.mjs';
 
 let browser, server;
-const hook = html => html.replace(/\}\)\(\);\s*<\/script>/, `let questJSession=null;
+// F-022: the active fixture also supplies a school source for the real status projection.
+const hook = html => html.replace('const schoolData = () => {',`const schoolData = () => {
+    if(window.__questJ?.school)return window.__questJ.school;`).replace(/\}\)\(\);\s*<\/script>/, `let questJSession=null;
 window.__questJ={
   store, storeKey, focusTopics, activeGapQuests, SUBJECTS, questsIn, WORLDS, openSubject, renderHome,
   prepareChild:()=>{
@@ -37,8 +39,11 @@ window.__questJ={
   select:(item,active)=>{
     const original=activeGap,subject=SUBJECTS.find(s=>s.items.includes(item));
     try {if(active!==undefined)activeGap=()=>active.length?{quests:active}:null;
+      if(active?.includes(item))window.__questJ.school={asOf:'2026-11-01',tasks:[{
+        day:'2026-11-01',area:'math',title:'Synthetic',std:{[mainStd(item)]:'C'},quests:[item],focusNext:[item]
+      }]};
       openSubject(subject.key);
-    }finally{activeGap=original;}
+    }finally{delete window.__questJ.school;activeGap=original;}
   }
 };})();</script>`);
 before(async()=>{ server=await appServer({anpassen:hook}); browser=await browserStarten(); });
@@ -51,13 +56,18 @@ async function render(page,{quest='numbers',mode='manual',focus=[],active=[],his
    window.localStorage.setItem(G.storeKey('best_'+quest),JSON.stringify(history.best??null));
    G.select(quest,active);
    const root=document.querySelector('[data-item="'+quest+'"]');
-   return {badge:root?.querySelector('.quest-marker')?.textContent||'',label:root?.querySelector('.quest-marker')?.getAttribute('aria-label')||'',count:root?.querySelectorAll('.quest-marker').length||0};
+   const marker=root?.querySelector('.quest-marker'),svg=marker?.querySelector('svg');
+   if(svg){
+     if(svg.dataset.goalStatus!=='open'||svg.querySelectorAll('circle').length!==5||svg.querySelector('path')||
+        svg.getAttribute('role')!=='img'||svg.getAttribute('aria-label')!==(lang==='de'?'Offenes Lernziel':'Open learning goal'))throw new Error('Expected named open goal without arrow');
+   }
+   return {badge:marker?.textContent.trim()||'',label:marker?.getAttribute('aria-label')||'',count:root?.querySelectorAll('.quest-marker').length||0,icons:marker?.querySelectorAll('svg').length||0};
  },{quest,mode,focus,active,history,lang,unlocked});
 }
 
-test('J counterprobe: a manually focused card shows one visible target',async()=>{
+test('J counterprobe: a manually focused card shows only Focus text',async()=>{
  const {ctx,page}=await appOeffnen(browser,server.url);
- try{assert.deepEqual(await render(page,{focus:['numbers']}),{badge:'🎯 Focus',label:'Focus',count:1});}
+ try{assert.deepEqual(await render(page,{focus:['numbers']}),{badge:'Focus',label:'Focus',count:1,icons:0});}
  finally{await ctx.close();}
 });
 
@@ -66,9 +76,9 @@ test('J precedence: active goal, automatic focus, manual focus, inactive goal an
  try{
    const auto=await page.evaluate(()=>window.__questJ.focusTopics());
    assert.ok(auto.length>0);
-   assert.equal((await render(page,{quest:auto[0],mode:'auto',active:[auto[0]]})).badge,'🧩 Learning goal');
-   assert.equal((await render(page,{quest:auto[0],mode:'auto'})).badge,'🎯 Focus');
-   assert.equal((await render(page,{focus:['numbers'],active:['numbers']})).badge,'🎯 Focus');
+   assert.equal((await render(page,{quest:auto[0],mode:'auto',active:[auto[0]]})).badge,'Learning goal');
+   assert.equal((await render(page,{quest:auto[0],mode:'auto'})).badge,'Focus');
+   assert.equal((await render(page,{focus:['numbers'],active:['numbers']})).badge,'Focus');
    assert.equal((await render(page,{active:['numbers']})).badge,'🌱 New');
    assert.equal((await render(page,{history:{tried:['numbers']}})).count,0);
    assert.deepEqual(fehler,[]);
@@ -92,9 +102,9 @@ test('J English child labels in DE/EN fit touch cards without hover',async()=>{
  const{ctx,page,fehler}=await appOeffnen(browser,server.url,{hasTouch:true,viewport:{width:320,height:720}});
  try{
    for(const lang of ['de','en'])for(const [options,badge,label] of [
-     [{mode:'auto',active:['numbers']},'🧩 Learning goal','Learning goal'],
-     [{focus:['numbers']},'🎯 Focus','Focus'],[{},'🌱 New','New']]){
-     assert.deepEqual(await render(page,{...options,lang}),{badge,label,count:1});
+     [{mode:'auto',active:['numbers']},'Learning goal',''],
+     [{focus:['numbers']},'Focus','Focus'],[{},'🌱 New','New']]){
+     assert.deepEqual(await render(page,{...options,lang}),{badge,label,count:1,icons:badge==='Learning goal'?1:0});
      assert.ok(await page.locator('#subjectBody').isVisible());
      const marker=page.locator('[data-item="numbers"] .quest-marker');assert.ok(await marker.isVisible());
      const box=await marker.boundingBox();assert.ok(box.x>=0&&box.x+box.width<=320);
@@ -149,9 +159,9 @@ test('J both real builds retain English labels, precedence and touch fit in DE/E
          await page.waitForFunction(()=>!!window.__questJ);
          assert.deepEqual(await page.evaluate(()=>window.__questJ.prepareChild()),{configured:true,resolved:true},kind);
          for(const lang of ['de','en']){
-           assert.deepEqual(await render(page,{lang,mode:'auto',active:['numbers']}),{badge:'🧩 Learning goal',label:'Learning goal',count:1},kind);
-           assert.deepEqual(await render(page,{lang,focus:['numbers'],active:['numbers']}),{badge:'🎯 Focus',label:'Focus',count:1},kind);
-           assert.deepEqual(await render(page,{lang}),{badge:'🌱 New',label:'New',count:1},kind);
+           assert.deepEqual(await render(page,{lang,mode:'auto',active:['numbers']}),{badge:'Learning goal',label:'',count:1,icons:1},kind);
+           assert.deepEqual(await render(page,{lang,focus:['numbers'],active:['numbers']}),{badge:'Focus',label:'Focus',count:1,icons:0},kind);
+           assert.deepEqual(await render(page,{lang}),{badge:'🌱 New',label:'New',count:1,icons:0},kind);
            const marker=page.locator('[data-item="numbers"] .quest-marker');
            assert.ok(await marker.isVisible(),kind);
            const box=await marker.boundingBox();assert.ok(box.x>=0&&box.x+box.width<=320,kind);
@@ -172,7 +182,7 @@ test('J both real builds retain English labels, precedence and touch fit in DE/E
            const imageDir=path.resolve('docs/pruefung/images');await fs.mkdir(imageDir,{recursive:true});
            await page.screenshot({path:path.join(imageDir,'2026-11-24-quest-kennzeichen-'+kind+'.png'),fullPage:true});
            await render(page,{mode:'auto',active:['numbers']});
-           assert.ok(await page.locator('[data-item="numbers"] .quest-marker[aria-label="Learning goal"]').isVisible());
+           assert.ok(await page.locator('[data-item="numbers"] .quest-marker svg[data-goal-status="open"]').isVisible());
            await page.screenshot({path:path.join(imageDir,'2026-11-24-quest-kennzeichen-goal-'+kind+'.png'),fullPage:true});
          }
          assert.deepEqual(fehler,[],kind);
