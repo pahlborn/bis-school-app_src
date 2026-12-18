@@ -1,0 +1,150 @@
+[
+  {
+    "lang": "de",
+    "mode": "normal",
+    "verdict": "passed",
+    "firstID": "2026-12-18-mxtdafk6",
+    "finalIDs": [
+      "2026-12-18-mxtdafk6"
+    ],
+    "target": "pBack"
+  },
+  {
+    "lang": "de",
+    "mode": "fast",
+    "verdict": "passed",
+    "firstID": "2026-12-18-mxtdb134",
+    "finalIDs": [
+      "2026-12-18-mxtdb134"
+    ],
+    "target": "pBack"
+  },
+  {
+    "lang": "de",
+    "mode": "escape",
+    "verdict": "passed",
+    "firstID": "2026-12-18-mxtdbt5w",
+    "finalIDs": [
+      "2026-12-18-mxtdbt5w"
+    ],
+    "target": "pBack"
+  },
+  {
+    "lang": "de",
+    "mode": "repeat",
+    "verdict": "passed",
+    "firstID": "2026-12-18-mxtdc9yp",
+    "finalIDs": [
+      "2026-12-18-mxtdc9yp",
+      "2026-12-18-mxtdcac7"
+    ],
+    "target": "pWorksheet-numbers"
+  },
+  {
+    "lang": "de",
+    "mode": "early",
+    "verdict": "passed",
+    "firstID": "2026-12-18-mxtdcods",
+    "finalIDs": [
+      "2026-12-18-mxtdcods",
+      "2026-12-18-mxtdcoqx"
+    ],
+    "target": "pWorksheet-numbers"
+  },
+  {
+    "lang": "en",
+    "mode": "normal",
+    "verdict": "passed",
+    "firstID": "2026-12-18-mxtdczkr",
+    "finalIDs": [
+      "2026-12-18-mxtdczkr"
+    ],
+    "target": "pBack"
+  },
+  {
+    "lang": "en",
+    "mode": "fast",
+    "verdict": "passed",
+    "firstID": "2026-12-18-mxtdd8kz",
+    "finalIDs": [
+      "2026-12-18-mxtdd8kz"
+    ],
+    "target": "pBack"
+  },
+  {
+    "lang": "en",
+    "mode": "escape",
+    "verdict": "passed",
+    "firstID": "2026-12-18-mxtddhiv",
+    "finalIDs": [
+      "2026-12-18-mxtddhiv"
+    ],
+    "target": "pBack"
+  },
+  {
+    "lang": "en",
+    "mode": "repeat",
+    "verdict": "passed",
+    "firstID": "2026-12-18-mxtddo8s",
+    "finalIDs": [
+      "2026-12-18-mxtddo8s",
+      "2026-12-18-mxtddod8"
+    ],
+    "target": "pWorksheet-numbers"
+  },
+  {
+    "lang": "en",
+    "mode": "early",
+    "verdict": "passed",
+    "firstID": "2026-12-18-mxtddsym",
+    "finalIDs": [
+      "2026-12-18-mxtddsym",
+      "2026-12-18-mxtddt2h"
+    ],
+    "target": "pWorksheet-numbers"
+  },
+  {
+    "lang": "de",
+    "mode": "held",
+    "verdict": "failed",
+    "firstID": "2026-12-18-mxtdbw0p",
+    "finalIDs": [
+      "2026-12-18-mxtdbw0p",
+      "2026-12-18-mxtdbwit"
+    ],
+    "target": "pWorksheet-numbers"
+  },
+  {
+    "lang": "de",
+    "mode": "double",
+    "verdict": "passed",
+    "firstID": "2026-12-18-mxtdcblt",
+    "finalIDs": [
+      "2026-12-18-mxtdcblt",
+      "2026-12-18-mxtdcc2t"
+    ],
+    "target": "pWorksheet-numbers"
+  },
+  {
+    "lang": "en",
+    "mode": "held",
+    "verdict": "failed",
+    "firstID": "2026-12-18-mxtdcqi4",
+    "finalIDs": [
+      "2026-12-18-mxtdcqi4",
+      "2026-12-18-mxtdcqsh"
+    ],
+    "target": "pWorksheet-numbers"
+  },
+  {
+    "lang": "en",
+    "mode": "double",
+    "verdict": "passed",
+    "firstID": "2026-12-18-mxtdd2fl",
+    "finalIDs": [
+      "2026-12-18-mxtdd2fl",
+      "2026-12-18-mxtdd2sw"
+    ],
+    "target": "pWorksheet-numbers"
+  }
+]

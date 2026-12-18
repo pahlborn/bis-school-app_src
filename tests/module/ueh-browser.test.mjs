@@ -100,6 +100,52 @@ async function verify(p,lang,name,expected){
   await checkStatus();
 }
 
+async function returnToOverview(t,p,read,baseline,{width,lang,n}){
+  // The dialog loses [open] before the app's native close listener restores focus.
+  const state=await p.locator('#sheetDlg').evaluateHandle((dialog,withSheet)=>{
+    const result={closed:false,restored:null,enterTarget:null};
+    if(withSheet)dialog.addEventListener('close',event=>{
+      result.closed=event.isTrusted;
+      result.restored=document.activeElement.id;
+    },{once:true});
+    return result;
+  },n===3);
+  const sheets=({sheetNo,sheets})=>({sheetNo,count:sheets?.length||0,ids:(sheets||[]).map(sheet=>sheet.id)});
+  const expected=sheets(baseline);
+  const snapshot=async phase=>{
+    const actual=sheets(await read(a));
+    const ui=await state.evaluate(result=>({...result,route:location.hash.split('?')[0],
+      open:document.querySelector('#sheetDlg').open,focus:document.activeElement.id||document.activeElement.tagName}));
+    t.diagnostic(JSON.stringify({width,lang,n,phase,...ui,...actual}));
+    return {ui,actual};
+  };
+  try{
+    if(n===3){
+      await activate(p.locator('#sheetClose'));
+      await p.waitForFunction(result=>result.closed&&!document.querySelector('#sheetDlg').open&&
+        document.activeElement.matches('[data-psheetq=numbers]'),state,{timeout:5000});
+    }
+    await p.locator('#pBack').focus({timeout:5000});
+    const beforeEnter=await snapshot('before Enter');
+    assert.deepEqual(beforeEnter.actual,expected);
+    assert.equal(beforeEnter.ui.focus,'pBack');
+    await state.evaluate(result=>document.addEventListener('keydown',event=>{
+      if(event.key==='Enter')result.enterTarget=event.target.id;
+    },{capture:true,once:true}));
+    await p.keyboard.press('Enter');
+    await p.locator('[data-psubj=maths]').waitFor({timeout:5000});
+    const returned=await snapshot('after Enter');
+    assert.equal(returned.ui.enterTarget,'pBack');
+    assert.equal(returned.ui.open,false);
+    assert.deepEqual(returned.actual,expected);
+  }catch(error){
+    await snapshot('failure').catch(e=>t.diagnostic('Snapshot failed '+e.message));
+    throw error;
+  }finally{
+    await state.dispose().catch(e=>t.diagnostic('Handle disposal failed '+e.message));
+  }
+}
+
 for(const width of [390,1280])test('U01 Z01–09 · '+width+' · DE/US, 0/1/2, selection, names, keyboard and actions',async t=>{
   const {p,fehler,set,read,login}=await setup(t,width);
   const x=examples();
@@ -117,6 +163,7 @@ for(const width of [390,1280])test('U01 Z01–09 · '+width+' · DE/US, 0/1/2, s
       await activate(p.locator('[data-psubj=maths]'));
       await activate(p.locator(card+' > summary'));
       await verify(p,lang,name,x.slice(0,n).slice(-2));
+      let baseline=before;
       if(n===3){
         await p.keyboard.press('Tab');
         assert.ok(await p.locator('[data-ppreview=numbers]').evaluate(e=>e===document.activeElement));
@@ -135,10 +182,9 @@ for(const width of [390,1280])test('U01 Z01–09 · '+width+' · DE/US, 0/1/2, s
         assert.equal(sheet.items.length,6);
         assert.ok(sheet.items.every(item=>item.q.world==='numbers'&&item.res===null));
         assert.deepEqual(after,{...before,sheetNo:after.sheetNo,sheets:after.sheets});
-        await activate(p.locator('#sheetClose'));
+        baseline=after;
       }else assert.deepEqual(await read(a),before);
-      await activate(p.locator('#pBack'));
-      await p.locator('[data-psubj=maths]').waitFor();
+      await returnToOverview(t,p,read,baseline,{width,lang,n});
     }
     await elternKindWaehlen(p,b);
     await activate(p.locator('[data-psubj=maths]'));

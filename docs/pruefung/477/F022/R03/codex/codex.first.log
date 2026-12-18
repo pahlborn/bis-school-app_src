@@ -1,0 +1,42 @@
+TAP version 13
+# Subtest: U01 Z01–09 · 390 · DE/US, 0/1/2, selection, names, keyboard and actions
+ok 1 - U01 Z01–09 · 390 · DE/US, 0/1/2, selection, names, keyboard and actions
+  ---
+  duration_ms: 41870.43753
+  type: 'test'
+  ...
+# {"lang":"de","phase":"before Enter","closed":true,"enterTarget":null,"route":"\#eltern/fach/maths?kind=p_30R6913CKHF16518VKCTFBP0AY","open":false,"focus":"pBack","sheetNo":1,"count":1,"ids":["2026-12-18-mxtd9wg8"]}
+# {"lang":"de","phase":"after Enter","closed":true,"enterTarget":"pBack","route":"\#eltern?kind=p_30R6913CKHF16518VKCTFBP0AY","open":false,"focus":"parent-subject-maths","sheetNo":1,"count":1,"ids":["2026-12-18-mxtd9wg8"]}
+# {"lang":"en","phase":"before Enter","closed":true,"enterTarget":null,"route":"\#eltern/fach/maths?kind=p_30R6913CKHF16518VKCTFBP0AY","open":false,"focus":"pBack","sheetNo":2,"count":2,"ids":["2026-12-18-mxtd9wg8","2026-12-18-mxtdabsw"]}
+# {"lang":"en","phase":"after Enter","closed":true,"enterTarget":"pBack","route":"\#eltern?kind=p_30R6913CKHF16518VKCTFBP0AY","open":false,"focus":"parent-subject-maths","sheetNo":2,"count":2,"ids":["2026-12-18-mxtd9wg8","2026-12-18-mxtdabsw"]}
+# Subtest: U01 Z01–09 · 1280 · DE/US, 0/1/2, selection, names, keyboard and actions
+ok 2 - U01 Z01–09 · 1280 · DE/US, 0/1/2, selection, names, keyboard and actions
+  ---
+  duration_ms: 67797.707284
+  type: 'test'
+  ...
+# {"lang":"de","phase":"before Enter","closed":true,"enterTarget":null,"route":"\#eltern/fach/maths?kind=p_7RQGN60YEAEA7E62SC0KC76RX5","open":false,"focus":"pBack","sheetNo":1,"count":1,"ids":["2026-12-18-mxtdb8f7"]}
+# {"lang":"de","phase":"after Enter","closed":true,"enterTarget":"pBack","route":"\#eltern?kind=p_7RQGN60YEAEA7E62SC0KC76RX5","open":false,"focus":"parent-subject-maths","sheetNo":1,"count":1,"ids":["2026-12-18-mxtdb8f7"]}
+# {"lang":"en","phase":"before Enter","closed":true,"enterTarget":null,"route":"\#eltern/fach/maths?kind=p_7RQGN60YEAEA7E62SC0KC76RX5","open":false,"focus":"pBack","sheetNo":2,"count":2,"ids":["2026-12-18-mxtdb8f7","2026-12-18-mxtdbqz2"]}
+# {"lang":"en","phase":"after Enter","closed":true,"enterTarget":"pBack","route":"\#eltern?kind=p_7RQGN60YEAEA7E62SC0KC76RX5","open":false,"focus":"parent-subject-maths","sheetNo":2,"count":2,"ids":["2026-12-18-mxtdb8f7","2026-12-18-mxtdbqz2"]}
+# Subtest: U01 Z03–05 · later success, unmatched evidence and teacher access
+ok 3 - U01 Z03–05 · later success, unmatched evidence and teacher access
+  ---
+  duration_ms: 20494.812404
+  type: 'test'
+  ...
+# Subtest: U01 Z08 · 19 open topics, 5 locked, archive excluded, 24 after opt-in
+ok 4 - U01 Z08 · 19 open topics, 5 locked, archive excluded, 24 after opt-in
+  ---
+  duration_ms: 37107.056762
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 168659.254056

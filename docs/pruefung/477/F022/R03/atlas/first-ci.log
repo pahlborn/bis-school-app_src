@@ -1,0 +1,23 @@
+2026-12-18T12:35:32.4083612Z # Subtest: U01 Z01–09 · 390 · DE/US, 0/1/2, selection, names, keyboard and actions
+2026-12-18T12:35:32.4084554Z ok 150 - U01 Z01–09 · 390 · DE/US, 0/1/2, selection, names, keyboard and actions
+2026-12-18T12:35:32.4085043Z   ---
+2026-12-18T12:35:32.4085383Z   duration_ms: 4813.873473
+2026-12-18T12:35:32.4085714Z   type: 'test'
+2026-12-18T12:35:32.4086064Z   ...
+2026-12-18T12:35:32.4086701Z # Subtest: U01 Z01–09 · 1280 · DE/US, 0/1/2, selection, names, keyboard and actions
+2026-12-18T12:35:32.4087491Z not ok 151 - U01 Z01–09 · 1280 · DE/US, 0/1/2, selection, names, keyboard and actions
+2026-12-18T12:35:32.4088015Z   ---
+2026-12-18T12:35:32.4088314Z   duration_ms: 32327.99894
+2026-12-18T12:35:32.4088666Z   type: 'test'
+2026-12-18T12:35:32.4089345Z   location: '/home/runner/work/bis-school-app_src/bis-school-app_src/tests/module/ueh-browser.test.mjs:103:31'
+2026-12-18T12:35:32.4090026Z   failureType: 'testCodeFailure'
+2026-12-18T12:35:32.4090425Z   error: |-
+2026-12-18T12:35:32.4090790Z     locator.waitFor: Timeout 30000ms exceeded.
+2026-12-18T12:35:32.4091208Z     Call log:
+2026-12-18T12:35:32.4091910Z       - waiting for locator('[data-psubj=maths]') to be visible
+2026-12-18T12:35:32.4095990Z
+2026-12-18T12:35:32.4096447Z   code: 'ERR_TEST_FAILURE'
+2026-12-18T12:35:32.4096812Z   name: 'TimeoutError'
+2026-12-18T12:35:32.4097164Z   stack: |-
+2026-12-18T12:35:32.4097835Z     TestContext.<anonymous> (/home/runner/work/bis-school-app_src/bis-school-app_src/tests/module/ueh-browser.test.mjs:141:45)
+2026-12-18T12:35:32.4098508Z   ...
