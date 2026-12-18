@@ -1,3 +1,4 @@
+import {withoutF022} from '../f022-inversen.mjs';
 import {withoutN01,invertN01Functions} from '../n01-inversen.mjs';
 import {helpPin,invertParentHelpFile,invertParentHelpFunctions} from '../parent-help-inversen.mjs';
 // I01 · Both changes start at the same application bytes and share one renderer.
@@ -85,7 +86,7 @@ test('#474 · only the approved parent help and its CSS differ from #475',()=>{
 
 test('K01 · #478 plus exactly the two approved #479 regions, in both directions',()=>{
   const file='index.html',before=reviewedU01(),worker=reviewedHelp();
-  const combined=withoutN01(file,readFileSync(new URL('../../index.html',import.meta.url),'utf8'));
+  const combined=withoutN01(file,withoutF022(file,readFileSync(new URL('../../index.html',import.meta.url),'utf8')));
   assert.equal(sha(combined),k01SHA256);
   const base=invertU01File(file,before);
   assert.ok(base===invertParentHelpFile(file,worker));

@@ -1,3 +1,4 @@
+import {withoutF022,invertF022Functions} from './f022-inversen.mjs';
 // #477 K01 · The #478 and #479 snapshots share #475, not each other.
 // Recognise the combined file only by its full digest. Unrecognised bytes
 // must reach the historical guards unchanged.
@@ -27,7 +28,7 @@ export function reviewedHelp(){
 }
 
 export function withoutK01Help(file,source){
-  source=withoutN01(file,source);
+  source=withoutN01(file,withoutF022(file,source));
   return file==='index.html'&&sha(source)===k01SHA256?reviewedU01():source;
 }
 
@@ -36,5 +37,5 @@ export function invertK01File(file,source){
 }
 
 export function invertK01Functions(actual){
-  return invertU01Functions(invertParentHelpFunctions(invertN01Functions(actual)));
+  return invertU01Functions(invertParentHelpFunctions(invertN01Functions(invertF022Functions(actual))));
 }

@@ -281,7 +281,9 @@ test('3b-1b-3 Luecken: Eltern waehlen, schliessen, halten; die App schliesst (El
     assert.ok(r.app.gaps.hold['M-N1'] && !r.app.gaps.closed['M-N1']);
     await focusOeffnen(page);await page.locator('[data-gapact="close"][data-gapstd="M-N1"]').click();
     const closedRow=page.locator('.pfmode .bq-focus-row').filter({has:page.locator('[data-gapact="hold"][data-gapstd="M-N1"]')});assert.match(await closedRow.innerText(),/Time & Numbers/);assert.match(await closedRow.innerText(),/Sie haben „Nicht mehr extra üben“ gewählt\./);
-    await mathe(page);await page.locator('#parent-quest-numbers > summary').click();await page.locator('#parent-quest-numbers [data-quest-journey] > summary').click();const closedHistory=page.locator('#parent-quest-numbers');assert.ok(await closedHistory.isVisible());assert.match(await closedHistory.innerText(),/Stellenwert/);assert.match(await closedHistory.innerText(),/Sie haben „Nicht mehr extra üben“ gewählt/);
+    await mathe(page);await page.locator('#parent-quest-numbers > summary').click();await page.locator('#parent-quest-numbers [data-quest-journey] > summary').click();const closedHistory=page.locator('#parent-quest-numbers');assert.ok(await closedHistory.isVisible());assert.match(await closedHistory.innerText(),/Stellenwert/);// D03 names the reason separately from confirmation in the topic.
+    assert.equal(await closedHistory.locator('.goal-reason').innerText(),'Die Eltern haben das zusätzliche Üben beendet. Für dieses Thema liegt keine Bestätigung vor.');
+    assert.equal(await closedHistory.locator('summary [data-goal-status="held"]').count(),0);
     r = await vergleich(page, mia);
     const art = (e) => e.type + ':' + (e.payload.state || '') + ':' + (e.payload.by || '');
     assert.deepEqual(r.events.filter((e) => e.type.startsWith('gap')).map(art), ['gap_active::', 'gap_state:closed:parents', 'gap_state:closed:app', 'gap_state:hold:parents', 'gap_state:closed:parents']);

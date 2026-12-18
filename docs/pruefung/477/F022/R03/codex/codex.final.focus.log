@@ -1,0 +1,37 @@
+TAP version 13
+# Subtest: U01 Z01–09 · 1280 · DE/US, 0/1/2, selection, names, keyboard and actions
+not ok 1 - U01 Z01–09 · 1280 · DE/US, 0/1/2, selection, names, keyboard and actions
+  ---
+  duration_ms: 39125.694802
+  type: 'test'
+  location: '/workspace/work/r03/codex.final.focus.mjs:149:31'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+
+    + 'pWorksheet-numbers'
+    - 'pBack'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'pBack'
+  actual: 'pWorksheet-numbers'
+  operator: 'strictEqual'
+  stack: |-
+    returnToOverview (file:///workspace/work/r03/codex.final.focus.mjs:131:12)
+    async TestContext.<anonymous> (file:///workspace/work/r03/codex.final.focus.mjs:187:7)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# {"width":1280,"lang":"de","n":3,"phase":"before Enter","closed":true,"restored":"pWorksheet-numbers","enterTarget":null,"route":"\#eltern/fach/maths","open":false,"focus":"pWorksheet-numbers","sheetNo":1,"count":1,"ids":["2026-12-18-mxtdbs1f"]}
+# {"width":1280,"lang":"de","n":3,"phase":"failure","closed":true,"restored":"pWorksheet-numbers","enterTarget":null,"route":"\#eltern/fach/maths","open":false,"focus":"pWorksheet-numbers","sheetNo":1,"count":1,"ids":["2026-12-18-mxtdbs1f"]}
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 45587.176326
