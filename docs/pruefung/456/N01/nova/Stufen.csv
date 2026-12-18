@@ -1,0 +1,43 @@
+Fall,Stufe,Laufzeile,Sichtzeile,Abgleichfolge,Status,ScrollY,Maximum,KarteY,LinkY,LinkDokumentY,LinkGanz,Aktiv,Fokus,LinkKennung,ErstesSichtbaresElement
+de-light-390-16-lesen,A-B-A,3,1,13,Auf diesem Gerät gespeichert. Wir versuchen es später erneut. · Zuletzt synchronisiert um 22:00 Uhr,0,1777,597.1875,751.734375,751.734375,True,pKidTrigger,False,4,👋 Neu hier? Erste Schritte
+de-light-390-16-lesen,tab-4,4,2,13,Daten werden synchronisiert …,0,1736,556.125,710.671875,710.671875,True,pGlance-round-0,True,4,👋 Neu hier? Erste Schritte
+de-light-390-16-lesen,vor,5,3,13,Daten werden synchronisiert …,200,1736,356.125,510.671875,710.671875,True,BODY,False,4,👋 Neu hier? Erste Schritte
+de-light-390-16-lesen,nach,6,4,14,Zuletzt synchronisiert um 22:00 Uhr,200,1824,356.125,490.65625,690.65625,True,BODY,False,8,👋 Neu hier? Erste Schritte
+de-light-390-16-anfang,A-B-A,8,5,17,Auf diesem Gerät gespeichert. Wir versuchen es später erneut. · Zuletzt synchronisiert um 22:00 Uhr,0,1798,597.1875,751.734375,751.734375,True,pKidTrigger,False,4,👋 Neu hier? Erste Schritte
+de-light-390-16-anfang,tab-4,9,6,17,Daten werden synchronisiert …,0,1757,556.125,710.671875,710.671875,True,pGlance-round-0,True,4,👋 Neu hier? Erste Schritte
+de-light-390-16-anfang,vor,10,7,17,Daten werden synchronisiert …,0,1757,556.125,710.671875,710.671875,True,BODY,False,4,👋 Neu hier? Erste Schritte
+de-light-390-16-anfang,nach,11,8,18,Zuletzt synchronisiert um 22:00 Uhr,0,1846,556.125,690.65625,690.65625,True,BODY,False,8,👋 Neu hier? Erste Schritte
+de-light-390-16-ende,A-B-A,13,9,21,Auf diesem Gerät gespeichert. Wir versuchen es später erneut. · Zuletzt synchronisiert um 22:00 Uhr,0,1777,597.1875,751.734375,751.734375,True,pKidTrigger,False,4,👋 Neu hier? Erste Schritte
+de-light-390-16-ende,tab-4,14,10,21,Daten werden synchronisiert …,0,1736,556.125,710.671875,710.671875,True,pGlance-round-0,True,4,👋 Neu hier? Erste Schritte
+de-light-390-16-ende,vor,15,11,21,Daten werden synchronisiert …,1736,1736,-1179.875,-1025.328125,710.671875,False,BODY,False,4,Learning goals und Areas of Development aus den Evaluat
+de-light-390-16-ende,nach,16,12,22,Zuletzt synchronisiert um 22:00 Uhr,1824,1824,-1267.875,-1133.34375,690.65625,False,BODY,False,8,Learning goals und Areas of Development aus den Evaluat
+de-light-390-16-wechsel,A-B-A,18,13,25,Auf diesem Gerät gespeichert. Wir versuchen es später erneut. · Zuletzt synchronisiert um 22:00 Uhr,0,1798,597.1875,751.734375,751.734375,True,pKidTrigger,False,4,👋 Neu hier? Erste Schritte
+de-light-390-16-wechsel,tab-4,19,14,25,Daten werden synchronisiert …,0,1757,556.125,710.671875,710.671875,True,pGlance-round-0,True,4,👋 Neu hier? Erste Schritte
+de-light-390-16-wechsel,vor-wechsel,20,15,25,Daten werden synchronisiert …,200,1757,356.125,510.671875,710.671875,True,BODY,False,4,👋 Neu hier? Erste Schritte
+de-light-390-16-wechsel,vor,21,16,25,Daten werden synchronisiert …,350,1757,206.125,360.671875,710.671875,True,BODY,False,4,👋 Neu hier? Erste Schritte
+de-light-390-16-wechsel,nach,22,17,26,Zuletzt synchronisiert um 22:00 Uhr,350,1846,206.125,340.65625,690.65625,True,BODY,False,8,👋 Neu hier? Erste Schritte
+de-light-390-16-tab,A-B-A,24,18,29,Auf diesem Gerät gespeichert. Wir versuchen es später erneut. · Zuletzt synchronisiert um 22:00 Uhr,0,1777,597.1875,751.734375,751.734375,True,pKidTrigger,False,4,👋 Neu hier? Erste Schritte
+de-light-390-16-tab,tab-4,25,19,29,Daten werden synchronisiert …,0,1736,556.125,710.671875,710.671875,True,pGlance-round-0,True,4,👋 Neu hier? Erste Schritte
+de-light-390-16-tab,vor,26,20,29,Daten werden synchronisiert …,0,1736,556.125,710.671875,710.671875,True,pGlance-round-0,True,4,👋 Neu hier? Erste Schritte
+de-light-390-16-tab,nach,27,21,30,Zuletzt synchronisiert um 22:00 Uhr,0,1824,556.125,690.65625,690.65625,True,pGlance-round-0,True,6,👋 Neu hier? Erste Schritte
+en-dark-1280-16-lesen,A-B-A,29,22,33,Saved on this device. We’ll try again later. · Last synced at 10:00 PM,0,1059,492.15625,588.921875,588.921875,True,pKidTrigger,False,4,👋 New here? First steps
+en-dark-1280-16-lesen,tab-4,30,23,33,Syncing data…,0,1059,492.15625,588.921875,588.921875,True,pGlance-round-0,True,4,👋 New here? First steps
+en-dark-1280-16-lesen,vor,31,24,33,Syncing data…,512,1059,-19.84375,76.921875,588.921875,True,BODY,False,4,1 · At a glance · Synthetic Child
+en-dark-1280-16-lesen,nach,32,25,34,Last synced at 10:00 PM,512,1102,-19.84375,76.921875,588.921875,True,BODY,False,8,1 · At a glance · Synthetic Child
+en-dark-1280-16-anfang,A-B-A,34,26,37,Saved on this device. We’ll try again later. · Last synced at 10:00 PM,0,1037,492.15625,588.921875,588.921875,True,pKidTrigger,False,4,👋 New here? First steps
+en-dark-1280-16-anfang,tab-4,35,27,37,Syncing data…,0,1037,492.15625,588.921875,588.921875,True,pGlance-round-0,True,4,👋 New here? First steps
+en-dark-1280-16-anfang,vor,36,28,37,Syncing data…,0,1037,492.15625,588.921875,588.921875,True,BODY,False,4,👋 New here? First steps
+en-dark-1280-16-anfang,nach,37,29,38,Last synced at 10:00 PM,0,1081,492.15625,588.921875,588.921875,True,BODY,False,8,👋 New here? First steps
+en-dark-1280-16-ende,A-B-A,39,30,41,Saved on this device. We’ll try again later. · Last synced at 10:00 PM,0,1059,492.15625,588.921875,588.921875,True,pKidTrigger,False,4,👋 New here? First steps
+en-dark-1280-16-ende,tab-4,40,31,41,Syncing data…,0,1059,492.15625,588.921875,588.921875,True,pGlance-round-0,True,4,👋 New here? First steps
+en-dark-1280-16-ende,vor,41,32,41,Syncing data…,1059,1059,-566.84375,-470.078125,588.921875,False,BODY,False,4,More: Me as a Learner · Events
+en-dark-1280-16-ende,nach,42,33,42,Last synced at 10:00 PM,1102,1102,-609.84375,-513.078125,588.921875,False,BODY,False,8,More: Me as a Learner · Events
+en-dark-1280-16-wechsel,A-B-A,44,34,45,Saved on this device. We’ll try again later. · Last synced at 10:00 PM,0,1037,492.15625,588.921875,588.921875,True,pKidTrigger,False,4,👋 New here? First steps
+en-dark-1280-16-wechsel,tab-4,45,35,45,Syncing data…,0,1037,492.15625,588.921875,588.921875,True,pGlance-round-0,True,4,👋 New here? First steps
+en-dark-1280-16-wechsel,vor-wechsel,46,36,45,Syncing data…,512,1037,-19.84375,76.921875,588.921875,True,BODY,False,4,1 · At a glance · Synthetic Child
+en-dark-1280-16-wechsel,vor,47,37,45,Syncing data…,662,1037,-169.84375,-73.078125,588.921875,False,BODY,False,4,Learning goal · Time & Numbers › · This topic covers re
+en-dark-1280-16-wechsel,nach,48,38,46,Last synced at 10:00 PM,662,1081,-169.84375,-73.078125,588.921875,False,BODY,False,8,Learning goal · Time & Numbers › · This topic covers re
+en-dark-1280-16-tab,A-B-A,50,39,49,Saved on this device. We’ll try again later. · Last synced at 10:00 PM,0,1059,492.15625,588.921875,588.921875,True,pKidTrigger,False,4,👋 New here? First steps
+en-dark-1280-16-tab,tab-4,51,40,49,Syncing data…,0,1059,492.15625,588.921875,588.921875,True,pGlance-round-0,True,4,👋 New here? First steps
+en-dark-1280-16-tab,vor,52,41,49,Syncing data…,512,1059,-19.84375,76.921875,588.921875,True,pGlance-round-0,True,4,1 · At a glance · Synthetic Child
+en-dark-1280-16-tab,nach,53,42,50,Last synced at 10:00 PM,512,1102,-19.84375,76.921875,588.921875,True,pGlance-round-0,True,6,1 · At a glance · Synthetic Child

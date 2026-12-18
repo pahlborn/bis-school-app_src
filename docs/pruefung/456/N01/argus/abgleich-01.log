@@ -1,0 +1,44 @@
+0950d3b49ab1875939fa012a6770863e1f69c7dc b0a2c7a0936305be42d33213a5f0f3a9b752a595d674334bb7c33acb1302c206
+06bacfa5d22eb7e77a00e426e02053af611d12d8 19358a4717ea38a6b76e00b5a8c0f323fb474e369a4f3782edbc34d534214d25
+fe23ed119b64e28dd1de0d4b64cf2fcad849d1bc 9b621a943a497f25955a966be5b02a09a619d15a415689a025b7f0e15f44a6e5
+f12f53c5f8c950f94196edbdff2444e2b3e5b872 9b621a943a497f25955a966be5b02a09a619d15a415689a025b7f0e15f44a6e5
+lesen.mjs b0f429532f943a9853072cafaeff11ef13c0518079848fa54076657d74bfe785
+s02-nav.mjs f574438791c1a40ed101a58c7329434d27ef9bdfe9f9ff81cf195322d67c5b38
+basis.mjs 12e6db7a583421f76a4baf92c2d5daaef3d53a5ec1f235ecc20abf01d7ec0ace
+Nutzdaten rekonstruiert dea621780ef014e922cef6cd97cf6236a40aabcfc1ea5f985f2d1ff6dffc7ac7
+nova lesen-vor 2c5158ef5069529c4b004a2d671e933b94fc3e9c890a055db533861912d649ea a038281d2fc99400655873f80bbeeb17bed42c0de3620a32cc8b37ab95a04b67
+nova lesen-s02 a3bf50304fd2d82ecffe3bb0212a2b80626ffa718c59c042fd7e6aedfdde1b7f 528aec5dfa35e5078889f533ce72bc0ecad137e273b11b65a69e08acb38d6395
+nova lesen-n01 7f94daafb5d0cd96431a322f37aabc82e6e292db89605e7700df7d38763f4059 71ef12a0594fbd73cee11f3e089284065bc0a556df6e32f8470d46427ddff7b2
+sentinel lauf01 cc4c04bf19c9c471b816a5114aeb8fb06b415ce96ba49914adb4d153132f4125 7b5f72d66bfb8c09dbfd89abd48d4be8d047c1a426da929010f20f846ef9f4df
+S02 identisch außer utc, seq, view.at. Nova 52 Sentinel 32
+de-light-390-16-lesen vor y/max 200 1736 Karte 356.125 Link 510.671875 vollständig True aktiv BODY Inhalt 155.75 👋 Neu hier? Erst
+de-light-390-16-lesen nach y/max 200 1824 Karte 356.125 Link 490.65625 vollständig True aktiv BODY Inhalt 155.75 👋 Neu hier? Erst
+de-light-390-16-anfang vor y/max 0 1757 Karte 556.125 Link 710.671875 vollständig True aktiv BODY Inhalt 355.75 👋 Neu hier? Erst
+de-light-390-16-anfang nach y/max 0 1846 Karte 556.125 Link 690.65625 vollständig True aktiv BODY Inhalt 355.75 👋 Neu hier? Erst
+de-light-390-16-ende vor y/max 1736 1736 Karte -1179.875 Link -1025.328125 vollständig False aktiv BODY Inhalt 262.796875 Learning goals u
+de-light-390-16-ende nach y/max 1824 1824 Karte -1267.875 Link -1133.34375 vollständig False aktiv BODY Inhalt 263.53125 Learning goals u
+de-light-390-16-wechsel vor y/max 350 1757 Karte 206.125 Link 360.671875 vollständig True aktiv BODY Inhalt 5.75 👋 Neu hier? Erst
+de-light-390-16-wechsel nach y/max 350 1846 Karte 206.125 Link 340.65625 vollständig True aktiv BODY Inhalt 5.75 👋 Neu hier? Erst
+de-light-390-16-tab vor y/max 0 1736 Karte 556.125 Link 710.671875 vollständig True aktiv pGlance-round-0 Inhalt 355.75 👋 Neu hier? Erst
+de-light-390-16-tab nach y/max 0 1824 Karte 556.125 Link 690.65625 vollständig True aktiv pGlance-round-0 Inhalt 355.75 👋 Neu hier? Erst
+en-dark-1280-16-lesen vor y/max 512 1059 Karte -19.84375 Link 76.921875 vollständig True aktiv BODY Inhalt -0.84375 1 · At a glance
+en-dark-1280-16-lesen nach y/max 512 1102 Karte -19.84375 Link 76.921875 vollständig True aktiv BODY Inhalt -0.84375 1 · At a glance
+en-dark-1280-16-anfang vor y/max 0 1037 Karte 492.15625 Link 588.921875 vollständig True aktiv BODY Inhalt 338.15625 👋 New here? Firs
+en-dark-1280-16-anfang nach y/max 0 1081 Karte 492.15625 Link 588.921875 vollständig True aktiv BODY Inhalt 338.15625 👋 New here? Firs
+en-dark-1280-16-ende vor y/max 1059 1059 Karte -566.84375 Link -470.078125 vollständig False aktiv BODY Inhalt 264.90625 More: Me as a Le
+en-dark-1280-16-ende nach y/max 1102 1102 Karte -609.84375 Link -513.078125 vollständig False aktiv BODY Inhalt 265.40625 More: Me as a Le
+en-dark-1280-16-wechsel vor y/max 662 1037 Karte -169.84375 Link -73.078125 vollständig False aktiv BODY Inhalt -40.328125 Learning goal ·
+en-dark-1280-16-wechsel nach y/max 662 1081 Karte -169.84375 Link -73.078125 vollständig False aktiv BODY Inhalt -40.328125 Learning goal ·
+en-dark-1280-16-tab vor y/max 512 1059 Karte -19.84375 Link 76.921875 vollständig True aktiv pGlance-round-0 Inhalt -0.84375 1 · At a glance
+en-dark-1280-16-tab nach y/max 512 1102 Karte -19.84375 Link 76.921875 vollständig True aktiv pGlance-round-0 Inhalt -0.84375 1 · At a glance
+de-light-390-16-lesen Vorstand [(200, 510.671875), (200, 490.65625)]
+de-light-390-16-wechsel Vorstand [(350, 360.671875), (350, 340.65625)]
+de-light-390-16-tab Vorstand [(0, 710.671875), (0, 690.65625)]
+en-dark-1280-16-lesen Vorstand [(512, 76.921875), (555, 33.921875)]
+en-dark-1280-16-wechsel Vorstand [(662, -73.078125), (705, -116.078125)]
+en-dark-1280-16-tab Vorstand [(512, 76.921875), (555, 33.921875)]
+lesen-n01 vor PNG vs. S02 17 (27, 141, 33, 359) ((0, 2), (0, 2), (0, 3))
+lauf01 vor PNG vs. S02 18 (27, 141, 33, 359) ((0, 2), (0, 4), (0, 5))
+lesen-n01 nach PNG vs. S02 0 None ((0, 0), (0, 0), (0, 0))
+lauf01 nach PNG vs. S02 0 None ((0, 0), (0, 0), (0, 0))
+Abgleich beendet

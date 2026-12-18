@@ -1,0 +1,26 @@
+--- lesen.mjs	2026-12-18 19:39:40.763036181 +0000
++++ sichtbar.mjs	2026-12-18 19:40:21.350218390 +0000
+@@ -8,3 +8,3 @@
+  save({app,htmlhash,browser:p.context().browser().version(),synthetic:true,digest:f.digest,idHash:f.idhash})
+- for(const [lang,width,font,theme] of [['de',390,16,'light'],['en',1280,16,'dark'],['de',390,32,'dark']])for(const mode of ['lesen','anfang','ende','wechsel','tab']){
++ for(const [lang,width,font,theme] of [['de',390,16,'light'],['en',1280,16,'dark']])for(const mode of ['lesen','anfang','ende','wechsel','tab']){
+   const id=[lang,theme,width,font,mode].join('-')
+@@ -13,3 +13,17 @@
+    const text=await p.locator('#pGlance [data-pquest]').first().innerText()
+-   save({stage,id,data,view,text})
++   const targets=await p.evaluate(()=>{
++     const nodes=document.querySelectorAll('#aboutBody :is(a,button,h1,h2,h3,h4,summary,[data-pquest])');
++     return [...nodes].flatMap(e=>{
++      const r=e.getBoundingClientRect();
++      if(!e.checkVisibility()||!r.height||!r.width||r.top<0||r.bottom>innerHeight||r.left<0||r.right>innerWidth)return [];
++      const x=r.left+r.width/2,y=r.top+r.height/2;
++      if(!e.contains(document.elementFromPoint(x,y)))return [];
++      return [{tag:e.id||e.dataset.pquest||e.tagName,label:e.innerText.trim().slice(0,70),y:r.top,end:r.bottom}];
++     });
++    });
++   save({stage,id,data,view,text,targets,waiting:stage==='A-B-A'?null:waiting});
++   if(mode==='wechsel'&&width===1280&&['vor','nach'].includes(stage)){
++    await p.screenshot({path:name+'/'+id+'-'+stage+'.png'});
++    assert.equal(await p.evaluate(()=>scrollY),view.y);
++   }
+    if(mode==='lesen'&&width===390&&font===16&&['vor','nach'].includes(stage)){
