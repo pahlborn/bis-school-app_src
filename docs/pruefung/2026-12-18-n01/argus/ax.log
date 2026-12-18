@@ -1,0 +1,8 @@
+2026-12-18T11:28:52.541Z 141.0.7390.37
+{"version":"K01","de":true,"images":4,"digits":48,"widths":[184,184,184,184],"source":["undefined","undefined","undefined","210"],"name":"Analogue clock"}
+{"version":"K01","de":false,"images":4,"digits":48,"widths":[184,184,184,184],"source":["undefined","undefined","undefined","210"],"name":"Analogue clock"}
+consoleUndefined 12
+{"version":"N01","de":true,"images":4,"digits":0,"widths":[184,184,184,184],"source":["undefined","undefined","undefined","210"],"name":"Analoge Uhr. Der lange Zeiger zeigt auf die 1. Der kurze Zeiger steht knapp nach der 10."}
+{"version":"N01","de":false,"images":4,"digits":0,"widths":[184,184,184,184],"source":["undefined","undefined","undefined","210"],"name":"Analog clock. The long hand points to 1. The short hand is just past 10."}
+consoleUndefined 12
+PASS 2026-12-18T11:28:53.286Z

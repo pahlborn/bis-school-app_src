@@ -1,0 +1,364 @@
+0e45acef81f58f6a9053b79b7871b9461e5e6dd4
+einmal
+TAP version 13
+# T05 {"mode":"einmal","bauart":"test","scenario":13,"ids":["2026-12-18-mxsxrpc0","2026-12-18-mxsxrpc1","2026-12-18-mxsxrpc2","2026-12-18-mxsxrpc2","2026-12-18-mxsxrpc3","2026-12-18-mxsxrpc4","2026-12-18-mxsxrpc5"],"nos":[2,3,4,5,5,6,7],"uniqueIDs":6,"count":7,"original":true,"events":7,"distinctEventIds":7,"at":["2026-12-18T12:00:00.008Z","2026-12-18T12:00:00.009Z","2026-12-18T12:00:00.010Z","2026-12-18T12:00:00.011Z","2026-12-18T12:00:00.012Z","2026-12-18T12:00:00.013Z","2026-12-18T12:00:00.014Z"]}
+# Subtest: U01 R01 08.1 de · same task, solution before any new response
+ok 1 - U01 R01 08.1 de · same task, solution before any new response
+  ---
+  duration_ms: 256.959455
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 de · help after first answer, retry and later correct first attempt
+ok 2 - U01 R01 08.1 de · help after first answer, retry and later correct first attempt
+  ---
+  duration_ms: 229.191554
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 de · filter before limiting, preserve other review IDs and order
+ok 3 - U01 R01 08.1 de · filter before limiting, preserve other review IDs and order
+  ---
+  duration_ms: 173.184771
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 en · same task, solution before any new response
+ok 4 - U01 R01 08.1 en · same task, solution before any new response
+  ---
+  duration_ms: 160.28772
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 en · help after first answer, retry and later correct first attempt
+ok 5 - U01 R01 08.1 en · help after first answer, retry and later correct first attempt
+  ---
+  duration_ms: 151.683574
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 en · filter before limiting, preserve other review IDs and order
+ok 6 - U01 R01 08.1 en · filter before limiting, preserve other review IDs and order
+  ---
+  duration_ms: 149.780059
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 de · sheet result on the same task, then a fresh response
+ok 7 - U01 R01 08.1 de · sheet result on the same task, then a fresh response
+  ---
+  duration_ms: 159.030281
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 de · sheet result on another task, then a fresh response
+ok 8 - U01 R01 08.1 de · sheet result on another task, then a fresh response
+  ---
+  duration_ms: 183.507484
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 en · sheet result on the same task, then a fresh response
+ok 9 - U01 R01 08.1 en · sheet result on the same task, then a fresh response
+  ---
+  duration_ms: 152.720373
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 en · sheet result on another task, then a fresh response
+ok 10 - U01 R01 08.1 en · sheet result on another task, then a fresh response
+  ---
+  duration_ms: 154.86996
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 de · expired sheet in the same quest
+ok 11 - U01 R01 08.1 de · expired sheet in the same quest
+  ---
+  duration_ms: 366.076376
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 de · expired sheet in another quest
+ok 12 - U01 R01 08.1 de · expired sheet in another quest
+  ---
+  duration_ms: 189.683572
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 en · expired sheet in the same quest
+not ok 13 - U01 R01 08.1 en · expired sheet in the same quest
+  ---
+  duration_ms: 214.246715
+  type: 'test'
+  location: '/workspace/work/u01/app/tests/module/ueh-r01.test.mjs:144:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    7 !== 8
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 8
+  actual: 7
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/work/u01/app/tests/module/ueh-r01.test.mjs:154:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: U01 R01 08.1 en · expired sheet in another quest
+ok 14 - U01 R01 08.1 en · expired sheet in another quest
+  ---
+  duration_ms: 254.444863
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 13
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2911.737429
+einmal exit 1
+getrennt
+TAP version 13
+# T05 {"mode":"getrennt","bauart":"test","scenario":13,"ids":["2026-12-18-mxsxrpc0","2026-12-18-mxsxrpc1","2026-12-18-mxsxrpc2","2026-12-18-mxsxrpc3","2026-12-18-mxsxrpc4","2026-12-18-mxsxrpc5","2026-12-18-mxsxrpc6"],"nos":[2,3,4,5,6,7,8],"uniqueIDs":7,"count":8,"original":true,"events":7,"distinctEventIds":7,"at":["2026-12-18T12:00:00.008Z","2026-12-18T12:00:00.009Z","2026-12-18T12:00:00.010Z","2026-12-18T12:00:00.011Z","2026-12-18T12:00:00.012Z","2026-12-18T12:00:00.013Z","2026-12-18T12:00:00.014Z"]}
+# Subtest: U01 R01 08.1 de · same task, solution before any new response
+ok 1 - U01 R01 08.1 de · same task, solution before any new response
+  ---
+  duration_ms: 264.499771
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 de · help after first answer, retry and later correct first attempt
+ok 2 - U01 R01 08.1 de · help after first answer, retry and later correct first attempt
+  ---
+  duration_ms: 223.080494
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 de · filter before limiting, preserve other review IDs and order
+ok 3 - U01 R01 08.1 de · filter before limiting, preserve other review IDs and order
+  ---
+  duration_ms: 218.242125
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 en · same task, solution before any new response
+ok 4 - U01 R01 08.1 en · same task, solution before any new response
+  ---
+  duration_ms: 212.944404
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 en · help after first answer, retry and later correct first attempt
+ok 5 - U01 R01 08.1 en · help after first answer, retry and later correct first attempt
+  ---
+  duration_ms: 241.634451
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 en · filter before limiting, preserve other review IDs and order
+ok 6 - U01 R01 08.1 en · filter before limiting, preserve other review IDs and order
+  ---
+  duration_ms: 434.924275
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 de · sheet result on the same task, then a fresh response
+ok 7 - U01 R01 08.1 de · sheet result on the same task, then a fresh response
+  ---
+  duration_ms: 183.107366
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 de · sheet result on another task, then a fresh response
+ok 8 - U01 R01 08.1 de · sheet result on another task, then a fresh response
+  ---
+  duration_ms: 191.756388
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 en · sheet result on the same task, then a fresh response
+ok 9 - U01 R01 08.1 en · sheet result on the same task, then a fresh response
+  ---
+  duration_ms: 183.646918
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 en · sheet result on another task, then a fresh response
+ok 10 - U01 R01 08.1 en · sheet result on another task, then a fresh response
+  ---
+  duration_ms: 171.852167
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 de · expired sheet in the same quest
+ok 11 - U01 R01 08.1 de · expired sheet in the same quest
+  ---
+  duration_ms: 199.790917
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 de · expired sheet in another quest
+ok 12 - U01 R01 08.1 de · expired sheet in another quest
+  ---
+  duration_ms: 181.5793
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 en · expired sheet in the same quest
+ok 13 - U01 R01 08.1 en · expired sheet in the same quest
+  ---
+  duration_ms: 206.967862
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 en · expired sheet in another quest
+ok 14 - U01 R01 08.1 en · expired sheet in another quest
+  ---
+  duration_ms: 356.066093
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3382.831524
+getrennt exit 0
+gleich
+TAP version 13
+# T05 {"mode":"gleich","bauart":"test","scenario":13,"ids":["2026-12-18-mxsxrpc0","2026-12-18-mxsxrpc0","2026-12-18-mxsxrpc0","2026-12-18-mxsxrpc0","2026-12-18-mxsxrpc0","2026-12-18-mxsxrpc0","2026-12-18-mxsxrpc0"],"nos":[2,3,3,3,3,3,3],"uniqueIDs":1,"count":2,"original":true,"events":7,"distinctEventIds":7,"at":["2026-12-18T12:00:00.008Z","2026-12-18T12:00:00.009Z","2026-12-18T12:00:00.010Z","2026-12-18T12:00:00.011Z","2026-12-18T12:00:00.012Z","2026-12-18T12:00:00.013Z","2026-12-18T12:00:00.014Z"]}
+# Subtest: U01 R01 08.1 de · same task, solution before any new response
+ok 1 - U01 R01 08.1 de · same task, solution before any new response
+  ---
+  duration_ms: 442.03394
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 de · help after first answer, retry and later correct first attempt
+ok 2 - U01 R01 08.1 de · help after first answer, retry and later correct first attempt
+  ---
+  duration_ms: 201.972865
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 de · filter before limiting, preserve other review IDs and order
+ok 3 - U01 R01 08.1 de · filter before limiting, preserve other review IDs and order
+  ---
+  duration_ms: 196.426646
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 en · same task, solution before any new response
+ok 4 - U01 R01 08.1 en · same task, solution before any new response
+  ---
+  duration_ms: 237.662081
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 en · help after first answer, retry and later correct first attempt
+ok 5 - U01 R01 08.1 en · help after first answer, retry and later correct first attempt
+  ---
+  duration_ms: 202.175398
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 en · filter before limiting, preserve other review IDs and order
+ok 6 - U01 R01 08.1 en · filter before limiting, preserve other review IDs and order
+  ---
+  duration_ms: 323.363297
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 de · sheet result on the same task, then a fresh response
+ok 7 - U01 R01 08.1 de · sheet result on the same task, then a fresh response
+  ---
+  duration_ms: 182.823423
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 de · sheet result on another task, then a fresh response
+ok 8 - U01 R01 08.1 de · sheet result on another task, then a fresh response
+  ---
+  duration_ms: 150.915508
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 en · sheet result on the same task, then a fresh response
+ok 9 - U01 R01 08.1 en · sheet result on the same task, then a fresh response
+  ---
+  duration_ms: 238.273275
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 en · sheet result on another task, then a fresh response
+ok 10 - U01 R01 08.1 en · sheet result on another task, then a fresh response
+  ---
+  duration_ms: 292.742136
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 de · expired sheet in the same quest
+ok 11 - U01 R01 08.1 de · expired sheet in the same quest
+  ---
+  duration_ms: 203.047836
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 de · expired sheet in another quest
+ok 12 - U01 R01 08.1 de · expired sheet in another quest
+  ---
+  duration_ms: 209.299096
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 en · expired sheet in the same quest
+not ok 13 - U01 R01 08.1 en · expired sheet in the same quest
+  ---
+  duration_ms: 203.866049
+  type: 'test'
+  location: '/workspace/work/u01/app/tests/module/ueh-r01.test.mjs:144:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    2 !== 8
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 8
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/work/u01/app/tests/module/ueh-r01.test.mjs:154:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: U01 R01 08.1 en · expired sheet in another quest
+ok 14 - U01 R01 08.1 en · expired sheet in another quest
+  ---
+  duration_ms: 355.615013
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 13
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3600.390924
+gleich exit 1
+index.html b0a2c7a0936305be42d33213a5f0f3a9b752a595d674334bb7c33acb1302c206
+tests/module/ueh-r01.test.mjs c09cbd39a40ee58095cb92b929f72278a6e1ae2380f6e241cf9171b5c1b80783
+tests/fixtures/ueh-r02.json ea8cf932e476ca704bd78be6b9cd9125f737c13ff0e8e688092ed02ab6a48f52
+src/module/ableitung.mjs ecf0f56f532454f1f17c0e92c4bba286f1f6d0fedb4e799fcebd8aadf3d70947
+start 2026-12-18T11:28:23.571Z v22.24.0
+2VM {"synced":{"incoming":14,"answers":["-","-"]},"offset":1,"sheet":["2026-12-18-mxsxrpc0","2026-12-18-mxsxrpc1"],"at":["2026-12-18T12:00:00.002Z","2026-12-18T12:00:00.003Z"],"resultAt":["2026-12-18T12:00:00.151Z","2026-12-18T12:00:00.252Z"],"results":2,"valid":14,"conflicts":0,"sheets":2,"prior":["843","346"],"due":2,"sheetRows":2,"first":["-","-"]}
+2VM {"synced":{"incoming":14,"answers":["346","346"]},"offset":0,"sheet":["2026-12-18-mxsxrpc0","2026-12-18-mxsxrpc0"],"at":["2026-12-18T12:00:00.002Z","2026-12-18T12:00:00.002Z"],"resultAt":["2026-12-18T12:00:00.151Z","2026-12-18T12:00:00.251Z"],"results":2,"valid":14,"conflicts":0,"sheets":1,"prior":["843","346"],"due":2,"sheetRows":1,"first":["346","346"]}
+replay {"sameStamp":false,"sameKey":false,"sameEvent":false,"createdAfterMerge":8,"conflicts":0,"saved":8}
+replay {"sameStamp":false,"sameKey":false,"sameEvent":true,"createdAfterMerge":7,"conflicts":1,"saved":7}
+replay {"sameStamp":false,"sameKey":true,"sameEvent":false,"createdAfterMerge":8,"conflicts":0,"saved":7}
+replay {"sameStamp":false,"sameKey":true,"sameEvent":true,"createdAfterMerge":7,"conflicts":1,"saved":7}
+replay {"sameStamp":true,"sameKey":false,"sameEvent":false,"createdAfterMerge":8,"conflicts":0,"saved":8}
+replay {"sameStamp":true,"sameKey":false,"sameEvent":true,"createdAfterMerge":7,"conflicts":1,"saved":7}
+replay {"sameStamp":true,"sameKey":true,"sameEvent":false,"createdAfterMerge":8,"conflicts":0,"saved":7}
+replay {"sameStamp":true,"sameKey":true,"sameEvent":true,"createdAfterMerge":7,"conflicts":1,"saved":7}
+alias {"bauart":"live","shifted":0,"saved":2,"requested":"round","opened":"numbers","due":"numbers"}
+alias {"bauart":"live","shifted":1,"saved":2,"requested":"round","opened":"round","due":"round"}
+lifecycle {"bauart":"live","task":"08.1","clash":false,"trace":[[0,1,1,"-"],[7,8,1,"-"],[8,8,0,"-"],[9,8,0,"-"]],"fresh":"87"}
+lifecycle {"bauart":"live","task":"08.1","clash":true,"trace":[[0,1,1,"-"],[7,8,1,"-"],[8,8,0,"-"],[9,8,0,"-"]],"fresh":"87"}
+lifecycle {"bauart":"live","task":"04.1","clash":false,"trace":[[0,1,1,"89"],[7,8,1,"89"],[8,8,0,"-"],[9,8,0,"-"]],"fresh":"87"}
+lifecycle {"bauart":"live","task":"04.1","clash":true,"trace":[[0,1,1,"89"],[7,8,1,"89"],[8,8,0,"-"],[9,8,0,"-"]],"fresh":"87"}
+lifecycle {"bauart":"live","task":"round","clash":false,"trace":[[0,1,1,"89"],[7,8,1,"89"],[8,8,0,"89"],[9,8,0,"89"]],"fresh":"87"}
+lifecycle {"bauart":"live","task":"round","clash":true,"trace":[[0,1,1,"89"],[7,8,1,"89"],[8,8,0,"89"],[9,8,0,"89"]],"fresh":"87"}
+alias {"bauart":"test","shifted":0,"saved":1,"requested":"round","opened":"numbers","due":"numbers"}
+alias {"bauart":"test","shifted":1,"saved":2,"requested":"round","opened":"round","due":"round"}
+lifecycle {"bauart":"test","task":"08.1","clash":false,"trace":[[0,1,1,"-"],[7,8,1,"-"],[8,8,0,"-"],[9,8,0,"-"]],"fresh":"87"}
+lifecycle {"bauart":"test","task":"08.1","clash":true,"trace":[[0,1,1,"-"],[7,7,1,"-"],[8,8,1,"-"],[9,8,0,"-"]],"fresh":"87"}
+lifecycle {"bauart":"test","task":"04.1","clash":false,"trace":[[0,1,1,"89"],[7,8,1,"89"],[8,8,0,"-"],[9,8,0,"-"]],"fresh":"87"}
+lifecycle {"bauart":"test","task":"04.1","clash":true,"trace":[[0,1,1,"89"],[7,7,1,"89"],[8,8,1,"89"],[9,8,0,"-"]],"fresh":"87"}
+lifecycle {"bauart":"test","task":"round","clash":false,"trace":[[0,1,1,"89"],[7,8,1,"89"],[8,8,0,"89"],[9,8,0,"89"]],"fresh":"87"}
+lifecycle {"bauart":"test","task":"round","clash":true,"trace":[[0,1,1,"89"],[7,7,1,"89"],[8,8,1,"89"],[9,8,0,"89"]],"fresh":"87"}
+end 2026-12-18T11:28:29.516Z

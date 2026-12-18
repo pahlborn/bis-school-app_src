@@ -1,0 +1,18 @@
+{
+  "name": "R07.25-Neu",
+  "sha": "bdf38c2ae75421db8a304778752db7edca39eeb9+bdd26ad9",
+  "html": "45aec75e0883f4816240aaa3c47e4613cdbdab60a946c992925fcef8a337809f",
+  "synthetic": true,
+  "started": "2026-12-18T11:23:13.392Z",
+  "node": "v22.24.0",
+  "script": "6eb7a544af32e0fa8795ab00eb1be06eb1a4df7b7facc706703701dcbc13ed9e",
+  "errors": [],
+  "images": {
+    "T01-340-en-light-150.png": "2d38e657cb468a12078d1a1a5a142361f260203515e363ea944fac3bbbde4017",
+    "T01-320-de-dark-150.png": "4376910b8683b53c43c21eb3a30f13ff4a1312060bac9c44619d90c1c2bc5636"
+  },
+  "chromium": "141.0.7390.37",
+  "complete": true,
+  "ended": "2026-12-18T11:23:31.583Z",
+  "count": 48
+}
