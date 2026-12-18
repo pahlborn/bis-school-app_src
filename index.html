@@ -7331,6 +7331,13 @@ function closeParentView(){
 }
 function returnToParentOverview(){
   const previous=parentReadings.get(parentEntry?.previous),context=previous?.context;
+  if(state.routeIssueHelp){
+    // A directly opened help link has no safe default person to return to.
+    if(previous){rememberParent();history.back();return;}
+    const target=parentRoute()?.kid;
+    history.replaceState(null,'',target?parentHref('#eltern',target):'#eltern?kind=');
+    startParentEntry();applyParentRoute();return;
+  }
   if(context&&!context.pview&&!context.psubj&&!context.kontoBlatt){rememberParent();history.back();}
   else navigateParent('#eltern');
 }
