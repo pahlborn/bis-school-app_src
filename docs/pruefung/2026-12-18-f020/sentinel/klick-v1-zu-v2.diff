@@ -1,0 +1,27 @@
+--- klick-v1.mjs
++++ f020-klick.mjs
+@@ -58,7 +58,11 @@
+     assert.deepEqual(await el('#qAnswers .opt').allInnerTexts(),q.options);
+     await el('#qAnswers .opt').filter({hasText:'7,312'}).click();
+     const [ev,attempts,due]=await read();
+-    assert.equal(attempts.length,1);assert.equal(due.length,1);
++    // The two-option wrong click also automatically shows and records the solution.
++    assert.equal(attempts.length,2);assert.equal(due.length,1);
++    assert.equal(attempts[1].solutionShown,true);assert.equal(attempts[1].qid,attempts[0].qid);
++    assert.equal(attempts[1].response,undefined);assert.equal(attempts[1].attempt,1);
++    assert.ok((await el('#feedback .worked').innerText()).includes('7,309'));
+     assert.equal(attempts[0].response,'7,312');assert.equal(attempts[0].ok,false);assert.equal(attempts[0].attempt,1);
+     assert.equal(due[0].id,attempts[0].qid);assert.equal(due[0].at,'2026-12-17');assert.equal(due[0].q.options[due[0].q.answer],'7,309');
+     assert.equal(ev.numbers.length,1);assert.equal(ev.numbers[0][2],0);
+@@ -77,7 +81,10 @@
+       if(pre)assert.match(text,de?/ungerade Zahl.*7\.312.*7\.309/:/odd number.*7,312.*7,309/);
+       else assert.doesNotMatch(await details.textContent(),/ungerade Zahl|odd number|7[.,]3(09|12)|Example for review|Beispiel zur Wiederholung/);
+       assert.equal(await details.locator('.pstuck li').count(),+pre);
+-      results.push({lang,line,counts:await details.locator('[data-practice-count] td').allTextContents()});
++      const counts=await details.locator('[data-practice-count] td').allTextContents();
++      assert.equal(await details.locator('[data-practice-count=solution] td').innerText(),'1×');
++      assert.equal(await details.locator('[data-practice-count=answered] td').textContent(),de?'1 an 1 Tag':'1 on 1 day');
++      results.push({lang,line,counts});
+     }
+     assert.equal(sha(JSON.stringify(await read())),protectedHash);
+     assert.deepEqual(fehler,[]);

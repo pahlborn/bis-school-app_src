@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: F-014-Z01/S01 · DE/US · confirmed times, passive status, Info and handbook
+ok 1 - F-014-Z01/S01 · DE/US · confirmed times, passive status, Info and handbook
+  ---
+  duration_ms: 22104.622127
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 22726.55518

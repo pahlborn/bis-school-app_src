@@ -1,0 +1,261 @@
+TAP version 13
+# Subtest: T13 school facts retain exact Evaluation destinations after removing subject/overview duplicates
+ok 1 - T13 school facts retain exact Evaluation destinations after removing subject/overview duplicates
+  ---
+  duration_ms: 3823.201991
+  type: 'test'
+  ...
+# Subtest: T13 teacher: with "learning" only no school data anywhere; with "school data" block, dot and history
+ok 2 - T13 teacher: with "learning" only no school data anywhere; with "school data" block, dot and history
+  ---
+  duration_ms: 3007.135357
+  type: 'test'
+  ...
+# Subtest: C/G original school terms in both parent languages preserve source data
+ok 3 - C/G original school terms in both parent languages preserve source data
+  ---
+  duration_ms: 3557.704735
+  type: 'test'
+  ...
+# Subtest: T14 gaps: which quests, one active, order, focus, reaching secure before the following six close, closed stays closed, reopening, chosen by parents, manual untouched
+ok 4 - T14 gaps: which quests, one active, order, focus, reaching secure before the following six close, closed stays closed, reopening, chosen by parents, manual untouched
+  ---
+  duration_ms: 2881.820507
+  type: 'test'
+  ...
+# Subtest: T14 a teacher looking through a grant writes nothing; parents see the gap tag in the subject view
+ok 5 - T14 a teacher looking through a grant writes nothing; parents see the gap tag in the subject view
+  ---
+  duration_ms: 2473.052629
+  type: 'test'
+  ...
+# Subtest: \#467 F-017 · protect the entire source, including neighbours and individual functions
+ok 6 - \#467 F-017 · protect the entire source, including neighbours and individual functions
+  ---
+  duration_ms: 273.431797
+  type: 'test'
+  ...
+# Subtest: \#440 F-018 · protect the entire source, including neighbours and individual functions
+ok 7 - \#440 F-018 · protect the entire source, including neighbours and individual functions
+  ---
+  duration_ms: 259.632558
+  type: 'test'
+  ...
+# Subtest: \#477 F-019 · live · goal confirmation survives an empty subject
+ok 8 - \#477 F-019 · live · goal confirmation survives an empty subject
+  ---
+  duration_ms: 663.765863
+  type: 'test'
+  ...
+# Subtest: \#477 F-019 · test · goal confirmation survives an empty subject
+ok 9 - \#477 F-019 · test · goal confirmation survives an empty subject
+  ---
+  duration_ms: 689.521904
+  type: 'test'
+  ...
+# Subtest: I01 · beide Quellprüfungen erkennen nur die gemeinsame Fassung nach F-019
+ok 10 - I01 · beide Quellprüfungen erkennen nur die gemeinsame Fassung nach F-019
+  ---
+  duration_ms: 201.285728
+  type: 'test'
+  ...
+# Subtest: I01 · beide Funktionsmengen greifen gemeinsam und schützen auch die Schnittstelle
+ok 11 - I01 · beide Funktionsmengen greifen gemeinsam und schützen auch die Schnittstelle
+  ---
+  duration_ms: 195.825222
+  type: 'test'
+  ...
+# Subtest: \#477 · only exact U01 sources and methods project to the reviewed I01 input
+ok 12 - \#477 · only exact U01 sources and methods project to the reviewed I01 input
+  ---
+  duration_ms: 287.439366
+  type: 'test'
+  ...
+# Subtest: \#477 · real child context, six ratings, grade vs help, return paths and revoked legacy links
+ok 13 - \#477 · real child context, six ratings, grade vs help, return paths and revoked legacy links
+  ---
+  duration_ms: 5303.967182
+  type: 'test'
+  ...
+# Subtest: live: preview never writes either child at start, help, answers, completion, abort or reload; child counterprobe does write
+ok 14 - live: preview never writes either child at start, help, answers, completion, abort or reload; child counterprobe does write
+  ---
+  duration_ms: 6416.965832
+  type: 'test'
+  ...
+# Subtest: test: preview never writes either child at start, help, answers, completion, abort or reload; child counterprobe does write
+ok 15 - test: preview never writes either child at start, help, answers, completion, abort or reload; child counterprobe does write
+  ---
+  duration_ms: 5175.806845
+  type: 'test'
+  ...
+# Subtest: parent overview, fixed quest order, unlock/undo, focus transition and available concept destinations
+ok 16 - parent overview, fixed quest order, unlock/undo, focus transition and available concept destinations
+  ---
+  duration_ms: 3550.909353
+  type: 'test'
+  ...
+# Subtest: native-only help question and Toddle clause appear only with the actual wrapper capability
+ok 17 - native-only help question and Toddle clause appear only with the actual wrapper capability
+  ---
+  duration_ms: 1305.531801
+  type: 'test'
+  ...
+# Subtest: F-019 · retained E stays in storage, with no extra line at 320/768 px in DE/US
+ok 18 - F-019 · retained E stays in storage, with no extra line at 320/768 px in DE/US
+  ---
+  duration_ms: 3123.860072
+  type: 'test'
+  ...
+# Subtest: BQ-2001 is reachable in the real logged-out Help, with the actual modern or legacy recovery route
+ok 19 - BQ-2001 is reachable in the real logged-out Help, with the actual modern or legacy recovery route
+  ---
+  duration_ms: 1498.589267
+  type: 'test'
+  ...
+# Subtest: F-019 · history remains accessible with retained M, missing date or no evidence
+ok 20 - F-019 · history remains accessible with retained M, missing date or no evidence
+  ---
+  duration_ms: 1813.592919
+  type: 'test'
+  ...
+# Subtest: school data in the grown-ups area (C1): correct Quest plus Evaluation details retain standards, next steps and learning skills; history of the assignments; school rating next to the app status
+ok 21 - school data in the grown-ups area (C1): correct Quest plus Evaluation details retain standards, next steps and learning skills; history of the assignments; school rating next to the app status
+  ---
+  duration_ms: 4610.877379
+  type: 'test'
+  ...
+# Subtest: the school rating is the starting point for the task mix while there is too little own practice
+ok 22 - the school rating is the starting point for the task mix while there is too little own practice
+  ---
+  duration_ms: 3014.922575
+  type: 'test'
+  ...
+# Subtest: another child has no school ratings: overview says so, no starting point
+ok 23 - another child has no school ratings: overview says so, no starting point
+  ---
+  duration_ms: 1972.137175
+  type: 'test'
+  ...
+# Subtest: UI composition: grouped focus metadata, contextual confirmation defers writes and supports both cancellations
+ok 24 - UI composition: grouped focus metadata, contextual confirmation defers writes and supports both cancellations
+  ---
+  duration_ms: 12346.131122
+  type: 'test'
+  ...
+# Manual chosen reason {"width":390,"colorScheme":"light","paint":{"actual":[{"background":"rgb(238, 247, 239)","color":"rgb(23, 102, 58)","border":"rgb(232, 219, 179)","borderWidth":"1px"}],"labels":["von Ihnen gewählt"],"canonical":{"background":"rgb(238, 247, 239)","color":"rgb(23, 102, 58)","border":"rgb(232, 219, 179)","borderWidth":"1px"},"neutral":{"background":"rgb(239, 229, 207)","color":"rgb(74, 63, 42)","border":"rgb(232, 219, 179)","borderWidth":"1px"}}}
+# Manual chosen reason {"width":390,"colorScheme":"dark","paint":{"actual":[{"background":"rgb(23, 57, 41)","color":"rgb(179, 245, 203)","border":"rgb(82, 98, 122)","borderWidth":"1px"}],"labels":["von Ihnen gewählt"],"canonical":{"background":"rgb(23, 57, 41)","color":"rgb(179, 245, 203)","border":"rgb(82, 98, 122)","borderWidth":"1px"},"neutral":{"background":"rgb(42, 57, 90)","color":"rgb(213, 224, 255)","border":"rgb(82, 98, 122)","borderWidth":"1px"}}}
+# Manual chosen reason {"width":1280,"colorScheme":"light","paint":{"actual":[{"background":"rgb(238, 247, 239)","color":"rgb(23, 102, 58)","border":"rgb(232, 219, 179)","borderWidth":"1px"}],"labels":["von Ihnen gewählt"],"canonical":{"background":"rgb(238, 247, 239)","color":"rgb(23, 102, 58)","border":"rgb(232, 219, 179)","borderWidth":"1px"},"neutral":{"background":"rgb(239, 229, 207)","color":"rgb(74, 63, 42)","border":"rgb(232, 219, 179)","borderWidth":"1px"}}}
+# Manual chosen reason {"width":1280,"colorScheme":"dark","paint":{"actual":[{"background":"rgb(23, 57, 41)","color":"rgb(179, 245, 203)","border":"rgb(82, 98, 122)","borderWidth":"1px"}],"labels":["von Ihnen gewählt"],"canonical":{"background":"rgb(23, 57, 41)","color":"rgb(179, 245, 203)","border":"rgb(82, 98, 122)","borderWidth":"1px"},"neutral":{"background":"rgb(42, 57, 90)","color":"rgb(213, 224, 255)","border":"rgb(82, 98, 122)","borderWidth":"1px"}}}
+# Subtest: UI trajectory: actual evaluation/answers distinguish school source, six-answer handoff and completed/current/future computed appearance
+ok 25 - UI trajectory: actual evaluation/answers distinguish school source, six-answer handoff and completed/current/future computed appearance
+  ---
+  duration_ms: 19405.866456
+  type: 'test'
+  ...
+# Subtest: UI child list, play affordance, help grid and settings values use canonical composition at wide and narrow widths
+ok 26 - UI child list, play affordance, help grid and settings values use canonical composition at wide and narrow widths
+  ---
+  duration_ms: 17043.672928
+  type: 'test'
+  ...
+# Subtest: UI confirmation belongs to the originating route and parent session; removed question cannot mutate later
+ok 27 - UI confirmation belongs to the originating route and parent session; removed question cannot mutate later
+  ---
+  duration_ms: 12114.069547
+  type: 'test'
+  ...
+# Subtest: UI sanitized editor preserves Enter and literal markup as exact plaintext, with a measured visible field and fresh permission only
+ok 28 - UI sanitized editor preserves Enter and literal markup as exact plaintext, with a measured visible field and fresh permission only
+  ---
+  duration_ms: 10294.521633
+  type: 'test'
+  ...
+# Subtest: UI evaluation effect retains completed/parent-held status in Manual and does not invent teacher development provenance
+ok 29 - UI evaluation effect retains completed/parent-held status in Manual and does not invent teacher development provenance
+  ---
+  duration_ms: 9198.978189
+  type: 'test'
+  ...
+# Subtest: UI successive actual visible quest choices keep the newest confirmation and preserve confirm/cancel focus semantics
+ok 30 - UI successive actual visible quest choices keep the newest confirmation and preserve confirm/cancel focus semantics
+  ---
+  duration_ms: 8637.087542
+  type: 'test'
+  ...
+# Subtest: UI same-day C then M evaluations retain old grade and explain the actual current M without changing selection
+ok 31 - UI same-day C then M evaluations retain old grade and explain the actual current M without changing selection
+  ---
+  duration_ms: 10245.798612
+  type: 'test'
+  ...
+# Subtest: UI overview More retains child-scoped original routes and full status in the opened subject Quests
+ok 32 - UI overview More retains child-scoped original routes and full status in the opened subject Quests
+  ---
+  duration_ms: 23915.344718
+  type: 'test'
+  ...
+# Subtest: UI seven first-step destinations use canonical standalone links with unchanged routes and return scope
+ok 33 - UI seven first-step destinations use canonical standalone links with unchanged routes and return scope
+  ---
+  duration_ms: 15496.868347
+  type: 'test'
+  ...
+# Subtest: UI FAQ route references remain inline with punctuation and preserve actual destination/back context
+ok 34 - UI FAQ route references remain inline with punctuation and preserve actual destination/back context
+  ---
+  duration_ms: 16272.270744
+  type: 'test'
+  ...
+# Subtest: UI backup overview and export/delete keep separate canonical cards with data notices, export and profile routes
+ok 35 - UI backup overview and export/delete keep separate canonical cards with data notices, export and profile routes
+  ---
+  duration_ms: 8576.069898
+  type: 'test'
+  ...
+# Subtest: UI child subject title and Coming-up rows use canonical hierarchy/full width while retaining home back navigation
+ok 36 - UI child subject title and Coming-up rows use canonical hierarchy/full width while retaining home back navigation
+  ---
+  duration_ms: 16293.157362
+  type: 'test'
+  ...
+# Subtest: UI no-evaluation Automatic retains the full real fallback list on the canonical base surface with the required empty Completed group
+ok 37 - UI no-evaluation Automatic retains the full real fallback list on the canonical base surface with the required empty Completed group
+  ---
+  duration_ms: 8504.376886
+  type: 'test'
+  ...
+# Actual fallback rows retained: 19
+# Subtest: UI help semantic samples, internal issue ids and lists and four manual tiles and the linked privacy concept retain copy/routes in DE and EN
+ok 38 - UI help semantic samples, internal issue ids and lists and four manual tiles and the linked privacy concept retain copy/routes in DE and EN
+  ---
+  duration_ms: 9382.512957
+  type: 'test'
+  ...
+# Subtest: UI settings hierarchy, inset/toggle rules, compact calendar checks and navigation priorities preserve actual values
+ok 39 - UI settings hierarchy, inset/toggle rules, compact calendar checks and navigation priorities preserve actual values
+  ---
+  duration_ms: 8266.064177
+  type: 'test'
+  ...
+# Subtest: UI actual school meter outlines retain grade color and transparent fill without a neutral legacy over-outline in all media
+ok 40 - UI actual school meter outlines retain grade color and transparent fill without a neutral legacy over-outline in all media
+  ---
+  duration_ms: 11210.84273
+  type: 'test'
+  ...
+# Subtest: UI FAQ Learn more remains a standalone text link and optional first-step notes retain canonical muted normal emphasis
+ok 41 - UI FAQ Learn more remains a standalone text link and optional first-step notes retain canonical muted normal emphasis
+  ---
+  duration_ms: 7716.010367
+  type: 'test'
+  ...
+1..41
+# tests 41
+# suites 0
+# pass 41
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 250532.117829

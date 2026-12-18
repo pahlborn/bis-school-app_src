@@ -1,0 +1,6 @@
+d837b838803395cc0a1678465649fa75a6deac1d 0c093c85b40c3c58288cfe1e93374be15524b8da3e088394485f076275176d79
+3bf91a5b9a60051e4ad24611a45b1fd99c2f9345 c1ec040b771def7b41b2b44d5a5435e0dd7f85ee736c6b6e21e5efadd9ce1342
+Gleiche Zeichenketten in geänderten Zeilen 8
+`So sieht ${nm} diese Aufgaben. Ihre Antworten werden nicht gespeichert.`
+`This is how ${nm} sees these tasks. Your answers are not saved.`
+OK

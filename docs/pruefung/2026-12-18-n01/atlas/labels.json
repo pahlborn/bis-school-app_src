@@ -1,0 +1,82 @@
+[
+  {
+    "name": "U01-01.1-de-q",
+    "lang": "de",
+    "label": "Analoge Uhr. Der lange Zeiger zeigt auf die 1. Der kurze Zeiger steht knapp nach der 10."
+  },
+  {
+    "name": "U01-01.1-de-q2",
+    "lang": "de",
+    "label": "Analoge Uhr. Der lange Zeiger zeigt auf die 6. Der kurze Zeiger steht genau in der Mitte zwischen der 2 und der 3."
+  },
+  {
+    "name": "U01-01.2-de-q",
+    "lang": "de",
+    "label": "Analoge Uhr. Der lange Zeiger zeigt auf die 9. Der kurze Zeiger steht zwischen der 10 und der 11, näher an der 11."
+  },
+  {
+    "name": "U01-01.2-de-q2",
+    "lang": "de",
+    "label": "Analoge Uhr. Der lange Zeiger zeigt auf die 9. Der kurze Zeiger steht zwischen der 2 und der 3, näher an der 3."
+  },
+  {
+    "name": "U01-33.1-de-q",
+    "lang": "de",
+    "label": "Analoge Uhr. Der lange Zeiger zeigt auf die 1. Der kurze Zeiger steht knapp nach der 10."
+  },
+  {
+    "name": "U01-33.1-de-q2",
+    "lang": "de",
+    "label": "Analoge Uhr. Der lange Zeiger zeigt auf die 12. Der kurze Zeiger zeigt auf die 6."
+  },
+  {
+    "name": "U01-33.2-de-q",
+    "lang": "de",
+    "label": "Analoge Uhr. Der lange Zeiger zeigt auf die 11. Der kurze Zeiger steht knapp vor der 4."
+  },
+  {
+    "name": "U01-33.2-de-q2",
+    "lang": "de",
+    "label": "Analoge Uhr. Der lange Zeiger zeigt auf die 2. Der kurze Zeiger steht zwischen der 7 und der 8, näher an der 7."
+  },
+  {
+    "name": "U01-01.1-en-q",
+    "lang": "en-US",
+    "label": "Analog clock. The long hand points to 1. The short hand is just past 10."
+  },
+  {
+    "name": "U01-01.1-en-q2",
+    "lang": "en-US",
+    "label": "Analog clock. The long hand points to 6. The short hand is halfway between 2 and 3."
+  },
+  {
+    "name": "U01-01.2-en-q",
+    "lang": "en-US",
+    "label": "Analog clock. The long hand points to 9. The short hand is between 10 and 11, closer to 11."
+  },
+  {
+    "name": "U01-01.2-en-q2",
+    "lang": "en-US",
+    "label": "Analog clock. The long hand points to 9. The short hand is between 2 and 3, closer to 3."
+  },
+  {
+    "name": "U01-33.1-en-q",
+    "lang": "en-US",
+    "label": "Analog clock. The long hand points to 1. The short hand is just past 10."
+  },
+  {
+    "name": "U01-33.1-en-q2",
+    "lang": "en-US",
+    "label": "Analog clock. The long hand points to 12. The short hand points to 6."
+  },
+  {
+    "name": "U01-33.2-en-q",
+    "lang": "en-US",
+    "label": "Analog clock. The long hand points to 11. The short hand is just before 4."
+  },
+  {
+    "name": "U01-33.2-en-q2",
+    "lang": "en-US",
+    "label": "Analog clock. The long hand points to 2. The short hand is between 7 and 8, closer to 7."
+  }
+]

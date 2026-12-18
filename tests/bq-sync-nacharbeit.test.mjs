@@ -59,7 +59,7 @@ for(const de of [true,false])test('A1 · '+(de?'DE':'EN-US')+' · a storage fail
   const observe=async()=>({
     error: (de?/nicht speichern/:/couldn.t save/).test(await status.textContent()),
     warning:(de?/Anzeigenamen nicht gespeichert/:/Display name change not saved/).test(await header.textContent()),
-    noSuccess:!/(Auf diesem Gerät gespeichert|Saved on this device|Zuletzt geprüft|Last checked)/.test(await header.textContent()),
+    noSuccess:!/(Auf diesem Gerät gespeichert|Saved on this device|Zuletzt geprüft|Last checked|Zuletzt synchronisiert|Last synced)/.test(await header.textContent()),
     unchanged:(await p.locator('#kOwnName').textContent())===name,
     value:(await input.inputValue())==='Synthetic change',
     time:(await p.evaluate(()=>correction.status().letzter))===last,

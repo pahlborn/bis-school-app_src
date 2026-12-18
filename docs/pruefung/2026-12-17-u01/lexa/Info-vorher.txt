@@ -1,0 +1,12 @@
+SHA-256 8f7c77199b5854edc6b1a0afd192ca54918c87af6a469263528506ed81b9253d
+en Last checked at 14:25
+ⓘ
+en “Last checked” shows the last confirmed sync in this session. What you see on this device may be older. Changes that another device has not sent yet may appear later.
+
+Big Quest checks when you open it, when you return, and regularly in the background. Practice continues uninterrupted. See “Messages and solutions” for entries that were not accepted.
+de Zuletzt geprüft um 14:25
+ⓘ
+de „Zuletzt geprüft“ nennt den letzten bestätigten Abgleich in dieser Sitzung. Was auf dem Gerät sichtbar ist, kann älter sein. Änderungen, die ein anderes Gerät noch nicht gesendet hat, können erst später erscheinen.
+
+Big Quest prüft beim Öffnen, bei der Rückkehr und regelmäßig im Hintergrund. Eine laufende Übung bleibt ungestört. Nicht übernommen: Einträge etwa von einem entfernten Gerät finden Sie getrennt unter „Meldungen und Lösungen“.
+OK

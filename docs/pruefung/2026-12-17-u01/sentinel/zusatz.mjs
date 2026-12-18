@@ -1,0 +1,24 @@
+// Externe Sentinel-Prüfung. Synthetische Eltern-, Kinder- und Lehrkraftkonten.
+import {resolve} from 'node:path';
+import {mkdirSync,writeFileSync,readFileSync} from 'node:fs';
+import {createHash,randomBytes} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {createRequire} from 'node:module';
+import assert from 'node:assert/strict';
+const [base,expected,pin,folder,mode='matrix']=process.argv.slice(2),root=resolve(base),out=resolve(folder);
+const git=(...args)=>execFileSync('git',['-C',root,...args],{encoding:'utf8'}).trim();
+const sha=f=>createHash('sha256').update(readFileSync(f)).digest('hex');
+const status=()=>({head:git('rev-parse','HEAD'),sha:sha(resolve(root,'index.html')),css:sha(resolve(root,'styleguide/bausteine.css')),tracked:git('status','--porcelain','--untracked-files=no')});
+const start=Date.now(),meta={start:new Date(start).toISOString(),node:process.version,script:sha(process.argv[1]),mode,before:status(),rows:[]};
+assert.equal(meta.before.sha,pin);assert.equal(meta.before.head,expected);assert.equal(meta.before.tracked,'');mkdirSync(out);
+import {spawnSync} from 'node:child_process';
+const names=['module/f014','f016'];
+const files=names.map(n=>'tests/'+n+'.test.mjs');
+meta.tests=Object.fromEntries(files.map(n=>[n,sha(resolve(root,n))]));
+meta.playwright=createRequire(resolve(root,'tests/app-hilfen.mjs'))('playwright/package.json').version;
+meta.command=['--test','--test-concurrency=1','--test-reporter=spec',...files];
+const t=spawnSync(process.execPath,meta.command,{cwd:root,env:{...process.env,NO_COLOR:'1'},encoding:'utf8'});
+meta.stdout=t.stdout;meta.stderr=t.stderr;meta.signal=t.signal;meta.status=t.status;
+meta.after=status();meta.durationMs=Date.now()-start;
+process.exitCode=t.status===0&&JSON.stringify(meta.before)===JSON.stringify(meta.after)?0:1;
+meta.exit=process.exitCode;writeFileSync(resolve(out,'zusatz.json'),JSON.stringify(meta)+'\n');console.log(meta.stdout.slice(-600),meta.stderr.slice(-300),meta.exit);

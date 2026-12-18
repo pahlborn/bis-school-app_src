@@ -1,0 +1,26 @@
+✔ first visit counts local days including day six, never day seven, across topics and retries (1412.568594ms)
+✔ 457-US1-Z · first visit without data provides exactly one message and no claims (691.068181ms)
+✔ 457-US2-Z · a newer C answer cannot displace either practiced M/E topic, even beyond seven days (805.371881ms)
+✔ 457-US4-Z · real subject totals for secure round, units and numbers drive the Scientist table (994.304744ms)
+✔ old, invalid, future or missing dates and loading never invent activity or a false zero (1694.236976ms)
+✔ 457-US2-Z · hints, retries, solutions and first correct answers cannot replace secure topics (1079.843994ms)
+✔ a worksheet, isolated score, locked topic, login, visits and school rating are not app activity (2614.551842ms)
+✔ full local log recovers attributable displaced dates, not a seed, sheet or stale trace (807.763845ms)
+✔ event reader handles 200 rows, multiple devices, a marked answer and a learning restore (1398.095245ms)
+✔ multiple quests name the simulated quest, and one or two correct answers never promise closure (980.827023ms)
+✔ M reached, parent hold and genuine confirmation are distinct (7688.40988ms)
+✔ rank retention, direct table, actual open criterion and highest title, in both languages (430.431504ms)
+✔ all rotating home questions are shared, correctly attributed and escaped, including coins (790.333222ms)
+✔ mixed legacy events, complete local history beyond 60 and overlapping worksheet scores (3650.493365ms)
+✔ 457-US3-Z · a school assessment without practice evidence cannot support a forecast (1650.408571ms)
+✔ 457-US4-Z · retained Legend alone cannot imply an active practice topic or a new target (499.457594ms)
+✔ out-of-date projections do not support a precise prediction (1575.795501ms)
+✔ progress belongs to the selected child and requires a learning grant (1034.396376ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 30242.967199

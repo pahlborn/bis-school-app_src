@@ -108,9 +108,9 @@ test('Teil1 parent worksheet uses canonical inline Help/actions and restores the
 test('Teil1 relocated Concept source/school links and configured Help mail preserve departure confirmation and real reading origin',async t=>{
  const {readFile,writeFile}=await import('node:fs/promises'),{root,styledFixture}=await import('./paket-s-teil3-schritt1-hilfen.mjs'),{historicalModuleRoot}=await import('./ui-korrektur-erhalt-hilfen.mjs'),{detailsOeffnen}=await import('./app-hilfen.mjs');
  const modules=await historicalModuleRoot(t,'7d494108',root);
- // The fixture uses today's app controller. Supply its sync dependencies while
+ // The fixture uses today's app controller. Supply its sync and daily-content dependencies while
  // keeping the exact historical Help module and the configured-address check.
- for(const name of ['anmeldung','geraeteabgleich','github','konto','parent-loading']){
+ for(const name of ['anmeldung','geraeteabgleich','github','konto','parent-loading','tagesinhalte']){
   await writeFile(modules+'/'+name+'.mjs',await readFile(root+'src/module/'+name+'.mjs'));
  }
  const file=modules+'/elternuebersicht.mjs',moduleText=await readFile(file,'utf8');assert.ok(moduleText.includes("export const BQ_SUPPORT_EMAIL = '';"));await writeFile(file,moduleText.replace("export const BQ_SUPPORT_EMAIL = '';","export const BQ_SUPPORT_EMAIL = 'synthetic-support@example.invalid';"));

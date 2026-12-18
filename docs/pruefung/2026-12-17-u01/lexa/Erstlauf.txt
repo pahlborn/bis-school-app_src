@@ -1,0 +1,12 @@
+Erststand 9da248e und Wiederholung d837b838 · Sprachproben
+SHA-256 nach Entfernen der Kopfzeile mit Quellhash und bei JSONL der Endzeile mit Quellhash.
+
+Karten · identisch · d325085afd4c0883971e24ad83cbf2e2e13392d628027cfafea11c164ce0b67f
+Vier Vorlagen · identisch · 64908ae91517a660673e029bfeb9e545ed514f242fcedeb81b26f03d32e5198d
+Rollen und Hilfe · identisch · cb00cfd382f224f7357219ac1746592fdd3b633859a05a8b408467174dd49894
+Status · identisch · f1246de23e500664b5d7c6f9384a20ff83721c78525bb1dd438d40cfd8adb0bc
+Kopf mit Info · identisch · b22ebf47a25f1783206b6e6cc548b335be7dd3d2196dc46aa16b123e1ce072ff
+Erfolge · identisch · 22c82cc667c7869bab9dd9af8cabd8c0965dc309f1bc25d90441b6e35b0cc1de
+Modulprüfung der ersten Karte · #475, 9da248e und d837b838 je 18 bestanden, kein Fehler.
+I01 · 9da248e · 38 von 38 bestanden, 12 davon mit FAQ und Handbuch. SHA-256 der Ergebniszeilen 2 bis 39
+df98599b190cbae56f4ade936b1351b9db8331877b40da5b5cf15057328161ae

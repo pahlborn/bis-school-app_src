@@ -1,0 +1,1277 @@
+{
+ "auftrag": "BQ:477:F020:TEXT:01",
+ "daten": "synthetisch · lokal · bauart live",
+ "start": "2026-12-18T08:31:11.524Z",
+ "node": "v22.24.0",
+ "versionen": [
+  {
+   "stand": "vor",
+   "commit": "a124646f0365ec9583cce97c939cec94d606fab6",
+   "sha256": "482ee861d67f70a0cec7b7ac699a5ce2937200d8656dc6cf33f3f0f70daa37d7",
+   "chromium": "141.0.7390.37",
+   "start": "2026-12-18T08:31:12.558Z",
+   "ende": "2026-12-18T08:31:27.807Z"
+  },
+  {
+   "stand": "nach",
+   "commit": "6df312dbe9647e3386e82bf0e23d77c9850cd862",
+   "sha256": "fb081b205599162858c15acf9af311bbd153369b28156c5302588640398a6ca8",
+   "chromium": "141.0.7390.37",
+   "start": "2026-12-18T08:31:28.730Z",
+   "ende": "2026-12-18T08:31:49.227Z"
+  }
+ ],
+ "proben": [
+  {
+   "stand": "vor",
+   "test": "parent/en/leer",
+   "n": 0,
+   "details": false
+  },
+  {
+   "stand": "vor",
+   "test": "parent/en/nullMitProtokoll",
+   "n": 0,
+   "titel": "Practice details",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": null,
+   "aria": null,
+   "beispiele": 0,
+   "restSHA256": "6aaec27339c06af1e975b69c13e9d711ef93608ca919f534dbea01c8ce570509"
+  },
+  {
+   "stand": "vor",
+   "test": "parent/en/eins",
+   "n": 1,
+   "titel": "Practice details",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Reviews · 1 review open",
+   "aria": "- paragraph: Reviews · 1 review open",
+   "beispiele": 1,
+   "restSHA256": "9ad7ee245298bbac9a7b748a29f32dd1f2047a3774c82bea7a1b9a5c76e36ac8"
+  },
+  {
+   "stand": "vor",
+   "test": "parent/en/zwei",
+   "n": 2,
+   "titel": "Practice details",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Reviews · 2 reviews open",
+   "aria": "- paragraph: Reviews · 2 reviews open",
+   "beispiele": 2,
+   "restSHA256": "40104fd0219b8baae315cac919ce5fee82c66a64671b0526e12c8ee1e9fbb52d"
+  },
+  {
+   "stand": "vor",
+   "test": "parent/en/drei",
+   "n": 3,
+   "titel": "Practice details",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Reviews · 3 reviews open",
+   "aria": "- paragraph: Reviews · 3 reviews open",
+   "beispiele": 2,
+   "restSHA256": "3bec677e97a777874415f9c68405294636852cfbdadd1f79208789486a15d83c"
+  },
+  {
+   "stand": "vor",
+   "test": "parent/en/ohneAntwort",
+   "n": 1,
+   "titel": "Practice details",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Reviews · 1 review open",
+   "aria": "- paragraph: Reviews · 1 review open",
+   "beispiele": 0,
+   "restSHA256": "9ad7ee245298bbac9a7b748a29f32dd1f2047a3774c82bea7a1b9a5c76e36ac8"
+  },
+  {
+   "stand": "vor",
+   "test": "parent/en/falscheZuordnung",
+   "n": 1,
+   "titel": "Practice details",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Reviews · 1 review open",
+   "aria": "- paragraph: Reviews · 1 review open",
+   "beispiele": 0,
+   "restSHA256": "9ad7ee245298bbac9a7b748a29f32dd1f2047a3774c82bea7a1b9a5c76e36ac8"
+  },
+  {
+   "stand": "vor",
+   "test": "parent/en/ohneProtokoll",
+   "n": 1,
+   "titel": "Practice details",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Reviews · 1 review open",
+   "aria": "- paragraph: Reviews · 1 review open",
+   "beispiele": 0,
+   "restSHA256": "79223e20ad95d2635a5048d8d029b5c7bccb85004017063de60fe2a2e9944674"
+  },
+  {
+   "stand": "vor",
+   "test": "parent/en/gemischt",
+   "n": 3,
+   "titel": "Practice details",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Reviews · 3 reviews open",
+   "aria": "- paragraph: Reviews · 3 reviews open",
+   "beispiele": 1,
+   "restSHA256": "3bec677e97a777874415f9c68405294636852cfbdadd1f79208789486a15d83c"
+  },
+  {
+   "stand": "vor",
+   "test": "parent/en/pause",
+   "n": 1,
+   "titel": "Last recorded practice details",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Reviews · 1 review open",
+   "aria": "- paragraph: Reviews · 1 review open",
+   "beispiele": 1,
+   "restSHA256": "3c76bb84b7f963aae19753c8f6f999e158bd4e4b90547b273279b17f3eb6c618"
+  },
+  {
+   "stand": "vor",
+   "test": "parent/de/leer",
+   "n": 0,
+   "details": false
+  },
+  {
+   "stand": "vor",
+   "test": "parent/de/nullMitProtokoll",
+   "n": 0,
+   "titel": "Details zum Übungsstand",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": null,
+   "aria": null,
+   "beispiele": 0,
+   "restSHA256": "c0cb3b8a382916ab157e32fecc21fd4a5799609fb796245fb8f772ebd1745cff"
+  },
+  {
+   "stand": "vor",
+   "test": "parent/de/eins",
+   "n": 1,
+   "titel": "Details zum Übungsstand",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Wiederholungen · 1 Wiederholung offen",
+   "aria": "- paragraph: Wiederholungen · 1 Wiederholung offen",
+   "beispiele": 1,
+   "restSHA256": "0e7733169afa1cbb42f74f8e9434b5be6a7578d11e3d54c5ab11e65591c7c986"
+  },
+  {
+   "stand": "vor",
+   "test": "parent/de/zwei",
+   "n": 2,
+   "titel": "Details zum Übungsstand",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Wiederholungen · 2 Wiederholungen offen",
+   "aria": "- paragraph: Wiederholungen · 2 Wiederholungen offen",
+   "beispiele": 2,
+   "restSHA256": "e95e9911c72f459f88a7df84cda85ac718eb418d91c1655eb6f8b46b76fa268d"
+  },
+  {
+   "stand": "vor",
+   "test": "parent/de/drei",
+   "n": 3,
+   "titel": "Details zum Übungsstand",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Wiederholungen · 3 Wiederholungen offen",
+   "aria": "- paragraph: Wiederholungen · 3 Wiederholungen offen",
+   "beispiele": 2,
+   "restSHA256": "e9fb7a2595be49aa1faa0a458428e8d9481e631a99734468c812dcc3daafc57c"
+  },
+  {
+   "stand": "vor",
+   "test": "parent/de/ohneAntwort",
+   "n": 1,
+   "titel": "Details zum Übungsstand",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Wiederholungen · 1 Wiederholung offen",
+   "aria": "- paragraph: Wiederholungen · 1 Wiederholung offen",
+   "beispiele": 0,
+   "restSHA256": "0e7733169afa1cbb42f74f8e9434b5be6a7578d11e3d54c5ab11e65591c7c986"
+  },
+  {
+   "stand": "vor",
+   "test": "parent/de/falscheZuordnung",
+   "n": 1,
+   "titel": "Details zum Übungsstand",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Wiederholungen · 1 Wiederholung offen",
+   "aria": "- paragraph: Wiederholungen · 1 Wiederholung offen",
+   "beispiele": 0,
+   "restSHA256": "0e7733169afa1cbb42f74f8e9434b5be6a7578d11e3d54c5ab11e65591c7c986"
+  },
+  {
+   "stand": "vor",
+   "test": "parent/de/ohneProtokoll",
+   "n": 1,
+   "titel": "Details zum Übungsstand",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Wiederholungen · 1 Wiederholung offen",
+   "aria": "- paragraph: Wiederholungen · 1 Wiederholung offen",
+   "beispiele": 0,
+   "restSHA256": "c91183349a21eb9a1bb824abb8d804e5e7fc0c76eab3548278e4038e863bbaff"
+  },
+  {
+   "stand": "vor",
+   "test": "parent/de/gemischt",
+   "n": 3,
+   "titel": "Details zum Übungsstand",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Wiederholungen · 3 Wiederholungen offen",
+   "aria": "- paragraph: Wiederholungen · 3 Wiederholungen offen",
+   "beispiele": 1,
+   "restSHA256": "e9fb7a2595be49aa1faa0a458428e8d9481e631a99734468c812dcc3daafc57c"
+  },
+  {
+   "stand": "vor",
+   "test": "parent/de/pause",
+   "n": 1,
+   "titel": "Details zum letzten Übungsstand",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Wiederholungen · 1 Wiederholung offen",
+   "aria": "- paragraph: Wiederholungen · 1 Wiederholung offen",
+   "beispiele": 1,
+   "restSHA256": "bd068878face8f293618f0066c55258cf7dc0a6e16d5555b745edf5e93067a88"
+  },
+  {
+   "stand": "vor",
+   "test": "teacher/en/leer",
+   "n": 0,
+   "details": false
+  },
+  {
+   "stand": "vor",
+   "test": "teacher/en/nullMitProtokoll",
+   "n": 0,
+   "titel": "Practice details",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": null,
+   "aria": null,
+   "beispiele": 0,
+   "restSHA256": "6aaec27339c06af1e975b69c13e9d711ef93608ca919f534dbea01c8ce570509"
+  },
+  {
+   "stand": "vor",
+   "test": "teacher/en/eins",
+   "n": 1,
+   "titel": "Practice details",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Reviews · 1 review open",
+   "aria": "- paragraph: Reviews · 1 review open",
+   "beispiele": 1,
+   "restSHA256": "9ad7ee245298bbac9a7b748a29f32dd1f2047a3774c82bea7a1b9a5c76e36ac8"
+  },
+  {
+   "stand": "vor",
+   "test": "teacher/en/zwei",
+   "n": 2,
+   "titel": "Practice details",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Reviews · 2 reviews open",
+   "aria": "- paragraph: Reviews · 2 reviews open",
+   "beispiele": 2,
+   "restSHA256": "40104fd0219b8baae315cac919ce5fee82c66a64671b0526e12c8ee1e9fbb52d"
+  },
+  {
+   "stand": "vor",
+   "test": "teacher/en/drei",
+   "n": 3,
+   "titel": "Practice details",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Reviews · 3 reviews open",
+   "aria": "- paragraph: Reviews · 3 reviews open",
+   "beispiele": 2,
+   "restSHA256": "3bec677e97a777874415f9c68405294636852cfbdadd1f79208789486a15d83c"
+  },
+  {
+   "stand": "vor",
+   "test": "teacher/en/ohneAntwort",
+   "n": 1,
+   "titel": "Practice details",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Reviews · 1 review open",
+   "aria": "- paragraph: Reviews · 1 review open",
+   "beispiele": 0,
+   "restSHA256": "9ad7ee245298bbac9a7b748a29f32dd1f2047a3774c82bea7a1b9a5c76e36ac8"
+  },
+  {
+   "stand": "vor",
+   "test": "teacher/en/falscheZuordnung",
+   "n": 1,
+   "titel": "Practice details",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Reviews · 1 review open",
+   "aria": "- paragraph: Reviews · 1 review open",
+   "beispiele": 0,
+   "restSHA256": "9ad7ee245298bbac9a7b748a29f32dd1f2047a3774c82bea7a1b9a5c76e36ac8"
+  },
+  {
+   "stand": "vor",
+   "test": "teacher/en/ohneProtokoll",
+   "n": 1,
+   "titel": "Practice details",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Reviews · 1 review open",
+   "aria": "- paragraph: Reviews · 1 review open",
+   "beispiele": 0,
+   "restSHA256": "79223e20ad95d2635a5048d8d029b5c7bccb85004017063de60fe2a2e9944674"
+  },
+  {
+   "stand": "vor",
+   "test": "teacher/en/gemischt",
+   "n": 3,
+   "titel": "Practice details",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Reviews · 3 reviews open",
+   "aria": "- paragraph: Reviews · 3 reviews open",
+   "beispiele": 1,
+   "restSHA256": "3bec677e97a777874415f9c68405294636852cfbdadd1f79208789486a15d83c"
+  },
+  {
+   "stand": "vor",
+   "test": "teacher/en/pause",
+   "n": 1,
+   "titel": "Last recorded practice details",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Reviews · 1 review open",
+   "aria": "- paragraph: Reviews · 1 review open",
+   "beispiele": 1,
+   "restSHA256": "3c76bb84b7f963aae19753c8f6f999e158bd4e4b90547b273279b17f3eb6c618"
+  },
+  {
+   "stand": "vor",
+   "test": "teacher/de/leer",
+   "n": 0,
+   "details": false
+  },
+  {
+   "stand": "vor",
+   "test": "teacher/de/nullMitProtokoll",
+   "n": 0,
+   "titel": "Details zum Übungsstand",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": null,
+   "aria": null,
+   "beispiele": 0,
+   "restSHA256": "c0cb3b8a382916ab157e32fecc21fd4a5799609fb796245fb8f772ebd1745cff"
+  },
+  {
+   "stand": "vor",
+   "test": "teacher/de/eins",
+   "n": 1,
+   "titel": "Details zum Übungsstand",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Wiederholungen · 1 Wiederholung offen",
+   "aria": "- paragraph: Wiederholungen · 1 Wiederholung offen",
+   "beispiele": 1,
+   "restSHA256": "0e7733169afa1cbb42f74f8e9434b5be6a7578d11e3d54c5ab11e65591c7c986"
+  },
+  {
+   "stand": "vor",
+   "test": "teacher/de/zwei",
+   "n": 2,
+   "titel": "Details zum Übungsstand",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Wiederholungen · 2 Wiederholungen offen",
+   "aria": "- paragraph: Wiederholungen · 2 Wiederholungen offen",
+   "beispiele": 2,
+   "restSHA256": "e95e9911c72f459f88a7df84cda85ac718eb418d91c1655eb6f8b46b76fa268d"
+  },
+  {
+   "stand": "vor",
+   "test": "teacher/de/drei",
+   "n": 3,
+   "titel": "Details zum Übungsstand",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Wiederholungen · 3 Wiederholungen offen",
+   "aria": "- paragraph: Wiederholungen · 3 Wiederholungen offen",
+   "beispiele": 2,
+   "restSHA256": "e9fb7a2595be49aa1faa0a458428e8d9481e631a99734468c812dcc3daafc57c"
+  },
+  {
+   "stand": "vor",
+   "test": "teacher/de/ohneAntwort",
+   "n": 1,
+   "titel": "Details zum Übungsstand",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Wiederholungen · 1 Wiederholung offen",
+   "aria": "- paragraph: Wiederholungen · 1 Wiederholung offen",
+   "beispiele": 0,
+   "restSHA256": "0e7733169afa1cbb42f74f8e9434b5be6a7578d11e3d54c5ab11e65591c7c986"
+  },
+  {
+   "stand": "vor",
+   "test": "teacher/de/falscheZuordnung",
+   "n": 1,
+   "titel": "Details zum Übungsstand",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Wiederholungen · 1 Wiederholung offen",
+   "aria": "- paragraph: Wiederholungen · 1 Wiederholung offen",
+   "beispiele": 0,
+   "restSHA256": "0e7733169afa1cbb42f74f8e9434b5be6a7578d11e3d54c5ab11e65591c7c986"
+  },
+  {
+   "stand": "vor",
+   "test": "teacher/de/ohneProtokoll",
+   "n": 1,
+   "titel": "Details zum Übungsstand",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Wiederholungen · 1 Wiederholung offen",
+   "aria": "- paragraph: Wiederholungen · 1 Wiederholung offen",
+   "beispiele": 0,
+   "restSHA256": "c91183349a21eb9a1bb824abb8d804e5e7fc0c76eab3548278e4038e863bbaff"
+  },
+  {
+   "stand": "vor",
+   "test": "teacher/de/gemischt",
+   "n": 3,
+   "titel": "Details zum Übungsstand",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Wiederholungen · 3 Wiederholungen offen",
+   "aria": "- paragraph: Wiederholungen · 3 Wiederholungen offen",
+   "beispiele": 1,
+   "restSHA256": "e9fb7a2595be49aa1faa0a458428e8d9481e631a99734468c812dcc3daafc57c"
+  },
+  {
+   "stand": "vor",
+   "test": "teacher/de/pause",
+   "n": 1,
+   "titel": "Details zum letzten Übungsstand",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Wiederholungen · 1 Wiederholung offen",
+   "aria": "- paragraph: Wiederholungen · 1 Wiederholung offen",
+   "beispiele": 1,
+   "restSHA256": "bd068878face8f293618f0066c55258cf7dc0a6e16d5555b745edf5e93067a88"
+  },
+  {
+   "stand": "nach",
+   "test": "parent/en/leer",
+   "n": 0,
+   "details": false
+  },
+  {
+   "stand": "nach",
+   "test": "parent/en/nullMitProtokoll",
+   "n": 0,
+   "titel": "Practice details",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": null,
+   "aria": null,
+   "beispiele": 0,
+   "restSHA256": "6aaec27339c06af1e975b69c13e9d711ef93608ca919f534dbea01c8ce570509"
+  },
+  {
+   "stand": "nach",
+   "test": "parent/en/eins",
+   "n": 1,
+   "titel": "Practice details",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Reviews · 1 review open",
+   "aria": "- paragraph: Reviews · 1 review open",
+   "beispiele": 0,
+   "restSHA256": "9ad7ee245298bbac9a7b748a29f32dd1f2047a3774c82bea7a1b9a5c76e36ac8"
+  },
+  {
+   "stand": "nach",
+   "test": "parent/en/zwei",
+   "n": 2,
+   "titel": "Practice details",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Reviews · 2 reviews open",
+   "aria": "- paragraph: Reviews · 2 reviews open",
+   "beispiele": 0,
+   "restSHA256": "40104fd0219b8baae315cac919ce5fee82c66a64671b0526e12c8ee1e9fbb52d"
+  },
+  {
+   "stand": "nach",
+   "test": "parent/en/drei",
+   "n": 3,
+   "titel": "Practice details",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Reviews · 3 reviews open",
+   "aria": "- paragraph: Reviews · 3 reviews open",
+   "beispiele": 0,
+   "restSHA256": "3bec677e97a777874415f9c68405294636852cfbdadd1f79208789486a15d83c"
+  },
+  {
+   "stand": "nach",
+   "test": "parent/en/ohneAntwort",
+   "n": 1,
+   "titel": "Practice details",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Reviews · 1 review open",
+   "aria": "- paragraph: Reviews · 1 review open",
+   "beispiele": 0,
+   "restSHA256": "9ad7ee245298bbac9a7b748a29f32dd1f2047a3774c82bea7a1b9a5c76e36ac8"
+  },
+  {
+   "stand": "nach",
+   "test": "parent/en/falscheZuordnung",
+   "n": 1,
+   "titel": "Practice details",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Reviews · 1 review open",
+   "aria": "- paragraph: Reviews · 1 review open",
+   "beispiele": 0,
+   "restSHA256": "9ad7ee245298bbac9a7b748a29f32dd1f2047a3774c82bea7a1b9a5c76e36ac8"
+  },
+  {
+   "stand": "nach",
+   "test": "parent/en/ohneProtokoll",
+   "n": 1,
+   "titel": "Practice details",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Reviews · 1 review open",
+   "aria": "- paragraph: Reviews · 1 review open",
+   "beispiele": 0,
+   "restSHA256": "79223e20ad95d2635a5048d8d029b5c7bccb85004017063de60fe2a2e9944674"
+  },
+  {
+   "stand": "nach",
+   "test": "parent/en/gemischt",
+   "n": 3,
+   "titel": "Practice details",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Reviews · 3 reviews open",
+   "aria": "- paragraph: Reviews · 3 reviews open",
+   "beispiele": 0,
+   "restSHA256": "3bec677e97a777874415f9c68405294636852cfbdadd1f79208789486a15d83c"
+  },
+  {
+   "stand": "nach",
+   "test": "parent/en/pause",
+   "n": 1,
+   "titel": "Last recorded practice details",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Reviews · 1 review open",
+   "aria": "- paragraph: Reviews · 1 review open",
+   "beispiele": 0,
+   "restSHA256": "3c76bb84b7f963aae19753c8f6f999e158bd4e4b90547b273279b17f3eb6c618"
+  },
+  {
+   "stand": "nach",
+   "test": "parent/de/leer",
+   "n": 0,
+   "details": false
+  },
+  {
+   "stand": "nach",
+   "test": "parent/de/nullMitProtokoll",
+   "n": 0,
+   "titel": "Details zum Übungsstand",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": null,
+   "aria": null,
+   "beispiele": 0,
+   "restSHA256": "c0cb3b8a382916ab157e32fecc21fd4a5799609fb796245fb8f772ebd1745cff"
+  },
+  {
+   "stand": "nach",
+   "test": "parent/de/eins",
+   "n": 1,
+   "titel": "Details zum Übungsstand",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Wiederholungen · 1 Wiederholung offen",
+   "aria": "- paragraph: Wiederholungen · 1 Wiederholung offen",
+   "beispiele": 0,
+   "restSHA256": "0e7733169afa1cbb42f74f8e9434b5be6a7578d11e3d54c5ab11e65591c7c986"
+  },
+  {
+   "stand": "nach",
+   "test": "parent/de/zwei",
+   "n": 2,
+   "titel": "Details zum Übungsstand",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Wiederholungen · 2 Wiederholungen offen",
+   "aria": "- paragraph: Wiederholungen · 2 Wiederholungen offen",
+   "beispiele": 0,
+   "restSHA256": "e95e9911c72f459f88a7df84cda85ac718eb418d91c1655eb6f8b46b76fa268d"
+  },
+  {
+   "stand": "nach",
+   "test": "parent/de/drei",
+   "n": 3,
+   "titel": "Details zum Übungsstand",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Wiederholungen · 3 Wiederholungen offen",
+   "aria": "- paragraph: Wiederholungen · 3 Wiederholungen offen",
+   "beispiele": 0,
+   "restSHA256": "e9fb7a2595be49aa1faa0a458428e8d9481e631a99734468c812dcc3daafc57c"
+  },
+  {
+   "stand": "nach",
+   "test": "parent/de/ohneAntwort",
+   "n": 1,
+   "titel": "Details zum Übungsstand",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Wiederholungen · 1 Wiederholung offen",
+   "aria": "- paragraph: Wiederholungen · 1 Wiederholung offen",
+   "beispiele": 0,
+   "restSHA256": "0e7733169afa1cbb42f74f8e9434b5be6a7578d11e3d54c5ab11e65591c7c986"
+  },
+  {
+   "stand": "nach",
+   "test": "parent/de/falscheZuordnung",
+   "n": 1,
+   "titel": "Details zum Übungsstand",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Wiederholungen · 1 Wiederholung offen",
+   "aria": "- paragraph: Wiederholungen · 1 Wiederholung offen",
+   "beispiele": 0,
+   "restSHA256": "0e7733169afa1cbb42f74f8e9434b5be6a7578d11e3d54c5ab11e65591c7c986"
+  },
+  {
+   "stand": "nach",
+   "test": "parent/de/ohneProtokoll",
+   "n": 1,
+   "titel": "Details zum Übungsstand",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Wiederholungen · 1 Wiederholung offen",
+   "aria": "- paragraph: Wiederholungen · 1 Wiederholung offen",
+   "beispiele": 0,
+   "restSHA256": "c91183349a21eb9a1bb824abb8d804e5e7fc0c76eab3548278e4038e863bbaff"
+  },
+  {
+   "stand": "nach",
+   "test": "parent/de/gemischt",
+   "n": 3,
+   "titel": "Details zum Übungsstand",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Wiederholungen · 3 Wiederholungen offen",
+   "aria": "- paragraph: Wiederholungen · 3 Wiederholungen offen",
+   "beispiele": 0,
+   "restSHA256": "e9fb7a2595be49aa1faa0a458428e8d9481e631a99734468c812dcc3daafc57c"
+  },
+  {
+   "stand": "nach",
+   "test": "parent/de/pause",
+   "n": 1,
+   "titel": "Details zum letzten Übungsstand",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Wiederholungen · 1 Wiederholung offen",
+   "aria": "- paragraph: Wiederholungen · 1 Wiederholung offen",
+   "beispiele": 0,
+   "restSHA256": "bd068878face8f293618f0066c55258cf7dc0a6e16d5555b745edf5e93067a88"
+  },
+  {
+   "stand": "nach",
+   "test": "teacher/en/leer",
+   "n": 0,
+   "details": false
+  },
+  {
+   "stand": "nach",
+   "test": "teacher/en/nullMitProtokoll",
+   "n": 0,
+   "titel": "Practice details",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": null,
+   "aria": null,
+   "beispiele": 0,
+   "restSHA256": "6aaec27339c06af1e975b69c13e9d711ef93608ca919f534dbea01c8ce570509"
+  },
+  {
+   "stand": "nach",
+   "test": "teacher/en/eins",
+   "n": 1,
+   "titel": "Practice details",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Reviews · 1 review open",
+   "aria": "- paragraph: Reviews · 1 review open",
+   "beispiele": 0,
+   "restSHA256": "9ad7ee245298bbac9a7b748a29f32dd1f2047a3774c82bea7a1b9a5c76e36ac8"
+  },
+  {
+   "stand": "nach",
+   "test": "teacher/en/zwei",
+   "n": 2,
+   "titel": "Practice details",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Reviews · 2 reviews open",
+   "aria": "- paragraph: Reviews · 2 reviews open",
+   "beispiele": 0,
+   "restSHA256": "40104fd0219b8baae315cac919ce5fee82c66a64671b0526e12c8ee1e9fbb52d"
+  },
+  {
+   "stand": "nach",
+   "test": "teacher/en/drei",
+   "n": 3,
+   "titel": "Practice details",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Reviews · 3 reviews open",
+   "aria": "- paragraph: Reviews · 3 reviews open",
+   "beispiele": 0,
+   "restSHA256": "3bec677e97a777874415f9c68405294636852cfbdadd1f79208789486a15d83c"
+  },
+  {
+   "stand": "nach",
+   "test": "teacher/en/ohneAntwort",
+   "n": 1,
+   "titel": "Practice details",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Reviews · 1 review open",
+   "aria": "- paragraph: Reviews · 1 review open",
+   "beispiele": 0,
+   "restSHA256": "9ad7ee245298bbac9a7b748a29f32dd1f2047a3774c82bea7a1b9a5c76e36ac8"
+  },
+  {
+   "stand": "nach",
+   "test": "teacher/en/falscheZuordnung",
+   "n": 1,
+   "titel": "Practice details",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Reviews · 1 review open",
+   "aria": "- paragraph: Reviews · 1 review open",
+   "beispiele": 0,
+   "restSHA256": "9ad7ee245298bbac9a7b748a29f32dd1f2047a3774c82bea7a1b9a5c76e36ac8"
+  },
+  {
+   "stand": "nach",
+   "test": "teacher/en/ohneProtokoll",
+   "n": 1,
+   "titel": "Practice details",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Reviews · 1 review open",
+   "aria": "- paragraph: Reviews · 1 review open",
+   "beispiele": 0,
+   "restSHA256": "79223e20ad95d2635a5048d8d029b5c7bccb85004017063de60fe2a2e9944674"
+  },
+  {
+   "stand": "nach",
+   "test": "teacher/en/gemischt",
+   "n": 3,
+   "titel": "Practice details",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Reviews · 3 reviews open",
+   "aria": "- paragraph: Reviews · 3 reviews open",
+   "beispiele": 0,
+   "restSHA256": "3bec677e97a777874415f9c68405294636852cfbdadd1f79208789486a15d83c"
+  },
+  {
+   "stand": "nach",
+   "test": "teacher/en/pause",
+   "n": 1,
+   "titel": "Last recorded practice details",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Reviews · 1 review open",
+   "aria": "- paragraph: Reviews · 1 review open",
+   "beispiele": 0,
+   "restSHA256": "3c76bb84b7f963aae19753c8f6f999e158bd4e4b90547b273279b17f3eb6c618"
+  },
+  {
+   "stand": "nach",
+   "test": "teacher/de/leer",
+   "n": 0,
+   "details": false
+  },
+  {
+   "stand": "nach",
+   "test": "teacher/de/nullMitProtokoll",
+   "n": 0,
+   "titel": "Details zum Übungsstand",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": null,
+   "aria": null,
+   "beispiele": 0,
+   "restSHA256": "c0cb3b8a382916ab157e32fecc21fd4a5799609fb796245fb8f772ebd1745cff"
+  },
+  {
+   "stand": "nach",
+   "test": "teacher/de/eins",
+   "n": 1,
+   "titel": "Details zum Übungsstand",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Wiederholungen · 1 Wiederholung offen",
+   "aria": "- paragraph: Wiederholungen · 1 Wiederholung offen",
+   "beispiele": 0,
+   "restSHA256": "0e7733169afa1cbb42f74f8e9434b5be6a7578d11e3d54c5ab11e65591c7c986"
+  },
+  {
+   "stand": "nach",
+   "test": "teacher/de/zwei",
+   "n": 2,
+   "titel": "Details zum Übungsstand",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Wiederholungen · 2 Wiederholungen offen",
+   "aria": "- paragraph: Wiederholungen · 2 Wiederholungen offen",
+   "beispiele": 0,
+   "restSHA256": "e95e9911c72f459f88a7df84cda85ac718eb418d91c1655eb6f8b46b76fa268d"
+  },
+  {
+   "stand": "nach",
+   "test": "teacher/de/drei",
+   "n": 3,
+   "titel": "Details zum Übungsstand",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Wiederholungen · 3 Wiederholungen offen",
+   "aria": "- paragraph: Wiederholungen · 3 Wiederholungen offen",
+   "beispiele": 0,
+   "restSHA256": "e9fb7a2595be49aa1faa0a458428e8d9481e631a99734468c812dcc3daafc57c"
+  },
+  {
+   "stand": "nach",
+   "test": "teacher/de/ohneAntwort",
+   "n": 1,
+   "titel": "Details zum Übungsstand",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Wiederholungen · 1 Wiederholung offen",
+   "aria": "- paragraph: Wiederholungen · 1 Wiederholung offen",
+   "beispiele": 0,
+   "restSHA256": "0e7733169afa1cbb42f74f8e9434b5be6a7578d11e3d54c5ab11e65591c7c986"
+  },
+  {
+   "stand": "nach",
+   "test": "teacher/de/falscheZuordnung",
+   "n": 1,
+   "titel": "Details zum Übungsstand",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Wiederholungen · 1 Wiederholung offen",
+   "aria": "- paragraph: Wiederholungen · 1 Wiederholung offen",
+   "beispiele": 0,
+   "restSHA256": "0e7733169afa1cbb42f74f8e9434b5be6a7578d11e3d54c5ab11e65591c7c986"
+  },
+  {
+   "stand": "nach",
+   "test": "teacher/de/ohneProtokoll",
+   "n": 1,
+   "titel": "Details zum Übungsstand",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Wiederholungen · 1 Wiederholung offen",
+   "aria": "- paragraph: Wiederholungen · 1 Wiederholung offen",
+   "beispiele": 0,
+   "restSHA256": "c91183349a21eb9a1bb824abb8d804e5e7fc0c76eab3548278e4038e863bbaff"
+  },
+  {
+   "stand": "nach",
+   "test": "teacher/de/gemischt",
+   "n": 3,
+   "titel": "Details zum Übungsstand",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Wiederholungen · 3 Wiederholungen offen",
+   "aria": "- paragraph: Wiederholungen · 3 Wiederholungen offen",
+   "beispiele": 0,
+   "restSHA256": "e9fb7a2595be49aa1faa0a458428e8d9481e631a99734468c812dcc3daafc57c"
+  },
+  {
+   "stand": "nach",
+   "test": "teacher/de/pause",
+   "n": 1,
+   "titel": "Details zum letzten Übungsstand",
+   "ax": [
+    false,
+    true
+   ],
+   "sichtbar": "Wiederholungen · 1 Wiederholung offen",
+   "aria": "- paragraph: Wiederholungen · 1 Wiederholung offen",
+   "beispiele": 0,
+   "restSHA256": "bd068878face8f293618f0066c55258cf7dc0a6e16d5555b745edf5e93067a88"
+  }
+ ],
+ "hilfe": [
+  {
+   "stand": "vor",
+   "test": "parent/en",
+   "link": "Concrete help for each topic is at every quest under “💡 How you can help”.",
+   "teile": [
+    "[data-faq=colors]",
+    "[data-faq=selection]",
+    "[data-manual-chapter=\"practice-focus\"]",
+    "[data-faq=support]",
+    "[data-manual-chapter=\"rewards\"]"
+   ],
+   "sha256": "5339b8a3d43494ecc0858ad110f92084b39c73f45ff3d85ef04fb40204a36d8a"
+  },
+  {
+   "stand": "vor",
+   "test": "parent/de",
+   "link": "Konkretes zu jedem Thema steht bei jeder Quest unter „💡 So helfen Sie“.",
+   "teile": [
+    "[data-faq=colors]",
+    "[data-faq=selection]",
+    "[data-manual-chapter=\"practice-focus\"]",
+    "[data-faq=support]",
+    "[data-manual-chapter=\"rewards\"]"
+   ],
+   "sha256": "cfcf9dcd5af8a76deaca4557b1dc3b0d15abc6cd1de121becc9fcf4a5dfaf782"
+  },
+  {
+   "stand": "vor",
+   "test": "teacher/en",
+   "link": "Concrete help for each topic is at every quest under “💡 How you can help”.",
+   "teile": [
+    "[data-faq=support]"
+   ],
+   "sha256": "842f826651ec41e0c47dba1ad14fc568ebe8d8f8598767be1ef2fa669997aa69"
+  },
+  {
+   "stand": "vor",
+   "test": "teacher/de",
+   "link": "Konkretes zu jedem Thema steht bei jeder Quest unter „💡 So helfen Sie“.",
+   "teile": [
+    "[data-faq=support]"
+   ],
+   "sha256": "10f4804f0af32d1a4aa632d2be25e3ca60096582ed9bba708fb0da31d8b5e583"
+  },
+  {
+   "stand": "nach",
+   "test": "parent/en",
+   "link": "Concrete help for each topic is at every quest under “💡 How you can help”.",
+   "teile": [
+    "[data-faq=colors]",
+    "[data-faq=selection]",
+    "[data-manual-chapter=\"practice-focus\"]",
+    "[data-faq=support]",
+    "[data-manual-chapter=\"rewards\"]"
+   ],
+   "sha256": "5339b8a3d43494ecc0858ad110f92084b39c73f45ff3d85ef04fb40204a36d8a"
+  },
+  {
+   "stand": "nach",
+   "test": "parent/de",
+   "link": "Konkretes zu jedem Thema steht bei jeder Quest unter „💡 So helfen Sie“.",
+   "teile": [
+    "[data-faq=colors]",
+    "[data-faq=selection]",
+    "[data-manual-chapter=\"practice-focus\"]",
+    "[data-faq=support]",
+    "[data-manual-chapter=\"rewards\"]"
+   ],
+   "sha256": "cfcf9dcd5af8a76deaca4557b1dc3b0d15abc6cd1de121becc9fcf4a5dfaf782"
+  },
+  {
+   "stand": "nach",
+   "test": "teacher/en",
+   "link": "Concrete help for each topic is at every quest under “💡 How you can help”.",
+   "teile": [
+    "[data-faq=support]"
+   ],
+   "sha256": "842f826651ec41e0c47dba1ad14fc568ebe8d8f8598767be1ef2fa669997aa69"
+  },
+  {
+   "stand": "nach",
+   "test": "teacher/de",
+   "link": "Konkretes zu jedem Thema steht bei jeder Quest unter „💡 So helfen Sie“.",
+   "teile": [
+    "[data-faq=support]"
+   ],
+   "sha256": "10f4804f0af32d1a4aa632d2be25e3ca60096582ed9bba708fb0da31d8b5e583"
+  }
+ ],
+ "auszuege": {
+  "vor/en/eins": {
+   "closed": {
+    "role": "DisclosureTriangle",
+    "name": "Practice details",
+    "focusable": true,
+    "expanded": false
+   },
+   "opened": {
+    "role": "DisclosureTriangle",
+    "name": "Practice details",
+    "focusable": true,
+    "expanded": true
+   },
+   "visible": "Practice details\nGrade-level questions\nCorrect on the first try\t0\nIncorrect on the first try\t1\nHelp in this topic\nHint requested\nShow me how\n\tUnknown\nWorked example requested\nShow me an example\n\tUnknown\nAnswer shown\nShow me the answer\n\tUnknown\n\nAvailable help varies by question. Big Quest shows the answer on request or automatically after an incorrect answer. Automatic hints don’t count. “Unknown” means no use was recorded. We can’t tell whether the help was available.\n\nIn the activity log · this topic\nQuestions answered\t1\non 1 day\n\nCorrect on the first try\t0\n\nReviews · 1 review open\n\nExample for review\nThe question asked for an odd number. Demo chose 8,150 on the first try. The last digit of 8,150 is 0. 8,149 ends in 9, so it is odd.",
+   "ax": "- group:\n  - text: Practice details\n  - table:\n    - rowgroup:\n      - row \"Grade-level questions\":\n        - cell \"Grade-level questions\"\n      - row \"Correct on the first try 0\":\n        - rowheader \"Correct on the first try\"\n        - cell \"0\"\n      - row \"Incorrect on the first try 1\":\n        - rowheader \"Incorrect on the first try\"\n        - cell \"1\"\n    - rowgroup:\n      - row \"Help in this topic\":\n        - cell \"Help in this topic\"\n      - row \"Hint requested Show me how Unknown\":\n        - rowheader \"Hint requested Show me how\"\n        - cell \"Unknown\"\n      - row \"Worked example requested Show me an example Unknown\":\n        - rowheader \"Worked example requested Show me an example\"\n        - cell \"Unknown\"\n      - row \"Answer shown Show me the answer Unknown\":\n        - rowheader \"Answer shown Show me the answer\"\n        - cell \"Unknown\"\n  - paragraph: Available help varies by question. Big Quest shows the answer on request or automatically after an incorrect answer. Automatic hints don’t count. “Unknown” means no use was recorded. We can’t tell whether the help was available.\n  - table:\n    - rowgroup:\n      - row \"In the activity log · this topic\":\n        - cell \"In the activity log · this topic\"\n      - row \"Questions answered 1 on 1 day\":\n        - rowheader \"Questions answered\"\n        - cell \"1 on 1 day\"\n      - row \"Correct on the first try 0\":\n        - rowheader \"Correct on the first try\"\n        - cell \"0\"\n  - paragraph: Reviews · 1 review open\n  - heading \"Example for review\" [level=3]\n  - list:\n    - listitem: The question asked for an odd number. Demo chose 8,150 on the first try. The last digit of 8,150 is 0. 8,149 ends in 9, so it is odd.",
+   "helpText": "How you can help Demo"
+  },
+  "vor/de/eins": {
+   "closed": {
+    "role": "DisclosureTriangle",
+    "name": "Details zum Übungsstand",
+    "focusable": true,
+    "expanded": false
+   },
+   "opened": {
+    "role": "DisclosureTriangle",
+    "name": "Details zum Übungsstand",
+    "focusable": true,
+    "expanded": true
+   },
+   "visible": "Details zum Übungsstand\nAufgaben auf Klassenniveau\nBeim ersten Versuch richtig beantwortet\t0\nBeim ersten Versuch nicht richtig beantwortet\t1\nHilfen in diesem Thema\nTipp aufgerufen\nShow me how\n\tKeine Angabe\nBeispiel aufgerufen\nShow me an example\n\tKeine Angabe\nLösung angezeigt\nShow me the answer\n\tKeine Angabe\n\nWelche Hilfen verfügbar sind, hängt von der Aufgabe ab. Big Quest zeigt die Lösung auf Wunsch oder nach einer falschen Antwort automatisch an. Automatische Tipps zählen nicht mit. „Keine Angabe“ bedeutet, dass kein Aufruf verzeichnet ist. Ob die Hilfe verfügbar war, bleibt offen.\n\nIm Protokoll · dieses Thema\nAufgaben beantwortet\t1\nan 1 Tag\n\nBeim ersten Versuch richtig\t0\n\nWiederholungen · 1 Wiederholung offen\n\nBeispiel zur Wiederholung\nGesucht war eine ungerade Zahl. Demo hat zuerst 8.150 gewählt. 8.150 endet auf 0 und ist gerade. 8.149 endet auf 9 und ist ungerade.",
+   "ax": "- group:\n  - text: Details zum Übungsstand\n  - table:\n    - rowgroup:\n      - row \"Aufgaben auf Klassenniveau\":\n        - cell \"Aufgaben auf Klassenniveau\"\n      - row \"Beim ersten Versuch richtig beantwortet 0\":\n        - rowheader \"Beim ersten Versuch richtig beantwortet\"\n        - cell \"0\"\n      - row \"Beim ersten Versuch nicht richtig beantwortet 1\":\n        - rowheader \"Beim ersten Versuch nicht richtig beantwortet\"\n        - cell \"1\"\n    - rowgroup:\n      - row \"Hilfen in diesem Thema\":\n        - cell \"Hilfen in diesem Thema\"\n      - row \"Tipp aufgerufen Show me how Keine Angabe\":\n        - rowheader \"Tipp aufgerufen Show me how\"\n        - cell \"Keine Angabe\"\n      - row \"Beispiel aufgerufen Show me an example Keine Angabe\":\n        - rowheader \"Beispiel aufgerufen Show me an example\"\n        - cell \"Keine Angabe\"\n      - row \"Lösung angezeigt Show me the answer Keine Angabe\":\n        - rowheader \"Lösung angezeigt Show me the answer\"\n        - cell \"Keine Angabe\"\n  - paragraph: Welche Hilfen verfügbar sind, hängt von der Aufgabe ab. Big Quest zeigt die Lösung auf Wunsch oder nach einer falschen Antwort automatisch an. Automatische Tipps zählen nicht mit. „Keine Angabe“ bedeutet, dass kein Aufruf verzeichnet ist. Ob die Hilfe verfügbar war, bleibt offen.\n  - table:\n    - rowgroup:\n      - row \"Im Protokoll · dieses Thema\":\n        - cell \"Im Protokoll · dieses Thema\"\n      - row \"Aufgaben beantwortet 1 an 1 Tag\":\n        - rowheader \"Aufgaben beantwortet\"\n        - cell \"1 an 1 Tag\"\n      - row \"Beim ersten Versuch richtig 0\":\n        - rowheader \"Beim ersten Versuch richtig\"\n        - cell \"0\"\n  - paragraph: Wiederholungen · 1 Wiederholung offen\n  - heading \"Beispiel zur Wiederholung\" [level=3]\n  - list:\n    - listitem: Gesucht war eine ungerade Zahl. Demo hat zuerst 8.150 gewählt. 8.150 endet auf 0 und ist gerade. 8.149 endet auf 9 und ist ungerade.",
+   "helpText": "So können Sie Demo helfen"
+  },
+  "nach/en/eins": {
+   "closed": {
+    "role": "DisclosureTriangle",
+    "name": "Practice details",
+    "focusable": true,
+    "expanded": false
+   },
+   "opened": {
+    "role": "DisclosureTriangle",
+    "name": "Practice details",
+    "focusable": true,
+    "expanded": true
+   },
+   "visible": "Practice details\nGrade-level questions\nCorrect on the first try\t0\nIncorrect on the first try\t1\nHelp in this topic\nHint requested\nShow me how\n\tUnknown\nWorked example requested\nShow me an example\n\tUnknown\nAnswer shown\nShow me the answer\n\tUnknown\n\nAvailable help varies by question. Big Quest shows the answer on request or automatically after an incorrect answer. Automatic hints don’t count. “Unknown” means no use was recorded. We can’t tell whether the help was available.\n\nIn the activity log · this topic\nQuestions answered\t1\non 1 day\n\nCorrect on the first try\t0\n\nReviews · 1 review open",
+   "ax": "- group:\n  - text: Practice details\n  - table:\n    - rowgroup:\n      - row \"Grade-level questions\":\n        - cell \"Grade-level questions\"\n      - row \"Correct on the first try 0\":\n        - rowheader \"Correct on the first try\"\n        - cell \"0\"\n      - row \"Incorrect on the first try 1\":\n        - rowheader \"Incorrect on the first try\"\n        - cell \"1\"\n    - rowgroup:\n      - row \"Help in this topic\":\n        - cell \"Help in this topic\"\n      - row \"Hint requested Show me how Unknown\":\n        - rowheader \"Hint requested Show me how\"\n        - cell \"Unknown\"\n      - row \"Worked example requested Show me an example Unknown\":\n        - rowheader \"Worked example requested Show me an example\"\n        - cell \"Unknown\"\n      - row \"Answer shown Show me the answer Unknown\":\n        - rowheader \"Answer shown Show me the answer\"\n        - cell \"Unknown\"\n  - paragraph: Available help varies by question. Big Quest shows the answer on request or automatically after an incorrect answer. Automatic hints don’t count. “Unknown” means no use was recorded. We can’t tell whether the help was available.\n  - table:\n    - rowgroup:\n      - row \"In the activity log · this topic\":\n        - cell \"In the activity log · this topic\"\n      - row \"Questions answered 1 on 1 day\":\n        - rowheader \"Questions answered\"\n        - cell \"1 on 1 day\"\n      - row \"Correct on the first try 0\":\n        - rowheader \"Correct on the first try\"\n        - cell \"0\"\n  - paragraph: Reviews · 1 review open",
+   "helpText": "How you can help Demo"
+  },
+  "nach/en/ohneProtokoll": {
+   "closed": {
+    "role": "DisclosureTriangle",
+    "name": "Practice details",
+    "focusable": true,
+    "expanded": false
+   },
+   "opened": {
+    "role": "DisclosureTriangle",
+    "name": "Practice details",
+    "focusable": true,
+    "expanded": true
+   },
+   "visible": "Practice details\n\nThe activity log has no details about answers or help for this topic.\n\nReviews · 1 review open",
+   "ax": "- group:\n  - text: Practice details\n  - paragraph: The activity log has no details about answers or help for this topic.\n  - paragraph: Reviews · 1 review open",
+   "helpText": "How you can help Demo"
+  },
+  "nach/de/eins": {
+   "closed": {
+    "role": "DisclosureTriangle",
+    "name": "Details zum Übungsstand",
+    "focusable": true,
+    "expanded": false
+   },
+   "opened": {
+    "role": "DisclosureTriangle",
+    "name": "Details zum Übungsstand",
+    "focusable": true,
+    "expanded": true
+   },
+   "visible": "Details zum Übungsstand\nAufgaben auf Klassenniveau\nBeim ersten Versuch richtig beantwortet\t0\nBeim ersten Versuch nicht richtig beantwortet\t1\nHilfen in diesem Thema\nTipp aufgerufen\nShow me how\n\tKeine Angabe\nBeispiel aufgerufen\nShow me an example\n\tKeine Angabe\nLösung angezeigt\nShow me the answer\n\tKeine Angabe\n\nWelche Hilfen verfügbar sind, hängt von der Aufgabe ab. Big Quest zeigt die Lösung auf Wunsch oder nach einer falschen Antwort automatisch an. Automatische Tipps zählen nicht mit. „Keine Angabe“ bedeutet, dass kein Aufruf verzeichnet ist. Ob die Hilfe verfügbar war, bleibt offen.\n\nIm Protokoll · dieses Thema\nAufgaben beantwortet\t1\nan 1 Tag\n\nBeim ersten Versuch richtig\t0\n\nWiederholungen · 1 Wiederholung offen",
+   "ax": "- group:\n  - text: Details zum Übungsstand\n  - table:\n    - rowgroup:\n      - row \"Aufgaben auf Klassenniveau\":\n        - cell \"Aufgaben auf Klassenniveau\"\n      - row \"Beim ersten Versuch richtig beantwortet 0\":\n        - rowheader \"Beim ersten Versuch richtig beantwortet\"\n        - cell \"0\"\n      - row \"Beim ersten Versuch nicht richtig beantwortet 1\":\n        - rowheader \"Beim ersten Versuch nicht richtig beantwortet\"\n        - cell \"1\"\n    - rowgroup:\n      - row \"Hilfen in diesem Thema\":\n        - cell \"Hilfen in diesem Thema\"\n      - row \"Tipp aufgerufen Show me how Keine Angabe\":\n        - rowheader \"Tipp aufgerufen Show me how\"\n        - cell \"Keine Angabe\"\n      - row \"Beispiel aufgerufen Show me an example Keine Angabe\":\n        - rowheader \"Beispiel aufgerufen Show me an example\"\n        - cell \"Keine Angabe\"\n      - row \"Lösung angezeigt Show me the answer Keine Angabe\":\n        - rowheader \"Lösung angezeigt Show me the answer\"\n        - cell \"Keine Angabe\"\n  - paragraph: Welche Hilfen verfügbar sind, hängt von der Aufgabe ab. Big Quest zeigt die Lösung auf Wunsch oder nach einer falschen Antwort automatisch an. Automatische Tipps zählen nicht mit. „Keine Angabe“ bedeutet, dass kein Aufruf verzeichnet ist. Ob die Hilfe verfügbar war, bleibt offen.\n  - table:\n    - rowgroup:\n      - row \"Im Protokoll · dieses Thema\":\n        - cell \"Im Protokoll · dieses Thema\"\n      - row \"Aufgaben beantwortet 1 an 1 Tag\":\n        - rowheader \"Aufgaben beantwortet\"\n        - cell \"1 an 1 Tag\"\n      - row \"Beim ersten Versuch richtig 0\":\n        - rowheader \"Beim ersten Versuch richtig\"\n        - cell \"0\"\n  - paragraph: Wiederholungen · 1 Wiederholung offen",
+   "helpText": "So können Sie Demo helfen"
+  },
+  "nach/de/ohneProtokoll": {
+   "closed": {
+    "role": "DisclosureTriangle",
+    "name": "Details zum Übungsstand",
+    "focusable": true,
+    "expanded": false
+   },
+   "opened": {
+    "role": "DisclosureTriangle",
+    "name": "Details zum Übungsstand",
+    "focusable": true,
+    "expanded": true
+   },
+   "visible": "Details zum Übungsstand\n\nFür dieses Thema liegen im Protokoll keine Angaben zu Antworten oder Hilfen vor.\n\nWiederholungen · 1 Wiederholung offen",
+   "ax": "- group:\n  - text: Details zum Übungsstand\n  - paragraph: Für dieses Thema liegen im Protokoll keine Angaben zu Antworten oder Hilfen vor.\n  - paragraph: Wiederholungen · 1 Wiederholung offen",
+   "helpText": "So können Sie Demo helfen"
+  }
+ },
+ "ende": "2026-12-18T08:31:49.227Z"
+}

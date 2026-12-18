@@ -1,0 +1,216 @@
+TAP version 13
+# Subtest: F-016-Z01 · 2026-03-14 local midnight in both open views, including the 365-entry leap-year wrap
+ok 1 - F-016-Z01 · 2026-03-14 local midnight in both open views, including the 365-entry leap-year wrap
+  ---
+  duration_ms: 13765.446532
+  type: 'test'
+  ...
+# Subtest: F-016-Z01 · 2026-12-31 local midnight in both open views, including the 365-entry leap-year wrap
+ok 2 - F-016-Z01 · 2026-12-31 local midnight in both open views, including the 365-entry leap-year wrap
+  ---
+  duration_ms: 11143.114417
+  type: 'test'
+  ...
+# Subtest: F-016-Z01 · 2028-12-31 local midnight in both open views, including the 365-entry leap-year wrap
+ok 3 - F-016-Z01 · 2028-12-31 local midnight in both open views, including the 365-entry leap-year wrap
+  ---
+  duration_ms: 13776.437422
+  type: 'test'
+  ...
+# Subtest: F-016-S01 · en · question 331, accessible tip, parent text, help and manual
+ok 4 - F-016-S01 · en · question 331, accessible tip, parent text, help and manual
+  ---
+  duration_ms: 7612.456296
+  type: 'test'
+  ...
+# Subtest: F-016-S01 · de · question 331, accessible tip, parent text, help and manual
+ok 5 - F-016-S01 · de · question 331, accessible tip, parent text, help and manual
+  ---
+  duration_ms: 8407.344124
+  type: 'test'
+  ...
+# Subtest: F-016 · live · per-child switch, logout, teacher grant and direct manual route
+ok 6 - F-016 · live · per-child switch, logout, teacher grant and direct manual route
+  ---
+  duration_ms: 18364.231451
+  type: 'test'
+  ...
+# Subtest: F-016 · test · per-child switch, logout, teacher grant and direct manual route
+ok 7 - F-016 · test · per-child switch, logout, teacher grant and direct manual route
+  ---
+  duration_ms: 17430.148719
+  type: 'test'
+  ...
+# Subtest: F-016 · midnight timer follows the foreground role and stops outside the daily views
+ok 8 - F-016 · midnight timer follows the foreground role and stops outside the daily views
+  ---
+  duration_ms: 2371.411944
+  type: 'test'
+  ...
+# Subtest: Display-name source delta is exact; every changed hunk and every security neighbor remains guarded
+ok 9 - Display-name source delta is exact; every changed hunk and every security neighbor remains guarded
+  ---
+  duration_ms: 1784.298944
+  type: 'test'
+  ...
+# Subtest: SYNC-001 · exact technical changes, preserving every historical source guard
+ok 10 - SYNC-001 · exact technical changes, preserving every historical source guard
+  ---
+  duration_ms: 1401.704305
+  type: 'test'
+  ...
+# Subtest: SYNC-002 · exact presentation changes, preserving every historical source guard
+ok 11 - SYNC-002 · exact presentation changes, preserving every historical source guard
+  ---
+  duration_ms: 11058.968939
+  type: 'test'
+  ...
+# Subtest: Teil1 exact parent presentation inverse restores7d4; question, F012, storage/security and neighbor mutations still fail
+ok 12 - Teil1 exact parent presentation inverse restores7d4; question, F012, storage/security and neighbor mutations still fail
+  ---
+  duration_ms: 24007.729902
+  type: 'test'
+  ...
+# Subtest: Teil1 previously protected helpers allow only exact presentation edits; child worksheet markup and adjacent logic remain pinned
+ok 13 - Teil1 previously protected helpers allow only exact presentation edits; child worksheet markup and adjacent logic remain pinned
+  ---
+  duration_ms: 1281.354108
+  type: 'test'
+  ...
+# Subtest: Teil1 retains the exact baseline native capability predicate and iPad/Toddle visibility guards
+ok 14 - Teil1 retains the exact baseline native capability predicate and iPad/Toddle visibility guards
+  ---
+  duration_ms: 1.099623
+  type: 'test'
+  ...
+# Subtest: Teil2 exact additive presentation inverse retains every original pin and rejects every changed hunk and security neighbor
+ok 15 - Teil2 exact additive presentation inverse retains every original pin and rejects every changed hunk and security neighbor
+  ---
+  duration_ms: 29346.870517
+  type: 'test'
+  ...
+# Subtest: F-014-Z01/S01 · DE/US · confirmed times, passive status, Info and handbook
+ok 16 - F-014-Z01/S01 · DE/US · confirmed times, passive status, Info and handbook
+  ---
+  duration_ms: 50038.049168
+  type: 'test'
+  ...
+# Subtest: F-014-Z02/S02 · de · failed first sync, keyboard retry, deadline and recovery
+ok 17 - F-014-Z02/S02 · de · failed first sync, keyboard retry, deadline and recovery
+  ---
+  duration_ms: 34145.818552
+  type: 'test'
+  ...
+# Subtest: F-014-Z02/S02 · en · failed first sync, keyboard retry, deadline and recovery
+ok 18 - F-014-Z02/S02 · en · failed first sync, keyboard retry, deadline and recovery
+  ---
+  duration_ms: 30448.776486
+  type: 'test'
+  ...
+# Subtest: F-014-Z03/S03 · background interval, rate limit, failed automatic retry and recovery
+ok 19 - F-014-Z03/S03 · background interval, rate limit, failed automatic retry and recovery
+  ---
+  duration_ms: 32839.01654
+  type: 'test'
+  ...
+# Subtest: \#467 F-017 · protect the entire source, including neighbours and individual functions
+ok 20 - \#467 F-017 · protect the entire source, including neighbours and individual functions
+  ---
+  duration_ms: 2101.339045
+  type: 'test'
+  ...
+# Subtest: \#440 F-018 · protect the entire source, including neighbours and individual functions
+ok 21 - \#440 F-018 · protect the entire source, including neighbours and individual functions
+  ---
+  duration_ms: 1515.86239
+  type: 'test'
+  ...
+# Subtest: \#446 · exact overview changes, preserving every historical source guard
+ok 22 - \#446 · exact overview changes, preserving every historical source guard
+  ---
+  duration_ms: 891.346196
+  type: 'test'
+  ...
+# Subtest: I01 · beide Quellprüfungen erkennen nur die gemeinsame Fassung mit sichtbarem Erfolg
+ok 23 - I01 · beide Quellprüfungen erkennen nur die gemeinsame Fassung mit sichtbarem Erfolg
+  ---
+  duration_ms: 1087.912954
+  type: 'test'
+  ...
+# Subtest: I01 · beide Funktionsmengen greifen gemeinsam und schützen auch die Schnittstelle
+ok 24 - I01 · beide Funktionsmengen greifen gemeinsam und schützen auch die Schnittstelle
+  ---
+  duration_ms: 849.023428
+  type: 'test'
+  ...
+# Subtest: \#433 · exact correction changes, preserving every historical source guard
+ok 25 - \#433 · exact correction changes, preserving every historical source guard
+  ---
+  duration_ms: 3001.453908
+  type: 'test'
+  ...
+# Subtest: \#436 · exact profile conflict changes, preserving every historical source guard
+ok 26 - \#436 · exact profile conflict changes, preserving every historical source guard
+  ---
+  duration_ms: 1710.175943
+  type: 'test'
+  ...
+# Subtest: \#451 · exact settings and help changes, preserving every historical source guard
+ok 27 - \#451 · exact settings and help changes, preserving every historical source guard
+  ---
+  duration_ms: 8753.617909
+  type: 'test'
+  ...
+# Subtest: \#451 + \#453 · removing the menu preserves the confirmed forecast until the overview is reversed
+not ok 28 - \#451 + \#453 · removing the menu preserves the confirmed forecast until the overview is reversed
+  ---
+  duration_ms: 122.121743
+  type: 'test'
+  location: '/workspace/work/u01/app/tests/module/settings-guard.test.mjs:36:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+
+      assert.ok(invertGlanceFunctions({renderSheets}).renderSheets===glancePin.functions.renderSheets.before)
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/work/u01/app/tests/module/settings-guard.test.mjs:50:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: \#440 · exact Stand 7 changes, preserving every historical source guard
+ok 29 - \#440 · exact Stand 7 changes, preserving every historical source guard
+  ---
+  duration_ms: 2791.418707
+  type: 'test'
+  ...
+# Subtest: \#477 · only exact U01 sources and methods project to the reviewed I01 input
+ok 30 - \#477 · only exact U01 sources and methods project to the reviewed I01 input
+  ---
+  duration_ms: 1494.350617
+  type: 'test'
+  ...
+# Subtest: \#457 · protect the entire source, including neighbours and individual functions
+ok 31 - \#457 · protect the entire source, including neighbours and individual functions
+  ---
+  duration_ms: 2073.054713
+  type: 'test'
+  ...
+1..31
+# tests 31
+# suites 0
+# pass 30
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 219971.685657

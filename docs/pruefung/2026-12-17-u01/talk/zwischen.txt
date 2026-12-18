@@ -1,0 +1,48 @@
+Synthetische Daten de Kind Word of the Day
+
+Ein kleines Wort zum Entdecken.
+
+Das heutige Wort entdecken
+🧭 Explain it to me
+In Entwicklung
+Explain why we do not leave a book in the rain.
+
+Was möchtest du herausfinden? Geh auf Entdeckungsreise – allein oder mit deinen Eltern.
+
+Eine Idee zum Start
+de Eltern 4 · Explain it to me
+In Entwicklung
+
+Die Tagesfrage soll Mias Neugier wecken und Sie beide zum gemeinsamen Entdecken einladen.
+
+Explain why we do not leave a book in the rain.
+
+„Was fällt dir dazu ein?“ Lassen Sie Mia erzählen und greifen Sie eine Idee auf, die Sie beide neugierig macht.
+de Hilfe [
+  '👋 Erste Schritte',
+  '❓ Kurz beantwortet',
+  '🛠️ Meldungen und Lösungen'
+]
+de Fehler []
+Synthetische Daten en Kind Word of the Day
+
+A little word to explore.
+
+Explore today’s word
+🧭 Explain it to me
+In development
+Explain why we do not leave a book in the rain.
+
+What do you wonder about? Explore on your own or with your family.
+
+A place to start
+en Eltern 4 · Explain it to me
+In development
+
+The daily question invites you and Mia to get curious and explore together.
+
+Explain why we do not leave a book in the rain.
+
+“What comes to mind?” Give Mia time to share their ideas, then follow up on one that sparks your curiosity, too.
+en Hilfe [ '👋 First steps', '❓ Quick answers', '🛠️ Messages and solutions' ]
+en Fehler []

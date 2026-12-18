@@ -1,0 +1,9 @@
+Auswertung vor Abschluss von schutz blieb wegen der ausstehenden Ergebnisdatei unvollständig (KeyError schutz).
+Erste vollständige Auswertung mit irrtümlich kleingeschriebenem englischen Suchbegriff, 17.12.2026 UTC
+nav 12 Rückwege mit korrektem Ausschnitt, Auslöser, Kind und Lernwerten
+mat 96 Rückwege mit korrektem Ausschnitt, Auslöser, Kind und Lernwerten
+Traceback (most recent call last):
+  File "abgabe/vergleich.py", line 39, in <module>
+    assert ('Klassenniveau' if x['lang']=='de' else 'grade-level') in x['detailText']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

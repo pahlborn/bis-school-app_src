@@ -1,0 +1,70 @@
+Local projection live
+TAP version 13
+# Subtest: U01 R01 08.1 de · expired sheet in the same quest
+ok 1 - U01 R01 08.1 de · expired sheet in the same quest
+  ---
+  duration_ms: 242.252502
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 de · expired sheet in another quest
+ok 2 - U01 R01 08.1 de · expired sheet in another quest
+  ---
+  duration_ms: 139.059384
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 en · expired sheet in the same quest
+ok 3 - U01 R01 08.1 en · expired sheet in the same quest
+  ---
+  duration_ms: 242.078553
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 en · expired sheet in another quest
+ok 4 - U01 R01 08.1 en · expired sheet in another quest
+  ---
+  duration_ms: 143.6676
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 855.148517
+Local projection test
+TAP version 13
+# Subtest: U01 R01 08.1 de · expired sheet in the same quest
+ok 1 - U01 R01 08.1 de · expired sheet in the same quest
+  ---
+  duration_ms: 447.539979
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 de · expired sheet in another quest
+ok 2 - U01 R01 08.1 de · expired sheet in another quest
+  ---
+  duration_ms: 399.694976
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 en · expired sheet in the same quest
+ok 3 - U01 R01 08.1 en · expired sheet in the same quest
+  ---
+  duration_ms: 277.354201
+  type: 'test'
+  ...
+# Subtest: U01 R01 08.1 en · expired sheet in another quest
+ok 4 - U01 R01 08.1 en · expired sheet in another quest
+  ---
+  duration_ms: 386.405044
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1601.554193

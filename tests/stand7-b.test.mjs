@@ -4,16 +4,16 @@ import {styledFixture,expand} from './paket-s-teil3-schritt1-hilfen.mjs';
 import {elternMenueAktion} from './app-hilfen.mjs';
 
 const chapters=['practice-focus','rewards','evaluations','data'];
-const ids=['pFirstSteps','pQuickAnswers','pMessages','pLearnMore','pHelpConcept'];
+const ids=['pFirstSteps','pExplainHelp','pQuickAnswers','pMessages','pLearnMore','pHelpConcept'];
 for(const lang of ['de','en'])test('SG-CR-003–006 · '+lang+' · help, chapter links, role context, reading position and keyboard focus',async t=>{
   const {page:p,errors}=await styledFixture(t);
   await elternMenueAktion(p,'[data-plang="'+lang+'"]');
   await p.locator('#pHelp').click();
   assert.deepEqual(await p.locator('.phelp-view > [id]').evaluateAll(xs=>xs.map(e=>e.id)),ids);
-  assert.deepEqual(await p.locator('.phelp-heading h2 > span').allTextContents(),['👋','❓','🛠️','📖','💡']);
+  assert.deepEqual(await p.locator('.phelp-heading h2 > span').allTextContents(),['👋','🧭','❓','🛠️','📖','💡']);
   assert.deepEqual(await p.locator('.phelp-heading > .bq-muted').allTextContents(),lang==='de'
-    ?['Kompakter Einstieg','Häufig gestellte Fragen','Fehler und konkrete Hilfestellungen','Bedienung, Funktionen und Interpretation der Ergebnisse','Grundlagen, Philosophie und Methodik']
-    :['A quick start','Frequently asked questions','What went wrong and what to do','How to use Big Quest and understand the results','Foundations, philosophy, and methods']);
+    ?['Kompakter Einstieg','Gemeinsam entdecken','Häufig gestellte Fragen','Fehler und konkrete Hilfestellungen','Bedienung, Funktionen und Interpretation der Ergebnisse','Grundlagen, Philosophie und Methodik']
+    :['A quick start','Explore together','Frequently asked questions','What went wrong and what to do','How to use Big Quest and understand the results','Foundations, philosophy, and methods']);
   assert.ok((await p.locator('#pFirstSteps li p').first().innerText()).startsWith(lang==='de'?'Erstellen Sie ein Profil für Ihr Kind.':'Create a profile for your child.'));
   const helpHash=new URL(p.url()).hash,query=helpHash.split('?')[1];
   assert.ok(new URLSearchParams(query).get('kind'));
@@ -49,7 +49,7 @@ for(const lang of ['de','en'])test('SG-CR-003–006 · '+lang+' · help, chapter
   await p.locator('#pPracticeManual:focus').waitFor();
   for(const unknown of ['unknown','constructor','data/invalid']){
     await p.evaluate(h=>location.hash=h,'#eltern/handbuch/'+unknown+'?'+query);
-    await p.waitForFunction(()=>document.querySelectorAll('[data-parent-manual-contents] a').length===4);
+    await p.waitForFunction(()=>document.querySelectorAll('[data-parent-manual-contents] a').length===5);
   }
   await p.evaluate(()=>location.hash='#eltern/handbuch/data?kind=synthetic-foreign');
   await p.locator('#pRouteUnavailable').waitFor();

@@ -1,0 +1,6 @@
+U01
+594d8b75a77bbb8c13b5beb51f081e9bdad9e375
+4cae3f4dc16bec8318fb2c0692afd166d38aabaafb18c8f24fcb945092f3f0c2
+v22.24.0
+chromium 141.0.7390.37
+672 Messungen

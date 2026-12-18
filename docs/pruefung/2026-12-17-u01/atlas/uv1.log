@@ -1,0 +1,228 @@
+TAP version 13
+# Subtest: SG-CR-003–006 · de · help, chapter links, role context, reading position and keyboard focus
+ok 1 - SG-CR-003–006 · de · help, chapter links, role context, reading position and keyboard focus
+  ---
+  duration_ms: 51546.047436
+  type: 'test'
+  ...
+# Subtest: SG-CR-003–006 · en · help, chapter links, role context, reading position and keyboard focus
+ok 2 - SG-CR-003–006 · en · help, chapter links, role context, reading position and keyboard focus
+  ---
+  duration_ms: 52719.52578
+  type: 'test'
+  ...
+# Subtest: UI composition: grouped focus metadata, contextual confirmation defers writes and supports both cancellations
+ok 3 - UI composition: grouped focus metadata, contextual confirmation defers writes and supports both cancellations
+  ---
+  duration_ms: 35107.384464
+  type: 'test'
+  ...
+# Manual chosen reason {"width":390,"colorScheme":"light","paint":{"actual":[{"background":"rgb(238, 247, 239)","color":"rgb(23, 102, 58)","border":"rgb(232, 219, 179)","borderWidth":"1px"}],"labels":["von Ihnen gewählt"],"canonical":{"background":"rgb(238, 247, 239)","color":"rgb(23, 102, 58)","border":"rgb(232, 219, 179)","borderWidth":"1px"},"neutral":{"background":"rgb(239, 229, 207)","color":"rgb(74, 63, 42)","border":"rgb(232, 219, 179)","borderWidth":"1px"}}}
+# Manual chosen reason {"width":390,"colorScheme":"dark","paint":{"actual":[{"background":"rgb(23, 57, 41)","color":"rgb(179, 245, 203)","border":"rgb(82, 98, 122)","borderWidth":"1px"}],"labels":["von Ihnen gewählt"],"canonical":{"background":"rgb(23, 57, 41)","color":"rgb(179, 245, 203)","border":"rgb(82, 98, 122)","borderWidth":"1px"},"neutral":{"background":"rgb(42, 57, 90)","color":"rgb(213, 224, 255)","border":"rgb(82, 98, 122)","borderWidth":"1px"}}}
+# Manual chosen reason {"width":1280,"colorScheme":"light","paint":{"actual":[{"background":"rgb(238, 247, 239)","color":"rgb(23, 102, 58)","border":"rgb(232, 219, 179)","borderWidth":"1px"}],"labels":["von Ihnen gewählt"],"canonical":{"background":"rgb(238, 247, 239)","color":"rgb(23, 102, 58)","border":"rgb(232, 219, 179)","borderWidth":"1px"},"neutral":{"background":"rgb(239, 229, 207)","color":"rgb(74, 63, 42)","border":"rgb(232, 219, 179)","borderWidth":"1px"}}}
+# Manual chosen reason {"width":1280,"colorScheme":"dark","paint":{"actual":[{"background":"rgb(23, 57, 41)","color":"rgb(179, 245, 203)","border":"rgb(82, 98, 122)","borderWidth":"1px"}],"labels":["von Ihnen gewählt"],"canonical":{"background":"rgb(23, 57, 41)","color":"rgb(179, 245, 203)","border":"rgb(82, 98, 122)","borderWidth":"1px"},"neutral":{"background":"rgb(42, 57, 90)","color":"rgb(213, 224, 255)","border":"rgb(82, 98, 122)","borderWidth":"1px"}}}
+# Subtest: UI trajectory: actual evaluation/answers distinguish school source, six-answer handoff and completed/current/future computed appearance
+ok 4 - UI trajectory: actual evaluation/answers distinguish school source, six-answer handoff and completed/current/future computed appearance
+  ---
+  duration_ms: 76987.613877
+  type: 'test'
+  ...
+# Subtest: UI child list, play affordance, help grid and settings values use canonical composition at wide and narrow widths
+ok 5 - UI child list, play affordance, help grid and settings values use canonical composition at wide and narrow widths
+  ---
+  duration_ms: 42490.17943
+  type: 'test'
+  ...
+# Subtest: UI confirmation belongs to the originating route and parent session; removed question cannot mutate later
+ok 6 - UI confirmation belongs to the originating route and parent session; removed question cannot mutate later
+  ---
+  duration_ms: 18763.103183
+  type: 'test'
+  ...
+# Subtest: UI sanitized editor preserves Enter and literal markup as exact plaintext, with a measured visible field and fresh permission only
+ok 7 - UI sanitized editor preserves Enter and literal markup as exact plaintext, with a measured visible field and fresh permission only
+  ---
+  duration_ms: 18228.986959
+  type: 'test'
+  ...
+# Subtest: UI evaluation effect retains completed/parent-held status in Manual and does not invent teacher development provenance
+ok 8 - UI evaluation effect retains completed/parent-held status in Manual and does not invent teacher development provenance
+  ---
+  duration_ms: 22133.028314
+  type: 'test'
+  ...
+# Subtest: UI successive actual visible quest choices keep the newest confirmation and preserve confirm/cancel focus semantics
+ok 9 - UI successive actual visible quest choices keep the newest confirmation and preserve confirm/cancel focus semantics
+  ---
+  duration_ms: 19713.284339
+  type: 'test'
+  ...
+# Subtest: UI same-day C then M evaluations retain old grade and explain the actual current M without changing selection
+ok 10 - UI same-day C then M evaluations retain old grade and explain the actual current M without changing selection
+  ---
+  duration_ms: 20128.265576
+  type: 'test'
+  ...
+# Subtest: UI overview More retains child-scoped original routes and full status in the opened subject Quests
+ok 11 - UI overview More retains child-scoped original routes and full status in the opened subject Quests
+  ---
+  duration_ms: 42033.93322
+  type: 'test'
+  ...
+# Subtest: UI seven first-step destinations use canonical standalone links with unchanged routes and return scope
+ok 12 - UI seven first-step destinations use canonical standalone links with unchanged routes and return scope
+  ---
+  duration_ms: 41456.241436
+  type: 'test'
+  ...
+# Subtest: UI FAQ route references remain inline with punctuation and preserve actual destination/back context
+ok 13 - UI FAQ route references remain inline with punctuation and preserve actual destination/back context
+  ---
+  duration_ms: 33029.306995
+  type: 'test'
+  ...
+# Subtest: UI backup overview and export/delete keep separate canonical cards with data notices, export and profile routes
+ok 14 - UI backup overview and export/delete keep separate canonical cards with data notices, export and profile routes
+  ---
+  duration_ms: 34710.35528
+  type: 'test'
+  ...
+# Subtest: UI child subject title and Coming-up rows use canonical hierarchy/full width while retaining home back navigation
+ok 15 - UI child subject title and Coming-up rows use canonical hierarchy/full width while retaining home back navigation
+  ---
+  duration_ms: 51150.721097
+  type: 'test'
+  ...
+# Subtest: UI no-evaluation Automatic retains the full real fallback list on the canonical base surface with the required empty Completed group
+ok 16 - UI no-evaluation Automatic retains the full real fallback list on the canonical base surface with the required empty Completed group
+  ---
+  duration_ms: 28942.227347
+  type: 'test'
+  ...
+# Actual fallback rows retained: 19
+# Subtest: UI help semantic samples, internal issue ids and lists and four manual tiles and the linked privacy concept retain copy/routes in DE and EN
+ok 17 - UI help semantic samples, internal issue ids and lists and four manual tiles and the linked privacy concept retain copy/routes in DE and EN
+  ---
+  duration_ms: 38311.002476
+  type: 'test'
+  ...
+# Subtest: UI settings hierarchy, inset/toggle rules, compact calendar checks and navigation priorities preserve actual values
+ok 18 - UI settings hierarchy, inset/toggle rules, compact calendar checks and navigation priorities preserve actual values
+  ---
+  duration_ms: 27867.640893
+  type: 'test'
+  ...
+# Subtest: UI actual school meter outlines retain grade color and transparent fill without a neutral legacy over-outline in all media
+ok 19 - UI actual school meter outlines retain grade color and transparent fill without a neutral legacy over-outline in all media
+  ---
+  duration_ms: 47579.651329
+  type: 'test'
+  ...
+# Subtest: UI FAQ Learn more remains a standalone text link and optional first-step notes retain canonical muted normal emphasis
+ok 20 - UI FAQ Learn more remains a standalone text link and optional first-step notes retain canonical muted normal emphasis
+  ---
+  duration_ms: 27684.802318
+  type: 'test'
+  ...
+# Subtest: V4 actual adapter preserves authored variants, independent checks and native details across rerenders
+not ok 21 - V4 actual adapter preserves authored variants, independent checks and native details across rerenders
+  ---
+  duration_ms: 40305.249336
+  type: 'test'
+  location: '/workspace/work/u01/app/tests/styleguide-v4.test.mjs:47:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    '15px' !== '16px'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '16px'
+  actual: '15px'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/work/u01/app/tests/styleguide-v4.test.mjs:97:9)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: V4 R2 catalogue preserves actual parent and granted teacher/admin access, denies learning-only and detects R1 loss
+ok 22 - V4 R2 catalogue preserves actual parent and granted teacher/admin access, denies learning-only and detects R1 loss
+  ---
+  duration_ms: 35045.816564
+  type: 'test'
+  ...
+# Subtest: V4 R2 exact original footer nesting and compact arrow paint match equal component/query widths and reject R1 conflicts
+not ok 23 - V4 R2 exact original footer nesting and compact arrow paint match equal component/query widths and reject R1 conflicts
+  ---
+  duration_ms: 24742.547254
+  type: 'test'
+  location: '/workspace/work/u01/app/tests/styleguide-v4.test.mjs:202:1'
+  failureType: 'testCodeFailure'
+  error: '390/light footer height 100/103'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    r2CloseGeometry (file:///workspace/work/u01/app/tests/styleguide-v4.test.mjs:201:224)
+    TestContext.<anonymous> (file:///workspace/work/u01/app/tests/styleguide-v4.test.mjs:264:119)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: V4 R2 six exact parent navigation consumers are real child-scoped anchors with single keyboard navigation and retained button roles
+not ok 24 - V4 R2 six exact parent navigation consumers are real child-scoped anchors with single keyboard navigation and retained button roles
+  ---
+  duration_ms: 40506.905525
+  type: 'test'
+  location: '/workspace/work/u01/app/tests/styleguide-v4.test.mjs:279:1'
+  failureType: 'testCodeFailure'
+  error: 'parent Back did not advance to its actual origin'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    elternAnsichtOeffnen (file:///workspace/work/u01/app/tests/app-hilfen.mjs:117:220)
+    async elternSeite (file:///workspace/work/u01/app/tests/app-hilfen.mjs:147:5)
+    async modern (file:///workspace/work/u01/app/tests/paket3-schritt2-hilfen.mjs:31:2)
+    async TestContext.<anonymous> (file:///workspace/work/u01/app/tests/styleguide-v4.test.mjs:292:14)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Actual page error: explainEnabled is not a function
+# Actual page error: explainEnabled is not a function
+# Actual page error: explainEnabled is not a function
+# Subtest: HISTORICAL through Stand 6 · UI 0.165 to 0.165.1: retained rendered facts, actions and logical fields with only ID-scoped approved projections
+not ok 25 - HISTORICAL through Stand 6 · UI 0.165 to 0.165.1: retained rendered facts, actions and logical fields with only ID-scoped approved projections
+  ---
+  duration_ms: 194893.976892
+  type: 'test'
+  location: '/workspace/work/u01/app/tests/ui-korrektur-erhalt.test.mjs:16:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    backup-preview untouched words and numbers stay ordered
+    + actual - expected
+
+    + 'L6_HEADER Synthetic Child SG007_CONFIRMED ⓘ ‹ Einstellungen 💾 Sicherung & Daten · noch nie gesichert Einstellungen für Synthetic Child Sichert den Lernstand dieses Kindes als Datei: Antworten, Sterne, Abzeichen, Übungsblätter, Einstellungen und Aufnahmen. Bewahren Sie sie z. B. in „Dateien“ auf oder schicken Sie sie sich selbst. Bitte dort sichern, wo Ihr Kind übt: auf seinem Gerät in Big Quest vom Home-Bildschirm, nicht in Safari. Letzte Sicherung: noch nie 💾 Jetzt sichern 📂 Sicherung zurückspielen Sicherung vom 12.11.2026: 0 Antworten · 0 Übungsblätter · 0 Aufnahmen Der jetzige Stand wird ersetzt. Sie können das danach einmal rückgängig machen. Erreichte Titel, Sterne, Abzeichen und der Wissensbaum bleiben erhalten. Ein Erstbonus wird nicht erneut vergeben. Zurückspielen Abbrechen Daten exportieren und löschen Eltern sichern und löschen die Daten eines Kindes unter ⚙ → „👪 Familie“ (📄 Daten, 🗑️ Löschen); dort steht auch „Mein Konto löschen“. Gelöscht wird im Speicher und auf allen Geräten der Familie, auch die Leseaufnahmen. Ältere, verschlüsselte Stände bleiben in der Versionsgeschichte des Speichers bei GitHub; ohne Schlüssel sind sie nicht lesbar. Auf Wunsch entfernt der Admin auch sie: Anleitung für den Admin . Familie › Daten exportieren und löschen'
+    - 'L6_HEADER Synthetic Child SG007_CONFIRMED ⓘ ‹ Einstellungen 💾 Sicherung & Daten · noch nie gesichert Einstellungen für Synthetic Child Sichert den Lernstand dieses Kindes als Datei: Antworten, Sterne, Abzeichen, Übungsblätter, Einstellungen und Aufnahmen. Bewahren Sie sie z. B. in „Dateien“ auf oder schicken Sie sie sich selbst. Bitte dort sichern, wo Ihr Kind übt: auf seinem Gerät in Big Quest vom Home-Bildschirm, nicht in Safari. Letzte Sicherung: noch nie 💾 Jetzt sichern 📂 Sicherung zurückspielen Daten exportieren und löschen Eltern sichern und löschen die Daten eines Kindes unter ⚙ → „👪 Familie“ (📄 Daten, 🗑️ Löschen); dort steht auch „Mein Konto löschen“. Gelöscht wird im Speicher und auf allen Geräten der Familie, auch die Leseaufnahmen. Ältere, verschlüsselte Stände bleiben in der Versionsgeschichte des Speichers bei GitHub; ohne Schlüssel sind sie nicht lesbar. Auf Wunsch entfernt der Admin auch sie: Anleitung für den Admin . Familie › Daten exportieren und löschen'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'L6_HEADER Synthetic Child SG007_CONFIRMED ⓘ ‹ Einstellungen 💾 Sicherung & Daten · noch nie gesichert Einstellungen für Synthetic Child Sichert den Lernstand dieses Kindes als Datei: Antworten, Sterne, Abzeichen, Übungsblätter, Einstellungen und Aufnahmen. Bewahren Sie sie z. B. in „Dateien“ auf oder schicken Sie sie sich selbst. Bitte dort sichern, wo Ihr Kind übt: auf seinem Gerät in Big Quest vom Home-Bildschirm, nicht in Safari. Letzte Sicherung: noch nie 💾 Jetzt sichern 📂 Sicherung zurückspielen Daten exportieren und löschen Eltern sichern und löschen die Daten eines Kindes unter ⚙ → „👪 Familie“ (📄 Daten, 🗑️ Löschen); dort steht auch „Mein Konto löschen“. Gelöscht wird im Speicher und auf allen Geräten der Familie, auch die Leseaufnahmen. Ältere, verschlüsselte Stände bleiben in der Versionsgeschichte des Speichers bei GitHub; ohne Schlüssel sind sie nicht lesbar. Auf Wunsch entfernt der Admin auch sie: Anleitung für den Admin . Familie › Daten exportieren und löschen'
+  actual: 'L6_HEADER Synthetic Child SG007_CONFIRMED ⓘ ‹ Einstellungen 💾 Sicherung & Daten · noch nie gesichert Einstellungen für Synthetic Child Sichert den Lernstand dieses Kindes als Datei: Antworten, Sterne, Abzeichen, Übungsblätter, Einstellungen und Aufnahmen. Bewahren Sie sie z. B. in „Dateien“ auf oder schicken Sie sie sich selbst. Bitte dort sichern, wo Ihr Kind übt: auf seinem Gerät in Big Quest vom Home-Bildschirm, nicht in Safari. Letzte Sicherung: noch nie 💾 Jetzt sichern 📂 Sicherung zurückspielen Sicherung vom 12.11.2026: 0 Antworten · 0 Übungsblätter · 0 Aufnahmen Der jetzige Stand wird ersetzt. Sie können das danach einmal rückgängig machen. Erreichte Titel, Sterne, Abzeichen und der Wissensbaum bleiben erhalten. Ein Erstbonus wird nicht erneut vergeben. Zurückspielen Abbrechen Daten exportieren und löschen Eltern sichern und löschen die Daten eines Kindes unter ⚙ → „👪 Familie“ (📄 Daten, 🗑️ Löschen); dort steht auch „Mein Konto löschen“. Gelöscht wird im Speicher und auf allen Geräten der Familie, auch die Leseaufnahmen. Ältere, verschlüsselte Stände bleiben in der Versionsgeschichte des Speichers bei GitHub; ohne Schlüssel sind sie nicht lesbar. Auf Wunsch entfernt der Admin auch sie: Anleitung für den Admin . Familie › Daten exportieren und löschen'
+  operator: 'strictEqual'
+  stack: |-
+    assertCorrectionRetention (file:///workspace/work/u01/app/tests/ui-korrektur-erhalt-hilfen.mjs:235:166)
+    TestContext.<anonymous> (file:///workspace/work/u01/app/tests/ui-korrektur-erhalt.test.mjs:125:96)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Exact function bytes protected: 534; enumerated UI changes: bqPresent, setFocusMode, toggleFocus, renderFun, profileAdminHTML, mySchoolAdminHTML, bindStoryCap, basisHTML, glanceHTML, parentHomeHTML, legendHTML, parentQuestStatus, parentQuestJourney, parentPracticeStatus, parentSubjectHTML, sheetsPageHTML, grantsHTML, backupDataHTML, backupHTML, extrasHTML, settingDialogButton, personalSettingsSummary, backupSettingsSummary, grantsSettingsSummary, familySettingsSummary, settingsSecs, settingsViewHTML, parentRouteCore, scrollToRouteSec, helpGoHash, parentLearnMore, syncRejectionsHTML, parentHelpBody, helpViewHTML, renderSheets, appendChildComingUp, practiceGoalHTML, practiceClosedGoalsHTML, practiceSettingsHTML, evaluationsViewHTML, bindPracticeSettings, askParentExit, parentHeaderHTML, kontoElternStart, parentLoadingHTML, parentLoadingHelpHTML, kontoFamilieHTML, kontoBlattHTML, schoolDetailHTML, schoolTaskEffectHTML, schoolListHTML, schoolNativeImportControl, schoolSourceHTML, schoolDocumentHTML, schoolEvaluationHTML, bindSchoolEvaluation, schoolStandardCatalogHTML, schoolHTML, bindSchoolList, reminderHTML, focusModeQuestion, canonicalCheck, issueSummary, practiceGoalActions, parentExitFocusState, restoreParentExitFocus, schoolStandardEffectHTML, schoolPlainReview
+1..25
+# tests 25
+# suites 0
+# pass 21
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 628014.86405

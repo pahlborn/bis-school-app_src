@@ -1,4 +1,4 @@
-import {toggleEvaluations,elternSeite,elternMenueAktion,browserStarten,zustand} from './app-hilfen.mjs';
+import {focusOeffnen,toggleEvaluations,elternSeite,elternMenueAktion,browserStarten,zustand} from './app-hilfen.mjs';
 // School ratings (Peter, 01.11.): overview in the grown-ups area, the school line at each quest, and the
 // ratings as the starting point for choosing tasks while there is too little own practice. Real clicks.
 //   node --test tests/schule.test.mjs
@@ -87,9 +87,7 @@ test('school data in the grown-ups area (C1): correct Quest plus Evaluation deta
   await page.locator('[data-parent-quest="round"] > summary').click();
   const round = await page.locator('[data-parent-quest="round"]').innerText();
   assert.match(round, /Evaluation der Schule\s+27\.10\.2026[\s\S]*Meeting expectations \(M\)/);
-  // automatic focus = the teacher's next steps (Peter 01.11.): word problems yes, data detective no
-  assert.equal(String(await page.locator('[data-parent-quest=\"wordprob\"] .ptag.focus').count()>0), 'true');
-  assert.equal(String(await page.locator('[data-parent-quest=\"detective\"] .ptag.focus').count()>0), 'false');
+  assert.equal(await page.locator('.pquest .phead .focus').count(),0);
   assert.match(round, /Areas of Development \(Lehrkraft\)/);
   // ATL remains reachable from the original Evaluation, rather than a second subject table.
   await page.locator('#parent-quest-round [data-part=school] > summary').click();
@@ -102,6 +100,10 @@ test('school data in the grown-ups area (C1): correct Quest plus Evaluation deta
   assert.match(await page.locator('[data-parent-quest="round"]').innerText(), /School evaluation\s+Oct 27, 2026[\s\S]*Meeting expectations \(M\)/);
   await page.locator('#parent-quest-round [data-part=school] > summary').click();
   await page.locator('#parent-quest-round a[href^="#eltern/evaluation/M-N3"]').click();assert.match(await (await atlDetail()).innerText(),/Further assessments[\s\S]*Responsibility: emerging with support/);
+  // Check the teacher's next steps in the actual focus controls (F-019).
+  await focusOeffnen(page);
+  assert.equal(await page.locator('[data-focus-quest="wordprob"]').isChecked(),true);
+  assert.equal(await page.locator('[data-focus-quest="detective"]').isChecked(),false);
   assert.deepEqual(fehler, []);
   await ctx.close();
 });

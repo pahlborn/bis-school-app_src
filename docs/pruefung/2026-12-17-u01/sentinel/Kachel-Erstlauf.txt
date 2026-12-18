@@ -1,0 +1,26 @@
+Z01 parent de ok BUTTON
+Z02 parent de ok BUTTON
+Z03 parent de ok BUTTON
+Z04 parent de ok BUTTON
+Z05 parent de ok BUTTON
+Z07 parent de ok BUTTON
+Z08 parent de ok BUTTON
+Z09 parent de ok BUTTON
+Z10 parent de ok BUTTON
+Z11 parent de ok BUTTON
+Z12 parent de ok BUTTON
+{
+  phase: [ 'parent', 'en', 'Z01' ],
+  error: 'locator.waitFor: Timeout 12000ms exceeded.'
+} Call log:
+  - waiting for locator('#pWhere [data-psubj=maths]') to be visible
+
+    at run (kachel.mjs:115:76)
+    at async file://kachel.mjs:124:5
+{
+  n: 12,
+  fail: 0,
+  storage: undefined,
+  errors: undefined,
+  duration: 66604
+}

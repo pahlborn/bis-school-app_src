@@ -1,0 +1,25 @@
+{
+  "name": "ende",
+  "sha": "202c2f69c7a6bb92ba9a35cec6a79ea0178b5375",
+  "html": "b0a2c7a0936305be42d33213a5f0f3a9b752a595d674334bb7c33acb1302c206",
+  "synthetic": true,
+  "started": "2026-12-18T11:26:14.862Z",
+  "node": "v22.24.0",
+  "script": "8a2ec59e98b02be912e53336461ce3707da85ee9afe1c62e9b9e95a05078bc5a",
+  "errors": [],
+  "images": {
+    "missing-320-en-dark-150.png": "8c309c2293c704765eb1db179f47532ed9a0863f98e1f682777f23e48b982494",
+    "missing-320-de-light-150.png": "f29820bdc09b478eeaa1c9d80a7fa9de8edab1a2886ebe68fcb525557356c2ec",
+    "limit-320-de-light-150.png": "f3d434313ecb243d40b6b4e58116cd2cae7a1d7913b5465556c2b32806b656d0"
+  },
+  "inputs": {
+    "missing": "63f6510cd942e4df379d9934ad4e3c14f4bbab6719b5d27b99c3c8fd9e48f2ab",
+    "zero": "0140109db6942aff35bc0ffe18ae1e9d662c10c4c8488c1909c4b37c2fefee3e",
+    "one": "f8c67cede486f6b2a7e67fab8e6183fa58288148cedb1ed6f9c085f7c9c48827",
+    "limit": "d574f64cebdcd4b3990eb59af2756b50f8c0369c05fadfcc36924a25f007dc43"
+  },
+  "chromium": "141.0.7390.37",
+  "complete": true,
+  "ended": "2026-12-18T11:26:45.890Z",
+  "count": 192
+}

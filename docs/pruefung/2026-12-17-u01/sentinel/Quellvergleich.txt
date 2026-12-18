@@ -1,0 +1,52 @@
+Stand d837b838803395cc0a1678465649fa75a6deac1d index.html 0c093c85b40c3c58288cfe1e93374be15524b8da3e088394485f076275176d79
+Stand 3bf91a5b9a60051e4ad24611a45b1fd99c2f9345 index.html c1ec040b771def7b41b2b44d5a5435e0dd7f85ee736c6b6e21e5efadd9ce1342
+Geänderte Dateien, hinzugefügte und entfernte Zeilen
+1	1	.github/workflows/child-first-start-release.yml
+1	1	.github/workflows/eltern-styleguide-artifact.yml
+21	13	index.html
+1	1	tests/eltern-styleguide-teil3.test.mjs
+3	0	tests/f017-inversen.mjs
+3	0	tests/f018-inversen.mjs
+160	0	tests/fixtures/u01-allowance.json
+1	1	tests/module/eltern-styleguide-teil1-guard.test.mjs
+1	1	tests/module/eltern-styleguide-teil2-guard.test.mjs
+2	1	tests/module/i01-guard.test.mjs
+3	1	tests/module/settings-guard.test.mjs
+39	0	tests/module/u01-guard.test.mjs
+2	2	tests/styleguide-ui-korrektur.test.mjs
+11	1	tests/styleguide-v4.test.mjs
+34	0	tests/u01-inversen.mjs
+
+Änderungsblöcke index.html
+@@ -772,0 +773,4 @@ body.bq{padding:0;height:auto;min-height:100vh;background:var(--bq-b
+@@ -3200,4 +3204,6 @@ function goBack(){
+@@ -3204,0 +3211 @@ function parentTaskAccess(){
+@@ -3212 +3219 @@ function unavailableParentTask(){
+@@ -3214 +3221 @@ function startParentPreview(k,push=true){
+@@ -3219 +3226 @@ function startParentPreview(k,push=true){
+@@ -3226 +3233 @@ function endParentPreview(){
+@@ -3232 +3239 @@ function endParentPreview(){
+@@ -6797 +6804,2 @@ function renderSheets(){
+@@ -6810,2 +6818,2 @@ function renderSheets(){
+@@ -6816 +6824 @@ function renderSheets(){
+Index ohne aufgeführte Änderungen bytegleich 52ad7a888ed02db2ef80ab1b083539c12b3773881de7c045281188797d3f2776
+Unveränderte Projektdateien und Ordner, Git-Objekt-ID
+src/module 6f0ddce072c71c8589e72cd4788a2977fab18846
+docs/inhalte 8c7be6d720241edd4c5e56dc870efcea8ce5497b
+styleguide/bausteine.css f7a064c2c314251627f6317f322c7b94b81ffeaf
+tests/konten-hilfen.mjs 7a8aae9743999a33512cbef30022c265e5c8a9e2
+tests/app-hilfen.mjs a07f7434b771e136b49d7adf31df775cce0b9237
+tests/f016.test.mjs 6bb43ea49e710d7c4c9516ba43e4e1164984fef6
+tests/module/f014.test.mjs 1ce9fef8fa9ae2309f3124c459b60f878e294baf
+tests/module/glance.test.mjs 6257467806cc0fff4904ec6ec43bd45db29cc096
+tests/module/glance-sync.test.mjs 95c3297c03abca042bee39533727cf5255f87ebd
+tests/paket3-schritt1.test.mjs 7002d2ae66ef14bc719e7c495dcd0341ed3ffc15
+tests/bq-sync-status.test.mjs dbf03f1b9e886f8c58fca1ad86167cb368190777
+tests/module/f017-fach.test.mjs f1511f3de73eb6c71d1c96f9778cb4acacb416fb
+tests/module/f018-verlauf.test.mjs e912ff7cb62b56a3851402207d8bfd58ec439b9d
+tests/module/f018-rechte.test.mjs fcd3c67dee2545cd1121aeb65914091af1dbdb3e
+tests/module/f018-argus.test.mjs efd4bdd4f810a3d0f673095b1c026d5a8433a9fd
+tests/module/ratings.test.mjs e17de8b06d3c051da6f0f9035b06c5a37b5f9eda
+tests/module/tagesinhalte.test.mjs 0f471843d3ff43d5e876f694c3b7947f2ce612dd
+docs/pruefung/2026-12-17-f018-n01/sentinel/rollen.mjs 3b31995b73ac5c8e8e1ebaba8eeed0d8b77cb264
+docs/pruefung/2026-12-16-f018-r02/f018-fixture.mjs 046a5048af9b49c9ba16e432dc8a5bbd279d8a10

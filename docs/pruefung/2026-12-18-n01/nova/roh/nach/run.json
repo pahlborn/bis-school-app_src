@@ -1,0 +1,26 @@
+{
+  "name": "nach",
+  "sha": "851b72a8c67bce8dcdc8adf9c70f14a2732132b9",
+  "html": "00772e0c8c38ee016d08073073e14a3c0a08d19c4d87578aee2068a1ca670c75",
+  "synthetic": true,
+  "started": "2026-12-18T11:22:48.535Z",
+  "node": "v22.24.0",
+  "script": "6eb7a544af32e0fa8795ab00eb1be06eb1a4df7b7facc706703701dcbc13ed9e",
+  "errors": [],
+  "images": {
+    "T01-340-en-light-150.png": "4bce541436edc13fe76e0a0fd67f406618213830c45329ed6b12efa8e5fb4d6b",
+    "T02-340-en-light-150.png": "c135fe05fca5e63f13dc6484fda9c97a29c8f6c100cdda010d1b5e8a30d22bf6",
+    "T03-340-en-light-150.png": "2295b4c08395004bb51ab70d600203f8862042a6e98e5150696cbd29c4fe8f62",
+    "T01-320-de-dark-150.png": "fa26024dfc31298ff8c0a92a46a646dd1a1907f60962efebe89d8fa7d5ca4cfd",
+    "T02-320-de-dark-150.png": "74425475f1dc500f5e976a8a696dba475a76e8e4a7b799b9d396e412d7c9c5d7",
+    "T03-320-de-dark-150.png": "ffd3497fb6ad753544977e290f43661f6bad38d08675fc9fa23881ee691e7e23"
+  },
+  "assembled": "3a9b15ff542b33d5f5bb648c3054e34d5e47acb43041c69a69bf64309f49e73d",
+  "css": "3efdec7043b6cb63ebe1bcb6d81dfc81a859bb92bcb921a5784a63384a3a64c6",
+  "input": "bad058a5612aa5eecd43eead382286c7f5fefb81c701480ebbc64720d4eaeee9",
+  "controls": "e0ada30499ad898fee3dbd48d5bb969e693e0f6115fdf861d76282c008d73274",
+  "chromium": "141.0.7390.37",
+  "complete": true,
+  "ended": "2026-12-18T11:23:14.516Z",
+  "count": 96
+}

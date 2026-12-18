@@ -1,0 +1,10 @@
+nav 12 Rückwege mit korrektem Ausschnitt, Auslöser, Kind und Lernwerten
+mat 96 Rückwege mit korrektem Ausschnitt, Auslöser, Kind und Lernwerten
+ak 44 identische Verlaufstexte, 44 Vorschauen und 22 Blätter
+kachel2 44 identische Verlaufstexte, 44 Vorschauen und 22 Blätter
+32 unveränderte Übersichten und Bewertungsreihenfolgen
+267 Rollen- und Quellenprüfungen, 21/22 Tage, unveränderte Reihenfolge und Details
+16 Erfolge und Gegenfälle, sechs Mitternachtswechsel, acht Sonderwege, Schutz und Zusatz bestanden
+3bf91a5, alle regulären Stichproben einschließlich Tabellen auf schmalen Geräten bestätigt
+Widerruf auf Alt-URL, zwei unerwartete Wechsel in 3bf91a5 bestätigt
+c1f9c375, reguläre Rückwege und alle Widerrufsgegenproben einschließlich Fokus bestanden

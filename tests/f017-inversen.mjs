@@ -1,3 +1,4 @@
+import {invertK01File,invertK01Functions} from './k01-inversen.mjs';
 // #467 F-017 · pass only the exact reviewed F-017 change through the historical source guards.
 // A changed byte anywhere must still reach those guards unmodified.
 import {createHash} from 'node:crypto';
@@ -19,10 +20,12 @@ function original(){
 }
 
 export function invertF017File(file,source){
+  source=invertK01File(file,source);
   return file==='index.html'&&sha(source)===pin017.afterSHA256?original():source;
 }
 
 export function invertF017Functions(actual){
+  actual=invertK01Functions(actual);
   const result={...actual};
   for(const [name,{afterSHA256,start,length}] of Object.entries(pin017.functions)){
     const value=actual[name];

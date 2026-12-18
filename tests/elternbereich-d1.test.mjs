@@ -139,8 +139,10 @@ test('T14 a teacher looking through a grant writes nothing; parents see the gap 
   }
   for (const k of ['combos', 'wordprob']) assert.equal(await karte(k).locator('.ptag.gapwait').count(), 1, 'both quests of a waiting gap marked: ' + k);
   assert.equal(await karte('round').locator('.ptag.gap, .ptag.gapwait').count(), 0, 'no gap tag without a gap');
-  assert.equal(String(await page.locator('[data-parent-quest=\"numbers\"] .ptag.focus').count()>0), 'true', 'active gap switched on in the automatic focus');
-  assert.equal(String(await page.locator('[data-parent-quest=\"detective\"] .ptag.focus').count()>0), 'false', 'waiting gap not in the focus');
+  assert.equal(await page.locator('.pquest .phead .focus').count(),0);
+  const focus=await page.evaluate(()=>window.__g.focusTopics());
+  assert.ok(focus.includes('numbers'),'active gap switched on in the automatic focus');
+  assert.ok(!focus.includes('detective'),'waiting gap not in the focus');
   await elternMenueAktion(page,'.phdr [data-plang="en"]');
   assert.match(await karte('numbers').locator('.ptag.gap').innerText(), /Learning goal · extra practice/);
   assert.match(await karte('numbers').locator('[data-milestone=school]').innerText(),/School evaluation[\s\S]*Requires support \(RS\)/);

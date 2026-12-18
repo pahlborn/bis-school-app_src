@@ -1,0 +1,308 @@
+TAP version 13
+# Subtest: F-016-Z01 · 2026-03-14 local midnight in both open views, including the 365-entry leap-year wrap
+ok 1 - F-016-Z01 · 2026-03-14 local midnight in both open views, including the 365-entry leap-year wrap
+  ---
+  duration_ms: 11915.263674
+  type: 'test'
+  ...
+# Subtest: F-016-Z01 · 2026-12-31 local midnight in both open views, including the 365-entry leap-year wrap
+ok 2 - F-016-Z01 · 2026-12-31 local midnight in both open views, including the 365-entry leap-year wrap
+  ---
+  duration_ms: 11826.266492
+  type: 'test'
+  ...
+# Subtest: F-016-Z01 · 2028-12-31 local midnight in both open views, including the 365-entry leap-year wrap
+ok 3 - F-016-Z01 · 2028-12-31 local midnight in both open views, including the 365-entry leap-year wrap
+  ---
+  duration_ms: 8671.430106
+  type: 'test'
+  ...
+# Subtest: F-016-S01 · en · question 331, accessible tip, parent text, help and manual
+ok 4 - F-016-S01 · en · question 331, accessible tip, parent text, help and manual
+  ---
+  duration_ms: 6106.263736
+  type: 'test'
+  ...
+# Subtest: F-016-S01 · de · question 331, accessible tip, parent text, help and manual
+ok 5 - F-016-S01 · de · question 331, accessible tip, parent text, help and manual
+  ---
+  duration_ms: 5635.921988
+  type: 'test'
+  ...
+# Subtest: F-016 · live · per-child switch, logout, teacher grant and direct manual route
+ok 6 - F-016 · live · per-child switch, logout, teacher grant and direct manual route
+  ---
+  duration_ms: 13941.742043
+  type: 'test'
+  ...
+# Subtest: F-016 · test · per-child switch, logout, teacher grant and direct manual route
+ok 7 - F-016 · test · per-child switch, logout, teacher grant and direct manual route
+  ---
+  duration_ms: 16012.510088
+  type: 'test'
+  ...
+# Subtest: Display-name source delta is exact; every changed hunk and every security neighbor remains guarded
+ok 8 - Display-name source delta is exact; every changed hunk and every security neighbor remains guarded
+  ---
+  duration_ms: 2144.904895
+  type: 'test'
+  ...
+# Subtest: SYNC-001 · exact technical changes, preserving every historical source guard
+ok 9 - SYNC-001 · exact technical changes, preserving every historical source guard
+  ---
+  duration_ms: 2618.681415
+  type: 'test'
+  ...
+# Subtest: SYNC-002 · exact presentation changes, preserving every historical source guard
+ok 10 - SYNC-002 · exact presentation changes, preserving every historical source guard
+  ---
+  duration_ms: 9696.087101
+  type: 'test'
+  ...
+# Subtest: Teil1 exact parent presentation inverse restores7d4; question, F012, storage/security and neighbor mutations still fail
+not ok 11 - Teil1 exact parent presentation inverse restores7d4; question, F012, storage/security and neighbor mutations still fail
+  ---
+  duration_ms: 21423.118104
+  type: 'test'
+  location: '/workspace/work/u01/app/tests/module/eltern-styleguide-teil1-guard.test.mjs:6:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    only the exactly pinned display-name, feedback and sync modules
+    + actual - expected
+    ... Skipped lines
+
+      [
+        'src/module/anmeldung.mjs',
+        'src/module/einladung.mjs',
+        'src/module/ereignisse.mjs',
+        'src/module/geraeteabgleich.mjs',
+    ...
+        'src/module/parent-loading.mjs',
+    +   'src/module/tagesinhalte.mjs'
+      ]
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'src/module/anmeldung.mjs'
+    1: 'src/module/einladung.mjs'
+    2: 'src/module/ereignisse.mjs'
+    3: 'src/module/geraeteabgleich.mjs'
+    4: 'src/module/github.mjs'
+    5: 'src/module/inhaltsfeedback.mjs'
+    6: 'src/module/kinddaten.mjs'
+    7: 'src/module/konto.mjs'
+    8: 'src/module/lesen.mjs'
+    9: 'src/module/parent-loading.mjs'
+  actual:
+    0: 'src/module/anmeldung.mjs'
+    1: 'src/module/einladung.mjs'
+    2: 'src/module/ereignisse.mjs'
+    3: 'src/module/geraeteabgleich.mjs'
+    4: 'src/module/github.mjs'
+    5: 'src/module/inhaltsfeedback.mjs'
+    6: 'src/module/kinddaten.mjs'
+    7: 'src/module/konto.mjs'
+    8: 'src/module/lesen.mjs'
+    9: 'src/module/parent-loading.mjs'
+    10: 'src/module/tagesinhalte.mjs'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/work/u01/app/tests/module/eltern-styleguide-teil1-guard.test.mjs:12:309)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: Teil1 previously protected helpers allow only exact presentation edits; child worksheet markup and adjacent logic remain pinned
+ok 12 - Teil1 previously protected helpers allow only exact presentation edits; child worksheet markup and adjacent logic remain pinned
+  ---
+  duration_ms: 660.605006
+  type: 'test'
+  ...
+# Subtest: Teil1 retains the exact baseline native capability predicate and iPad/Toddle visibility guards
+ok 13 - Teil1 retains the exact baseline native capability predicate and iPad/Toddle visibility guards
+  ---
+  duration_ms: 4.946461
+  type: 'test'
+  ...
+# Subtest: Teil2 exact additive presentation inverse retains every original pin and rejects every changed hunk and security neighbor
+not ok 14 - Teil2 exact additive presentation inverse retains every original pin and rejects every changed hunk and security neighbor
+  ---
+  duration_ms: 25175.677247
+  type: 'test'
+  location: '/workspace/work/u01/app/tests/module/eltern-styleguide-teil2-guard.test.mjs:11:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    only the exactly pinned display-name, feedback and sync modules
+    + actual - expected
+    ... Skipped lines
+
+      [
+        'src/module/anmeldung.mjs',
+        'src/module/einladung.mjs',
+        'src/module/ereignisse.mjs',
+        'src/module/geraeteabgleich.mjs',
+    ...
+        'src/module/parent-loading.mjs',
+    +   'src/module/tagesinhalte.mjs'
+      ]
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'src/module/anmeldung.mjs'
+    1: 'src/module/einladung.mjs'
+    2: 'src/module/ereignisse.mjs'
+    3: 'src/module/geraeteabgleich.mjs'
+    4: 'src/module/github.mjs'
+    5: 'src/module/inhaltsfeedback.mjs'
+    6: 'src/module/kinddaten.mjs'
+    7: 'src/module/konto.mjs'
+    8: 'src/module/lesen.mjs'
+    9: 'src/module/parent-loading.mjs'
+  actual:
+    0: 'src/module/anmeldung.mjs'
+    1: 'src/module/einladung.mjs'
+    2: 'src/module/ereignisse.mjs'
+    3: 'src/module/geraeteabgleich.mjs'
+    4: 'src/module/github.mjs'
+    5: 'src/module/inhaltsfeedback.mjs'
+    6: 'src/module/kinddaten.mjs'
+    7: 'src/module/konto.mjs'
+    8: 'src/module/lesen.mjs'
+    9: 'src/module/parent-loading.mjs'
+    10: 'src/module/tagesinhalte.mjs'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/work/u01/app/tests/module/eltern-styleguide-teil2-guard.test.mjs:27:309)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: F-014-Z01/S01 · DE/US · confirmed times, passive status, Info and handbook
+ok 15 - F-014-Z01/S01 · DE/US · confirmed times, passive status, Info and handbook
+  ---
+  duration_ms: 39511.876162
+  type: 'test'
+  ...
+# Subtest: F-014-Z02/S02 · de · failed first sync, keyboard retry, deadline and recovery
+ok 16 - F-014-Z02/S02 · de · failed first sync, keyboard retry, deadline and recovery
+  ---
+  duration_ms: 35651.955106
+  type: 'test'
+  ...
+# Subtest: F-014-Z02/S02 · en · failed first sync, keyboard retry, deadline and recovery
+ok 17 - F-014-Z02/S02 · en · failed first sync, keyboard retry, deadline and recovery
+  ---
+  duration_ms: 20970.747034
+  type: 'test'
+  ...
+# Subtest: F-014-Z03/S03 · background interval, rate limit, failed automatic retry and recovery
+ok 18 - F-014-Z03/S03 · background interval, rate limit, failed automatic retry and recovery
+  ---
+  duration_ms: 17002.287826
+  type: 'test'
+  ...
+# Subtest: \#467 F-017 · protect the entire source, including neighbours and individual functions
+ok 19 - \#467 F-017 · protect the entire source, including neighbours and individual functions
+  ---
+  duration_ms: 933.580015
+  type: 'test'
+  ...
+# Subtest: \#440 F-018 · protect the entire source, including neighbours and individual functions
+ok 20 - \#440 F-018 · protect the entire source, including neighbours and individual functions
+  ---
+  duration_ms: 746.063978
+  type: 'test'
+  ...
+# Subtest: \#446 · exact overview changes, preserving every historical source guard
+ok 21 - \#446 · exact overview changes, preserving every historical source guard
+  ---
+  duration_ms: 947.236387
+  type: 'test'
+  ...
+# Subtest: I01 · beide Quellprüfungen erkennen nur die gemeinsame Fassung mit sichtbarem Erfolg
+ok 22 - I01 · beide Quellprüfungen erkennen nur die gemeinsame Fassung mit sichtbarem Erfolg
+  ---
+  duration_ms: 971.027485
+  type: 'test'
+  ...
+# Subtest: I01 · beide Funktionsmengen greifen gemeinsam und schützen auch die Schnittstelle
+ok 23 - I01 · beide Funktionsmengen greifen gemeinsam und schützen auch die Schnittstelle
+  ---
+  duration_ms: 666.755787
+  type: 'test'
+  ...
+# Subtest: \#433 · exact correction changes, preserving every historical source guard
+ok 24 - \#433 · exact correction changes, preserving every historical source guard
+  ---
+  duration_ms: 1443.419699
+  type: 'test'
+  ...
+# Subtest: \#436 · exact profile conflict changes, preserving every historical source guard
+ok 25 - \#436 · exact profile conflict changes, preserving every historical source guard
+  ---
+  duration_ms: 2121.687093
+  type: 'test'
+  ...
+# Subtest: \#451 · exact settings and help changes, preserving every historical source guard
+ok 26 - \#451 · exact settings and help changes, preserving every historical source guard
+  ---
+  duration_ms: 5809.290456
+  type: 'test'
+  ...
+# Subtest: \#451 + \#453 · removing the menu preserves the confirmed forecast until the overview is reversed
+not ok 27 - \#451 + \#453 · removing the menu preserves the confirmed forecast until the overview is reversed
+  ---
+  duration_ms: 119.766106
+  type: 'test'
+  location: '/workspace/work/u01/app/tests/module/settings-guard.test.mjs:35:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+
+      assert.ok(invertGlanceFunctions({renderSheets}).renderSheets===glancePin.functions.renderSheets.before)
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/work/u01/app/tests/module/settings-guard.test.mjs:49:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: \#440 · exact Stand 7 changes, preserving every historical source guard
+ok 28 - \#440 · exact Stand 7 changes, preserving every historical source guard
+  ---
+  duration_ms: 2603.716306
+  type: 'test'
+  ...
+# Subtest: \#477 · only exact U01 sources and methods project to the reviewed I01 input
+ok 29 - \#477 · only exact U01 sources and methods project to the reviewed I01 input
+  ---
+  duration_ms: 1986.363196
+  type: 'test'
+  ...
+# Subtest: \#457 · protect the entire source, including neighbours and individual functions
+ok 30 - \#457 · protect the entire source, including neighbours and individual functions
+  ---
+  duration_ms: 1094.797469
+  type: 'test'
+  ...
+1..30
+# tests 30
+# suites 0
+# pass 27
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 179497.504898

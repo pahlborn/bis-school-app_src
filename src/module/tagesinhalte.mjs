@@ -8,10 +8,27 @@ export function dailyContent(items,day){
 }
 
 export const DAILY_TEXT={
- en:{word:'Word of the Day',open:'Explore today’s word',close:'Close',prompt:'What does this word mean?',correct:'Yes!',try:'Here is what it means:',example:'In a sentence',invitation:'A little word to explore.',explain:'Explain it to me',conversation:'Ask your child and explore the idea together.'},
- de:{word:'Word of the Day',open:'Das heutige Wort entdecken',close:'Schließen',prompt:'Was bedeutet dieses Wort?',correct:'Ja!',try:'Das bedeutet es:',example:'In einem Satz',invitation:'Ein kleines Wort zum Entdecken.',explain:'Explain it to me',conversation:'Fragen Sie Ihr Kind und erkunden Sie die Idee gemeinsam.'}
+ en:{word:'Word of the Day',open:'Explore today’s word',close:'Close',prompt:'What does this word mean?',correct:'Yes!',try:'Here is what it means:',example:'In a sentence',invitation:'A little word to explore.',explain:'Explain it to me',
+  status:'In development',
+  discover:'What do you wonder about? Explore on your own or with your family.',
+  tip:'A place to start',
+  idea:'What’s your guess? Think of a way to try it out or a place to look it up.',
+  goal:name=>`The daily question invites you and ${name||'your child'} to get curious and explore together.`,
+  conversation:name=>`“What comes to mind?” Give ${name?name+' time to share their ideas':'your child time to share ideas'}, then follow up on one that sparks your curiosity, too.`
+ },
+ de:{word:'Word of the Day',open:'Das heutige Wort entdecken',close:'Schließen',prompt:'Was bedeutet dieses Wort?',correct:'Ja!',try:'Das bedeutet es:',example:'In einem Satz',invitation:'Ein kleines Wort zum Entdecken.',explain:'Explain it to me',
+  status:'In Entwicklung',
+  discover:'Was möchtest du herausfinden? Geh auf Entdeckungsreise – allein oder mit deinen Eltern.',
+  tip:'Eine Idee zum Start',
+  idea:'Was vermutest du? Überlege, wie du deine Idee ausprobieren oder wo du nachschauen könntest.',
+  goal:name=>{
+   const curiosity=!name?'die Neugier Ihres Kindes':/\p{L}$/u.test(name)?name+(/[sßxz]$/i.test(name)?'’':'s')+' Neugier':'die Neugier von '+name;
+   return `Die Tagesfrage soll ${curiosity} wecken und Sie beide zum gemeinsamen Entdecken einladen.`;
+  },
+  conversation:name=>`„Was fällt dir dazu ein?“ Lassen Sie ${name||'Ihr Kind'} erzählen und greifen Sie eine Idee auf, die Sie beide neugierig macht.`
+ }
 };
-export function createDailyContentUI({day,language,parentLanguage,canParentRead,feedbackHTML,bindFeedback,escape:esc}){
+export function createDailyContentUI({day,language,parentLanguage,canParentRead,canChildRead,explainEnabled,childName,feedbackHTML,bindFeedback,escape:esc}){
  function wordHTML(id='dailyWord'){const T=DAILY_TEXT[language()];return `<section class="pcard" id="${id}"><h2>${T.word}</h2><p class="small">${T.invitation}</p><button type="button" class="btn small" data-open-word>${T.open}</button><div data-word-body hidden></div></section>`;}
  function bindWord(root){
   root.querySelectorAll('[data-open-word]').forEach(button=>button.addEventListener('click',()=>{
@@ -25,10 +42,20 @@ export function createDailyContentUI({day,language,parentLanguage,canParentRead,
    }));bindFeedback(box);
   }));
  }
- function explainHTML(){
-  if(!canParentRead())return '';
-  const T=DAILY_TEXT[parentLanguage()],q=dailyContent(DAILY_EXPLAIN_DATA.items,day());
-  return `<section class="pcard" id="pDailyExplain"><h2>${T.explain}</h2><div class="bq-explain-box"><strong lang="en">${esc(q.question)}</strong><p class="small">${T.conversation}</p></div></section>`;
+ function explainQuestion(child,date){
+  if(!(child?canChildRead():canParentRead())||!explainEnabled())return '';
+  return dailyContent(DAILY_EXPLAIN_DATA.items,date)?.question||'';
  }
- return{wordHTML,bindWord,explainHTML};
+ function explainHTML(child=false){
+  const date=day(),question=explainQuestion(child,date);
+  if(!question)return '';
+  const lang=child?language():parentLanguage(),T=DAILY_TEXT[lang],name=child?'':childName();
+  return `<section class="bq-card bq-stack pcard daily-explain" id="${child?'dailyExplain':'pDailyExplain'}" lang="${lang==='en'?'en-US':'de'}" data-day="${date}">
+   <div class="daily-explain-head"><h2>${child?'<span aria-hidden="true">🧭</span> ':'4 · '}${T.explain}</h2><span class="daily-explain-status">${T.status}</span></div>
+   ${child?'':`<p class="bq-muted">${esc(T.goal(name))}</p>`}
+   <div class="bq-explain-box"><strong lang="en">${esc(question)}</strong></div>
+   ${child?`<p>${T.discover}</p><details><summary>${T.tip}</summary><p>${T.idea}</p></details>`:`<p>${esc(T.conversation(name))}</p>`}
+  </section>`;
+ }
+ return{wordHTML,bindWord,explainHTML,explainQuestion};
 }

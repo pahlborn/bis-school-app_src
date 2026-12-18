@@ -1,0 +1,26 @@
+Synthetische Daten de Kind Word of the Day
+
+Ein kleines Wort zum Entdecken.
+
+Das heutige Wort entdecken
+de Eltern 4 · Explain it to me
+Explain why we do not leave a book in the rain.
+
+Fragen Sie Ihr Kind und erkunden Sie die Idee gemeinsam.
+de Hilfe [
+  '👋 Erste Schritte',
+  '❓ Kurz beantwortet',
+  '🛠️ Meldungen und Lösungen'
+]
+de Fehler []
+Synthetische Daten en Kind Word of the Day
+
+A little word to explore.
+
+Explore today’s word
+en Eltern 4 · Explain it to me
+Explain why we do not leave a book in the rain.
+
+Ask your child and explore the idea together.
+en Hilfe [ '👋 First steps', '❓ Quick answers', '🛠️ Messages and solutions' ]
+en Fehler []

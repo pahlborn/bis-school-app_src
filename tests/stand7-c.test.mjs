@@ -1,3 +1,4 @@
+import practiceCases from './fixtures/ueh-r02.json' with {type:'json'};
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {join} from 'node:path';
@@ -15,7 +16,7 @@ const task=(ago,title,st,focusNext=[],text='')=>({day:day(ago),area:'math',title
   quests:['numbers'],focusNext,next:{de:text,en:text},good:{de:title+' DE',en:title+' EN'}});
 async function fixture(t,tasks=[task(60,'Synthetic rating','C',['numbers'],'Synthetic feedback')]){
   const f=await evidenceFixture(t,820,{tasks,anpassen:html=>html.replace('function assessQuest(k){',
-    'window.__seven={assessQuest,renderSheets,parentReviewExample,qId,stuckHTML};function assessQuest(k){')});
+    'window.__seven={assessQuest,renderSheets,qId};function assessQuest(k){')});
   const p=f.page,card=p.locator('#parent-quest-numbers'),prefix=f.gapsKey.slice(0,-4);
   await p.locator('[data-psubj=maths]').click();
   async function set({n=12,right=11,age=1,held=true,name='Demo',extra=[],uncertain=false,observed=false,other=false,attempts,scored,due=[]}={}){
@@ -104,7 +105,7 @@ test('SG-CR-008–010 · window, RS/E, missing data, mixed school sources, uncer
   assert.ok(await link.evaluate(e=>document.activeElement===e&&e.closest('details').open));
   assert.deepEqual(errors,[]);
 });
-test('#438 · repeated ID, sample and trend boundaries, no inferred help, exact review only',async t=>{
+test('#438 · repeated ID, sample and trend boundaries, no inferred help',async t=>{
   const {card,set,page:p,errors}=await fixture(t,[]);
   const q={world:'numbers',kind:'mc',prompt:'Which number is <b>odd</b>?',options:['8,150','8,149'],answer:1};
   const id=await p.evaluate(q=>window.__seven.qId(q),q);
@@ -118,16 +119,45 @@ test('#438 · repeated ID, sample and trend boundaries, no inferred help, exact 
     assert.equal(await card.locator('[data-practice-count="solution"] td').innerText(),'4×');
     assert.equal(await card.locator('[data-pevaluation],[data-milestone="held"]').count(),0);
   }
-  const attempt={...attempts[0],response:'8,150'};
-  for(const [copy,log,visible] of [[q,[attempt],true],[q,[attempts[0]],false],[{...q,prompt:'Different task'},[attempt],false]]){
-    await set({attempts:log,due:[{id,q:copy,box:0,at:day(1)}],held:false});
-    await expand(p,'#parent-quest-numbers .pbasis');
-    assert.equal(await card.locator('.pstuck li').count(),+visible);
-    if(visible){
-      assert.match(await card.locator('.pstuck').innerText(),/ungerade Zahl.*8\.150.*8\.149.*ungerade/);
-      await elternMenueAktion(p,'[data-plang="en"]');
-      assert.match(await card.locator('.pstuck').innerText(),/odd number.*8,150.*8,149.*odd/);
-      await elternMenueAktion(p,'[data-plang="de"]');
+  assert.deepEqual(errors,[]);
+});
+
+test('#477 F-020 · practice details count every open review for the selected topic without disclosing examples',async t=>{
+  const {card,set,page:p,errors}=await fixture(t,[]);
+  const q={world:'numbers',kind:'mc',prompt:'Which number is <b>odd</b>?',options:['8,150','8,149'],answer:1};
+  const entry=async q=>({id:await p.evaluate(q=>window.__seven.qId(q),q),q,box:0,at:day(1)});
+  const one=await entry(q);
+  const two=await entry({...q,options:['2,140','2,139']});
+  const three=await entry({...q,options:['3,132','3,131']});
+  const elsewhere=await entry({...q,world:'round',prompt:'Different subject'});
+  const attempt=({id,q})=>({skill:q.world,day:day(1),attempt:1,ok:false,help:false,qid:id,response:q.options[0]});
+  const missing={...attempt(one)};
+  delete missing.response;
+  const changed={...one,q:{...q,prompt:'Different task'}};
+  const details=card.locator('.pbasis');
+  for(const lang of ['de','en']){
+    await elternMenueAktion(p,'[data-plang="'+lang+'"]');
+    for(const [entries,log] of [
+      [[one],[attempt(one)]],[[one],[missing]],[[changed],[attempt(one)]],[[one],[]],
+      [[one,two],[one,two].map(attempt)],[[one,two,three],[one,two,three].map(attempt)]
+    ]){
+      // An unrelated review must not affect the count or any other detail.
+      const show=async entries=>{
+        const a=await set({attempts:log,due:[elsewhere,...entries],held:false});
+        assert.equal(a.due,entries.length);
+        await expand(p,'#parent-quest-numbers .pbasis');
+      };
+      await show([]);
+      const unchanged=await details.innerHTML();
+      assert.doesNotMatch(unchanged,/Wiederholungen ·|Reviews ·/);
+      await show(entries);
+      const n=entries.length;
+      const label=lang==='de'?'Wiederholungen · '+n+' Wiederholung'+(n===1?'':'en')+' offen'
+        :'Reviews · '+n+' review'+(n===1?'':'s')+' open';
+      assert.ok(await details.getByText(label,{exact:true}).isVisible());
+      assert.equal((await details.innerHTML()).replace('<p>'+label+'</p>',''),unchanged);
+      assert.doesNotMatch(await details.ariaSnapshot(),/8[.,]1(?:49|50)|odd number|ungerade Zahl|Different task/);
+      assert.equal(await details.locator('.pstuck,[data-ueh-example]').count(),0);
     }
   }
   assert.deepEqual(errors,[]);
@@ -213,6 +243,99 @@ test('#440 C2 · independent closed disclosures, concise explanation and keyboar
     assert.ok(await card.locator('.pcounts').isVisible());
     await p.keyboard.press('Enter');assert.equal(await guide.evaluate(e=>e.open),false);
     await details.locator('summary').click();assert.equal(await details.evaluate(e=>e.open),false);
+  }
+  assert.deepEqual(errors,[]);
+});
+
+test('#477 K01 · open practice details keep the count and only the help shows the latest two evidenced examples',async t=>{
+  const {card,set,page:p,errors}=await fixture(t,[]);
+  const details=card.locator('.pbasis'),help=card.locator('.phelpq');
+  const review=async code=>{
+    const q=practiceCases.find(x=>x.id===code).q;
+    const id=await p.evaluate(q=>window.__seven.qId(q),q);
+    assert.equal(q.world,'numbers');
+    assert.notEqual(q.answer,0);
+    return {entry:{id,q,box:0,at:day(1)},row:{skill:q.world,day:day(1),attempt:1,ok:false,qid:id,response:q.options[0]}};
+  };
+  const parity=await review('08.1'),place=await review('04.1'),jumps=await review('03.1');
+  const missing={entry:parity.entry},ambiguous=await review('02.1');
+  for(const lang of ['de','en']){
+    await elternMenueAktion(p,'[data-plang="'+lang+'"]');
+    let general;
+    for(const [reviews,answers] of [
+      [[],[]],[[missing],[]],[[ambiguous],[]],[[parity],['89']],[[parity,place],['89','30']],
+      [[parity,place,jumps],['30','55']],[[place,jumps,missing],['30','55']]
+    ]){
+      const due=reviews.map(x=>x.entry),attempts=reviews.flatMap(x=>x.row?[x.row]:[]);
+      const assessment=await set({attempts,due,held:false});
+      assert.equal(assessment.due,due.length);
+      for(const section of ['.pbasis','.phelpq'])await expand(p,'#parent-quest-numbers '+section);
+      assert.ok(await details.evaluate(d=>d.open));
+      assert.ok(await help.evaluate(d=>d.open));
+      const n=due.length;
+      const label=lang==='de'?'Wiederholungen · '+n+' Wiederholung'+(n===1?'':'en')+' offen'
+        :'Reviews · '+n+' review'+(n===1?'':'s')+' open';
+      const count=details.getByText(/^(Wiederholungen|Reviews) · /);
+      assert.deepEqual(await count.allInnerTexts(),n?[label]:[]);
+      assert.equal(await card.locator('.pqmilestone,.pstuck').count(),0);
+      assert.equal(await details.locator('[data-ueh-example],[data-ueh-first],[data-ueh-answer]').count(),0);
+      assert.equal(await card.locator('[data-ueh-example]').count(),answers.length);
+      assert.deepEqual(await help.locator('[data-ueh-first] span').allInnerTexts(),answers);
+      assert.equal(await help.locator('[data-ueh-answer]').count(),answers.length);
+      assert.deepEqual(await help.locator('[data-ueh-status]').allInnerTexts(),[lang==='de'?'In Entwicklung':'In development']);
+      if(!n)general=await help.innerText();
+      if(!answers.length)assert.equal(await help.innerText(),general);
+    }
+  }
+  assert.deepEqual(errors,[]);
+});
+
+test('#477 N01 T01/T02 · place headings and log values fit together at 320px with 150% text',async t=>{
+  const {card,set,page:p,errors}=await fixture(t,[]);
+  const q={...practiceCases.find(x=>x.id==='04.1').q,
+    prompt:'What is the value of the <b>6</b> in <b>4,605</b>?',
+    options:['60','600','6','6,000'],answer:1,coach:{family:'place-value',n:4605,pos:1},
+    explain:'The 6 is in the hundreds place, so it is worth 600.'};
+  const id=await p.evaluate(q=>window.__seven.qId(q),q);
+  const row={skill:'numbers',level:2,attempt:1,ok:false,qid:id,response:'60',day:day(1)};
+  const due=[{id,q,box:0,at:day(1)}];
+  for(const lang of ['de','en']){
+    await p.setViewportSize({width:820,height:960});
+    await elternMenueAktion(p,'[data-plang="'+lang+'"]');
+    await p.setViewportSize({width:320,height:900});
+    for(const known of [true,false]){
+      const attempts=known?[row]:[{...row,attempt:2}];
+      const a=await set({attempts,due,held:false});
+      assert.equal(a.answersKnown,known);
+      for(const section of ['.pbasis','.phelpq'])await expand(p,'#parent-quest-numbers '+section);
+      const measured=await card.evaluate(async c=>{
+        await document.fonts.ready;
+        const nodes=[c,...c.querySelectorAll('*')].filter(e=>!e.closest('svg'));
+        const sizes=nodes.map(e=>parseFloat(getComputedStyle(e).fontSize));
+        nodes.forEach((e,i)=>e.style.setProperty('font-size',sizes[i]*1.5+'px','important'));
+        const label=c.querySelector('[data-practice-count="answered"] th');
+        const range=document.createRange();
+        range.selectNodeContents(label);
+        range.setStart(label.firstChild,label.textContent.indexOf(' ')+1);
+        const here=el=>el.getBoundingClientRect();
+        const center=el=>here(el).left+here(el).width/2;
+        const table=c.querySelector('[data-ueh-place] table');
+        const heads=table?[...table.querySelectorAll('th')]:[];
+        const digits=table?[...table.querySelectorAll('td')]:[];
+        const value=c.querySelector('[data-practice-count="answered"] td');
+        return {word:range.getClientRects().length,value:value.firstChild.textContent.trim(),
+          ordered:here(label).right<=here(value).left+.5,
+          heads:heads.map(h=>h.innerText),digits:digits.map(d=>d.innerText),
+          aligned:heads.every((h,i)=>{
+            const r=document.createRange();r.selectNodeContents(h);
+            return r.getClientRects().length===1&&Math.abs(center(h)-center(digits[i]))<1;
+          }),
+          fits:[label.closest('.qh-sheet'),table?.parentElement].filter(Boolean).every(e=>e.scrollWidth<=e.clientWidth+1)};
+      });
+      assert.deepEqual(measured,{word:1,value:known?'1':lang==='de'?'Keine Angabe':'Unknown',
+        ordered:true,heads:known?[lang==='de'?'1.000':'1,000','100','10','1']:[],
+        digits:known?['4','6','0','5']:[],aligned:true,fits:true});
+    }
   }
   assert.deepEqual(errors,[]);
 });
