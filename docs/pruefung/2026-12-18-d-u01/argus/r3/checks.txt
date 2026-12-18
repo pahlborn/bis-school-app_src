@@ -1,0 +1,43 @@
+2026-12-18T17:23:50.820Z /workspace/work/du01/app v22.24.0
+0950d3b49ab1875939fa012a6770863e1f69c7dc b0a2c7a0936305be42d33213a5f0f3a9b752a595d674334bb7c33acb1302c206
+06bacfa5d22eb7e77a00e426e02053af611d12d8 19358a4717ea38a6b76e00b5a8c0f323fb474e369a4f3782edbc34d534214d25
+212dd159a16da69da24cb9daf542f32555e3462b 19358a4717ea38a6b76e00b5a8c0f323fb474e369a4f3782edbc34d534214d25
+fe23ed119b64e28dd1de0d4b64cf2fcad849d1bc 9b621a943a497f25955a966be5b02a09a619d15a415689a025b7f0e15f44a6e5
+ .github/workflows/child-first-start-release.yml  |  2 +-
+ .github/workflows/eltern-styleguide-artifact.yml |  2 +-
+ tests/bq-sync-002.test.mjs                       |  2 +-
+ tests/d-u01-bestaetigung.mjs                     | 51 +++++++++++++
+ tests/d-u01-inversen.mjs                         | 31 ++++++++
+ tests/eltern-styleguide-teil3.test.mjs           | 22 +++++-
+ tests/fixtures/d-u01-allowance.json              | 93 +++++++++++++++++++++++
+ tests/module/d-u01.test.mjs                      | 94 ++++++++++++++++++++++++
+ tests/module/f014.test.mjs                       |  2 +-
+ tests/module/n01.test.mjs                        |  3 +-
+ tests/module/u01-guard.test.mjs                  |  3 +-
+ tests/n01-inversen.mjs                           |  3 +
+ tests/paket-s-teil3-schritt1-hilfen.mjs          |  9 ++-
+ tests/paket-s-teil3-schritt1.test.mjs            |  3 +
+ tests/paket3-schritt2-hilfen.mjs                 |  6 +-
+ tests/ui-korrektur-erhalt-hilfen.mjs             |  3 +-
+ tests/ui-korrektur-erhalt.test.mjs               | 15 +++-
+ 17 files changed, 330 insertions(+), 14 deletions(-)
+
+ index.html                              | 18 +++++++++++++++++-
+ tests/d-u01-bestaetigung.mjs            | 10 ++++++----
+ tests/eltern-styleguide-teil3.test.mjs  |  4 ++--
+ tests/fixtures/d-u01-allowance.json     | 11 +++++++----
+ tests/module/d-u01.test.mjs             | 25 ++++++++++++++++++++-----
+ tests/paket-s-teil3-schritt1-hilfen.mjs |  4 +++-
+ tests/paket3-schritt2-hilfen.mjs        | 13 +++++++++++--
+ 7 files changed, 66 insertions(+), 19 deletions(-)
+
+child-first-start-release.yml only target branch added
+eltern-styleguide-artifact.yml only target branch added
+identical CSS keys 21
+legacy a4e59f21b408839805c91a66ad90c0059ce2180e 674a1fe1d6366613332ce57946cafbaf94966d28f22fa642918108555365ff0a 1fb1ff612175d233d65d0e5f3d0354d2a35daa73c4969f2885f4c6cf5b8d76fa
+legacy 0aa8c057706625fa807831ef021dab52996b0ddd 674a1fe1d6366613332ce57946cafbaf94966d28f22fa642918108555365ff0a 056e34b829133a84d6397e812afa5bf9fcf9ed510a8f354374c6a00700d92c37
+Synthetic unit probe of the test oracle only. No UI, no transport, no application writes.
+212dd159a16da69da24cb9daf542f32555e3462b parent valid accepted missing required accepted 6/6 explicit failure rejected 9/9
+212dd159a16da69da24cb9daf542f32555e3462b child valid accepted missing required accepted 4/4 explicit failure rejected 9/9
+fe23ed119b64e28dd1de0d4b64cf2fcad849d1bc parent valid accepted missing required accepted 0/6 explicit failure rejected 9/9
+fe23ed119b64e28dd1de0d4b64cf2fcad849d1bc child valid accepted missing required accepted 0/4 explicit failure rejected 9/9

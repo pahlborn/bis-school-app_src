@@ -21,7 +21,17 @@ test('HISTORICAL through Stand 6 · UI 0.165 to 0.165.1: retained rendered facts
  assert.ok(current===execFileSync('git',['show',stand7Pin.baseline+':index.html'],{cwd:root,encoding:'utf8',maxBuffer:12e6}),'exact pre-#440 source');
  const names=[...new Set([...source.matchAll(/^(?:async )?function ([\w$]+)\(/gm),...current.matchAll(/^(?:async )?function ([\w$]+)\(/gm)].map(x=>x[1]))];
  const constants=['EVIDENCE_MAX','KEY','CONF','WANT','ADAPT_BUILDS','DUE_MAX','GAPS','STANDARDS','GAP_WEAK','GAP_BUILDS','PROFILE_EMOJIS','PSTAND','SL','KNOWLEDGE_LIMITS','SCHOOL_STANDARD_CATALOG'];
- const instrument=s=>s.replace(/\}\)\(\);\s*<\/script>/,()=>`window.__uiFunctionBytes={${names.map(n=>JSON.stringify(n)+':typeof '+n+"==='function'?"+n+'.toString():null').join(',')}};window.__uiConstants={${constants.map(n=>JSON.stringify(n)+':typeof '+n+"==='undefined'?null:"+n).join(',')}};window.__uiDeviceTimes=()=>{const de=PL()==='de',k=kontoIch();if(!k)return[];return[k.kennung,...(k.art==='parent'?kontoVerb(k).kinder.filter(c=>c.name).map(c=>c.id):[])].flatMap(pid=>anmGeraete({ablage:localStorage,person:pid,now:Date.now()}).map(d=>({key:pid+'|'+d.geraet,stableKey:(pid===k.kennung?'SELF':kontoVerb(k).kinder.find(c=>c.id===pid)?.name||pid)+'|'+d.name+'|'+!!d.diesesGeraet,text:(de?'seit':'since')+' '+kontoZeit(d.erstesMal)+' · '+(de?'zuletzt':'last')+' '+kontoZeit(d.zuletzt)+(d.entfernt?' · '+(de?'entfernt am ':'removed on ')+kontoZeit(d.entfernt):'')+(d.wartet?' · '+(de?'wird beim nächsten Abgleich entfernt':'is removed with the next sync'):''),stable:(de?'seit':'since')+' DEVICE_CREATED · '+(de?'zuletzt':'last')+' DEVICE_LAST'+(d.entfernt?' · '+(de?'entfernt am ':'removed on ')+'DEVICE_REMOVED':'')+(d.wartet?' · '+(de?'wird beim nächsten Abgleich entfernt':'is removed with the next sync'):'' )})));};})();</script>`);
+ const instrument=s=>s.replace(/\}\)\(\);\s*<\/script>/,()=>`window.__uiFunctionBytes={${names.map(n=>JSON.stringify(n)+':typeof '+n+"==='function'?"+n+'.toString():null').join(',')}};window.__uiConstants={${constants.map(n=>JSON.stringify(n)+':typeof '+n+"==='undefined'?null:"+n).join(',')}};const expectedDeviceTimes=now=>{const de=PL()==='de',k=kontoIch();if(!k)return[];return[k.kennung,...(k.art==='parent'?kontoVerb(k).kinder.filter(c=>c.name).map(c=>c.id):[])].flatMap(pid=>anmGeraete({ablage:localStorage,person:pid,now}).map(d=>({key:pid+'|'+d.geraet,stableKey:(pid===k.kennung?'SELF':kontoVerb(k).kinder.find(c=>c.id===pid)?.name||pid)+'|'+d.name+'|'+!!d.diesesGeraet,text:(de?'seit':'since')+' '+kontoZeit(d.erstesMal)+' · '+(de?'zuletzt':'last')+' '+kontoZeit(d.zuletzt)+(d.entfernt?' · '+(de?'entfernt am ':'removed on ')+kontoZeit(d.entfernt):'')+(d.wartet?' · '+(de?'wird beim nächsten Abgleich entfernt':'is removed with the next sync'):''),stable:(de?'seit':'since')+' DEVICE_CREATED · '+(de?'zuletzt':'last')+' DEVICE_LAST'+(d.entfernt?' · '+(de?'entfernt am ':'removed on ')+'DEVICE_REMOVED':'')+(d.wartet?' · '+(de?'wird beim nächsten Abgleich entfernt':'is removed with the next sync'):'' )})));};
+ // Record the independent calculation at render time. A later successful
+ // exchange can change last-seen data without rebuilding this device list.
+ const renderDevices=kontoGeraeteHTML;
+ kontoGeraeteHTML=function(...args){
+   const at=Date.now(),expected=expectedDeviceTimes(at);
+   const html=renderDevices(...args);
+   window.__uiDeviceFrame={at,expected};
+   return html;
+ };
+ })();</script>`);
  const moduleRoot=await historicalModuleRoot(t,'0aa8c05',root);
  // Compare historical markup with its matching, byte-checked feedback module.
  const priorModules=await historicalModuleRoot(t,stand7Pin.baseline,root);
@@ -57,6 +67,9 @@ test('HISTORICAL through Stand 6 · UI 0.165 to 0.165.1: retained rendered facts
  // Fill both REAL versions by the same child action and actual account sync.
  for(const f of[before,after]){const k=f.K.page,p=f.page,unchanged=await k.evaluate(()=>({total:window.__step2.read('total',0),attempts:window.__step2.read('attempts',[])}));await k.locator('[data-open-word]').click();await k.locator('#dailyWord [data-content-vote="up"]').click();await k.evaluate(()=>window.__step2.kontoAbgleich());await p.evaluate(()=>window.__step2.kontoAbgleich());await p.reload();await p.locator('#pContentFeedback').waitFor();assert.deepEqual(await k.evaluate(()=>({total:window.__step2.read('total',0),attempts:window.__step2.read('attempts',[])})),unchanged,'the real vote retains learning and rewards');}
  assert.equal(await before.page.locator('#pDailyExplain .bq-explain-box').count(),0,'old module really has the old daily markup');assert.equal(await before.page.locator('#pContentFeedback li').count(),1,'old module really has the old filled feedback markup');assert.equal(await after.page.locator('#pDailyExplain .bq-explain-box').count(),1);assert.equal(await after.page.locator('#pContentFeedback .bq-interest').count(),1);
+ const comparisonTime=new Date();
+ for(const device of [before,after,before.K,after.K])await device.page.clock.setFixedTime(comparisonTime);
+ t.diagnostic('D-US05 QA-T01 UTC '+comparisonTime.toISOString());
  await surfaces(before,async(n,name,p)=>a.push({n,name,...await correctionSnapshot(p,{baseline:true})}));
  let negativeFacts=false,negativeAction=false,negativeField=false,negativeDaily=false,negativeFeedback=false,negativeE1=false;
  // V4 keeps each old fact test, following only its exact approved existing destination.

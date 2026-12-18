@@ -1,0 +1,94 @@
+TAP version 13
+# 0aa8c05 device-pre {"busy":false,"ok":1797613669015,"error":null,"mode":"auto","name":"Synthetic Child","school":[["title","day","area","std","assessment","rubric","quests","focusNext","manual"]],"events":[["profile_set","b0b8e4"],["school_evaluation","6df9ac"]],"times":["18.12.2026 17:07"],"fields":["","",""]}
+# 0aa8c05 device-confirmed {"busy":false,"ok":1797613789622,"error":null,"mode":"auto","name":"Synthetic Child","school":[["title","day","area","std","assessment","rubric","quests","focusNext","manual"]],"events":[["profile_set","b0b8e4"],["school_evaluation","6df9ac"]],"times":["18.12.2026 17:07"],"fields":["","",""]}
+# 0aa8c05 device-new {"busy":false,"ok":1797613789622,"error":null,"mode":"auto","name":"Synthetic Child","school":[["title","day","area","std","assessment","rubric","quests","focusNext","manual"]],"events":[["profile_set","b0b8e4"],["school_evaluation","6df9ac"]],"times":["18.12.2026 17:07"],"fields":["","",""]}
+# 0aa8c05 confirmed-p {"busy":false,"ok":1797613789622,"error":null,"mode":"manual","name":"Synthetic Child","school":[["title","day","area","std","assessment","rubric","quests","focusNext","manual"]],"events":[["profile_set","b0b8e4"],["school_evaluation","6df9ac"],["list_set","bbdd83"],["setting_set","97c93a"]],"times":["18.12.2026 17:09"],"fields":[]}
+# Subtest: 0aa8c05
+not ok 1 - 0aa8c05
+  ---
+  duration_ms: 46467.381117
+  type: 'test'
+  location: '/workspace/work/du01/atlas/alt.mjs:8:50'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.evaluate: TypeError: Cannot read properties of null (reading 'kennung')
+        at window.__stand (http://127.0.0.1:41487/:28013:385)
+        at eval (eval at evaluate (:290:30), <anonymous>:1:5)
+        at UtilityScript.evaluate (<anonymous>:292:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    window.__stand (http://127.0.0.1:41487/:28013:385)
+    eval (eval at evaluate (:290:30), <anonymous>:1:5)
+    UtilityScript.evaluate (<anonymous>:292:16)
+    UtilityScript.<anonymous> (<anonymous>:1:44)
+    take (/workspace/work/du01/atlas/alt.mjs:13:67)
+    /workspace/work/du01/atlas/alt.mjs:29:10
+    async surfaces (/workspace/work/u01/app/tests/paket-s-teil3-schritt1-hilfen.mjs:74:617)
+    async TestContext.<anonymous> (/workspace/work/du01/atlas/alt.mjs:20:2)
+  ...
+# e0ada47 device-pre {"busy":false,"ok":1797613712602,"error":null,"mode":"auto","name":"Synthetic Child","school":[["title","day","area","std","assessment","rubric","quests","focusNext","manual"]],"events":[["profile_set","79e99a"],["school_evaluation","f9a8d2"]],"times":["18.12.2026 17:08"],"fields":[]}
+# e0ada47 device-confirmed {"busy":false,"ok":1797613833106,"error":null,"mode":"auto","name":"Synthetic Child","school":[["title","day","area","std","assessment","rubric","quests","focusNext","manual"]],"events":[["profile_set","79e99a"],["school_evaluation","f9a8d2"]],"times":["18.12.2026 17:08"],"fields":[]}
+# e0ada47 device-new {"busy":false,"ok":1797613833106,"error":null,"mode":"auto","name":"Synthetic Child","school":[["title","day","area","std","assessment","rubric","quests","focusNext","manual"]],"events":[["profile_set","79e99a"],["school_evaluation","f9a8d2"]],"times":["18.12.2026 17:08"],"fields":[]}
+# e0ada47 confirmed-p {"busy":false,"ok":1797613833106,"error":null,"mode":"manual","name":"Synthetic Child","school":[["title","day","area","std","assessment","rubric","quests","focusNext","manual"]],"events":[["profile_set","79e99a"],["school_evaluation","f9a8d2"],["list_set","39cc7a"],["setting_set","edd724"]],"times":["18.12.2026 17:10"],"fields":[]}
+# Subtest: e0ada47
+not ok 2 - e0ada47
+  ---
+  duration_ms: 43756.587694
+  type: 'test'
+  location: '/workspace/work/du01/atlas/alt.mjs:8:50'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.evaluate: TypeError: Cannot read properties of null (reading 'kennung')
+        at window.__stand (http://127.0.0.1:38573/:29485:385)
+        at eval (eval at evaluate (:290:30), <anonymous>:1:5)
+        at UtilityScript.evaluate (<anonymous>:292:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    window.__stand (http://127.0.0.1:38573/:29485:385)
+    eval (eval at evaluate (:290:30), <anonymous>:1:5)
+    UtilityScript.evaluate (<anonymous>:292:16)
+    UtilityScript.<anonymous> (<anonymous>:1:44)
+    take (/workspace/work/du01/atlas/alt.mjs:13:67)
+    /workspace/work/du01/atlas/alt.mjs:29:10
+    async surfaces (/workspace/work/u01/app/tests/paket-s-teil3-schritt1-hilfen.mjs:74:617)
+    async TestContext.<anonymous> (/workspace/work/du01/atlas/alt.mjs:20:2)
+  ...
+# a4e59f2 device-pre {"busy":false,"ok":1797613758015,"error":null,"mode":"auto","name":"Synthetic Child","school":[["title","day","area","std","assessment","rubric","quests","focusNext","manual"]],"events":[["profile_set","c782ea"],["day_flag","642b94"],["rank_seen","f8eeb4"],["tree_record","d1fcc2"],["school_evaluation","30f61a"]],"times":["18.12.2026 17:09"],"fields":["","",""]}
+# a4e59f2 device-confirmed {"busy":false,"ok":1797613878418,"error":null,"mode":"auto","name":"Synthetic Child","school":[["title","day","area","std","assessment","rubric","quests","focusNext","manual"]],"events":[["profile_set","c782ea"],["day_flag","642b94"],["rank_seen","f8eeb4"],["tree_record","d1fcc2"],["school_evaluation","30f61a"]],"times":["18.12.2026 17:09"],"fields":["","",""]}
+# a4e59f2 device-new {"busy":false,"ok":1797613878418,"error":null,"mode":"auto","name":"Synthetic Child","school":[["title","day","area","std","assessment","rubric","quests","focusNext","manual"]],"events":[["profile_set","c782ea"],["day_flag","642b94"],["rank_seen","f8eeb4"],["tree_record","d1fcc2"],["school_evaluation","30f61a"]],"times":["18.12.2026 17:09"],"fields":["","",""]}
+# a4e59f2 confirmed-p {"busy":false,"ok":1797613878418,"error":null,"mode":"manual","name":"Synthetic Child","school":[["title","day","area","std","assessment","rubric","quests","focusNext","manual"]],"events":[["profile_set","c782ea"],["day_flag","642b94"],["rank_seen","f8eeb4"],["tree_record","d1fcc2"],["school_evaluation","30f61a"],["list_set","b28ff4"],["setting_set","d373e3"]],"times":["18.12.2026 17:11"],"fields":[]}
+# Subtest: a4e59f2
+not ok 3 - a4e59f2
+  ---
+  duration_ms: 46149.103216
+  type: 'test'
+  location: '/workspace/work/du01/atlas/alt.mjs:8:50'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.evaluate: TypeError: Cannot read properties of null (reading 'kennung')
+        at window.__stand (http://127.0.0.1:37019/:27953:385)
+        at eval (eval at evaluate (:290:30), <anonymous>:1:5)
+        at UtilityScript.evaluate (<anonymous>:292:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    window.__stand (http://127.0.0.1:37019/:27953:385)
+    eval (eval at evaluate (:290:30), <anonymous>:1:5)
+    UtilityScript.evaluate (<anonymous>:292:16)
+    UtilityScript.<anonymous> (<anonymous>:1:44)
+    take (/workspace/work/du01/atlas/alt.mjs:13:67)
+    /workspace/work/du01/atlas/alt.mjs:29:10
+    async surfaces (/workspace/work/u01/app/tests/paket-s-teil3-schritt1-hilfen.mjs:74:617)
+    async TestContext.<anonymous> (/workspace/work/du01/atlas/alt.mjs:20:2)
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 0
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 137800.856552

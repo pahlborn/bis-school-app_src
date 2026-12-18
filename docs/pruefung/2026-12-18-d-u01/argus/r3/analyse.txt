@@ -1,0 +1,13 @@
+base 0950d3b49ab1875939fa012a6770863e1f69c7dc 2026-12-18T17:21:30.147Z 2026-12-18T17:21:46.752Z
+rows 10 15 expiry held UTC day 2026-12-18 last 1797638370000 history old/new 1 1 unavailable/glance True False fresh #eltern/einstellungen/profil
+rows 17 23 revocation held UTC day 2026-12-18 last 1797638370000 history old/new 1 1 unavailable/glance True False fresh #eltern/einstellungen/profil
+grant 212dd159a16da69da24cb9daf542f32555e3462b 2026-12-18T17:20:23.740Z 2026-12-18T17:20:43.764Z
+rows 10 15 expiry held UTC day 2026-12-18 last 1797638370000 history old/new 0 0 unavailable/glance False True fresh #eltern
+rows 17 23 revocation held UTC day 2026-12-18 last 1797638370000 history old/new 0 0 unavailable/glance False True fresh #eltern
+status fe23ed119b64e28dd1de0d4b64cf2fcad849d1bc 2026-12-18T17:22:28.901Z 2026-12-18T17:22:49.552Z
+rows 10 15 expiry held UTC day 2026-12-18 last 1797638370000 history old/new 0 1 unavailable/glance True False fresh #eltern/einstellungen/profil
+rows 46 52 revocation held UTC day 2026-12-18 last 1797638430000 history old/new 0 1 unavailable/glance True False fresh #eltern/einstellungen/profil
+rows 17 22 status prior menu False first update denies, new profile reached
+rows 24 29 header prior menu True first update denies, new profile reached
+rows 31 36 redraw prior menu False first update denies, new profile reached
+rows 38 44 transport prior menu False first update denies, new profile reached

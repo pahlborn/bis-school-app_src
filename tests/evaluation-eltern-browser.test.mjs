@@ -1,4 +1,4 @@
-import {evaluationsListeNachBestaetigung} from './app-hilfen.mjs';
+import {entwurfVerwerfen,evaluationsListeNachBestaetigung} from './app-hilfen.mjs';
 import {toggleEvaluations,elternMenueAktion,elternSeite,appServer,browserStarten,elternAnsichtOeffnen,elternKindWaehlen} from './app-hilfen.mjs';
 // Both learning targets, correction and withdrawal through the normal parent and child views.
 import { test } from 'node:test';
@@ -886,7 +886,7 @@ test('EV4 native guards: cancellation and account logout discard late synthetic 
   await sendSyntheticConsent(P.page,form);
   await P.page.waitForFunction(()=>document.querySelector('[data-eval-action="ai"]')?.disabled);
   await form.evaluate(box=>window.__staleEvaluationForm=box.querySelector('form'));
-  await elternMenueAktion(P.page,'#parentClose');
+  await entwurfVerwerfen(P.page,()=>elternMenueAktion(P.page,'#parentClose'));
   await P.page.evaluate(result=>{window.__finishSynthetic(result);window.__staleEvaluationForm.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));},NATIVE_DOCUMENT);
   assert.equal(await P.page.evaluate(()=>window.__evaluationIntegration.draft()),null);
   assert.equal(await P.page.evaluate(()=>window.bigQuestEvaluationForm.context()),null);
@@ -968,7 +968,7 @@ test('EV4 child guard: changing the actual child selection invalidates capture a
   const context=await captureSynthetic(P.page);
   await sendSyntheticConsent(P.page,P.page.locator('#pSchoolEvaluation'));
   await P.page.waitForFunction(()=>typeof window.__finishSynthetic==='function');
-  await elternKindWaehlen(P.page,'lina.sonnenweg');
+  await entwurfVerwerfen(P.page,()=>elternKindWaehlen(P.page,'lina.sonnenweg'),true);
   await P.page.evaluate(result=>window.__finishSynthetic(result),NATIVE_DOCUMENT);
   assert.equal(await P.page.evaluate(()=>window.__evaluationIntegration.draft()),null);
   assert.equal(await P.page.evaluate(context=>window.bigQuestEvaluationForm.source(context,'invented-late-transfer','Invented late source'),context),'invalid');
@@ -977,7 +977,7 @@ test('EV4 child guard: changing the actual child selection invalidates capture a
   const form=P.page.locator('#pSchoolEvaluation');
   await fillDocument(form,'Invented second-child draft','maths',[{criterion:'Invented second child criterion',rating:'C',standard:'M-N1'}]);
   await form.locator('button[type="submit"]').click();
-  await elternKindWaehlen(P.page,LOGIN);
+  await entwurfVerwerfen(P.page,()=>elternKindWaehlen(P.page,LOGIN),true);
   assert.equal(await P.page.evaluate(()=>window.__evaluationIntegration.draft()),null,'child change also discards a manual preview');
   assert.deepEqual(await evaluationEvents(P.page),[]);
   assert.deepEqual(P.errors,[]);assert.deepEqual(K.errors,[]);assert.deepEqual(other.errors,[]);
@@ -1318,7 +1318,7 @@ test('EV6 child switch: notice and remap preview of the first child do not carry
   assert.equal(await form.locator('[data-eval-remap]').count(), 1, 'positive control: notice for the first child');
   await form.locator('[data-eval-action="remap"]').click();
   assert.notEqual(await P.page.evaluate(() => window.__evaluationIntegration.draft()), null, 'remap preview is open');
-  await elternKindWaehlen(P.page,'lina.sonnenweg');
+  await entwurfVerwerfen(P.page,()=>elternKindWaehlen(P.page,'lina.sonnenweg'),true);
   assert.equal(await P.page.evaluate(() => window.__evaluationIntegration.draft()), null, 'child switch discards the preview');
   await elternSeite(P.page, 'school');
   assert.equal(await P.page.locator('#pSchoolEvaluation [data-eval-remap]').count(), 0, 'no notice for the other child');
@@ -1548,7 +1548,7 @@ test('EV5.4 native guards: old, canceled, busy and logged-out contexts cannot fi
   await P.page.waitForFunction(() => document.querySelector('[data-eval-action="ai"]')?.disabled);
   assert.equal(await P.page.evaluate(() => window.bigQuestEvaluationForm.context()), null, 'no capture while Claude is busy');
   assert.equal(await P.page.evaluate(({ c, s }) => window.bigQuestEvaluationForm.source(c, 'invented-transfer', s), { c: busyContext, s: NATIVE_SOURCE }), 'invalid');
-  await elternMenueAktion(P.page,'#parentClose');
+  await entwurfVerwerfen(P.page,()=>elternMenueAktion(P.page,'#parentClose'));
   assert.equal(await P.page.evaluate(() => window.bigQuestEvaluationForm.context()), null, 'logged out / child context gone');
   assert.equal(await P.page.evaluate(({ c, s }) => window.bigQuestEvaluationForm.source(c, 'invented-transfer', s), { c: busyContext, s: NATIVE_SOURCE }), 'invalid');
   assert.deepEqual(await evaluationEvents(P.page), []);
