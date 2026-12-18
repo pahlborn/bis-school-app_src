@@ -81,7 +81,8 @@ test('H04 actual retained legacy M/E/parent history and help are reachable in bo
   for(const lang of['en','de']){
    await language(p,lang);await elternSeite(p,'home');await p.locator('[data-psubj="maths"]').click();
    const school=p.locator('.pquests');await expand(p,'#parent-quest-numbers');await expand(p,'#parent-quest-detective');await expand(p,'#parent-quest-round');
-   const proofs=school.locator('[data-part=proof][data-quest-journey]');
+   const proofs=school.locator('[data-part=history][data-quest-journey]');
+   assert.equal(await school.locator('[data-part=proof],.goal-line,.goal-symbol').count(),0);
    assert.equal(await proofs.count(),3);
    for(const j of await proofs.all()){
     assert.equal(await j.evaluate(e=>e.open),false);
