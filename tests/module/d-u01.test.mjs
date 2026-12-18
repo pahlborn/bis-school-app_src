@@ -4,10 +4,10 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {appSandbox} from '../app-sandbox.mjs';
-import {styledFixture,inspectPresentation} from '../paket-s-teil3-schritt1-hilfen.mjs';
+import {styledFixture,inspectPresentation,failures} from '../paket-s-teil3-schritt1-hilfen.mjs';
 import {elternSeite} from '../app-hilfen.mjs';
 import {actualSync,actualRejection} from '../lieferung6-e1-hilfen.mjs';
-import {confirmed} from '../d-u01-bestaetigung.mjs';
+import {confirmed,cardProperties} from '../d-u01-bestaetigung.mjs';
 import {invertDU01Functions,withoutDU01,reviewedN01} from '../d-u01-inversen.mjs';
 import pin from '../fixtures/d-u01-allowance.json' with {type:'json'};
 
@@ -34,7 +34,13 @@ test('#456 · MENÜ-T01/02 QA-T03/04 · one held selection and actual replacemen
   const f=await styledFixture(t),p=f.page,k=f.K.page;
   await elternSeite(p,'grants');
   await confirmed(p);
-  const old=await p.locator('[data-focused-setting]').elementHandle();
+  const card=p.locator('[data-focused-setting]');
+  const frame=()=>card.evaluate((e,keys)=>{
+    const style=getComputedStyle(e),rect=e.getBoundingClientRect();
+    if(!e.isConnected||!e.checkVisibility()||!rect.height||!rect.width)throw Error('missing current card');
+    return Object.fromEntries(keys.map(k=>[k,style[k]]));
+  },cardProperties);
+  const old=await card.elementHandle(),expected=await frame();
   const id=await p.evaluate(()=>window.__step2.selectedId());
   const answers=()=>p.evaluate(id=>JSON.parse(localStorage.getItem('bq2_'+id+'__events')||'[]')
     .filter(e=>e.type==='answer').length,id);
@@ -59,7 +65,7 @@ test('#456 · MENÜ-T01/02 QA-T03/04 · one held selection and actual replacemen
     assert.equal((await p.evaluate(()=>window.__step2.syncRevision())).state,'bestaetigt');
     assert.equal(await answers(),before+1);
     assert.equal(await old.evaluate(e=>e.isConnected),false);
-    assert.equal(await p.locator('[data-focused-setting]').evaluate(e=>e.isConnected&&getComputedStyle(e).display!==''),true);
+    assert.deepEqual(await frame(),expected,'same 21 card properties after replacement');
     assert.equal(await chosen.evaluate(e=>e.isConnected&&document.activeElement===e&&!e.closest('nav').hidden),true);
     assert.equal(await p.evaluate(()=>window.history.length),history);
     await p.keyboard.press('Enter');
@@ -82,7 +88,16 @@ test('#456 · QA-T04/05 D-01-T02 · error links are actions on the rejection pat
     a.getBoundingClientRect().height>0,!!a.innerText.trim()])),
     [['#eltern/hilfe/BQ-3002',true,true],['#eltern/hilfe/BQ-3001',true,true]]);
   const errorFrame=await inspectPresentation(p);
-  t.diagnostic('Error frame inline metrics '+JSON.stringify(errorFrame.inline.filter(row=>!row.valid)));
+  const findings=failures(errorFrame);
+  t.diagnostic('Error frame '+JSON.stringify(findings));
+  // The pending BQ-3001/2 presentation decision belongs to Atlas0-BQ.
+  // Keep the observed mismatch explicit and reject any unrelated deviation.
+  const {inline,...rest}=findings;
+  assert.deepEqual(rest,{targets:[],text:[],closed:[],overflow:false,canvas:false});
+  assert.deepEqual(errorFrame.inline.filter(row=>row.syncAction).map(row=>row.syncAction),['BQ-3002','BQ-3001']);
+  for(const row of inline)assert.ok(['BQ-3001','BQ-3002'].includes(row.syncAction),row.id);
+  await p.locator('[data-parent-load-help]').click();
+  await p.locator('[data-issue="BQ-3001"][open]').waitFor();
   await p.locator('[data-sync-details]').click();
   const issue=p.locator('[data-issue="BQ-3002"][open]');
   await issue.waitFor();

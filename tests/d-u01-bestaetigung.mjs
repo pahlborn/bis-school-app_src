@@ -11,10 +11,10 @@ export async function confirmed(page){
   const revision=await page.evaluate(()=>window.__step2.syncRevision());
   // a4e59f2 and 0aa8c05 predate anmAbschluss and its completeness
   // flag. Check their concrete error/counter fields and the shared event IDs.
-  const required=await page.evaluate(()=>window.__step2.requiredAreas());
-  const legacy=required===null,keys=required||Object.keys(areas);
-  assert.ok(keys.length>0);
-  for(const name of keys){
+  const {legacy,keys}=await page.evaluate(()=>window.__step2.requiredAreas());
+  assert.ok(keys.length>=4,'one family with at least one child');
+  const scope=legacy?new Set([...keys,...Object.keys(areas)]):keys;
+  for(const name of scope){
     const a=areas[name];
     assert.ok(a,'missing required '+name.split(':')[0]);
     assert.ok(a.ok&&!a.fehler&&!a.ausgelassen&&!a.ohneSchluessel&&!a.zurueckgehalten&&
@@ -49,3 +49,5 @@ export async function sameChildRevision(parent,child){
   assert.deepEqual(await childFacts(child,id),expected,'same child, settings and assessment events');
   return expected;
 }
+
+export const cardProperties=['display','gap','paddingTop','paddingBottom','paddingLeft','paddingRight','fontFamily','fontSize','fontWeight','lineHeight','borderTopWidth','borderRightWidth','borderBottomWidth','borderLeftWidth','borderTopColor','backgroundColor','color','borderRadius','boxShadow','marginTop','marginBottom'];

@@ -5,7 +5,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
-import {confirmed} from './d-u01-bestaetigung.mjs';
+import {confirmed,cardProperties} from './d-u01-bestaetigung.mjs';
 import {styledFixture} from './paket-s-teil3-schritt1-hilfen.mjs';
 import {elternSeite,elternMenueAktion} from './app-hilfen.mjs';
 import {invertTeil3File,teil3Pin} from './eltern-styleguide-teil3-inversen.mjs';
@@ -97,7 +97,7 @@ test('Teil3 full settings and focused frames use the executed Peter Guide card/b
  const {part2Guide}=await import('./eltern-styleguide-teil2-hilfen.mjs');
  const {inspectPresentation,failures}=await import('./paket-s-teil3-schritt1-hilfen.mjs');
  const f=await styledFixture(t),p=f.page,g=await part2Guide(t,p.context().browser());let frames=0;
- const properties=['display','gap','paddingTop','paddingBottom','paddingLeft','paddingRight','fontFamily','fontSize','fontWeight','lineHeight','borderTopWidth','borderRightWidth','borderBottomWidth','borderLeftWidth','borderTopColor','backgroundColor','color','borderRadius','boxShadow','marginTop','marginBottom'];
+ const properties=cardProperties;
  // Resolve and read the current card in one browser task. A detached handle
  // has an empty computed style, even if its replacement is rendered correctly.
  const css=loc=>loc.evaluate((e,keys)=>{

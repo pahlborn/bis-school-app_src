@@ -34,7 +34,9 @@ export async function inspectPresentation(page){return page.evaluate(()=>{
  for(const e of document.querySelectorAll('button,a[href],input:not([type="hidden"]),select,textarea,summary,[contenteditable]:not([contenteditable="false"])')){
   if(!visible(e)||e.closest('svg,[aria-hidden="true"]')||e.matches('option'))continue;
   const r=e.getBoundingClientRect(),s=getComputedStyle(e);
-  if(e.matches('a.bq-inline-link')){const context=e.closest('p,li'),copy=context?.cloneNode(true);copy?.querySelectorAll('a,button').forEach(n=>n.remove());inline.push({id:label(e),valid:!!copy&&/[\p{L}\p{N}]/u.test(copy.textContent)&&s.display==='inline'&&parseFloat(s.paddingTop)===0&&parseFloat(s.paddingBottom)===0&&parseFloat(s.minHeight)===0,display:s.display,height:r.height,minHeight:s.minHeight});}
+  if(e.matches('a.bq-inline-link')){const context=e.closest('p,li'),copy=context?.cloneNode(true);copy?.querySelectorAll('a,button').forEach(n=>n.remove());inline.push({id:label(e),
+    syncAction:e.hasAttribute('data-parent-load-help')?'BQ-3001':e.hasAttribute('data-sync-details')?'BQ-3002':null,
+    valid:!!copy&&/[\p{L}\p{N}]/u.test(copy.textContent)&&s.display==='inline'&&parseFloat(s.paddingTop)===0&&parseFloat(s.paddingBottom)===0&&parseFloat(s.minHeight)===0,display:s.display,height:r.height,minHeight:s.minHeight});}
   else targets.push({id:label(e),width:r.width,height:r.height,valid:r.width>=43.99&&r.height>=43.99});
  }
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
