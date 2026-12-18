@@ -36,6 +36,8 @@ for(const variant of [0,1]){
   assert.match(view('de',checked),/data-code-retry[^>]*>Neue Vorhersage</);
   assert.match(view('en',checked),/data-code-retry[^>]*>New prediction</);
   const old=structuredClone(s);
+  for(const mode of ['serial','together'])assert.deepEqual(M.reduce(t,route,s,{type:'code-start',mode}),old);
+  assert.doesNotMatch(view('de',checked),/code-start|Schreibe beide Zahlen/);
   step('code-retry');
   assert.deepEqual(s.programs,old.programs);
   assert.deepEqual(s.attempts.at(-1),{programs:old.programs,changed:old.changed,prediction:old.prediction,actual:old.revisionRun.rows.at(-1),mode:old.revisionRun.mode});

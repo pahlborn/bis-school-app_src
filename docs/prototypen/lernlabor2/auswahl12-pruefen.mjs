@@ -125,7 +125,7 @@ async function selectedCases(){
      if(route==='venn'){
       const svg=active.locator('.dlc-venn svg');assert.equal(await svg.locator('circle').count(),2);
       assert.deepEqual((await svg.locator('text').allTextContents()).map(t=>t.trim().replace(/\s+/g,' ')),[first,rule]);
-      assert((await svg.getAttribute('aria-label')).includes(rule));await shot('kreise');
+      assert((await svg.getAttribute('aria-label')).includes(rule));entry.images.kreise=await picture(page,`${id}-v${variant}-${language}-${width}-kreise`,'.dlc-venn');
      }
     }
     await check.click();const text=await page.locator(`#feedback-${route}`).innerText();assert(language==='de'?/^Ergänze\b/.test(text):/^(?:Add|Enter|Complete|Fill)\b/.test(text),`Empty ${route}: ${text}`);entry.emptyChecks.push({route,text});
