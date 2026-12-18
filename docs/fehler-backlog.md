@@ -285,8 +285,8 @@ Die IDs gelten unabhängig von der Sortierung. [Abgleich R01](https://github.com
 
 | ID | Kapitel | Befund oder Prüffrage | Bezug |
 |---|---|---|---|
-| F-019 | 03.03 Lernverlauf | „sicher“ und „Extending“ als zusätzliche Wissensbaum-Kennzeichnungen im Elternbereich entfernen. **Freigegeben und [beauftragt](https://github.com/pahlborn/bis-school-app_src/issues/477#issuecomment-7819702046), Umsetzung und Abnahme offen.** | 03-A · F-018-US01 |
-| F-020 | 03.03 Übungsstand und Elternhilfe | Prüfen, ob dieselbe Wiederholungsaufgabe doppelt erscheint. Bei Dopplung die Platzierung entscheiden. | 03-B · F-018-US02/US03 · #474 |
+| F-019 | 03.03 Lernverlauf | Zusätzliche Kennzeichnungen „sicher“ und „Extending“ entfernt. [Technisch abgenommen auf #478, a124646f](https://github.com/pahlborn/bis-school-app_src/issues/477#issuecomment-7834720136). Erneut am gemeinsamen Stand prüfen. | 03-A · F-018-US01 |
+| F-020 | 03.03 Übungsstand und Elternhilfe | Anzahl offener Wiederholungen im Übungsstand erhalten, konkrete Wiederholungsbeispiele ausschließlich in der Elternhilfe. [F01 vom 18.12.2026 an Atlas1-BQ](https://github.com/pahlborn/bis-school-app_src/issues/477#issuecomment-7834720136). Umsetzung und gemeinsame Abnahme offen. | 03-B · F-018-US02/US03 · #474 |
 | F-021 | 03.01–03.03 Übersicht bis Lernverlauf | Beispieldaten und Direktlinks im Styleguide angleichen. „Units & Measuring“ fehlt in der gezeigten Fachliste. | 03-C · #457 · F-017 |
 | F-022 | 03.03 Fachansicht | Fokus, wartende Lernziele, Übungsbedarf und Aufgabenmodus im Gesamtbild der Fachansicht prüfen und ergänzen. | 03-D · F-017 |
 | F-023 | 03.03 Coming up | Meldung des Kindes, Freigabe und Rücknahme durch Eltern als zusammenhängenden Ablauf prüfen. | 03-D · Schnittstelle PI 04 |
