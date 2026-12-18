@@ -364,6 +364,10 @@ ol.steps:not(.bq-step-list):not(.bq-step-cards){padding-left:1.3em;display:flex;
 .iconbtn svg{stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round}
 .chip{font-family:var(--display);font-weight:600;font-size:.95rem;background:var(--world);color:var(--on-world);padding:6px 12px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60%}
 #worldChip[data-sheet-code]{white-space:normal;overflow-wrap:anywhere;border-radius:var(--bq-radius)}
+@media(max-width:500px){
+  #play .topbar:has(> #worldChip[data-sheet-code]){flex-wrap:wrap}
+  #worldChip[data-sheet-code]{max-width:100%;order:1;flex:1 0 100%;text-align:center}
+}
 .roundstars{margin-left:auto;font-family:var(--display);font-weight:600;font-size:1.1rem;display:flex;align-items:center;gap:5px;font-variant-numeric:tabular-nums}
 .roundstars svg{width:22px;height:22px;fill:var(--sun)}
 .dots{display:flex;gap:5px}
@@ -3317,7 +3321,7 @@ function selectedSheet(all,id){
   const matches=all.filter(sh=>sh?.id===id);
   if(matches.length!==1)return;
   const sh=matches[0],code=sheetCode(sh);
-  if(code&&all.some(other=>other!==sh&&other.day===sh.day&&other.no===sh.no&&sheetCode(other)===code))return;
+  if(all.some(other=>other&&other!==sh&&other.day===sh.day&&other.no===sh.no&&sheetCode(other)===code))return;
   return sh;
 }
 function sheetBinding(sh){
@@ -6550,8 +6554,8 @@ function sheetsPageHTML(){
   if(!all.length) return `<h2>${de?'Übungsblätter':'Practice sheets'} <button type="button" class="info-btn" data-help="sheets" aria-label="Info">ⓘ</button></h2><p>${de?'Noch kein Übungsblatt. Auf der Startseite „📄 Practice sheet (PDF / print)“ antippen.':'No practice sheet yet. Tap “📄 Practice sheet (PDF / print)” on the start page.'}</p>`;
   const readable=all.filter(sh=>selectedSheet(all,sh.id));
   const notice=readable.length===all.length?'':'<p class="phow" data-sheet-conflict>'+(de?
-    'Big Quest kann die Antworten diesen Blättern nicht eindeutig zuordnen. Sie können ein neues Übungsblatt erstellen.':
-    'Big Quest can’t match the answers to these sheets. You can create a new practice sheet.')+'</p>';
+    'Einige Blätter sind ausgeblendet, weil Big Quest sie nicht eindeutig unterscheiden kann. Sie können ein neues Übungsblatt erstellen.':
+    'Some sheets are hidden because Big Quest can’t tell them apart. You can create a new practice sheet.')+'</p>';
   // A10 (02.11.): grown-ups only see the state - the child enters the answers itself (startSheetRound)
   const label={de:{open:'noch nicht angefangen',part:'in Arbeit',done:'fertig ✓',stale:'nicht eingetragen – zählt nicht, ist in Ordnung'},en:{open:'not started yet',part:'In progress',done:'done ✓',stale:'not entered – doesn’t count, and that’s fine'}}[de?'de':'en'];
   return `<h2>${de?'Übungsblätter':'Practice sheets'} <button type="button" class="info-btn" data-help="sheets" aria-label="Info">ⓘ</button></h2><p class="bq-muted" data-parent-sheet-intro>${de?`gleicher Fokus, gleiche Learning goals · ${esc(playerName()||viewedKid()||'')} trägt die Antworten unter „My sheets“ ein`:`same focus, same Learning goals · ${esc(playerName()||viewedKid()||'')} enters the answers under “My sheets”`}</p><p class="phow">${T.howSheets}</p>`+notice+readable.map(sh=>{
@@ -8319,7 +8323,7 @@ const HELP_EN={
   storycap:{title:'Pisolala stories',text:'<p>Set how exciting a story may be at most. Your child chooses up to this limit. Every level stays kind.</p>'},
   profile:{title:'Profile details',text:'<p>First name, last name, birthday (day and month) and emoji. Your child enters them under “My profile”; you can add or change the name and birthday here. A teacher sees the name and birthday (day and month) only with your grant – so the teacher can tell children with the same first name apart. {profileStorage} Each profile field can be cleared separately.</p>'},
   version:{title:'Big Quest version',text:'<p>Shows the version on this device. Beta releases visibly carry “(Beta version)”. Final releases later appear as “V 1.0.0”. Big Quest updates itself when it starts and when you come back to it. “Check for a new version” compares it with the published page.</p>'},
-    sheets:{title:'Practice sheets',text:'<p>Your child types in the answers from the paper: start page → “My sheets”. If the sheet has a code, check that it matches the one in the list. Big Quest checks them as usual, with a tip and a second try.</p><p>Here you see “Correct”, “With help” or “Not yet” for each task. “With help” and “Not yet” are fine: Big Quest then offers easier steps and brings the task back later. A sheet that isn’t entered simply doesn’t count.</p>'},
+    sheets:{title:'Practice sheets',text:'<p>Your child types in the answers from the paper: start page → “My sheets”. If the sheet has a code, check that it matches the one in the list. Big Quest checks the answers as usual, with a tip and a second try.</p><p>Here you see “Correct”, “With help” or “Not yet” for each task. “With help” and “Not yet” are fine: Big Quest then offers easier steps and brings the task back later. A sheet that isn’t entered simply doesn’t count.</p>'},
   testday:{title:'Test account: +1 day',text:'<p><b>+1 day</b> moves Big Quest’s clock one day ahead, for this test account only. You see right away what would otherwise happen tomorrow:</p><ul><li>Mistakes come back as reviews.</li><li>The grown-ups area still shows when practice took place.</li></ul><p>Your child’s data is not touched. <b>Delete test data</b> resets the test account completely (including the day).</p>'},
   guidance:{title:'How to support your child',get text(){return `<p>A suggestion for how often to practice, and the key rules. In each quest, look under “${parentHelpTitle(false)}” for tips on that topic.</p>`; }},
   abgleich:{title:'Sync',text:'<div class="bq-stack" lang="en-US"><p tabindex="-1" autofocus>“Last synced” shows when Big Quest last synced your data successfully in this session. Your child may have practiced at a different time. Changes from another device may appear later.</p><p>“Syncing data…” means the sync is in progress. If you see “Sync failed,” the information on this device may be out of date. The message below the header explains why.</p><p>Big Quest syncs when you open it, when you return, and regularly in the background. Practice continues uninterrupted. See “Messages and solutions” for entries that were not accepted.</p></div>'}

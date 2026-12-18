@@ -83,6 +83,21 @@ function abUndoSheetResult(st, it) {
   return true;                                                                  // (the caller sets the new result and record)
 }
 
+// V1 also accepts opaque legacy keys. When a result carries the full
+// five-part identity from index.html qId, check the stored question before
+// touching evidence (in particular after a restore replaced a sheet).
+function abSheetMatches(q, qid) {
+  if (q.dueId) return q.dueId === qid;
+  if (qid.split('|', 5).length < 5) return true;
+  if (!['mc', 'order', 'type'].includes(q.kind)) return false;
+  const choices = values => values ? values.slice().sort().join('/') : '';
+  try {
+    const answer = q.kind === 'mc' ? q.options[q.answer]
+      : q.kind === 'order' ? q.correct.map(i => q.items[i]).join('/') : q.answer;
+    return [q.prompt || '', q.visual || '', choices(q.options), choices(q.items), String(answer)].join('|') === qid;
+  } catch { return false; }
+}
+
 function abApply(st, ctx, e) {
   const p = e.payload;
   switch (e.type) {
@@ -155,7 +170,7 @@ function abApply(st, ctx, e) {
       const matches = st.sheets.filter(s => s.id === p.sheet);
       if (matches.length !== 1) break;
       const sh = matches[0], it = sh.items[p.index];
-      if (!it || !it.q || it.res === p.res) break;
+      if (!it || !it.q || it.res === p.res || !abSheetMatches(it.q, p.qid)) break;
       if (it.res && !abUndoSheetResult(st, it)) break;
       const q = it.q, key = p.sheet + ':' + p.index;
       const row = [p.day, p.res === 'help' ? 1 : (q.assisted ? 1 : abLevel(q)), p.res === 'no' ? 0 : 1, p.res === 'ok' && !q.assisted];
