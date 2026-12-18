@@ -1,0 +1,399 @@
+TAP version 13
+# Subtest: original question objects and approved artwork retain their exact provenance
+ok 1 - original question objects and approved artwork retain their exact provenance
+  ---
+  duration_ms: 953.984004
+  type: 'test'
+  ...
+# Subtest: STEP1/STEP2 complete style baseline rejects neighbor/title/link/canonical changes and keeps Advent provenance
+ok 2 - STEP1/STEP2 complete style baseline rejects neighbor/title/link/canonical changes and keeps Advent provenance
+  ---
+  duration_ms: 1089.891844
+  type: 'test'
+  ...
+# Subtest: C20 exact source and guide bounds preserve prior guards and reject legacy fallback and unauthorized guide neighbors
+not ok 3 - C20 exact source and guide bounds preserve prior guards and reject legacy fallback and unauthorized guide neighbors
+  ---
+  duration_ms: 1171.365463
+  type: 'test'
+  location: '/workspace/work/d06r02/app/tests/eltern-styleguide-c20.test.mjs:13:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open '/workspace/work/d06r02/app/docs/styleguide/bilder/eltern-aufgaben-karte-1280.jpg'"
+  code: 'ENOENT'
+  stack: |-
+    Object.openSync (node:fs:560:18)
+    readFileSync (node:fs:444:35)
+    stand7Bytes (file:///workspace/work/d06r02/app/tests/eltern-styleguide-c20-guide-inversen.mjs:33:17)
+    assertC20ProtectedGuide (file:///workspace/work/d06r02/app/tests/eltern-styleguide-c20-guide-inversen.mjs:41:15)
+    TestContext.<anonymous> (file:///workspace/work/d06r02/app/tests/eltern-styleguide-c20.test.mjs:14:177)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: Teil1 exact inverse restores every baseline byte and rejects parent, child and neighboring mutations
+ok 4 - Teil1 exact inverse restores every baseline byte and rejects parent, child and neighboring mutations
+  ---
+  duration_ms: 1056.588488
+  type: 'test'
+  ...
+# Subtest: 11 December addendum: exact scoped inverse restores a072 and rejects text, deletion-neighbor and protected mutations
+ok 5 - 11 December addendum: exact scoped inverse restores a072 and rejects text, deletion-neighbor and protected mutations
+  ---
+  duration_ms: 1007.997454
+  type: 'test'
+  ...
+# Subtest: Teil2 Page9 full primary frame, breadcrumb and real Back stay correct on open, review, preview, language, native and correction rerenders without writes
+ok 6 - Teil2 Page9 full primary frame, breadcrumb and real Back stay correct on open, review, preview, language, native and correction rerenders without writes
+  ---
+  duration_ms: 11278.013132
+  type: 'test'
+  ...
+# Subtest: Teil3 exact additive inverse restores baseline and rejects old combined structure, changed permission sinks and protected neighbors
+not ok 7 - Teil3 exact additive inverse restores baseline and rejects old combined structure, changed permission sinks and protected neighbors
+  ---
+  duration_ms: 3303.588151
+  type: 'test'
+  location: '/workspace/work/d06r02/app/tests/eltern-styleguide-teil3.test.mjs:76:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open '/workspace/work/d06r02/app/docs/styleguide/bilder/eltern-aufgaben-karte-1280.jpg'"
+  code: 'ENOENT'
+  stack: |-
+    Object.openSync (node:fs:560:18)
+    readFileSync (node:fs:444:35)
+    stand7Bytes (file:///workspace/work/d06r02/app/tests/eltern-styleguide-c20-guide-inversen.mjs:33:17)
+    assertC20ProtectedGuide (file:///workspace/work/d06r02/app/tests/eltern-styleguide-c20-guide-inversen.mjs:41:15)
+    TestContext.<anonymous> (file:///workspace/work/d06r02/app/tests/eltern-styleguide-teil3.test.mjs:83:2)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: E2a maths: shortened "How to help" in the parts of 5.11, German and English
+ok 8 - E2a maths: shortened "How to help" in the parts of 5.11, German and English
+  ---
+  duration_ms: 1551.825892
+  type: 'test'
+  ...
+# Subtest: T5/T7/T12 help per role: short, links into ⚙ that exist and open, no struck-out sentences
+ok 9 - T5/T7/T12 help per role: short, links into ⚙ that exist and open, no struck-out sentences
+  ---
+  duration_ms: 4644.252271
+  type: 'test'
+  ...
+# Subtest: EV4 native guards: cancellation and account logout discard late synthetic replies without an event
+ok 10 - EV4 native guards: cancellation and account logout discard late synthetic replies without an event
+  ---
+  duration_ms: 8557.995396
+  type: 'test'
+  ...
+# Subtest: EV4 child guard: changing the actual child selection invalidates capture and a pending native reply
+ok 11 - EV4 child guard: changing the actual child selection invalidates capture and a pending native reply
+  ---
+  duration_ms: 13742.799734
+  type: 'test'
+  ...
+# Subtest: EV6 child switch: notice and remap preview of the first child do not carry over to the second child
+ok 12 - EV6 child switch: notice and remap preview of the first child do not carry over to the second child
+  ---
+  duration_ms: 12767.240044
+  type: 'test'
+  ...
+# Subtest: EV5.4 native guards: old, canceled, busy and logged-out contexts cannot fill or write
+ok 13 - EV5.4 native guards: old, canceled, busy and logged-out contexts cannot fill or write
+  ---
+  duration_ms: 8031.639033
+  type: 'test'
+  ...
+# Subtest: L6 Hinweisfarben exact approved source/CSS inverses reject paint and behavior counterexamples
+ok 14 - L6 Hinweisfarben exact approved source/CSS inverses reject paint and behavior counterexamples
+  ---
+  duration_ms: 499.096802
+  type: 'test'
+  ...
+# Subtest: L6 addendum exact approved inverses and no-container transforms retain fault sensitivity
+ok 15 - L6 addendum exact approved inverses and no-container transforms retain fault sensitivity
+  ---
+  duration_ms: 929.257062
+  type: 'test'
+  ...
+# Subtest: Display-name source delta is exact; every changed hunk and every security neighbor remains guarded
+ok 16 - Display-name source delta is exact; every changed hunk and every security neighbor remains guarded
+  ---
+  duration_ms: 652.564287
+  type: 'test'
+  ...
+# Subtest: SYNC-001 · exact technical changes, preserving every historical source guard
+ok 17 - SYNC-001 · exact technical changes, preserving every historical source guard
+  ---
+  duration_ms: 1320.8252
+  type: 'test'
+  ...
+# Subtest: SYNC-002 · exact presentation changes, preserving every historical source guard
+ok 18 - SYNC-002 · exact presentation changes, preserving every historical source guard
+  ---
+  duration_ms: 5035.39249
+  type: 'test'
+  ...
+# Subtest: \#456 · D-U01 exact N01 inverse, including negative controls
+ok 19 - \#456 · D-U01 exact N01 inverse, including negative controls
+  ---
+  duration_ms: 359.719042
+  type: 'test'
+  ...
+# Subtest: \#456 · D-06 exact D-U01 inverse and single-mutation controls
+ok 20 - \#456 · D-06 exact D-U01 inverse and single-mutation controls
+  ---
+  duration_ms: 842.87912
+  type: 'test'
+  ...
+# Subtest: D-06 A01-01 de · recovery, cancel and confirm header Help
+ok 21 - D-06 A01-01 de · recovery, cancel and confirm header Help
+  ---
+  duration_ms: 1114.134555
+  type: 'test'
+  ...
+# Subtest: D-06 A01-02 de · all query values survive, inaccessible target retains the draft
+ok 22 - D-06 A01-02 de · all query values survive, inaccessible target retains the draft
+  ---
+  duration_ms: 707.420749
+  type: 'test'
+  ...
+# Subtest: D-06 A01-03 de · grants alone are not progress, one actual unsuccessful answer is
+ok 23 - D-06 A01-03 de · grants alone are not progress, one actual unsuccessful answer is
+  ---
+  duration_ms: 504.147495
+  type: 'test'
+  ...
+# Subtest: D-06 A01-04 de · 320 × 650 keyboard ring including offset
+ok 24 - D-06 A01-04 de · 320 × 650 keyboard ring including offset
+  ---
+  duration_ms: 535.025654
+  type: 'test'
+  ...
+# {"keyboard":true,"pad":5,"space":5.9375}
+# Subtest: D-06 A01-05 de · instructions match actual Back and retry controls
+ok 25 - D-06 A01-05 de · instructions match actual Back and retry controls
+  ---
+  duration_ms: 645.874762
+  type: 'test'
+  ...
+# Subtest: D-06 A01-01 en · recovery, cancel and confirm header Help
+ok 26 - D-06 A01-01 en · recovery, cancel and confirm header Help
+  ---
+  duration_ms: 1034.820562
+  type: 'test'
+  ...
+# Subtest: D-06 A01-02 en · all query values survive, inaccessible target retains the draft
+ok 27 - D-06 A01-02 en · all query values survive, inaccessible target retains the draft
+  ---
+  duration_ms: 869.243676
+  type: 'test'
+  ...
+# Subtest: D-06 A01-03 en · grants alone are not progress, one actual unsuccessful answer is
+ok 28 - D-06 A01-03 en · grants alone are not progress, one actual unsuccessful answer is
+  ---
+  duration_ms: 801.581542
+  type: 'test'
+  ...
+# Subtest: D-06 A01-04 en · 320 × 650 keyboard ring including offset
+ok 29 - D-06 A01-04 en · 320 × 650 keyboard ring including offset
+  ---
+  duration_ms: 479.922569
+  type: 'test'
+  ...
+# {"keyboard":true,"pad":5,"space":5.9375}
+# Subtest: D-06 A01-05 en · instructions match actual Back and retry controls
+ok 30 - D-06 A01-05 en · instructions match actual Back and retry controls
+  ---
+  duration_ms: 546.421565
+  type: 'test'
+  ...
+# Subtest: Teil1 exact parent presentation inverse restores7d4; question, F012, storage/security and neighbor mutations still fail
+not ok 31 - Teil1 exact parent presentation inverse restores7d4; question, F012, storage/security and neighbor mutations still fail
+  ---
+  duration_ms: 1195.706909
+  type: 'test'
+  location: '/workspace/work/d06r02/app/tests/module/eltern-styleguide-teil1-guard.test.mjs:6:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open '/workspace/work/d06r02/app/docs/styleguide/bilder/eltern-aufgaben-karte-1280.jpg'"
+  code: 'ENOENT'
+  stack: |-
+    Object.openSync (node:fs:560:18)
+    readFileSync (node:fs:444:35)
+    stand7Bytes (file:///workspace/work/d06r02/app/tests/eltern-styleguide-c20-guide-inversen.mjs:33:17)
+    assertC20ProtectedGuide (file:///workspace/work/d06r02/app/tests/eltern-styleguide-c20-guide-inversen.mjs:41:15)
+    TestContext.<anonymous> (file:///workspace/work/d06r02/app/tests/module/eltern-styleguide-teil1-guard.test.mjs:11:2)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: Teil2 exact additive presentation inverse retains every original pin and rejects every changed hunk and security neighbor
+not ok 32 - Teil2 exact additive presentation inverse retains every original pin and rejects every changed hunk and security neighbor
+  ---
+  duration_ms: 3041.73625
+  type: 'test'
+  location: '/workspace/work/d06r02/app/tests/module/eltern-styleguide-teil2-guard.test.mjs:11:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open '/workspace/work/d06r02/app/docs/styleguide/bilder/eltern-aufgaben-karte-1280.jpg'"
+  code: 'ENOENT'
+  stack: |-
+    Object.openSync (node:fs:560:18)
+    readFileSync (node:fs:444:35)
+    stand7Bytes (file:///workspace/work/d06r02/app/tests/eltern-styleguide-c20-guide-inversen.mjs:33:17)
+    assertC20ProtectedGuide (file:///workspace/work/d06r02/app/tests/eltern-styleguide-c20-guide-inversen.mjs:41:15)
+    TestContext.<anonymous> (file:///workspace/work/d06r02/app/tests/module/eltern-styleguide-teil2-guard.test.mjs:26:2)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: F011 exact inverse restores every original source byte and rejects deadline, write-authority and body-timeout counterfaults
+ok 33 - F011 exact inverse restores every original source byte and rejects deadline, write-authority and body-timeout counterfaults
+  ---
+  duration_ms: 494.330493
+  type: 'test'
+  ...
+# Subtest: \#467 F-017 · protect the entire source, including neighbours and individual functions
+ok 34 - \#467 F-017 · protect the entire source, including neighbours and individual functions
+  ---
+  duration_ms: 549.682067
+  type: 'test'
+  ...
+# Subtest: \#440 F-018 · protect the entire source, including neighbours and individual functions
+ok 35 - \#440 F-018 · protect the entire source, including neighbours and individual functions
+  ---
+  duration_ms: 316.452073
+  type: 'test'
+  ...
+# Subtest: \#446 · exact overview changes, preserving every historical source guard
+ok 36 - \#446 · exact overview changes, preserving every historical source guard
+  ---
+  duration_ms: 446.41826
+  type: 'test'
+  ...
+# Subtest: I01 · beide Quellprüfungen erkennen nur die gemeinsame Fassung nach F-019
+ok 37 - I01 · beide Quellprüfungen erkennen nur die gemeinsame Fassung nach F-019
+  ---
+  duration_ms: 433.479656
+  type: 'test'
+  ...
+# Subtest: K01 · \#478 plus exactly the two approved \#479 regions, in both directions
+ok 38 - K01 · \#478 plus exactly the two approved \#479 regions, in both directions
+  ---
+  duration_ms: 1014.969074
+  type: 'test'
+  ...
+# Subtest: E1 exact inverse rejects role/count/completion counterfaults; admission and validation sources stay byte-identical
+ok 39 - E1 exact inverse rejects role/count/completion counterfaults; admission and validation sources stay byte-identical
+  ---
+  duration_ms: 526.295368
+  type: 'test'
+  ...
+# Subtest: \#477 N01 · only the pinned presentation bytes and functions project to K01
+ok 40 - \#477 N01 · only the pinned presentation bytes and functions project to K01
+  ---
+  duration_ms: 380.295116
+  type: 'test'
+  ...
+# Subtest: \#433 · exact correction changes, preserving every historical source guard
+ok 41 - \#433 · exact correction changes, preserving every historical source guard
+  ---
+  duration_ms: 816.316799
+  type: 'test'
+  ...
+# Subtest: \#436 · exact profile conflict changes, preserving every historical source guard
+ok 42 - \#436 · exact profile conflict changes, preserving every historical source guard
+  ---
+  duration_ms: 690.297726
+  type: 'test'
+  ...
+# Subtest: \#451 · exact settings and help changes, preserving every historical source guard
+ok 43 - \#451 · exact settings and help changes, preserving every historical source guard
+  ---
+  duration_ms: 3508.580421
+  type: 'test'
+  ...
+# Subtest: \#451 + \#453 · removing the menu preserves the confirmed forecast until the overview is reversed
+ok 44 - \#451 + \#453 · removing the menu preserves the confirmed forecast until the overview is reversed
+  ---
+  duration_ms: 343.353526
+  type: 'test'
+  ...
+# Subtest: \#440 · exact Stand 7 changes, preserving every historical source guard
+ok 45 - \#440 · exact Stand 7 changes, preserving every historical source guard
+  ---
+  duration_ms: 1630.530075
+  type: 'test'
+  ...
+# Subtest: \#477 · only exact U01 sources and methods project to the reviewed I01 input
+ok 46 - \#477 · only exact U01 sources and methods project to the reviewed I01 input
+  ---
+  duration_ms: 319.71454
+  type: 'test'
+  ...
+# Subtest: \#456 · only the seven disclosure selectors and the teacher icon differ from \#454 on main
+ok 47 - \#456 · only the seven disclosure selectors and the teacher icon differ from \#454 on main
+  ---
+  duration_ms: 328.188031
+  type: 'test'
+  ...
+# Subtest: \#457 · protect the entire source, including neighbours and individual functions
+ok 48 - \#457 · protect the entire source, including neighbours and individual functions
+  ---
+  duration_ms: 411.11741
+  type: 'test'
+  ...
+# Subtest: HISTORICAL 0.164 to merged 0.165: retained words/numbers/fields outside fully checked STEP2 components; original paint counterproof remains
+ok 49 - HISTORICAL 0.164 to merged 0.165: retained words/numbers/fields outside fully checked STEP2 components; original paint counterproof remains
+  ---
+  duration_ms: 37040.636106
+  type: 'test'
+  ...
+# D-US05 QA-T01 UTC 2026-12-18T19:31:17.318Z
+# Subtest: STEP2 restored full selected-child name and original version explanation retain canonical roles, content and fault sensitivity
+ok 50 - STEP2 restored full selected-child name and original version explanation retain canonical roles, content and fault sensitivity
+  ---
+  duration_ms: 18351.049708
+  type: 'test'
+  ...
+# Subtest: STEP2 Settings root keeps the exact child scope with a child and no invented child after completed last-child deletion
+ok 51 - STEP2 Settings root keeps the exact child scope with a child and no invented child after completed last-child deletion
+  ---
+  duration_ms: 19259.368888
+  type: 'test'
+  ...
+# Subtest: parent overview, fixed quest order, unlock/undo, focus transition and available concept destinations
+ok 52 - parent overview, fixed quest order, unlock/undo, focus transition and available concept destinations
+  ---
+  duration_ms: 3358.535704
+  type: 'test'
+  ...
+# Subtest: HISTORICAL through Stand 6 · UI 0.165 to 0.165.1: retained rendered facts, actions and logical fields with only ID-scoped approved projections
+not ok 53 - HISTORICAL through Stand 6 · UI 0.165 to 0.165.1: retained rendered facts, actions and logical fields with only ID-scoped approved projections
+  ---
+  duration_ms: 17807.424151
+  type: 'test'
+  location: '/workspace/work/d06r02/app/tests/ui-korrektur-erhalt.test.mjs:16:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open '/workspace/work/d06r02/app/docs/styleguide/lieferung1-bilder/kopf-1-child-1280-dark.jpg'"
+  code: 'ENOENT'
+  stack: |-
+    Object.openSync (node:fs:560:18)
+    readFileSync (node:fs:444:35)
+    stand7Bytes (file:///workspace/work/d06r02/app/tests/eltern-styleguide-c20-guide-inversen.mjs:33:17)
+    assertC20ProtectedGuide (file:///workspace/work/d06r02/app/tests/eltern-styleguide-c20-guide-inversen.mjs:41:15)
+    TestContext.<anonymous> (file:///workspace/work/d06r02/app/tests/ui-korrektur-erhalt.test.mjs:42:2)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..53
+# tests 53
+# suites 0
+# pass 48
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 111959.981385
