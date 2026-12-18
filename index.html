@@ -4726,21 +4726,40 @@ function discardSheet(sheetId){
   if(!parentAccess) return;
   const all=store.get('sheets',[]), sh=selectedSheet(all,sheetId); if(!sh || sh.items.some(i=>i.res)) return;
   const binding=sheetBinding(sh),child=childNs();
-  if(!confirm(PL()==='de'?'Dieses Blatt verwerfen? Es zählt dann einfach nicht.':'Discard this sheet? It simply won’t count.')) return;
-  // The dialog blocks delivery of storage events from other tabs. Yield
-  // before reading again, then recheck the active account and paper.
-  setTimeout(()=>{
+  // The blocking browser prompt can prevent another tab's writes from
+  // reaching this window. Keep delivery running while the parent decides.
+  const de=PL()==='de',dialog=document.createElement('dialog');
+  dialog.id='discardSheetDlg';
+  dialog.className='profile-dlg bq-question';
+  dialog.setAttribute('aria-labelledby','discardSheetTitle');
+  dialog.innerHTML=`<div class="bq-stack">
+    <h2 id="discardSheetTitle">${de?'Dieses Blatt verwerfen?':'Discard this sheet?'}</h2>
+    <p>${esc(sheetName(sh))}</p>
+    <p>${de?'Es zählt dann einfach nicht.':'It simply won’t count.'}</p>
+    <div class="bq-actions">
+      <button type="button" class="bq-button bq-button--secondary" data-cancel-discard autofocus>${de?'Abbrechen':'Cancel'}</button>
+      <button type="button" class="bq-button bq-button--primary" data-confirm-discard>${de?'Verwerfen':'Discard sheet'}</button>
+    </div>
+  </div>`;
+  const close=()=>{dialog.close();dialog.remove();};
+  dialog.addEventListener('cancel',e=>{e.preventDefault();close();});
+  dialog.querySelector('[data-cancel-discard]').addEventListener('click',close);
+  dialog.querySelector('[data-confirm-discard]').addEventListener('click',()=>{
+    if(!dialog.open)return;
+    close();
     if(!parentAccess||parentPreview||childNs()!==child)return;
     if(EV_LESEN)evKindNeuLaden(evPre(),{sicht:true});
     const current=store.get('sheets',[]),target=selectedSheet(current,sheetId);
-    if(!target||sheetBinding(target)!==binding||target.items.some(i=>i.res)){
-      renderSheets();
-      return;
+    if(target&&sheetBinding(target)===binding&&!target.items.some(i=>i.res)){
+      store.set('sheets',current.filter(s=>s!==target));
+      eventHook('sheet_discarded',{sheet:sheetId});
     }
-    store.set('sheets',current.filter(s=>s!==target));
-    eventHook('sheet_discarded',{sheet:sheetId});
     renderSheets();
-  },0);
+    const heading=document.querySelector('#pPracticeSheets h2');
+    if(heading){heading.tabIndex=-1;heading.focus();}
+  });
+  document.body.appendChild(dialog);
+  dialog.showModal();
 }
 const EXCITE_DE={1:'🌙 gemütlich', 2:'⭐ ein bisschen spannend', 3:'⚡ abenteuerlich'};
 const storyCapHTML = () => { const de=PL()==='de',X=de?EXCITE_DE:EXCITE,cap=store.get('storyCap',2);
