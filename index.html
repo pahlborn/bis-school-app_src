@@ -247,8 +247,6 @@ button{font:inherit;color:inherit}
 
 
 
-.pstuck{margin:4px 0 6px}
-.pstuck li{margin:4px 0}
 .test-bar{border-left-color:#7A4FD8;background:#F1EEFF}
 .welcome{display:flex;flex-direction:column;gap:10px;padding-left:0;list-style:none;margin:0}
 .welcome li{background:var(--soft);border-radius:14px;padding:10px 12px}
@@ -775,7 +773,6 @@ body.bq{padding:0;height:auto;min-height:100vh;background:var(--bq-bg)}body.bq-c
 #aboutBody .pquest .pq3{margin-top:4px;padding-top:9px}
 #aboutBody .pquest .pq3>.bq-actions{gap:2px 20px}
 #aboutBody .pquest .pq3 button{padding:5px 3px;font-size:15px;font-weight:650}
-#aboutBody .pquest .pstuck{padding-inline-start:1.2em}
 @container(max-width:19rem){#aboutBody .pquest .pjourney-mini{grid-template-columns:minmax(0,1fr)}}
 @container(max-width:34rem){
   #aboutBody .pquest .phead{display:grid;grid-template-columns:minmax(0,1fr)}
@@ -4776,37 +4773,6 @@ function parentRecordedDay(day){
   const stamp=Date.parse(day+'T00:00:00Z');
   return Number.isFinite(stamp)&&new Date(stamp).toISOString().slice(0,10)===day;
 }
-function parentReviewExample(q,row){
-  if(!row||row.ok!==false||row.response==null||isPrivate(q)||q.kind==='mc'&&q.htmlOptions)return '';
-  const de=PL()==='de',first=responseText(row.response).trim(),right=answerText(q).trim();
-  if(!first||!right||first===right||PRIVATE_RE.test(first)||PRIVATE_RE.test(right))return '';
-  if(q.kind==='mc'&&!q.options.some(x=>strip(x).trim()===first))return '';
-  const prompt=strip(sheetPrompt(q)),parity=prompt.match(/Which number is (odd|even)\?/i);
-  const name=esc(playerName()),answer=de?(name&&q.kind==='mc'?`${name} hat zuerst ${esc(first)} gewählt.`:`Die erste Antwort war ${esc(first)}.`)
-    :(name&&q.kind==='mc'?`${name} chose ${esc(first)} on the first try.`:`The first answer was ${esc(first)}.`);
-  if(parity){
-    const odd=parity[1].toLowerCase()==='odd',digit=x=>x.replace(/\D/g,'').slice(-1);
-    if(!digit(first)||!digit(right)||!!(+digit(right)%2)!==odd||!!(+digit(first)%2)===odd)return '';
-    if(![first,right].every(x=>/^(?:\d+|\d{1,3},\d{3})$/.test(x)))return '';
-    const displayFirst=first.replace(',','.'),displayRight=right.replace(',','.');
-    return de?`Gesucht war eine ${odd?'ungerade':'gerade'} Zahl. ${name?name+' hat zuerst '+displayFirst+' gewählt.':'Die erste Antwort war '+displayFirst+'.'} ${displayFirst} endet auf ${digit(first)} und ist ${odd?'gerade':'ungerade'}. ${displayRight} endet auf ${digit(right)} und ist ${odd?'ungerade':'gerade'}.`
-      :`The question asked for an ${odd?'odd':'even'} number. ${answer} The last digit of ${esc(first)} is ${digit(first)}. ${esc(right)} ends in ${digit(right)}, so it is ${odd?'odd':'even'}.`;
-  }
-  const task=q.coach?.family==='round'&&Number.isFinite(q.coach.n)&&Number.isFinite(q.coach.step)
-    ?(de?`Gesucht war die Rundung von ${q.coach.n} auf ein Vielfaches von ${q.coach.step}.`:`Round ${q.coach.n} to the nearest multiple of ${q.coach.step}.`):esc(prompt);
-  return `${task}<br>${answer} ${de?'Richtig ist':'The correct answer is'} <b>${esc(right)}</b>.`;
-}
-function stuckHTML(k){
-  const de=PL()==='de',log=store.get('attempts',[]).slice().reverse(),items=[];
-  for(const d of store.get('due',[])){
-    // A parallel task inherits the review ID, not necessarily its prompt or solution.
-    if(d.q?.world!==k||d.id!==qId(d.q))continue;
-    const row=log.find(a=>a.skill===k&&a.qid===d.id&&parentFirstAnswer(a));
-    const example=parentReviewExample(d.q,row);
-    if(example)items.push(`<li>${example}</li>`);
-  }
-  return items.length?`<h3>${de?'Beispiel zur Wiederholung':'Example for review'}</h3><ul class="pstuck">${items.slice(-2).join('')}</ul>`:'';
-}
 /* concept 5.11 (E1): one part of "How to help" - an icon, a title, the content */
 const helpPart = (cls, icon, title, body) => `<div class="phpart ${cls} bq-soft-card${(['goal','stuck'].includes(cls)?' bq-soft-card--wide':'')+(cls==='stuck'?' bq-soft-card--warning':'')}"><strong class="bq-mini-title">${icon} ${title}</strong>${body}</div>`;
 /* "💡 How to help" (concept 5.11, E1): always these parts in this order - (where it got stuck) · goal · stumbling
@@ -4866,7 +4832,7 @@ function basisHTML(a,goal,prior=parentPracticeBeforeSchool(a,schoolStandFor(a.k)
   return parentQuestDetail('data',title,`${intro?`<p>${intro}</p>`:''}
     ${grade||activity?`<div class="pcounts">${table(grade+help)}<p class="bq-muted">${note}${unknownHelp}</p>${table(activity)}</div>`:`<p class="bq-muted">${note}</p>`}
     ${pause}${scope?`<p class="small">${scope}</p>`:''}
-    ${trend}${a.due?`<p>${de?'Wiederholungen':'Reviews'} · ${T.due(a.due)}</p>`:''}${stuckHTML(a.k)}`,'pbasis');
+    ${trend}${a.due?`<p>${de?'Wiederholungen':'Reviews'} · ${T.due(a.due)}</p>`:''}`,'pbasis');
 }
 function parentPracticeGuide(a,goal){
   const t=(de,en)=>PL()==='de'?de:en;
