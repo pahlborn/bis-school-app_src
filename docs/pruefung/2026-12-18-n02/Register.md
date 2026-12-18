@@ -26,3 +26,17 @@ Alle Instanzen arbeiten als Codex-Rollen. Die Zeiten kennzeichnen Start bzw. gem
 ### Änderungen
 
 US01 und US02 sind über T02/T03 verbunden. [Vollständige Revisionen](atlas/Stand.txt). Erstprüfung am N01-Stand, Produktfolge ec9667a → 7512e87 → 4443df5 → 1e65132 → 6a1a204 → 3a5e154 → 492a180 → 153e918 → [89899af](https://github.com/pahlborn/bis-school-app_src/commit/89899af0eae9b2ad0a4b28cc75f337e0e8116b89). Danach Testschutz 5b24224, CI-Zweigfilter b189a8e und bestätigte Eingangswerte im Bauvergleich 9e87bf9. Nach dem ersten CI-Lauf folgten die EP04/05-Quellprüfung c936f8d und die Auslagerung des V1-Leseschritts [8ceb8e07](https://github.com/pahlborn/bis-school-app_src/commit/8ceb8e0747b58b23d9ce3e508ae632ff5c196e34). [S03-Prüfung aller vier Rollen](Pruefung.md#nachprüfung-auf-8ceb8e07). Erste Ergebnisse, verworfene Ansätze, belegte Änderungen und noch offene Ursachen in [Pruefung.md](Pruefung.md). Die vier Beiträge sind Einzelurteile. Für die unabhängige Gesamtabnahme ist Atlas0-BQ zuständig. Danach gesonderte Entscheidung über Integration mit U02. Keine Nutzerabnahme oder Bereitstellung.
+
+### S04 · US02/T04 und T05 · Wiederverwendung einer alten Kennung
+
+[Nachtrag](Nachtrag.md) · [Revisionen](atlas/Stand-S04.txt) · Atlas1-BQ stellte nach S03 die noch mögliche verspätete Aktion bei vorherigem Verwerfen bzw. Verdrängen fest. Wiederaufnahme 12:40 UTC. Betroffene Rollen mit gleichem Regelpaket, S02-Nachtrag und gleichen BQ-Profilen. Nach dem Befund von Argus zur identischen Altbelegung zweite Korrektur und erneute Prüfung. Keine neue Gestaltung oder Lernregel. Bestätigter Eingang und tatsächlich geprüfte Stände am 18.12. UTC in den Einzelberichten.
+
+| Rolle | Nachweis und Konsequenz |
+|---|---|
+| Atlas1-BQ | [Erster Fehler](atlas/cross1.log), Änderungen 7f35de65 und ae482106, Vergleich der N01-Projektion mit den alten und neuen Schnappschussfällen, d73fcf65 Testnachtrag. |
+| Argus ab 12:42:38 | [S04](argus/s04/S04.md). Sechs weitere Lücken mit gleicher Ausgangsbelegung führten zum zweiten Delta. 24/24 geschlossen, Grenze des isolierten Abbilds offen ausgewiesen. |
+| Sentinel ab 12:42 | [S04](sentinel/s04/S04.md). Unabhängige Vorher-/Nachher-Bedienung, Synchronisation, Alt-ID, 08.1 und Kindwechsel. |
+| Nova ab 12:42:54 | [S04](nova/s04/S04.md). Hinweis, andere erreichbare Blätter und unveränderte T03-Darstellung belegt. |
+| LEXA ab 12:43 | [S04](lexa/s04/S04.md). Wortlaut, 20 Konfliktfälle und zehn Kontrollen je Vergleich, DE und US. |
+
+Status des separaten Entwurfs [#486](https://github.com/pahlborn/bis-school-app_src/pull/486) und endgültiger CI-Nachweis im [GitHub-Auftrag #477](https://github.com/pahlborn/bis-school-app_src/issues/477). [U02](https://github.com/pahlborn/bis-school-app_src/issues/477#issuecomment-7840758640) wurde parallel separat zurückgegeben. Keine Integration, Nutzerabnahme oder Veröffentlichung.

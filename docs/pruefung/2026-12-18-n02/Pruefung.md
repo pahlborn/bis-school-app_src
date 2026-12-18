@@ -2,6 +2,8 @@
 
 [Ziel und T01–05](README.md) · [Register](Register.md) · [Prüfregeln](Pruefregeln.md) · [Revisionsfolge](atlas/Stand.txt) · [PR #486](https://github.com/pahlborn/bis-school-app_src/pull/486)
 
+**Fortschreibung** · S04 mit dem [abschließenden Produktstand ae482106](Nachtrag.md) und den erneuten Prüfungen aller vier Rollen folgt auf dieses Protokoll. Die folgenden Stände bis S03 sind Vorläufe.
+
 ## Daten und Verfahren
 
 Vergleich ab [N01](https://github.com/pahlborn/bis-school-app_src/commit/0950d3b49ab1875939fa012a6770863e1f69c7dc) auf separaten Ständen. [Produkt am Ende der Nacharbeit](https://github.com/pahlborn/bis-school-app_src/commit/8ceb8e0747b58b23d9ce3e508ae632ff5c196e34). Nur synthetische Eingaben. Live und Test bezeichnen lokale Bauarten. Externe Konten, Nutzerbestände, Geräte oder produktive Server kamen in diesen Prüfungen nicht zum Einsatz. Die tatsächliche Übertragung wurde lokal geprüft, in der CI laufen die bestehenden Tests mit deren Testumgebungen.

@@ -2,7 +2,9 @@
 
 18.12.2026 · Atlas1-BQ → Atlas0-BQ · [Auftrag](https://github.com/pahlborn/bis-school-app_src/issues/477#issuecomment-7839792241) · [Entwurf #486](https://github.com/pahlborn/bis-school-app_src/pull/486) · [Arbeitsregister](Register.md) · [Prüfung und Erstbefunde](Pruefung.md) · [Prüfsummen](SHA256SUMS)
 
-**Zur unabhängigen Gesamtabnahme.** Der [N01-Stand #478](https://github.com/pahlborn/bis-school-app_src/tree/0950d3b49ab1875939fa012a6770863e1f69c7dc) lässt gleichzeitige Blätter zusammenfallen. Selbst bei vollständig übertragenen Ereignissen kann dann ein altes Antwortbeispiel erscheinen. [T05-E/F](../2026-12-18-n01/argus/T05.md) und [N01-A01](N01-A01.md) sind die Ausgangspunkte. [Produktänderungen](https://github.com/pahlborn/bis-school-app_src/compare/0950d3b49ab1875939fa012a6770863e1f69c7dc...8ceb8e0747b58b23d9ce3e508ae632ff5c196e34) ausschließlich in index.html, src/module/ableitung.mjs und src/module/lesen.mjs. Die [Testfälle](../../../tests/module/n02.test.mjs) gehören zum Entwurf. Keine Freigabe zur Zusammenführung oder Auslieferung.
+**Prüfstand für die Rückgabe** · [S04 · Wiederverwendung einer alten Kennung nach Verwerfen oder Verdrängung](Nachtrag.md). Geltender Produktstand [ae482106](https://github.com/pahlborn/bis-school-app_src/commit/ae4821068a2dbf5d3fbf6886173398e76c2f954c). Der Nachtrag ergänzt T04 und T05 und enthält die erneute Prüfung aller vier Rollen.
+
+**Zur unabhängigen Gesamtabnahme.** Der [N01-Stand #478](https://github.com/pahlborn/bis-school-app_src/tree/0950d3b49ab1875939fa012a6770863e1f69c7dc) lässt gleichzeitige Blätter zusammenfallen. Selbst bei vollständig übertragenen Ereignissen kann dann ein altes Antwortbeispiel erscheinen. [T05-E/F](../2026-12-18-n01/argus/T05.md) und [N01-A01](N01-A01.md) sind die Ausgangspunkte. [Produktänderungen](https://github.com/pahlborn/bis-school-app_src/compare/0950d3b49ab1875939fa012a6770863e1f69c7dc...ae4821068a2dbf5d3fbf6886173398e76c2f954c) ausschließlich in index.html, src/module/ableitung.mjs und src/module/lesen.mjs. Die [Testfälle](../../../tests/module/n02.test.mjs) gehören zum Entwurf. Keine Freigabe zur Zusammenführung oder Auslieferung.
 
 ## Ziel
 

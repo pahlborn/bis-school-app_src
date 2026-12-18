@@ -1,0 +1,38 @@
+pin 7f35de65d8d64ca7f614283eef71fc69f88b3221 68603a4ac6fab5f04a67eaa74a0e7c707af799a048f0060d78f5995a33d144b5
+pin 0950d3b49ab1875939fa012a6770863e1f69c7dc b0a2c7a0936305be42d33213a5f0f3a9b752a595d674334bb7c33acb1302c206
+start 2026-12-18T12:42:52.445Z v22.24.0 after
+provenance {"kind":"matching","path":"live","expected":"-","en":"-","de":"-","ok":true}
+provenance {"kind":"matching","path":"base","expected":"-","en":"-","de":"-","ok":true}
+provenance {"kind":"matching","path":"restore","expected":"-","en":"-","de":"-","ok":true}
+provenance {"kind":"other","path":"live","expected":"89","en":"89","de":"89","ok":true}
+provenance {"kind":"other","path":"base","expected":"89","en":"89","de":"89","ok":true}
+provenance {"kind":"other","path":"restore","expected":"89","en":"89","de":"89","ok":true}
+provenance {"kind":"unknown","path":"live","expected":"-","en":"-","de":"-","ok":true}
+provenance {"kind":"unknown","path":"base","expected":"-","en":"-","de":"-","ok":true}
+provenance {"kind":"unknown","path":"restore","expected":"-","en":"-","de":"-","ok":true}
+provenance {"kind":"mismatch","path":"live","expected":"-","en":"-","de":"-","ok":true}
+provenance {"kind":"mismatch","path":"base","expected":"-","en":"-","de":"-","ok":true}
+provenance {"kind":"mismatch","path":"restore","expected":"-","en":"-","de":"-","ok":true}
+provenance {"kind":"duplicate","path":"live","expected":"-","en":"-","de":"-","ok":true}
+provenance {"kind":"duplicate","path":"base","expected":"-","en":"-","de":"-","ok":true}
+provenance {"kind":"duplicate","path":"restore","expected":"-","en":"-","de":"-","ok":true}
+provenance {"kind":"duplicateOpposite","path":"live","expected":"-","en":"-","de":"-","ok":true}
+provenance {"kind":"duplicateOpposite","path":"base","expected":"-","en":"-","de":"-","ok":true}
+provenance {"kind":"duplicateOpposite","path":"restore","expected":"-","en":"-","de":"-","ok":true}
+provenance {"kind":"ambiguousOpen","path":"live","expected":"-","en":"-","de":"-","ok":true}
+provenance {"kind":"ambiguousOpen","path":"base","expected":"-","en":"-","de":"-","ok":true}
+provenance {"kind":"ambiguousOpen","path":"restore","expected":"-","en":"-","de":"-","ok":true}
+provenance {"kind":"newer","path":"live","expected":"87","en":"87","de":"87","ok":true}
+provenance {"kind":"newer","path":"base","expected":"87","en":"87","de":"87","ok":true}
+provenance {"kind":"newer","path":"restore","expected":"87","en":"87","de":"87","ok":true}
+provenance {"kind":"orphanNewer","path":"live","expected":"87","en":"87","de":"87","ok":true}
+provenance {"kind":"orphanNewer","path":"base","expected":"87","en":"87","de":"87","ok":true}
+provenance {"kind":"orphanNewer","path":"restore","expected":"87","en":"87","de":"87","ok":true}
+provenance {"kind":"otherTopic","path":"live","expected":"89","en":"89","de":"89","ok":true}
+provenance {"kind":"otherTopic","path":"base","expected":"89","en":"89","de":"89","ok":true}
+provenance {"kind":"otherTopic","path":"restore","expected":"89","en":"89","de":"89","ok":true}
+switch {"bauart":"live","seen":["-","87","-"],"ok":true}
+forcedSessionSwitch {"bauart":"live","changed":0,"actualUI":false}
+switch {"bauart":"test","seen":["-","87","-"],"ok":true}
+forcedSessionSwitch {"bauart":"test","changed":0,"actualUI":false}
+end 2026-12-18T12:43:01.700Z observed deviations 0
