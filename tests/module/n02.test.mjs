@@ -144,6 +144,31 @@ test('#477 N02 T04 · ambiguous restorations, corrections and discards never sel
   assert.ok(!derive([...duplicates,...later],{now}).sheets.some(sh=>sh.id===id));
 });
 
+test('#477 N02 T04/T05 · a reused ID stays ambiguous after the older paper left the list',()=>{
+  const id='old',a=created(id,parity),b=created(id,place,10);
+  const discard=ms=>event('sheet_discarded',{sheet:id},ms);
+  const shifts=Array.from({length:8},(_,i)=>created('new'+i,parity,i+1));
+  const identical=event('sheet_created',a.payload,10);
+  const result=event('sheet_result',{sheet:id,index:0,res:'no',day,qid:'opaque'},11);
+  for(const start of [[a,discard(1),b],[a,...shifts,b],[a,discard(1),identical]]){
+    const before=derive(start,{now});
+    assert.equal(before.sheets.filter(sh=>sh.id===id).length,1);
+    const t=app('test',474,5000,start);
+    assert.equal(t.g('waitingSheets')().some(sh=>sh.id===id),false);
+    assert.match(t.g('sheetsPageHTML')(),/data-sheet-conflict/);
+    for(const late of [discard(11),result]){
+      const log=start.concat(late);
+      assert.deepEqual(derive(log,{now}),before);
+      const cache=evProtokoll({laden:()=>[],speichern:()=>{},now:()=>now});
+      for(const e of log){cache.stand();cache.schreiben(cache.liste().concat(e));}
+      assert.deepEqual(cache.stand(),before);
+    }
+  }
+  // A retransmission of one creation must not block a legitimate operation.
+  assert.equal(derive([b,structuredClone(b),discard(11)],{now}).sheets.length,0);
+  assert.equal(derive([b,structuredClone(b),result],{now}).attempts.length,1);
+});
+
 test('#477 N02 T05 · late result after eviction or collision, later 87 is independently evidenced',()=>{
   const id='v1',qid=app('live').g('qId')(parity);
   const review=ms=>event('review',{day,qid,box:0,question:{...parity,dueId:qid},dueAt:'2026-12-19'},ms);

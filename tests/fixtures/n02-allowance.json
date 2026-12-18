@@ -3,15 +3,15 @@
   "files": {
     "index.html": {
       "before": "b0a2c7a0936305be42d33213a5f0f3a9b752a595d674334bb7c33acb1302c206",
-      "after": "f39ef55ef1fd461fe569b427b780e99ebd1a6fb3ee8cf58462f8d1627cd9b774"
+      "after": "68603a4ac6fab5f04a67eaa74a0e7c707af799a048f0060d78f5995a33d144b5"
     },
     "src/module/ableitung.mjs": {
       "before": "ecf0f56f532454f1f17c0e92c4bba286f1f6d0fedb4e799fcebd8aadf3d70947",
-      "after": "4614baa068963b7a3b210b1d830cd6285eb1bd800101d235aa623a03f299837b"
+      "after": "2b708d6242a733f5a0a0a8390cad69c99f84c74b8aa44b17e7b7e58cfbeb234a"
     },
     "src/module/lesen.mjs": {
       "before": "b5b2d32ffae2fd9d5993210ee44be07e480bff32c427f6670a4f17e7c3f33d5f",
-      "after": "f986f23597f43cf5c635c86f2ac015181614ec79189df9e903bb58318f2961b6"
+      "after": "d83e4bef0210a5ec903fec9381aed3a792849cf9d290ce2dbec39f3934bf0df8"
     }
   },
   "functions": {
@@ -142,7 +142,7 @@
       ]
     },
     "sheetHistory": {
-      "after": "a64cbbd5b55b66509df807cb6ae928b4fe7a26eb72b0279f30701bb954cc1f5c"
+      "after": "dc8bedcf06e6042931e939a24c262e6a08129aaa7c713ff8caebe90101506a2d"
     },
     "parentPractice": {
       "after": "2464c5c0a1e2b201ad726c8f5a82c89acf844ff98fa472e7d4a06ee2af966516",

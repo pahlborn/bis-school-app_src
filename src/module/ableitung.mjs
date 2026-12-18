@@ -83,22 +83,27 @@ function abUndoSheetResult(st, it) {
   return true;                                                                  // (the caller sets the new result and record)
 }
 
-// An old offline discard names only a sheet. After a restore that reused
-// the ID for a different paper, even a legitimate discard looks identical.
-// Compare immutable contents across the restore boundary. Keep conflicts in
-// memory only; do not extend V1, rewrite events or restore deleted content.
+// An old offline discard names only a sheet. The eight-paper projection can
+// lose the first binding after a discard, eviction or restore. Track distinct
+// creation events even if the two papers happen to have identical contents.
+// Keep conflicts in memory only. Do not rewrite V1 or restore deleted content.
 export function abSheetConflicts(events, initial = []) {
-  const papers = new Map(), blocked = new Set(), rejected = new Set();
+  const papers = new Map(), created = new Set(), blocked = new Set(), rejected = new Set();
   function remember(id, sheet) {
+    if (!Array.isArray(sheet?.items)) return;
     const paper = JSON.stringify([sheet.day, sheet.no, sheet.writing, sheet.items.map(it => it?.q)]);
     if (papers.has(id) && papers.get(id) !== paper) blocked.add(id);
     papers.set(id, paper);
   }
-  for (const sh of initial || []) remember(sh.id, sh);
+  if (Array.isArray(initial)) for (const sh of initial) remember(sh?.id, sh);
   for (const {id, type, payload: p} of events) {
     if (type === 'restore_state' && p.field === 'learning')
       for (const sh of p.state.sheets || []) remember(sh.id, sh);
-    if (type === 'sheet_created') remember(p.sheet, p);
+    if (type === 'sheet_created') {
+      if (created.has(p.sheet)) blocked.add(p.sheet);
+      created.add(p.sheet);
+      remember(p.sheet, p);
+    }
     if ((type === 'sheet_discarded' || type === 'sheet_result') && blocked.has(p.sheet)) rejected.add(id);
   }
   return {blocked, rejected};
@@ -561,8 +566,8 @@ export function derive(events, options = {}) {
  const {now,base}=options;if(now===undefined||now===null)throw Error('derive: "now" is missing');
  if(base&&Number.isNaN(effectiveTime(base.upTo,now)))throw Error('derive: base.upTo is not a UTC time');
  const known=mergeLog([Array.isArray(events)?events:[]],now).events,knownSchoolEvents=known.filter(e=>e.type==='school_import'||e.type==='school_evaluation');
- const restore=known.some(e=>e.type==='restore_state'&&e.payload.field==='learning');
- const conflicts=restore?abSheetConflicts(known,base?.state?.sheets):null;
+ const track=known.some(e=>e.type==='sheet_created'||e.type==='restore_state'&&e.payload.field==='learning');
+ const conflicts=track?abSheetConflicts(known,base?.state?.sheets):null;
  const list=known.filter(e=>!conflicts?.rejected.has(e.id)&&(!base||effectiveTime(e.at,now)>effectiveTime(base.upTo,now)));
  let state=base?abClone(base.state):null,pending=[];
  const project=()=>deriveCore(pending,{...options,knownSchoolEvents,base:state?{upTo:'1970-01-01T00:00:00.000Z',state}:undefined});

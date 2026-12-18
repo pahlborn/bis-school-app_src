@@ -5804,8 +5804,16 @@ function sheetHistory(){
   if(cached?.version===version)return cached;
   const latest=new Map(),events=log.liste();
   const view={version,latest,blocked:new Set()};
-  if(events.some(e=>e?.type==='sheet_result'&&e.payload?.res==='no'||e?.type==='restore_state'&&e.payload?.field==='learning')){
-    const {ordered,blocked}=leSheetEvents(events,Date.now(),()=>evKindBasis(evPre())?.sheets);
+  const initial=evRaw(evPre()+'sheets'),seen=new Set(Array.isArray(initial)?initial.map(sh=>sh?.id):[]);
+  if(events.some(e=>{
+    if(e?.type==='sheet_created'){
+      const id=e.payload?.sheet;
+      if(seen.has(id))return true;
+      seen.add(id);
+    }
+    return e?.type==='sheet_result'&&e.payload?.res==='no'||e?.type==='restore_state'&&e.payload?.field==='learning';
+  })){
+    const {ordered,blocked}=leSheetEvents(events,Date.now(),()=>initial);
     view.blocked=blocked;
     for(const {type,payload:p} of ordered){
       if(type==='restore_state'&&p.field==='learning')latest.clear();
