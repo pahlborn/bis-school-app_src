@@ -7701,6 +7701,7 @@ function showParentTarget(el){
 }
 // Measure content immediately around the DOM change, never around a network
 // request. The browser may have anchored a different card lower on the page.
+const parentAnchorRemainders=new WeakMap();
 function parentReadingAnchor(body){
   if(window.scrollY<=0)return null;
   const nodes=body.querySelectorAll('h2,h3,h4,summary,p,li,[data-pquest],[data-reading],.e8row');
@@ -7709,10 +7710,16 @@ function parentReadingAnchor(body){
     const rect=node.getBoundingClientRect();
     if(!rect.height||rect.bottom<=0||rect.top>=window.innerHeight)continue;
     if(node.closest('details:not([open])')&&!node.matches('details:not([open])>summary'))continue;
-    const locate=parentPosition(body,node);
+    const locate=parentPosition(body,node),last=parentAnchorRemainders.get(node);
+    // Retain subpixel precision only while the same content is stationary.
+    const top=last?.y===window.scrollY&&last.actual===rect.top?last.top:rect.top;
     return ()=>{
-      const next=locate()?.getBoundingClientRect();
-      if(next?.height)window.scrollBy(0,Math.round(next.top-rect.top));
+      const target=locate(),next=target?.getBoundingClientRect();
+      if(!next?.height)return;
+      window.scrollBy(0,next.top-top);
+      const actual=target.getBoundingClientRect().top;
+      if(Math.abs(actual-top)<1)parentAnchorRemainders.set(target,{y:window.scrollY,actual,top});
+      else parentAnchorRemainders.delete(target);
     };
   }
   return null;
