@@ -213,7 +213,7 @@ export function createDatenLogikRenderer(M,H,C){
    }
    case 'sort':body=`<ul>${a.placements.map((region,i)=>`<li>${e(cardLabel(s,i))} → ${e([L.neither,L.onlyB,L.onlyA,L.both][region])}</li>`).join('')}</ul><p>${e(L.sortingReason)}</p>`;break;
    case 'combinations':body=`${tree(a.outcomes)}<p>${e(L.outcomeCount)}: ${a.denominator}</p>${a.numerator!==null?`<p>${e(L.fraction)}: ${a.numerator}/${a.denominator}</p><p>${e(L.sequenceReason)}</p>`:`<p>${e(L.treeReason)}</p>`}`;break;
-   case 'read-graph':body=`${pictures([s.pictures*2],s.key,[s.name])}<p>${s.pictures} × ${s.key} = ${a.answer}</p><p>${e(L.readReason)}</p>`;break;
+   case 'read-graph':body=`${pictures([s.pictures*2],s.key,[s.name])}<p>${new Intl.NumberFormat(lang==='de'?'de-DE':'en-US').format(s.pictures)} × ${s.key} = ${a.answer}</p><p>${e(L.readReason)}</p>`;break;
    case 'build-graph':body=`${barGraph(a.values,s.categories,a.barKey)}${pictures(a.pictureHalves,a.key,s.categories)}<p>${a.values.map((n,i)=>`${s.categories[i]} = ${n}`).join(' · ')}</p><p>${e(L.scaleReason)}</p>`;break;
    case 'compare':body=`<p>${a.equal.join(' = ')} · ${e(L.difference)}: ${a.difference}</p>`;break;
    case 'mean':{

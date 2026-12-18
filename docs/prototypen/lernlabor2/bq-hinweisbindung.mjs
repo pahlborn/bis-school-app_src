@@ -18,3 +18,14 @@ export function bindBqOpenHints(stockBytes,review,sourceRef){
  const openSafe=[...decisions.values()].filter(d=>d.decision==='open-safe').length;
  return {inventory,audit:{inventorySha256:hash(stockBytes),openSafe,withheldOrMissing:cases.size-openSafe,boundary:'Only finite exact editorial open-safe decisions are displayed. Missing decisions stay closed.'}};
 }
+
+// R2 B3 supersedes the former editorial display selection for the explicitly requested BQ mirror.
+// Keep the old review function/record intact. Questions are returned byte-for-byte, with no hint fields added.
+export function bindBqOriginalHints(stockBytes,binding,sourceRef,guidanceFragment){
+ const stock=JSON.parse(stockBytes);assert.equal(stock.source,sourceRef);assert.equal(binding.sourceCommit,sourceRef);
+ assert.equal(binding.inventorySha256,hash(stockBytes));assert.equal(binding.sourceGuidanceSha256,hash(guidanceFragment));assert.equal(binding.call,'guidance(q,null,false).text');
+ const cases=new Map(stock.families.flatMap(f=>f.samples.map((q,v)=>['BQ:'+f.id+'@'+v,q]))),byId={};
+ for(const row of binding.cases){assert(cases.has(row.caseId),'Unknown original hint case');assert(!Object.hasOwn(byId,row.caseId),'Duplicate original hint');assert.equal(row.questionSha256,hash(JSON.stringify(cases.get(row.caseId))));assert.equal(row.textSha256,row.text===null?null:hash(row.text));assert(row.text===null||typeof row.text==='string');byId[row.caseId]=row;}
+ assert.equal(Object.keys(byId).length,cases.size,'Every finite case needs an explicit source result');
+ return {inventory:stock,hints:{sourceCommit:sourceRef,byId},audit:{mode:'original-product-text',sourceCommit:sourceRef,sourceGuidanceSha256:binding.sourceGuidanceSha256,inventorySha256:hash(stockBytes),cases:cases.size,withHint:Object.values(byId).filter(x=>x.text!==null).length,withoutHint:Object.values(byId).filter(x=>x.text===null).length,boundary:'Exact main guidance(q,null,false).text for the finite source fixtures; visual help components not mirrored or verified.'}};
+}
