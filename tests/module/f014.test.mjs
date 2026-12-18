@@ -146,7 +146,7 @@ for(const [lang,copy] of Object.entries(labels))test('F-014-Z02/S02 · '+lang+' 
   assert.equal((await state(p)).last,+at+15000);
   assert.equal(await line(p),copy.example);
   assert.equal(await p.locator('#parentConfirmed').textContent(),copy.example);
-  assert.equal(await p.evaluate(()=>document.activeElement.id),'pMenu');
+  assert.equal(await p.evaluate(()=>document.activeElement.id),'kSync','D-01-T02 stays in the sync chapter');
   assert.deepEqual(errors,[]);
 });
 

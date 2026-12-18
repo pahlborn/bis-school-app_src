@@ -5,6 +5,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
+import {confirmed} from './d-u01-bestaetigung.mjs';
 import {styledFixture} from './paket-s-teil3-schritt1-hilfen.mjs';
 import {elternSeite,elternMenueAktion} from './app-hilfen.mjs';
 import {invertTeil3File,teil3Pin} from './eltern-styleguide-teil3-inversen.mjs';
@@ -97,11 +98,26 @@ test('Teil3 full settings and focused frames use the executed Peter Guide card/b
  const {inspectPresentation,failures}=await import('./paket-s-teil3-schritt1-hilfen.mjs');
  const f=await styledFixture(t),p=f.page,g=await part2Guide(t,p.context().browser());let frames=0;
  const properties=['display','gap','paddingTop','paddingBottom','paddingLeft','paddingRight','fontFamily','fontSize','fontWeight','lineHeight','borderTopWidth','borderRightWidth','borderBottomWidth','borderLeftWidth','borderTopColor','backgroundColor','color','borderRadius','boxShadow','marginTop','marginBottom'];
- const css=loc=>loc.evaluate((e,keys)=>Object.fromEntries(keys.map(k=>[k,getComputedStyle(e)[k]])),properties);
+ // Resolve and read the current card in one browser task. A detached handle
+ // has an empty computed style, even if its replacement is rendered correctly.
+ const css=loc=>loc.evaluate((e,keys)=>{
+  if(!e.isConnected)throw Error('detached reference card');
+  const style=getComputedStyle(e);
+  return Object.fromEntries(keys.map(k=>[k,style[k]]));
+ },properties);
+ const actualCard=index=>p.evaluate(({keys,index})=>{
+  const q=index===null?'[data-focused-setting]':'[data-settings-page="child"] > .bq-card';
+  const e=document.querySelectorAll(q)[index??0],revision=window.__step2.syncRevision();
+  if(!e?.isConnected||revision.state!=='bestaetigt'||revision.busy||revision.pending||
+     document.querySelector('[data-sync-error],[data-sync-details]'))throw Error('unexpected settings frame '+JSON.stringify(revision));
+  const style=getComputedStyle(e);
+  return Object.fromEntries(keys.map(k=>[k,style[k]]));
+ },{keys:properties,index});
  for(const width of[390,530,820])for(const lang of['de','en'])for(const theme of['light','dark']){
   await p.setViewportSize({width,height:1100});await g.setViewportSize({width,height:1100});await p.emulateMedia({colorScheme:theme});await g.emulateMedia({colorScheme:theme});
   await g.locator('[name="theme"]').evaluate(e=>{e.value='system';e.dispatchEvent(new Event('input',{bubbles:true}));});
   await elternMenueAktion(p,'[data-plang="'+lang+'"]');await p.waitForFunction(theme=>document.documentElement.dataset.theme===theme,theme);await g.waitForFunction(theme=>document.documentElement.dataset.theme===theme,theme);
+  await confirmed(p);
   for(const [scene,n]of[['settings',8],['family',7],['grants',10],['backup',11]]){
    await elternSeite(p,scene);const card=p.locator('[data-focused-setting]'),reference=g.locator('[data-bq-page="'+n+'"] [data-l2-step-key="'+n+'-1"] > .bq-card');
    const titles={settings:['Profil und Schule','Profile and school'],family:['Meine Familie','My family'],grants:['Zugriff und Freigaben','Access and grants'],backup:['Sicherung erstellen oder wiederherstellen','Create or restore a backup']};
@@ -117,7 +133,7 @@ test('Teil3 full settings and focused frames use the executed Peter Guide card/b
    assert.equal(await card.count(),1);
    assert.equal(await card.evaluate(e=>e.matches('section.bq-card')&&e.parentElement.matches('#aboutBody > .e8.bq-stack')),true,'ordinary full-frame canonical card');
    assert.equal(await card.locator(':scope > details > summary[hidden],:scope > .psec-body').count(),0,'no old hidden-summary/body composition');
-   assert.deepEqual(await css(card),await css(reference),scene+' card includes actual padding/borders/typography/shadow');
+   assert.deepEqual(await actualCard(null),await css(reference),scene+' card includes actual padding/borders/typography/shadow');
    assert.deepEqual(failures(await inspectPresentation(p)),{targets:[],inline:[],text:[],closed:[],overflow:false,canvas:false},scene+' actual complete visible frame');frames++;
   }
   await elternMenueAktion(p,'#pSettings');
@@ -127,7 +143,7 @@ test('Teil3 full settings and focused frames use the executed Peter Guide card/b
   const cards=p.locator('[data-settings-page="child"] > .bq-card');
   assert.equal(await cards.count(),2);
   assert.equal(await cards.last().locator(':scope > .e8del[data-kloesch]:only-child').count(),1,'deletion is in its own card');
-  for(const card of await cards.all())assert.deepEqual(await css(card),await css(g.locator('[data-bq-page="6"] > .bq-card:first-of-type')),'canonical card');
+  for(let i=0;i<2;i++)assert.deepEqual(await actualCard(i),await css(g.locator('[data-bq-page="6"] > .bq-card:first-of-type')),'canonical card');
   if(width===390&&lang==='de'&&theme==='light'){
    const narrow=p.locator('[data-e8="extras"]');
    await narrow.evaluate(e=>e.style.justifySelf='start');

@@ -1,0 +1,93 @@
+{
+  "baseline": "0950d3b49ab1875939fa012a6770863e1f69c7dc",
+  "before": "b0a2c7a0936305be42d33213a5f0f3a9b752a595d674334bb7c33acb1302c206",
+  "after": "19358a4717ea38a6b76e00b5a8c0f323fb474e369a4f3782edbc34d534214d25",
+  "functions": {
+    "bindSettingsLinks": {
+      "after": "4fab8b5f9fb1accf7b08903a88cc9faef239edef545094bb5cf686fc9a9cf97b",
+      "range": [
+        642172,
+        643055
+      ]
+    },
+    "parentUpdateKey": {
+      "after": "361b616125ba137614125fd417384c094ad138bb56c6b7ba598b80658a137ca1"
+    },
+    "parentPosition": {
+      "after": "b3c5b0303544da267a44fa1a7be3ea162a7728505323987c23dcbb1217a16f16"
+    },
+    "parentFocusTarget": {
+      "after": "b18210be3ab07d07e2dc227476aae327a4a976785e56cc2593391ab83740890e"
+    },
+    "showParentTarget": {
+      "after": "68bdf53951d9a6f1d5b02ba1e7a5d77a024f32ee8ffdb2f9749f41e987029d37"
+    },
+    "parentReadingAnchor": {
+      "after": "bfef9193ec222f839d395eaea16d9fb510c4992afa7520f36d292581dbd49e6d"
+    },
+    "parentUpdate": {
+      "after": "b8aa460d630030c0193dfed2f541f0c82794a0e2fd473ca3120741cc1f3e5b90"
+    },
+    "paintParentSheets": {
+      "after": "fba6192280bf3bb981be1d28a5c6912655e16cfa8095212b9f16ce38fd6acf33"
+    },
+    "closeParentPopup": {
+      "after": "a33cac81f8f1bec3e363d9647c1b0d4b12dc7da4a58a28c339be409e75a5d91a",
+      "range": [
+        768889,
+        769161
+      ]
+    },
+    "renderSheets": {
+      "after": "f9f5b2d5905aba52625f1147ccdc1f53d1dee3b7ed47f4b2083a39c036017390",
+      "range": [
+        711850,
+        726909
+      ]
+    },
+    "bindParentHeader": {
+      "after": "416d572065121712e97260a5d3c0a637d81b8db023fe08e2d6255c7e9f5a16b2",
+      "range": [
+        769562,
+        770486
+      ]
+    },
+    "kontoNeuZeichnen": {
+      "after": "827035dc43fa1dd279e9a8087fdbde044250c8889cc138e22c14706279df853d",
+      "range": [
+        874997,
+        876148
+      ]
+    },
+    "kontoKopfAuffrischen": {
+      "after": "221b64f79484b7da8d4b4d15a1c72e9b837167d86c82369fccaf0f753b59d789",
+      "range": [
+        880329,
+        880495
+      ]
+    },
+    "kontoKopfAuffrischenInhalt": {
+      "after": "f44716f71cbc1c8da4de2554b129e300fc84a12ba8830ea605bfb91377ea8773"
+    },
+    "kontoZeileAuffrischen": {
+      "after": "d7f1badba8612a88c0d24ac23cc9dd905e718da45c3d07dbb24fa2092b291bf6",
+      "range": [
+        880496,
+        881282
+      ]
+    },
+    "kontoZeileAuffrischenInhalt": {
+      "after": "e93944652826cc59e042f9aa02cc20a0e3eb21bd5ff97aecdd968baec2b3a662"
+    },
+    "parentLoadingAuffrischen": {
+      "after": "03fa57f346ce6452322c15a20d821304cf846a5d273f8b913cbe22628cd6a730",
+      "range": [
+        894344,
+        895942
+      ]
+    },
+    "parentLoadingAuffrischenInhalt": {
+      "after": "09702fad7bd3ab8f03a9c0e64fe056435cc759e2ea756bb5f5d9e8b191f14de9"
+    }
+  }
+}
