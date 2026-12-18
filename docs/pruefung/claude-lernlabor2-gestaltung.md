@@ -1,0 +1,61 @@
+erledigt: Lernlabor 2 hat eine neue Oberfläche bekommen: eine Spalte, Aufgabenwahl oben, klare Rangfolge der Knöpfe. Grundlage ist der Stand aus PR #484 (@5c6bf27). Aufgabeninhalte, Modelle, Prüfungen und Hilfetexte sind unverändert. Nebenbei: Die drei BQ-Studios stürzten seit Teil A ab; das ist mit einer Zeile behoben.
+als Nächstes: Peter und die Testerin probieren die Datei aus und sagen, was noch stört.
+brauche von dir: Rückmeldung nach dem Ausprobieren.
+
+# Lernlabor 2 · gestalterischer Umbau
+
+Auslöser: Peter und seine Testerin waren von Bedienung und fehlender Übersicht überfordert. Geändert sind die Shell-Dateien `runtime.mjs`, `oberflaeche.css` und `texte-shell.mjs`, dazu eine Zeile in `auswahl12.mjs` (Studio-Absturz, siehe unten). Die HTML-Datei und das Manifest wurden neu gebaut. Familienmodelle, Renderer, Aufgabentexte, BQ-Daten und Prüfregeln sind sonst unberührt.
+
+## Was überforderte (beobachtet am Stand 5c6bf27)
+
+1. **Aufgabenwahl in vier verschachtelten Stufen.** Fach-Karte → Bereich-Karte → Auswahlliste „Aufgabenart / BQ-Gruppe“ → Auswahlliste „Beispiel“. Dazu kam „Suchen und Quellen filtern“. Maths hat 63 Bereiche in einer flachen Liste: Lehrplan-Bereiche wie „Numerik/Zahlen“ standen neben Quests wie „Time & Numbers“. Was es in einem Bereich gibt, war nur über eine aufgeklappte Auswahlliste zu sehen ([vorher](belege/claude-lernlabor2-gestaltung/vorher-fachwahl-1280.png)).
+2. **Seitenleiste auf dem iPad quer.** Sie nahm ein Viertel der Breite ein und verrutschte beim Scrollen (sticky). Die eigentliche Aufgabe wurde dadurch schmal ([vorher](belege/claude-lernlabor2-gestaltung/vorher-start-1180.png)).
+3. **Alle Knöpfe gleich gewichtet.** „Schritt zurück“, „Diesen Weg neu beginnen“, „Wege vergleichen“ und „Auf Papier“ sahen aus wie Arbeitsknöpfe. Gesperrte Knöpfe (z. B. „Wegnehmen Hunderter“ bei 0) waren kaum von aktiven zu unterscheiden.
+4. **Auftrag nicht hervorgehoben.** Der Auftragssatz stand als normaler Fettdruck zwischen Lernziel und Wegen.
+5. **Technik im Kinderbereich.** Die Fußzeile zeigte immer „Meine Antworten und Schritte speichern (JSON)“ und „Lernlabor 2 herunterladen“.
+6. **Englische Fachbeschreibungen in der deutschen Oberfläche**, z. B. „Time, rounding, problems, data“.
+
+## Was jetzt anders ist
+
+| Vorher | Jetzt |
+|---|---|
+| Seitenleiste mit vier Stufen | Eine Zeile oben: **‹ Ort · „Aufgabe 4 von 5“ ›**, darunter **„Andere Aufgabe wählen“** |
+| Bereiche als lange Kartenliste | Bereiche als Knöpfe mit Anzahl, **gruppiert** nach Numerik, Geld, Muster, Daten und Logik, Geometrie und Messen, Big-Quest-Bestand |
+| Aufgabenart als Auswahlliste | **Alle Aufgaben des Bereichs als Kacheln**; ein Tipp wählt und schließt |
+| Beispiel als Auswahlliste links | **„Beispiel 1 / Beispiel 2“** rechts neben dem Titel |
+| Auftrag als Fettdruck | Hervorgehobene Box **„Dein Auftrag“** |
+| Wege ohne Überschrift | **„So kannst du arbeiten:“** über den Wegen; „Wege vergleichen“ und „Auf Papier“ als kleine Textverweise |
+| Hilfeknöpfe ohne Rahmen | **„Wenn du nicht weiterkommst:“** über „Zeig mir, wie“ |
+| „Schritt zurück“ / „neu beginnen“ als volle Knöpfe | Als unterstrichene Textverweise; gesperrte Knöpfe blass und gestrichelt |
+| JSON-/HTML-Download in der Fußzeile | Unter „Für Erwachsene“ |
+| Fachbeschreibung englisch | Deutsch: „Uhr, Runden, Sachaufgaben, Daten“ … |
+
+Nachher: [Start 1180](belege/claude-lernlabor2-gestaltung/nachher-start-1180.png) · [Aufgabenwahl](belege/claude-lernlabor2-gestaltung/nachher-aufgabenwahl-1180.png) · [Ausgleichen mit Hilfe, 820](belege/claude-lernlabor2-gestaltung/nachher-ausgleichen-hilfe-820.png) · [Befehlsstreifen](belege/claude-lernlabor2-gestaltung/nachher-befehlsstreifen-1180.png) · [Telefonbreite 390](belege/claude-lernlabor2-gestaltung/nachher-start-390.png)
+
+Kleinere Folgen:
+- Springt ein BQ-Verweis „Andere Bedienwege“ in eine andere Aufgabe, wird eine noch aktive Suche geleert. Die Ortszeile zeigt dann den neuen Ort; damit ist meine Beobachtung G-3 aus [#487](https://github.com/pahlborn/bis-school-app_src/pull/487) zur Hälfte erledigt. Einen Rückweg-Knopf gibt es weiterhin nicht.
+- Solange eine Suche aktiv ist, steht in der Ortszeile „Suche: …“. „Aufgabe n von m“ zählt dann die Treffer.
+
+## Nebenbei gefunden und behoben: die drei BQ-Studios stürzten ab
+
+[Sicher] Am Stand 5c6bf27 lässt sich keines der drei Studios öffnen: `BQ-STUDIO:read`, `:grow`, `:stage`. Beim Auswählen wirft die Seite `TypeError: R.prompt is not a function`, und die Anzeige bleibt auf der vorigen Aufgabe stehen.
+- Ursache: [`auswahl12.mjs` Z. 280](https://github.com/pahlborn/bis-school-app_src/blob/5c6bf27585b814099b7a68fdb5d2c33366e95184/docs/prototypen/lernlabor2/auswahl12.mjs#L280) ruft `R.prompt(t)` auf. Der BQ-Renderer hat diese Funktion nicht.
+- Seit wann: Der Fehler steckt im Teil-A-Stand `47e3870`. Am Laborstand `be4a9cb` und am Teil-B-Stand `bb8966e` öffnen alle drei Studios ohne Fehler.
+- Fix: eine Zeile, `R.prompt?.(t)`, als eigener Commit.
+- Danach öffnen alle drei Studios, Tipp und Papierauftrag funktionieren, 0 Meldungen.
+- Diesen Fehler habe ich in #470, #480 und #487 übersehen.
+
+## Geprüft
+
+[Sicher], Chromium 158 offline, Maus, DE:
+- Eigener Bau mit `bauen.mjs --require-all` läuft durch. HTML 3.726.405 Byte (nach Zusammenführung mit dem G-1-Stand 315f648e).
+- Durchgang an sieben Arten × 2 Beispielen, je bei 390 und 1180 px: COMPENSATE, MONEY-CHANGE, TIME-SET, DATA-VENN, DATA-GRAPH-READ, GEO-NET, CODE-CONCURRENT. Bei jeder Art geprüft: alle Wege umschalten, Tipp öffnen und schließen, „prüfen“ ergibt eine Rückmeldung. Kein Überlauf, 0 Konsolenmeldungen.
+- Zusätzlich bei 1180 px alle 309 Katalogeinträge mit je allen Beispielen, zusammen 575 Fälle. Bei jedem Fall Wege umgeschaltet, Tipp geöffnet und geschlossen, Prüfung ausgelöst. Kein Überlauf, keine fehlende Rückmeldung, kein Absturz. Einzige Konsolenmeldungen sind die bekannten Uhr-SVG-Meldungen aus BQ main (`neuland-grundlage.mjs` Z. 65).
+- Escape schließt die Aufgabenwahl. ‹/› wechseln innerhalb des Bereichs. BQ-Verweis COMPLETE_MC → Balkendiagramm funktioniert. Englisch umschaltbar. Der HTML-Download liegt unter „Für Erwachsene“.
+
+## Nicht geprüft und Grenzen
+
+- iPad, Touch, Safari/WKWebView und Testerin: NOT_TESTED. Das ist dein Teil.
+- **Atlas' Prüfskripte** (`pruefen.mjs`, `auswahl12-pruefen.mjs`, `r2-teil-b-pruefen.mjs` u. a.) wählen Aufgaben über die Auswahllisten `#type-choice` / `#example-choice`. Diese gibt es nicht mehr; die Skripte müssen auf `.ll2-task-item[data-type]` und `#example-<n>` umgestellt werden. Ich habe sie nicht geändert und nicht laufen lassen.
+- `lernlabor2.html` und `build-manifest.json` sind gebaut. Jede weitere Änderung an PR #484, etwa für G-1, erzeugt dort einen Konflikt. Der wird gelöst, indem man neu baut, nicht von Hand.
+- Nicht angefasst, weil es in den Familien-Renderern liegt: die große Leerfläche über dem Zahlenstrahl bei „Ausgleichen / Eigene Sprünge“ (etwa 200 px) und die Aufgaben-Inhalte selbst.
