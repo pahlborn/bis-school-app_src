@@ -1,8 +1,22 @@
-# Big Quest · Kompetenzregister R03
+# Big Quest · Kompetenzregister R04
 
 17.12.2026 · [#466](https://github.com/pahlborn/bis-school-app_src/issues/466) · Erstausgabe für den Pilot Elternhilfe Mathematik. Ergänzt die jeweilige Basisrolle nur in Big Quest. Die allgemeine LEXA bleibt unverändert. Die Profile sind Arbeitsanweisungen für Erstellung und Prüfung, keine Funktionen der App.
 
 **Änderung R02.** In der ersten Probe führte der direkte Weg über die letzte Ziffer wieder zu einer Erklärung über Paare. S11 R02 trennt deshalb den ersten Schritt und die Vertiefung. Erneut prüfen bei allen Elterntexten und ihrer Abnahme. S01 und S02 bleiben R01.
+
+## Codex und BQ-Prüfskills · R04 · 18.12.2026
+
+Die fachliche Freigabe R03 bleibt bestehen. Für beauftragte Arbeit in Big Quest gelten folgende persönliche Skills der Revision 1 als Ergänzung zur jeweiligen Basisrolle.
+
+| Einsatz | Exakter Aufruf | Nachweis |
+|---|---|---|
+| Entwicklung und Testpflege | $bq-codex | Auftrag, Umfang, Ausgangsfall, Gegenprobe und Rückgabe ohne Selbstfreigabe |
+| QP01 · Sentinel | $bq-sentinel | Ablauf, Zustand und Regression |
+| QP02 · Nova | $bq-nova | Sichtbarkeit, Fokus und tatsächlich bedienbare Fläche |
+| QP03 · LEXA | $bq-lexa | DE/US, zugänglicher Name, Hilfe und Handbuch |
+| QP04 · Argus | $bq-argus | Datenidentität, Zuordnung und Beleg |
+
+Je Instanz vor Einsatz Verfügbarkeit prüfen, passenden Skill vollständig laden und Revision, Vorbefassung, Fall und konkrete Auswirkung festhalten. Bei fehlendem Zugriff die Lücke melden. Eine Rollenbezeichnung allein reicht als Anwendungsnachweis nicht aus. Die Installation in einem persönlichen Verzeichnis belegt keine Verfügbarkeit in anderen Konten oder externen Laufzeitumgebungen. Entwicklung und unabhängige Prüfung getrennt vergeben.
 
 ## BQ-Testprofile · aktiv seit 18.12.2026
 
