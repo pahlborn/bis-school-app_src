@@ -5609,6 +5609,24 @@ function parentPractice(k,de){
   const due=store.get('due',[]),attempts=store.get('attempts',[]);
   if(!Array.isArray(due)||!Array.isArray(attempts))return '';
   const rows=attempts.slice(-200).reverse(),examples=[];
+  // An unsuccessful sheet entry also renews a review. Its attempt only
+  // stores the sheet key. Resolve that key locally to block stale evidence
+  // for this question alone. Never infer an answer from a sheet.
+  if(rows.some(x=>x?.sheet&&x.skill===k&&!x.qid&&x.ok===false)){
+    const sheets=store.get('sheets',[]),renewals=new Map();
+    for(const sheet of Array.isArray(sheets)?sheets:[]){
+      if(!Array.isArray(sheet?.items))continue;
+      sheet.items.forEach((item,i)=>{
+        const rec=item?.rec;
+        if(item?.q?.world===k&&item.res==='no'&&rec?.due&&rec.key===sheet.id+':'+i)
+          renewals.set(rec.key,rec.due);
+      });
+    }
+    rows.forEach((row,i)=>{
+      if(row?.sheet&&!row.qid&&row.ok===false&&renewals.has(row.sheet))
+        rows[i]={...row,qid:renewals.get(row.sheet)};
+    });
+  }
   for(const d of due.slice(-DUE_MAX)){
     if(d?.q?.world!==k||due.filter(x=>x?.id===d.id).length!==1)continue;
     // A damaged legacy record must not prevent the remaining cards from opening.

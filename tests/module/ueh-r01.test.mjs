@@ -107,3 +107,29 @@ for(const lang of ['de','en']){
     check(['30','87']);
   });
 }
+
+// Same two stored questions in both controls. Only the marked sheet item changes.
+for(const lang of ['de','en'])for(const index of [0,1]){
+  test('U01 R01 08.1 '+lang+' · sheet result on '+(index?'another':'the same')+' task, then a fresh response',()=>{
+    const {get,due,log,start,answer,check}=fixture(lang);
+    const store=get('store');
+    answer(start(),'89');
+    check(['89']);
+    const items=[parity.q,place].map(q=>({q:structuredClone(q),res:null}));
+    const sheet={id:'argus',day:get('dayKey')(),no:1,writing:'en',items};
+    // Prepare the same sheet in the direct store and in the test build's event projection.
+    store.set('sheets',[sheet]);
+    get('eventHook')('sheet_created',{sheet:sheet.id,day:sheet.day,no:1,writing:'en',items});
+    check(['89']);
+    get('sheetResult')('argus',index,'no');
+    const latest=log().at(-1),result=store.get('sheets',[])[0].items[index];
+    assert.equal(latest.sheet,'argus:'+index);
+    assert.equal(latest.response,undefined);
+    assert.equal(result.res,'no');
+    assert.equal(result.rec.due,get('qId')(items[index].q));
+    assert.equal(due().length,index?2:1);
+    check(index?['89']:[]);
+    answer(start(),'87');
+    check(['87']);
+  });
+}
