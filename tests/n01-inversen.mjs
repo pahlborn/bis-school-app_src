@@ -1,3 +1,4 @@
+import {withoutN02,invertN02Functions} from './n02-inversen.mjs';
 // #477 N01 · Project only the exact presentation revision back onto K01.
 // Unknown changes must reach the historical whole-file and function checks.
 import {createHash} from 'node:crypto';
@@ -19,6 +20,7 @@ export function reviewedK01(){
 }
 
 export function withoutN01(file,source){
+  source=withoutN02(file,source);
   return file==='index.html'&&sha(source)===n01SHA256?reviewedK01():source;
 }
 
@@ -32,6 +34,7 @@ export const n01Functions={
 };
 
 export function invertN01Functions(actual){
+  actual=invertN02Functions(actual);
   const result={...actual};
   for(const [name,digest] of Object.entries(n01Functions)){
     if(typeof actual[name]!=='string'||sha(actual[name])!==digest)continue;

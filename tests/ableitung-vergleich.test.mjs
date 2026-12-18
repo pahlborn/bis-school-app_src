@@ -96,7 +96,7 @@ async function verlauf(url) {
 
   // zwei Uebungsblaetter; eines wird bearbeitet, eines verworfen
   await klick(page, '#sheetBtn'); await page.locator('#sheetClose').click(); await zurStart(page);
-  await page.clock.setFixedTime(new Date('2026-11-02T09:05:00'));                    // the sheet id contains the time: stand still would give two equal ids
+  await page.clock.setFixedTime(new Date('2026-11-02T09:05:00'));                    // also cover a later sheet in the V1 replay
   await klick(page, '#sheetBtn'); await page.locator('#sheetClose').click(); await zurStart(page);
   const [b1, b2] = await lies(page, 'sheets');
   // A9: das Kind traegt Blatt 1 selbst ein (Runde wie Practise Today), unterbrochen und spaeter fertig: Principled
@@ -109,8 +109,8 @@ async function verlauf(url) {
   await elternOeffnen(page);
   await elternSeite(page, 'sheets');
   await page.locator(`details.psheet[data-sheetid="${b2.id}"] > summary`).click();
-  page.once('dialog', (d) => d.accept());
   await page.locator(`details.psheet[data-sheetid="${b2.id}"] [data-discard]`).click();
+  await page.locator('#discardSheetDlg [data-confirm-discard]').click();
   await elternMenueAktion(page,'#parentClose');
 
   // Tag 2, 5 und 12: Wiederholungen werden faellig, weitergeschoben, erneut falsch, erledigt

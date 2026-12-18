@@ -1,3 +1,4 @@
+import {withoutN02} from '../n02-inversen.mjs';
 // #477 N01 · protect the reviewed input and every out-of-scope change.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
@@ -10,7 +11,7 @@ import cases from '../fixtures/ueh-r02.json' with {type:'json'};
 
 const sha=s=>createHash('sha256').update(s).digest('hex');
 test('#477 N01 · only the pinned presentation bytes and functions project to K01',()=>{
-  const file='index.html',now=readFileSync(new URL('../../index.html',import.meta.url),'utf8'),before=reviewedK01();
+  const file='index.html',now=withoutN02(file,readFileSync(new URL('../../index.html',import.meta.url),'utf8')),before=reviewedK01();
   assert.equal(sha(now),n01SHA256);
   assert.ok(withoutN01(file,now)===before);
   assert.ok(withoutN01('other',now)===now);

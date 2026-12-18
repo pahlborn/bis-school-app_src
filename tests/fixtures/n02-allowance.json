@@ -1,0 +1,204 @@
+{
+  "baseline": "0950d3b49ab1875939fa012a6770863e1f69c7dc",
+  "files": {
+    "index.html": {
+      "before": "b0a2c7a0936305be42d33213a5f0f3a9b752a595d674334bb7c33acb1302c206",
+      "after": "9b48a0e215a3d645e0dc1dcfa2f12b1b300fa41b51dda3d47a896a155d4555ce"
+    },
+    "src/module/ableitung.mjs": {
+      "before": "ecf0f56f532454f1f17c0e92c4bba286f1f6d0fedb4e799fcebd8aadf3d70947",
+      "after": "4614baa068963b7a3b210b1d830cd6285eb1bd800101d235aa623a03f299837b"
+    },
+    "src/module/lesen.mjs": {
+      "before": "b5b2d32ffae2fd9d5993210ee44be07e480bff32c427f6670a4f17e7c3f33d5f",
+      "after": "9eb0656e9270e1566d6b517dc64d3ceed0586482b8f69dffcec6ec65a7eb07a4"
+    }
+  },
+  "functions": {
+    "startRound": {
+      "after": "c1c268cb6b5042476fe3497611a7aed7072b0cebd2ecfbb7d7aabd2056de7981",
+      "range": [
+        260565,
+        261849
+      ]
+    },
+    "selectedSheet": {
+      "after": "958ed7ac65f40f468367ece3841044b5dcc0d8b897b8b13212ea75a369caa942"
+    },
+    "sheetBinding": {
+      "after": "f7aae0a9c508343135db7c43f413e1f54719420f91f2d25febef70b802c0765c"
+    },
+    "stillSelected": {
+      "after": "00c9f2b0976a4138978a79510906a2747412d6871ec91f170453489b1fbbfcfc"
+    },
+    "activeSheet": {
+      "after": "b806eb1487c5676dd235d4741a7a49e5d9d0718268d1baac994b076aca90713c"
+    },
+    "sheetUnavailable": {
+      "after": "7b439812d944326e971bdd4a8d4fdfb783dc6a2a417f2fe498930da2311f3b0f"
+    },
+    "startSheetRound": {
+      "after": "95dc5adf50144556d0dd346b235ec6349bd74fd07be43155b0d7752782dd269a",
+      "range": [
+        262377,
+        263272
+      ]
+    },
+    "sheetDecide": {
+      "after": "2edad1dc371b596141a489441d9c94594bcb0117a1e73c830603a2e3d0f18d34",
+      "range": [
+        263362,
+        263636
+      ]
+    },
+    "showWorked": {
+      "after": "1cc7bf5f340da4202816717c560d31e05bf2c450b46ef9a1c4e81fece6e5d175",
+      "range": [
+        309658,
+        311851
+      ]
+    },
+    "answerMC": {
+      "after": "e054cadf40285a207d66596221ec744f92a8dd95d58aca579e6a1fc9d4176a8f",
+      "range": [
+        311852,
+        313013
+      ]
+    },
+    "answerTyped": {
+      "after": "13c48d0fb53f1b4fc95c02877e55769076f142291b506259457a53133123c3a2",
+      "range": [
+        313014,
+        313568
+      ]
+    },
+    "checkOrder": {
+      "after": "059abd05c947e42a366babaf3920823499b6ceedd4bf36b9879623728371795b",
+      "range": [
+        314089,
+        315534
+      ]
+    },
+    "next": {
+      "after": "a6a01a0865d4e25e2f2d8823c66b175539d6ac334387663682ec8c2e1dac33b8",
+      "range": [
+        315535,
+        315716
+      ]
+    },
+    "showResults": {
+      "after": "34cf52b6987386d82f796e6a5f0809fad636f0b88c485808ff39c029a5b3f6f7",
+      "range": [
+        315717,
+        317128
+      ]
+    },
+    "sheetCode": {
+      "after": "60961fd5842663c9ddbf08e44b624212025755ad3d4bb4a876f5a50af261331e"
+    },
+    "sheetSuffix": {
+      "after": "3e4eecfeb3b4c8b8ebd94fc0f11ae9c4855eb77e9b02ebd168fb57df3108ebdb"
+    },
+    "buildSheet": {
+      "after": "2ba369af8eb90c6c647c683eda2c2da500e518a57e4ba9dec2baf478e34a6455",
+      "range": [
+        369444,
+        370872
+      ]
+    },
+    "renderSheet": {
+      "after": "1a068ba6e636ba1e19defe470182e8855680edb7f8d92a6ac622e98b09aa7eb2",
+      "range": [
+        372202,
+        374469
+      ]
+    },
+    "sharePdf": {
+      "after": "d9b5f34994ed0152bf32902226618fa60aa4163f65f455638edd52ecc63f737d",
+      "range": [
+        376295,
+        378296
+      ]
+    },
+    "sheetPdf": {
+      "after": "57231cf510b2486ffa2c0bdb545f375fff43511954ec81569be77a3557276b49",
+      "range": [
+        386037,
+        389070
+      ]
+    },
+    "sheetResult": {
+      "after": "7142e4fc398aaf2d9d90ad64c254364948d4dd7bd77418930bdff9dbfa48e5c0",
+      "range": [
+        389607,
+        390666
+      ]
+    },
+    "discardSheet": {
+      "after": "d2e27048a1faaa408090135ebd2ed65fdadd860151e05c264b04c09f0454a493",
+      "range": [
+        390667,
+        391084
+      ]
+    },
+    "sheetHistory": {
+      "after": "7eba53085318c1e7f5eace2a664d1141c35dca29728bcd9aa0dcd250c24e63e1"
+    },
+    "parentPractice": {
+      "after": "2464c5c0a1e2b201ad726c8f5a82c89acf844ff98fa472e7d4a06ee2af966516",
+      "range": [
+        518858,
+        521077
+      ]
+    },
+    "parentHomeHTML": {
+      "after": "f19449b667bfbf43b5c431cb3a0452dd5732b25f9285afa4df8784a0ed8781bb",
+      "range": [
+        556249,
+        559203
+      ]
+    },
+    "sheetName": {
+      "after": "0bf5e297098219415d90e537dccc1169b047556d5df6fc6b2c2bbba5c59f138d",
+      "range": [
+        579960,
+        580037
+      ]
+    },
+    "waitingSheets": {
+      "after": "8dbe0a742b3b7dbd0f0162477232ffeec6a58bec6c90eee295dd9f7fa17e6647",
+      "range": [
+        580358,
+        580439
+      ]
+    },
+    "sheetsPageHTML": {
+      "after": "03d0643592b834732aefc512b173171633258f06854b5fd266e06b464d325770",
+      "range": [
+        580441,
+        583323
+      ]
+    },
+    "kidSheetName": {
+      "after": "23aeb9e5c8f432bc63ed069e71ae8b5af4fd2523b6067495295a9ea0260fd5cd",
+      "range": [
+        583446,
+        583578
+      ]
+    },
+    "renderMySheets": {
+      "after": "4c0a33db45ded275c197a3fb8837521c452316b63c5037d186a2818c03a06071",
+      "range": [
+        583580,
+        584183
+      ]
+    },
+    "renderSheets": {
+      "after": "2248ecae4d740f34265842db717bb9057019bad00c4d5f7f5f9da4fadd02a2d9",
+      "range": [
+        711850,
+        726909
+      ]
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import {invertN02Functions} from '../n02-inversen.mjs';
 import {withoutK01Help} from '../k01-inversen.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
@@ -25,7 +26,7 @@ test('#477 · only exact U01 sources and methods project to the reviewed I01 inp
   }
   const app=appSandbox(),read=name=>app.holen(name+'.toString()');
   for(const [name,pin] of Object.entries(pinU01.functions)){
-    const fn=read(name),before=invertU01Functions({[name]:fn})[name];
+    const fn=invertN02Functions({[name]:read(name)})[name],before=invertU01Functions({[name]:fn})[name];
     assert.equal(hash(fn),pin.afterSHA256);
     assert.notEqual(before,fn,name);
     if(pin.length)assert.ok(before.includes('function '+name+'('),name);

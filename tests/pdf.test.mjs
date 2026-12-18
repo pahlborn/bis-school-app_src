@@ -52,12 +52,16 @@ test('practice sheet: dialog with PDF first; PDF has tasks, writing task and the
   assert.ok(await page.isVisible('#sheetDlg'));
   assert.ok(await page.isVisible('#sheetPdf'));
   const [download] = await Promise.all([page.waitForEvent('download'), page.locator('#sheetPdf').click()]);
-  assert.match(download.suggestedFilename(), /^Practice sheet \d+ \d{4}-\d{2}-\d{2}\.pdf$/);
+  assert.match(download.suggestedFilename(), /^Practice sheet \d+ \d{4}-\d{2}-\d{2} [0-9A-F]{8}\.pdf$/);
   const buf = await fs.readFile(await download.path());
   const pdf = pruefePdf(buf);
   assert.ok(pdf.seiten >= 2, 'task page(s) and answer page: ' + pdf.seiten);
   for (const t of ['My Practice Sheet', 'Answers', 'Show your work', 'Check it another way', 'proud of', 'Be curious. Be brave. Keep growing.']) assert.ok(pdf.text.includes(t), t);
   const blatt = await page.evaluate(() => JSON.parse(localStorage.getItem('bq2_sheets')).slice(-1)[0]);
+  assert.match(blatt.id,/^s-[0-9a-f]{32}$/);
+  const code=blatt.id.slice(2,10).toUpperCase();
+  assert.ok(download.suggestedFilename().endsWith(code+'.pdf'));
+  assert.equal(pdfTextOperators(pdf.text).filter(s=>s.includes(code)).length,2,'task and answer headers match the selected sheet');
   assert.equal(blatt.items.length,6);assert.ok(blatt.items.some(i=>i.q.world==='numbers'),'non-vacuous Maths PDF fixture');assert.ok(blatt.items.some(i=>i.q.world==='sentences'),'actual language task alongside Maths');assert.ok(blatt.items.every(i=>selected.includes(i.q.world)),'PDF uses the actual Manual selection');
   const lines=pdfTextOperators(pdf.text),at=lines.findIndex(x=>x.startsWith('1. '));assert.ok(at>=0,'actual first task text operator exists');
   const promptLines=[lines[at]];for(let i=at+1;i<lines.length&&!/^(?:A |Answer: |\[ \]|Show your work|2\. )/.test(lines[i]);i++)promptLines.push(lines[i]);
