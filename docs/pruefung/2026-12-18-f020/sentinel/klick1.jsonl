@@ -1,0 +1,3 @@
+{"at":"2026-12-18T08:31:32.918Z","start":"clean, pins match","node":"v22.24.0","script":"a80ce6db44e5ec4a22715d6fe39e67cb2ea38e3ff347ee914479895a2a15862c","clock":"2026-12-16T12:00:00Z","synthetic":true,"build":"live, local test account server"}
+{"at":"2026-12-18T08:31:34.759Z","commit":"a124646f0365ec9583cce97c939cec94d606fab6","index":"482ee861d67f70a0cec7b7ac699a5ce2937200d8656dc6cf33f3f0f70daa37d7","config":{"viewport":{"width":820,"height":1100},"locale":"en-US","timezoneId":"UTC"},"pwVersion":"1.56.1","browser":"141.0.7390.37","bundle":"499bdcb02aab49f545d16a1afa9a55f38cbf11981cfc80317dead1c70ffbbdd8"}
+{"at":"2026-12-18T08:31:37.301Z","elapsedMs":4383,"error":"Expected values to be strictly equal:\n\n2 !== 1\n","end":"clean, pins match","exit":1}

@@ -1,0 +1,9 @@
+F-020 Z01 · synthetic · Node v22.24.0 start 2026-12-18T08:32:52.469Z
+test-only delta 1d6e8d1cd86393c96db6659285ec4aa88d8963bf
+a124646f0365ec9583cce97c939cec94d606fab6 482ee861d67f70a0cec7b7ac699a5ce2937200d8656dc6cf33f3f0f70daa37d7
+6df312dbe9647e3386e82bf0e23d77c9850cd862 fb081b205599162858c15acf9af311bbd153369b28156c5302588640398a6ca8
+{"bauart":"live","lang":"en","rows":66,"positive":30,"removed":48,"switches":6,"denied":12}
+{"bauart":"live","lang":"de","rows":66,"positive":30,"removed":48,"switches":6,"denied":12}
+{"bauart":"test","lang":"en","rows":66,"positive":30,"removed":48,"switches":6,"denied":12}
+{"bauart":"test","lang":"de","rows":66,"positive":30,"removed":48,"switches":6,"denied":12}
+PASS 2026-12-18T08:32:56.235Z

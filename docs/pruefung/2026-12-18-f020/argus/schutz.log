@@ -1,0 +1,42 @@
+2026-12-18T08:32:56+00:00
+v22.24.0
+Teststand 1d6e8d1cd86393c96db6659285ec4aa88d8963bf · lokale Bauart live · synthetische Daten
+✔ Teil1 exact parent presentation inverse restores7d4; question, F012, storage/security and neighbor mutations still fail (4071.812693ms)
+✔ Teil1 previously protected helpers allow only exact presentation edits; child worksheet markup and adjacent logic remain pinned (376.958689ms)
+✔ Teil1 retains the exact baseline native capability predicate and iPad/Toddle visibility guards (1.034815ms)
+✔ #440 · exact Stand 7 changes, preserving every historical source guard (893.020408ms)
+✔ #477 · only exact U01 sources and methods project to the reviewed I01 input (280.094837ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4555.910547
+✔ F-020 · a real wrong choice leaves its first answer and solution in storage, only the count in practice details (3308.134805ms)
+✔ #477 F-020 · practice details count every open review for the selected topic without disclosing examples (6329.424145ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6701.061315
+Vorher a124646f0365ec9583cce97c939cec94d606fab6 · dieselben Testdateien
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4628.775823
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  1 !== 0
+      at TestContext.<anonymous> (tests/sohelfen.test.mjs:102:10)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+      at TestContext.<anonymous> (tests/stand7-c.test.mjs:157:14)
+Vorher bestätigt · 1 statt 0 und zusätzlicher Block class="pstuck"
+2026-12-18T08:33:12+00:00
