@@ -2867,7 +2867,12 @@ function parentProofText(base){
 function gapJourneyHTML(s,r,c,quest=null,steps=null){
   const T=quest?parentProofText(GAP_TEXT[PL()]):GAP_TEXT[PL()],d=gapData(),trace=d.journey?.[s],same=trace?.schoolDay===r.day;
   const eligible=same?trace:c&&!quest?trace:null,v=quest?(eligible?.quests?.[quest]?{k:quest,...eligible.quests[quest]}:null):gapJourneyBest(eligible),schoolClosed=['M','E'].includes(r.st),closed=schoolClosed||!!(c&&c.schoolDay>=r.day);
-  const source=c?.by==='parents'?T.parentClosed:schoolClosed?T.schoolClosed(PSTAND[PL()][SL[r.st]]||r.st):gapIsHeld(v)?'':T.oldClosed;
+  // A standard may have been closed by another quest. That is neither
+  // a legacy closure nor evidence that this quest was confirmed.
+  const sibling=quest&&c?.by==='app'&&c.quest&&c.quest!==quest&&same&&c.schoolDay===r.day
+    &&mainStd(c.quest)===s&&parentGoalProof(c.quest)?.held;
+  const source=c?.by==='parents'?T.parentClosed:schoolClosed?T.schoolClosed(PSTAND[PL()][SL[r.st]]||r.st)
+    :gapIsHeld(v)?'':sibling?T.currentSecure:T.oldClosed;
   const count=a=>T.right(a.filter(x=>x.ok).length,a.length);
   const selected=quest||v?.k||gapQuests(s)[0],currentSecure=selected&&['M','E'].includes(standOf(selected));
   const recent=(store.get('attempts',[])||[]).filter(a=>a.skill===selected&&a.day>=r.day&&a.attempt===1&&!a.hintShown&&!a.exampleShown&&!a.solutionShown).slice(-6);
