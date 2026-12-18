@@ -1,8 +1,21 @@
-# Big Quest · Kompetenzregister R02
+# Big Quest · Kompetenzregister R03
 
 17.12.2026 · [#466](https://github.com/pahlborn/bis-school-app_src/issues/466) · Erstausgabe für den Pilot Elternhilfe Mathematik. Ergänzt die jeweilige Basisrolle nur in Big Quest. Die allgemeine LEXA bleibt unverändert. Die Profile sind Arbeitsanweisungen für Erstellung und Prüfung, keine Funktionen der App.
 
 **Änderung R02.** In der ersten Probe führte der direkte Weg über die letzte Ziffer wieder zu einer Erklärung über Paare. S11 R02 trennt deshalb den ersten Schritt und die Vertiefung. Erneut prüfen bei allen Elterntexten und ihrer Abnahme. S01 und S02 bleiben R01.
+
+## BQ-Testprofile · aktiv seit 18.12.2026
+
+[Freigabe A01 zu BQ-QA-002 P02](https://github.com/pahlborn/bis-school-app_src/issues/488#issuecomment-7847430342) · [Prüfprofile R01 vollständig lesen](BQ-Testprofile-R01.md). Der Entwurfsvermerk im geprüften Original beschreibt den Stand vor A01. Für Big Quest gilt jetzt diese Freigabe. Die allgemeinen Rollen bleiben unverändert.
+
+| Profil | Zuständig | Prüfbereich |
+|---|---|---|
+| QP01 R01 | Sentinel | Funktion, Navigation und Zustandswechsel |
+| QP02 R01 | Nova | Gestaltung und Bedienbarkeit |
+| QP03 R01 | LEXA | Verständlichkeit und Sprachfassungen |
+| QP04 R01 | Argus | Datenzuordnung und Nachweise |
+
+Atlas-4-Test-BQ koordiniert. Eigene Arbeit prüft eine unabhängige Instanz. Je Prüfauftrag Profil, Revision, Prüfstand, Gegenprobe, Ergebnis und Grenzen dokumentieren. Die Fachprofile unten gelten je Inhalt zusätzlich. Die Profilfreigabe startet keine App-Prüfung.
 
 ## Auswahl vor Arbeitsbeginn
 
