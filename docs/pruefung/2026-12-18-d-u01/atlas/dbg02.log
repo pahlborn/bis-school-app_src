@@ -1,0 +1,74 @@
+{
+  before: {
+    head: '6671d085dcbc5365d8536854e4d916fcfaefab73',
+    status: '',
+    html: 'b0a843a93e22a63f2c605fa1578a4999f082cef3e00859961d8361dcc5e09fb5',
+    branch: 'atlas1-bq/d-u01-elternnavigation'
+  },
+  browser: '141.0.7390.37',
+  utc: 2026-12-18T17:05:17.551Z
+}
+begin [
+  '#eltern', 'bestaetigt',
+  null,      1797613534564,
+  0,         0,
+  'bq',      undefined,
+  0,         2619,
+  true,      false,
+  true,      2
+]
+{
+  key: '[1,"p_4C4YNWD8R45Q6NZA107QNPHV69","parent","example.adult",false,false,"de","#eltern","||example.pupil.0|","p_04ZT1RDSC50G9T5C7582439CSJ",true,null,null,null,true,true]',
+  initial: null,
+  busy: false,
+  stand: 'bestaetigt',
+  error: null,
+  last: 1797613534564,
+  attempt: 1797613533926,
+  role: 'parent',
+  owner: true,
+  selected: 'example.pupil.0',
+  reported: [],
+  loaded: 0
+}
+locator.click: Timeout 7500ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-e8="freigaben"]')[22m
+ [
+  {
+    key: '[1,"p_4C4YNWD8R45Q6NZA107QNPHV69","parent","example.adult",false,false,"de","#eltern","||example.pupil.0|","p_04ZT1RDSC50G9T5C7582439CSJ",true,null,null,null,true,true]',
+    initial: null,
+    busy: false,
+    stand: 'bestaetigt',
+    error: null,
+    last: 1797613534564,
+    attempt: 1797613533926,
+    role: 'parent',
+    owner: true,
+    selected: 'example.pupil.0',
+    reported: [],
+    loaded: 0
+  },
+  '#eltern'
+]
+{
+  stats: { held: 0, offline: 0, external: 0, errors: [] },
+  eventMatch: true,
+  env: {
+    selected: 0,
+    width: 390,
+    height: 1100,
+    font: 16,
+    theme: 'light',
+    language: 'de'
+  }
+}
+{
+  after: {
+    head: '6671d085dcbc5365d8536854e4d916fcfaefab73',
+    status: '',
+    html: 'b0a843a93e22a63f2c605fa1578a4999f082cef3e00859961d8361dcc5e09fb5',
+    branch: 'atlas1-bq/d-u01-elternnavigation'
+  },
+  utc: 2026-12-18T17:05:42.848Z
+}

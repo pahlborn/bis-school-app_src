@@ -1,0 +1,25 @@
+de-390-16-light-during-keyboard-delta passed  2026-12-18T17:19:21.291Z
+de-390-16-light-during-keyboard-steady passed  2026-12-18T17:19:26.568Z
+de-390-16-light-during-mouse-delta passed  2026-12-18T17:19:32.325Z
+de-390-16-light-during-mouse-steady passed  2026-12-18T17:19:38.266Z
+de-390-16-light-during-touch-delta passed  2026-12-18T17:19:44.438Z
+de-390-16-light-during-touch-steady passed  2026-12-18T17:19:49.695Z
+de-390-16-light-during-none-delta passed  2026-12-18T17:19:54.420Z
+de-390-16-light-during-none-steady passed  2026-12-18T17:19:58.756Z
+de-390-16-light-before-keyboard-delta passed  2026-12-18T17:20:06.528Z
+de-390-16-light-before-keyboard-steady passed  2026-12-18T17:20:13.030Z
+de-390-16-light-before-mouse-delta passed  2026-12-18T17:20:20.756Z
+de-390-16-light-before-mouse-steady passed  2026-12-18T17:20:28.626Z
+de-390-16-light-before-touch-delta passed  2026-12-18T17:20:36.615Z
+de-390-16-light-before-touch-steady passed  2026-12-18T17:20:43.507Z
+de-390-16-light-before-none-delta passed  2026-12-18T17:20:48.868Z
+de-390-16-light-before-none-steady passed  2026-12-18T17:20:56.041Z
+de-390-16-light-after-keyboard-delta passed  2026-12-18T17:21:02.801Z
+de-390-16-light-after-keyboard-steady passed  2026-12-18T17:21:08.550Z
+de-390-16-light-after-mouse-delta passed  2026-12-18T17:21:14.277Z
+de-390-16-light-after-mouse-steady passed  2026-12-18T17:21:19.473Z
+de-390-16-light-after-touch-delta passed  2026-12-18T17:21:26.116Z
+de-390-16-light-after-touch-steady passed  2026-12-18T17:21:30.280Z
+de-390-16-light-after-none-delta passed  2026-12-18T17:21:35.573Z
+de-390-16-light-after-none-steady passed  2026-12-18T17:21:39.770Z
+Pinned build inputs: 29

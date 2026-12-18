@@ -319,7 +319,7 @@ for(const de of [true,false])test('SG-CR-007 · '+(de?'DE default':'EN-US')+' ·
  assert.ok(final.headerTxt.includes(final.timeline.pulses[0].text));
  assert.equal(messages[3].focus,'data-parent-work');
  assert.equal(messages[4].focus,'data-parent-load-retry');
- assert.equal(messages[6].focus,'pMenu');
+ assert.equal(messages[6].focus,'kSync','D-01-T02 stays in the sync chapter');
  assert.equal(messages[0].exitLang,de?'de':'en-US');
  assert.ok(messages.every(x=>!x.errorCode&&!x.clipped));
  assert.ok(messages.every(x=>x.live.every(e=>!e.busyParent)));

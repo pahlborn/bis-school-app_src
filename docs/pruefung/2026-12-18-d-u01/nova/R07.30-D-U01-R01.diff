@@ -1,0 +1,55 @@
+--- a/Big-Quest-Styleguide-8-Doku-R07.30.html
++++ b/Big-Quest-Styleguide-8-Doku-R07.30.html
+@@ -1058,3 +1058,3 @@
+ const log=[['R07 · Entwurf · 16.12.2026 · PI & Ziele, Suche, Zielstände und Sprünge zur Gestaltung',git+'pull/460'],['R06.4 · Ziel der PI 03 und Abgleich mit der Hilfe',blob+'49b2aefca1a540c97b0c8f1ce6c21cb6c6ac419d'+std+'Big-Quest-Styleguide-8-Doku-R06.4.html'],['R06.3 · Kennzeichnung der Teststeuerung',blob+'31d07271763da193238470bbd7fdfaa088643fa5'+std+'Big-Quest-Styleguide-8-Doku-R06.3.html'],['R06.2 · Gestaltung der Quest-Karte wiederhergestellt',blob+'de96ded0f4c54cbec0ba788de44bcd174e7d44c4'+dec+'457/R06.2.md'],['R06.1 · Gestaltungsfreigabe „Auf einen Blick“',blob+'13b3e27611febba8238406a283edadc376b4db53'+dec+'457/R06.1-F01.md']];
+-const status=x=>x.draft24?"Ziel R01 · Entwurf zur Freigabe":x.id==='BQ-PI03-E05'?'Ziel R04 · Gestaltung R07.18 freigegeben · In Entwicklung':x.recorded?'Ziel R01 · aus Beschlüssen abgeleitet':x.id==='BQ-PI08-E01'?'F-014 · Zielrevision 4 · freigegeben':!x.goal?'Ziel vor Änderung dokumentieren':'Zielrevision 1 · freigegeben';
++const status=x=>x.du01?'Teilziel D-U01 · F01 vom 18.12.2026 · Zuordnung zur Freigabe':x.draft24?"Ziel R01 · Entwurf zur Freigabe":x.id==='BQ-PI03-E05'?'Ziel R04 · Gestaltung R07.18 freigegeben · In Entwicklung':x.recorded?'Ziel R01 · aus Beschlüssen abgeleitet':x.id==='BQ-PI08-E01'?'F-014 · Zielrevision 4 · freigegeben':!x.goal?'Ziel vor Änderung dokumentieren':'Zielrevision 1 · freigegeben';
+ for(const x of data){
+@@ -1210,2 +1210,30 @@
+ }
++
++// BQ:456:D-U01 · R01 · 18.12.2026 · Nova für Atlas1-BQ · separate Vorlage zu R07.30
++// Nur die fünf Entscheidungen F01. Kein Beschluss zum Gesamtziel PI 07 oder zur Abnahme.
++{
++ const project=by('BQ-PI07'),chapter=by('BQ-PI07-E01');
++ const order='https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7840405798';
++ const result='https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7776337036';
++ const decisions=[
++  ["D-US01", "https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7839877286", ["D-01-T01", "D-01-T02", "D-01-T03", "D-01-T04"]],
++  ["D-US02", "https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7839996677", ["MENÜ-T01", "MENÜ-T02", "MENÜ-T03"]],
++  ["D-US03", "https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7840049566", ["LES-T01", "LES-T02", "LES-T03"]],
++  ["D-US04", "https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7840198680", ["D-02-T01", "D-02-T02", "D-02-T03"]],
++  ["D-US05", "https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7840277761", ["QA-T01", "QA-T02", "QA-T03", "QA-T04", "QA-T05"]],
++
++ ];
++ for(const item of [project,chapter]){
++  item.du01=true;
++  item.goal='Eine Hintergrundaktualisierung darf die laufende Bedienung nicht unterbrechen.';
++  item.recorded=true;
++  item.url=decisions[0][1];
++  item.sources.unshift(['D-U01 R01 · 18.12.2026',order],...decisions.map(([story,link])=>[story+' · F01',link]));
++  item.history.unshift(['D-U01 R01 · Gegenprobe und Abnahme offen',order],['A01 R01 · Prüfbericht zum Ausgangsbefund',result]);
++ }
++ for(const [story,link,tests] of decisions){
++  chapter.stories.push([story+' · D-U01 R01',order]);
++  for(const test of tests)chapter.tests.push([story+' · '+test,test.startsWith('QA-')?order:link]);
++ }
++}
+ const issues20=[
+@@ -1308,3 +1336,3 @@
+  const p=by(x.parent),title=p?'<button data-entry="'+p.id+'">‹ '+p.id+' · '+p.name+'</button>':'';
+- detail.innerHTML=title+'<small>'+x.id+'</small><h2 id="piTitle" tabindex="-1">'+x.name+'</h2>'+(x.desc?'<p>'+x.desc+'</p>':'')+'<h3>Ziel '+(id==='BQ-PI08-E01'?'für F-014 im Epic':p?'des Epics':'der Initiative')+'</h3><span class="piTag '+(!x.goal||x.recorded?'':'approved')+'">'+(x.goal&&!x.recorded?'✓ ':'')+status(x)+'</span>'+
++ detail.innerHTML=title+'<small>'+x.id+'</small><h2 id="piTitle" tabindex="-1">'+x.name+'</h2>'+(x.desc?'<p>'+x.desc+'</p>':'')+'<h3>Ziel '+(x.du01?'für D-U01':id==='BQ-PI08-E01'?'für F-014 im Epic':p?'des Epics':'der Initiative')+'</h3><span class="piTag '+(!x.goal||x.recorded?'':'approved')+'">'+(x.goal&&!x.recorded?'✓ ':'')+status(x)+'</span>'+
+  (x.goal?'<p class="piGoal">'+x.goal+'</p>'+url([x.draft24?'Zielentwurf, Prozess und Prüfkriterien':x.recorded?'Ziel, Entscheidung und Prüfkriterien':'Freigabe durch Peter · 16.12.2026',id===subject?'https://github.com/pahlborn/bis-school-app_src/blob/1a7bb27080eebc00d695cd6ead9f6378835421e5/docs/konzept/entscheidungen/440/F-018-Ziel-R01.md':x.url]):'')+
+@@ -1313,3 +1341,3 @@
+  (!p?'<h3>Epics dieser Initiative</h3>'+x.children.map(by).map(e=>'<button class="piChild" data-entry="'+e.id+'">'+e.id+' · '+e.name+' ›<small>'+status(e)+'</small></button>').join(''):'')+
+- targets20(id)+'<h3>Zur Gestaltung</h3>'+(x.views.length?'<div class="piJumps">'+x.views.map(jump).join('')+'</div>':'<p>Keine eigene Ansicht im Styleguide.</p>')+
++ (id==='BQ-PI07-E01'?'<h3>D-U01 · Extras</h3><button data-jump="6?weg=extras">D-US04 · Pisolala ›</button>':'')+targets20(id)+'<h3>Zur Gestaltung</h3>'+(x.views.length?'<div class="piJumps">'+x.views.map(jump).join('')+'</div>':'<p>Keine eigene Ansicht im Styleguide.</p>')+
+  (p?group('User Stories',x.stories,id===overview?'<p>#457 R02 · Entwurf</p>':'')+group('Testfälle',x.tests,id===overview?'<p>#457 R02 · Entwurf. Z prüft das Ziel, S die Gestaltung.</p>':''):'')+group('Freigaben und Änderungen',x.history)+group('Quellen',x.sources)+note;
+@@ -1341,4 +1369,4 @@
+  previous=active;trigger=null;doc.close();
+- const role=change(v);if(role){root.dataset.viewerRole=role;updateForm()}
+- const target='#'+(Number(v)?'seite-':'')+v+(v==='1'?({'BQ-PI03-E01':'?karte=1','BQ-PI03-E02':'?fach=1','BQ-PI03-E04':'?karte=3','BQ-PI03-E05':'?karte=4'}[active]||''):'');
++ const role=change(v.split('?')[0]);if(role){root.dataset.viewerRole=role;updateForm()}
++ const target='#'+(Number(v.split('?')[0])?'seite-':'')+v+(v==='1'?({'BQ-PI03-E01':'?karte=1','BQ-PI03-E02':'?fach=1','BQ-PI03-E04':'?karte=3','BQ-PI03-E05':'?karte=4'}[active]||''):'');
+  if(location.hash===target)render();else location.hash=target;

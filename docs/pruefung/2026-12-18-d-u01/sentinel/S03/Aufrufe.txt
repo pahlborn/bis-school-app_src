@@ -1,0 +1,19 @@
+Lokaler Arbeitsordner /workspace/work/du01/sentinel. Zeitbasis UTC. Zwei gleichzeitig laufende Spuren, je Spur höchstens eine Browserinstanz. Direkter Testbau aus /workspace/work/du01/end bei fe23ed119b64e28dd1de0d4b64cf2fcad849d1bc.
+
+Spur 1
+bash finale.sh abgabe/S03 focus focus-extra
+
+Spur 2
+bash finale.sh abgabe/S03 context menu qa rejection content menu-pairs
+
+Auswertung
+python3 abgabe/S03/auswertung.py > abgabe/S03/Auswertung.txt
+
+Die Skripte wurden bytegleich nach abgabe/S03 kopiert. Für eine Reproduktion nach Installation der in Bericht.md genannten Werkzeuge und mit dem angegebenen Checkout in einem neuen Ergebnisordner ausführen.
+bash finale.sh /pfad/zur/neuen/reproduktion
+Die Hilfsdatei reap.py für Linux liegt bei. Der verwendete Pfad ist im Skript angegeben. Die Auswertung erwartet neben den Daten die ursprünglichen Prüfhilfen end3.mjs und fixture4.mjs. Sie liest die komprimierten Daten in den Unterordnern und erzeugt Ablauf.csv relativ zu ihrem eigenen Pfad. Die Quellprüfsummen werden mit den im Lauf gespeicherten Werten verglichen.
+
+Paarvergleich nach Abschluss der drei Stände
+python3 abgabe/S03/vergleich.py > abgabe/S03/Vergleich.txt
+
+Die Auswertung benötigt die vollständige Ordnerstruktur der drei Stände aus dieser Abgabe. Sie prüft die ursprünglichen Hauptreihen mit Datum 18.12.2026 gegen die darin gespeicherten Werte und erzeugt Vergleich.csv. Eine 1 bedeutet erfüllt und eine 0 verfehlt. Abgleichziel verlangt nach der Wiederholung das sichtbare kSync, Themenziel bei direkter Bestätigung den sichtbaren Themenlink. Folgekontur ist die zusätzliche manuelle Tab-Eingabe nach jedem der zwei Abläufe.

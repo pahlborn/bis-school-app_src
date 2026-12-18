@@ -1,0 +1,50 @@
+# [BQ:456:D-U01:RA:RA_AGREED:V4] · Argus · Rechte und Testdifferenz
+
+**PASS_WITH_NOTES im geprüften Ausschnitt von fe23ed119b64e28dd1de0d4b64cf2fcad849d1bc.** PI 07 → BQ-PI07-E01 → D-US01/02/05. Atlas1-BQ → /root/argus_du01 · 18.12.2026 UTC. RA7 und RA8 in ihren Gegenproben behoben. Keine Gesamtfreigabe.
+
+## Prüfstand und Rolle
+
+- Auftrag zur Differenz 06bacfa5 → 212dd159 um 17:16:26 UTC bestätigt. Die Folgeaufträge betreffen den Vergleich mit N01-A01 0950d3b4 und die Korrektur fe23ed11. Je Auftrag ein einzelner lokaler Chromiumlauf. Unabhängige Prüfung ohne Mitwirkung an der Umsetzung. Vorbefassung dieser Instanz ausschließlich die eigenen Erst- und Gegenprüfungen in ../Erstbefund.md, ../r2/Gegenbefund.md und ../r2/S02.md. Quellenzugriff und Profile wie dort. Referenzprüfsummen nochmals erfolgreich kontrolliert, SHA-256 des Referenzmanifests 07e92217ef4576fd91b74f9ecabae1a9ef3f530cadf83ad3dcda5f40f409c6c2.
+- Lokaler Arbeitsbaum /workspace/work/du01/app. Bei Prüfung von fe23ed11 sauber, HEAD und HTML wie angefordert. Alle vollständigen Commit- und HTML-Summen in checks.txt Z. 2–5. Produkt-HTML an 06bacfa5 und 212dd159 identisch. HTML an fe23ed11 SHA-256 9b621a943a497f25955a966be5b02a09a619d15a415689a025b7f0e15f44a6e5. Die Differenz 212dd159 → fe23ed11 umfasst im Produkt ausschließlich index.html, 17 Zeilen dazu und eine entfernt. Die Prüfung umfasst die vollständigen beiden Code-, Test- und Workflow-Differenzen. git diff --check 06bacfa5 fe23ed11 ohne Ausgabe.
+- Die drei Läufe verwenden das aus dem jeweiligen Commit gelesene HTML, ergänzt um Beobachtungs- und Auslösezugänge im lokalen Testaufbau. Jeweils dieselben bewährten Testhilfen und identische src-, styleguide- und werkzeug-Dateien von N01-A01. Keine Ersetzung der produktiven Rechte-, Menü- oder Routenfunktionen. Node v22.24.0, Chromium 141.0.7390.37, 390 × 844 CSS-px, UTC, lokaler synthetischer Konten- und Speichertransport. Beobachtungsprotokolle enthalten keine Anmeldedaten.
+
+## RA7 · MAJOR · confirmed, behoben · D-01-T04 / MENÜ-T03
+
+**Soll.** Rechteverlust auf demselben Kindweg beendet die laufende Auswahl ohne Navigation. Eine neue erlaubte Aktion muss möglich sein.
+
+**Aufbau.** Die echte lokale Testfamilie ist angemeldet. Auf dem Gerät des synthetischen Kindes wird zusätzlich eine Lehrkraft registriert. Vor der Freigabe kennt die App das Kind, Zugriff ist verweigert. Das Elternkonto erzeugt per eventHook eine befristete Lernfreigabe und später deren Widerruf. Die echten Ereignisse werden für die Gegenprobe lokal in das Ereignisprotokoll des Lehrkraftgeräts übernommen und mit evNeuLaden eingelesen. Die Angabe „bestätigt“ im Status betrifft den Abgleich der App. Sie belegt keine Zustellung dieser beiden gezielt eingespielten Ereignisse. Zugriffsstatus und Widerruf wurden gesondert an der aktuellen Projektion geprüft.
+
+**Ablauf.** Auf #eltern?kind=… mit wirksamer Freigabe die Maus auf der Profilaktion gedrückt halten. In getrennten Fällen erstens die UTC-Uhr von 23:59:30 um 60 Sekunden über den letzten gültigen Tag hinaus stellen, zweitens bei gültiger Uhr den Widerruf einspielen. URL bis zum Loslassen unverändert. Zugriffsprüfung bereits negativ. Dann loslassen. Menü erneut öffnen und das eigene Profil bewusst neu auswählen. Keine automatische Nachfokussierung, keine Wiederholung bis zum Erfolg. Beide Versuche beginnen auf allen drei Ständen mit bestätigtem Status ohne laufenden oder offenen Abgleich. Bei der vorausgehenden Einrichtungsnavigation zum Profil in Z. 7 läuft noch der erste Abgleich. Sie zählt nicht als Bestätigung.
+
+| Stand und Beleg | Alte Auswahl | Neue Auswahl |
+|---|---|---|
+| 0950d3b4 · paired.mjs, base.jsonl Z. 10–23 | Δ Verlauf +1 zum Profilpfad, Zugriffshinweis statt Profilinhalt. Kindansicht entfernt. | Δ+1, eigenes Profil geöffnet |
+| 212dd159 · grant.mjs, grant.jsonl Z. 10–29 | Δ0, Popup zu. #pGlance bleibt sichtbar trotz fehlender Berechtigung. | Δ0, gesperrt. Auch nach echtem bestätigtem Abgleich. Nach bewusstem Wechsel zu #eltern wieder möglich, Z. 30–32. |
+| fe23ed11 · status.mjs, status.jsonl Z. 10–16 und 46–53 | Δ0, Popup zu. Kindansicht entfernt, Fokus pRouteUnavailable, gleiche Route. | Δ+1, Profilinhalt sichtbar |
+
+**Ursache und Korrektur.** An 212dd159 bindet bindParentHeader den Schlüssel des letzten Seitenaufbaus an den Klick. Die Abweichung verwirft den veralteten Klick korrekt. Der alte Schlüssel bleibt danach am neuen Menüversuch wirksam. An fe23ed11 aktiviert refreshUnavailableRoute in index.html Z. 7683–7693 bei verlorenem Zugriff auf die aktuelle Kindroute die bestehende Routenprüfung. Aufrufe in parentUpdate, bindParentHeader und kontoNeuZeichnen. Die Berechtigungsregeln bleiben unverändert.
+
+**Ohne Auswahl.** status.jsonl Z. 17–45 enthält vier weitere Abläufe mit Verfall vor der Aktualisierung. Bei kontoZeileAuffrischen, kontoKopfAuffrischen mit offenem Menü, kontoNeuZeichnen(false) und einem echten lokalen Abgleich entfernt die jeweils erste Aktualisierung die Kindansicht, schließt das Menü, behält die Route bei und fokussiert den Hinweis. Jede anschließende neue Profilwahl funktioniert einmal. Im Moment nach Uhrwechsel vor der ersten Aktion oder Aktualisierung ist die zuvor gerenderte Übersicht noch sichtbar. Die Dauer bis zur planmäßigen Aktualisierung wurde nicht bestimmt. Keine Aussage über automatische Entfernung genau um Mitternacht.
+
+**Vergleichsgrenzen.** analyse.py prüft die Messungen und schreibt analyse.txt. Pro Lauf neue künstliche Kennungen, gleiche fachliche Eingaben. Uhr und Zeitstempel des bestätigten Abgleichs beim Verfall sind über die drei Läufe identisch. Bei der zusätzlichen Widerrufsprobe am Korrekturstand ist der letzte Statuszeitstempel wegen der vorangehenden Transportprobe und zurückgestellten Testuhr um 60 Sekunden versetzt. Der Zeitstempel bleibt innerhalb des jeweiligen Vergleichs konstant. Die Widerrufsprobe belegt das Verhalten der Rechteprüfung, keine zeitabhängigen Beschriftungen. Kein Export- oder Löschziel beobachtet. Keine Aussage über andere Betriebsarten, echte Geräte oder andere Browser.
+
+## RA8 · MAJOR · confirmed, behoben · QA-T01
+
+An 212dd159 verwendet tests/d-u01-bestaetigung.mjs für die historischen Fassungen ohne anmAbschluss nur die im Ergebnis enthaltenen Bereiche. Ein vollständig fehlender Pflichtbereich fällt so nicht auf. An fe23ed11 bestimmt tests/paket3-schritt2-hilfen.mjs die benötigten Bereiche aus Konto und Kindbeziehung, unabhängig vom Transportbericht. Der Prüfhelfer kontrolliert im historischen Fall zusätzlich alle zurückgemeldeten Bereiche. Die erwarteten Bereiche der einen künstlichen Familie ohne Freigaben stimmen mit der Rollentrennung in src/module/anmeldung.mjs Z. 517–535 überein. Historische Primärquellen a4e59f21 und 0aa8c057, insbesondere src/module/geraeteabgleich.mjs Z. 46, 128, 365–397 sowie src/module/einladung.mjs und src/module/anmeldung.mjs, geprüft.
+
+checks.mjs testet ausschließlich die Prüflogik mit kontrollierten Eingaben. Die aus dem jeweiligen Commit unverändert eingelesenen Funktionen akzeptieren gültige Vergleichsberichte. An 212dd159 wurden 6/6 Elternberichte und 4/4 Kindberichte mit je einem fehlenden Pflichtbereich akzeptiert. An fe23ed11 sind es 0/6 und 0/4. Je Rolle und Fassung 9/9 ausdrückliche Fehler korrekt abgewiesen. Siehe checks.txt Z. 39–43. Kein Ersatz für die historischen Browserläufe. Die Prüfung der tatsächlichen Startfreigabe und der vollständigen historischen UI-Vergleiche verbleibt bei Atlas1-BQ und Sentinel.
+
+## Übrige Differenz
+
+| Gegenstand | Ergebnis und Grenze |
+|---|---|
+| QA-T01/02 | Codeprüfung bestanden. sameChildRevision vergleicht Kind, Profil, Modus, Auswahl, Schulbewertung und sortierte relevante Ereigniskennungen. Uhrzeit beider Aufbauten vereinheitlicht. Gerätestand und unabhängige Erwartung werden beim Rendern erfasst. Kein eigener historischer Browserlauf. |
+| QA-T03/04 | Codeprüfung bestanden. Gehaltener Transport, neue Antwort, alter Kartenknoten entfernt, Auswahl noch fokussiert und genau ein Verlaufsschritt. Alle 21 CSS-Eigenschaften bytegleich erhalten, checks.txt Z. 36. Aktuelle Karte und Status mit einer Browserabfrage ermittelt. |
+| QA-T04/05 | Codeprüfung bestanden. Die neue gezielte Fehlerprobe verwendet eine tatsächliche Format-Zurückweisung, prüft beide Hilfeziele und die erneute Bestätigung. Sonderbehandlung nur der bekannten zwei Aktionen bei der Inline-Prüfung in diesem Fehlerfall. Gestaltungsentscheidung BQ-3001/3002 weiter bei Atlas0-BQ. |
+| D-01-T02 | In bq-sync-002 und f014 ersetzt kSync die frühere Erwartung pMenu entsprechend F01. Bei Berichtserstellung zusätzlich die einzige Änderung fe23ed11 → 189702c8a206d78ad32d5164d7bf269ecd0f481f gelesen. tests/bq-sync-nacharbeit.test.mjs Z. 195–205 verlangt nach 503-Bestätigung kSync, :focus-visible und vertikalen Konturabstand. Diese eine Zusatzprüfung deckt keine seitliche Konturgrenze oder Farbe ab. HTML unverändert. Keine Ausführung dieses Zusatztests durch Argus. |
+| N01/U01 | Prüfungen greifen für exakt hinterlegte Datei- und Funktionsstände. Am sauberen fe23ed11 den gefilterten Test „#456 · D-U01 exact N01 inverse“ einschließlich Negativkontrollen unter Node ausgeführt. 1/1 bestanden, inverse.log. |
+| Workflows | checks.txt Z. 34–35. In beiden Dateien ausschließlich Zielzweig atlas1-bq/u01-elternuebersicht-v1 ergänzt. Keine geänderten Berechtigungen, Fristen oder Testaufträge. Keine CI-Ausführung durch Argus. |
+
+## Übergabe
+
+R2SUMS bewahrt die vorherige Prüfsummenliste. Die drei Browserprotokolle sind unverändert erhalten. Nachvollzug mit den in Stand.txt genannten Umgebungswerten, pro angeforderter Revision jeweils ein serieller Aufruf von python3 /workspace/work/r433/reap.py node und dem zugehörigen .mjs-Skript. Auswertung mit python3 r3/analyse.py und node r3/checks.mjs aus dem Abgabeordner. Keine Änderung an App, Git, GitHub oder Bereitstellungen. Keine Freigabe für Gesamtregression, unabhängige Gesamtabnahme oder Veröffentlichung. Die fachliche Rückgabe ist auf die oben geprüften Unterschiede begrenzt. Nächster Ansprechpartner Atlas1-BQ.

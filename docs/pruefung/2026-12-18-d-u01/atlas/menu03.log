@@ -1,0 +1,102 @@
+{
+  before: {
+    head: 'c6ba679a74db216abf49995e364c0a8866ac8b61',
+    status: '',
+    html: 'a7130c04d286409a338aadb0b4a3998aad4701403ba1442926c09567db592204',
+    branch: 'atlas1-bq/d-u01-elternnavigation'
+  },
+  browser: '141.0.7390.37',
+  utc: 2026-12-18T17:06:01.543Z
+}
+begin [
+  '#eltern', 'bestaetigt',
+  null,      1797613579716,
+  0,         0,
+  'bq',      undefined,
+  0,         2619,
+  true,      false,
+  true,      2
+]
+{
+  key: '[1,"p_4W7CSKP30GKH0QCGKSQPVG6H5W","parent","example.adult",false,false,"de","#eltern","||example.pupil.0|","p_3VDXZ0DN8C1SW579GMCZ1WXBWK",true,null,null,null,true,true]',
+  initial: '[1,"p_4W7CSKP30GKH0QCGKSQPVG6H5W","parent","example.adult",false,false,"de","#eltern","||example.pupil.0|","p_3VDXZ0DN8C1SW579GMCZ1WXBWK",true,null,null,null,true,true]',
+  busy: false,
+  stand: 'bestaetigt',
+  error: null,
+  last: 1797613579716,
+  attempt: 1797613579071,
+  role: 'parent',
+  owner: true,
+  selected: 'example.pupil.0',
+  reported: [],
+  loaded: 0
+}
+open [
+  '#eltern/einstellungen/freigaben',
+  'laeuft',
+  null,
+  1797613580806,
+  0,
+  0,
+  'pSettings',
+  undefined,
+  201,
+  245,
+  false,
+  false,
+  false,
+  3
+]
+closed? [
+  '#eltern/einstellungen/freigaben',
+  'bestaetigt',
+  null,
+  1797613582124,
+  1,
+  0,
+  'pSettings',
+  undefined,
+  201,
+  245,
+  false,
+  false,
+  false,
+  4
+]
+entered [
+  '#eltern/einstellungen',
+  'bestaetigt',
+  null,
+  1797613582124,
+  1,
+  0,
+  'e8head',
+  undefined,
+  296,
+  322,
+  true,
+  false,
+  false,
+  4
+]
+{
+  stats: { held: 1, offline: 0, external: 0, errors: [] },
+  eventMatch: true,
+  env: {
+    selected: 0,
+    width: 390,
+    height: 1100,
+    font: 16,
+    theme: 'light',
+    language: 'de'
+  }
+}
+{
+  after: {
+    head: 'c6ba679a74db216abf49995e364c0a8866ac8b61',
+    status: '',
+    html: 'a7130c04d286409a338aadb0b4a3998aad4701403ba1442926c09567db592204',
+    branch: 'atlas1-bq/d-u01-elternnavigation'
+  },
+  utc: 2026-12-18T17:06:22.551Z
+}
