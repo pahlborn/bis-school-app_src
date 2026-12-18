@@ -153,7 +153,10 @@ test('real parent file restore converts legacy once, preserves a higher earned t
  async function restore(data){
   const previous=await page.locator('#pBackupMsg').textContent();
   await page.locator('#pRestoreFile').setInputFiles(validRestoreFile(source,data));
-  try{await page.waitForFunction(previous=>!!document.querySelector('#pRestoreGo') || (!!document.querySelector('#pBackupMsg')?.textContent && document.querySelector('#pBackupMsg').textContent!==previous),previous);}
+  try{await page.waitForFunction(previous=>{
+   const message=document.querySelector('#pBackupMsg')?.textContent;
+   return !!document.querySelector('#pRestoreGo') || (!!message && message!==previous && !['Datei wird geprüft …','Checking file…'].includes(message));
+  },previous);}
   catch(error){const diagnostic=await page.evaluate(()=>({message:document.querySelector('#pBackupMsg')?.textContent,preview:document.querySelector('#pRestorePreview')?.textContent,fileCount:document.querySelector('#pRestoreFile')?.files?.length,route:location.hash}));throw new Error('Restore preview absent: '+JSON.stringify(diagnostic),{cause:error});}
   const diagnostic=await page.evaluate(()=>({message:document.querySelector('#pBackupMsg')?.textContent,preview:!!document.querySelector('#pRestoreGo'),route:location.hash}));
   assert.equal(diagnostic.preview,true,'Restore parser rejected the fixture: '+JSON.stringify(diagnostic));

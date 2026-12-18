@@ -49,3 +49,7 @@ npm test
 ```
 
 Der lokale Zwischenlauf der historischen Exportprüfung meldete während einer Aktualisierung des Prüffingerabdrucks eine Differenz. Der direkte Vergleich nach der Aktualisierung ergab 1.024 identische Zeichen gegenüber a4e59f2. Maßgeblich ist der vollständige Lauf am festen Endstand.
+
+## Nachlauf zu 4290dfc
+
+Die GitHub-Prüfung zeigte zwei weitere Testbefunde. In der Aufgabensteuerung bleibt der bisherige Elternwortlaut geprüft. Die Themenkarte wird jetzt auf den exakten D03-Grund und auf das Fehlen eines Pfeils geprüft. Beim Einlesen der Sicherung beendet die vorübergehende Meldung „Datei wird geprüft …“ bzw. „Checking file…“ die Wartezeit nicht mehr. Die Vorschau bleibt zwingend. Sentinel hat beide Änderungen unabhängig im Diff geprüft. Die Ereignisfolge und alle Prüfungen der Wiederherstellung bleiben erhalten. Lokal 30/30 in tests/schreibhaken-1b.test.mjs und tests/titel.test.mjs. Keine weitere Appänderung.
