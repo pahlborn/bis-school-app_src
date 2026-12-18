@@ -1,0 +1,29 @@
+pin 153e918ff99ae3b8e1a2752ac1da6b0c8be80a8e acb5ab9cb12e8907bc99bda196785f09fa0fcab62ac2d5a1854114b96ca6bb97
+pin 0950d3b49ab1875939fa012a6770863e1f69c7dc b0a2c7a0936305be42d33213a5f0f3a9b752a595d674334bb7c33acb1302c206
+start 2026-12-18T12:23:56.569Z v22.24.0 after
+modal {"bauart":"live","kind":"normal","left":0,"leftB":null,"discards":null,"result":null}
+modal {"bauart":"live","kind":"cancel","left":1,"leftB":null,"discards":null,"result":null}
+modal {"bauart":"live","kind":"escape","left":1,"leftB":null,"discards":null,"result":null}
+modal {"bauart":"live","kind":"noAccess","left":1,"leftB":null,"discards":null,"result":null}
+modal {"bauart":"live","kind":"preview","left":1,"leftB":null,"discards":null,"result":null}
+modal {"bauart":"live","kind":"switch","left":1,"leftB":1,"discards":null,"result":null}
+modal {"bauart":"live","kind":"answered","left":1,"leftB":null,"discards":null,"result":"no"}
+modal {"bauart":"test","kind":"normal","left":1,"leftB":null,"discards":0,"result":null}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+1 !== 0
+
+    at file:///workspace/work/u01/n02/argus/abgabe/dialogrest.mjs:40:9 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 1,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.24.0

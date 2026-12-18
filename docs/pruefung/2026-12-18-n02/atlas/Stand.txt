@@ -1,0 +1,41 @@
+ec9667a79538153a2430d768e3cbc6854bc05e28 2026-12-18T13:11:55+01:00 N02 US01 · Offline eindeutige V1-Blattkennung und übereinstimmender Code auf Papier, PDF und in der Auswahl (#477)
+7512e87d4fb11e4bd046d0d5b934a85b6895cf43 2026-12-18T13:12:30+01:00 N02 US01 · Auswahl am Kind, Blatt und Aufgabensatz prüfen und uneindeutige Altblätter sperren (#477)
+4443df5bba30edada457e6c7917edb157ef836ac 2026-12-18T13:14:37+01:00 N02 US02 · Mehrdeutige Zuordnung im V1-Abgleich sperren, späte Lösungen und veraltete Aktionen absichern (#477)
+1e65132d90ac9e0561f5b2bc9bbc59715770e1f1 2026-12-18T13:16:37+01:00 N02 T04 · Aufgabenkennung vor Änderungen prüfen, Rückfall erläutern und Blattcode lesbar halten (#477)
+6a1a20462814e1e2db6bd4ca51d77344257bd3f2 2026-12-18T13:16:46+01:00 N02 T02 · Nach Bestätigung die aktuelle Blattliste und das gewählte Kind erneut abgleichen (#477)
+3a5e15401c66ed22aaa2e739878d5840c6224bcd 2026-12-18T13:19:19+01:00 N02 T04 · Verspätetes Verwerfen über bekannte V1-Wiederherstellungsgrenzen hinweg sperren (#477)
+492a1801f14191a1ca708602b54a31200a5239c8 2026-12-18T13:20:22+01:00 N02 T02 · Bestätigung über Tabgrenzen gegen die aktualisierte Kindansicht prüfen (#477)
+153e918ff99ae3b8e1a2752ac1da6b0c8be80a8e 2026-12-18T13:22:43+01:00 N02 T02 · Bestätigung im BQ-Dialog offen halten, während andere Tabs speichern (#477)
+89899af0eae9b2ad0a4b28cc75f337e0e8116b89 2026-12-18T13:25:02+01:00 N02 T02 · Sprache, Blattbezeichnung und Folge für die Vorlesefunktion verbinden (#477)
+5b242245045d89b11419736a9ac2fa510e188ce9 2026-12-18T13:25:27+01:00 N02 T01–05 · V1-Verläufe und Bedienung prüfen und historische Schutzprüfungen exakt fortführen (#477)
+b189a8e51f0d7e352d37032bd6920dbaf105e973 2026-12-18T13:25:34+01:00 N02 · Bestehende Regression und Bildläufe für Folge-PR auf #478 aktivieren (#477)
+9e87bf941ae062e52b125d6fff3aebe2728bb8ae 2026-12-18T13:30:05+01:00 N02 T03 · Identische Blatt-Eingaben im Bauvergleich erzwingen und sämtliche Verknüpfungen vergleichen (#477)
+c936f8d884b3466d34a798b7ddba319a0a83b45d 2026-12-18T13:34:35+01:00 N02 T02 · EP04 und EP05 mit exakt einem anderen Blattzugriff prüfen (#477)
+8ceb8e0747b58b23d9ce3e508ae632ff5c196e34 2026-12-18T13:34:55+01:00 N02 T03 · V1-Sortierung und Wiederherstellungsprüfung im Lesemodul des Testbaus kapseln (#477)
+f39ef55ef1fd461fe569b427b780e99ebd1a6fb3ee8cf58462f8d1627cd9b774  index.html
+4614baa068963b7a3b210b1d830cd6285eb1bd800101d235aa623a03f299837b  src/module/ableitung.mjs
+f986f23597f43cf5c635c86f2ac015181614ec79189df9e903bb58318f2961b6  src/module/lesen.mjs
+v22.24.0
+1.56.1
+ .github/workflows/child-first-start-release.yml    |   2 +-
+ .github/workflows/eltern-styleguide-artifact.yml   |   2 +-
+ index.html                                         | 212 +++++++++++++++++----
+ src/module/ableitung.mjs                           |  59 +++++-
+ src/module/lesen.mjs                               |  17 +-
+ tests/ableitung-vergleich.test.mjs                 |  29 ++-
+ tests/blaetter.test.mjs                            |   3 +-
+ tests/eltern-styleguide-teil3.test.mjs             |   2 +-
+ tests/fixtures/n02-allowance.json                  | 204 ++++++++++++++++++++
+ tests/module/ableitung.test.mjs                    |   9 +-
+ .../module/eltern-styleguide-teil1-guard.test.mjs  |   2 +-
+ .../module/eltern-styleguide-teil2-guard.test.mjs  |   2 +-
+ tests/module/ep05-ci-scope.test.mjs                |   3 +-
+ tests/module/n01.test.mjs                          |   3 +-
+ tests/module/n02.test.mjs                          | 158 +++++++++++++++
+ tests/module/titel.test.mjs                        |   3 +-
+ tests/module/u01-guard.test.mjs                    |   3 +-
+ tests/n01-inversen.mjs                             |   3 +
+ tests/n02-inversen.mjs                             |  41 ++++
+ tests/pdf.test.mjs                                 |   6 +-
+ tests/ui-korrektur-erhalt.test.mjs                 |   2 +-
+ 21 files changed, 703 insertions(+), 62 deletions(-)

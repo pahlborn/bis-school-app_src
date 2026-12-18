@@ -251,9 +251,16 @@ test('sheets: Blatt ohne Ergebnis verwerfen; hoechstens 8 Blaetter; sheetNo = ho
   v.add('sheet_result', { sheet: 's2', index: 0, res: 'ok', day: D1, qid: 'x' });                  // discarded
   s = run(v.list);
   assert.deepEqual([s.ev, s.attempts], [{}, []]);
-  v.add('sheet_created', { sheet: 's1', day: D2, no: 7, writing: 'de', items: [] });               // the same sheet twice: the first one stays
+  v.list.push(structuredClone(v.list[0])); // retransmission of the original creation event
   s = run(v.list);
   assert.deepEqual([s.sheets.length, s.sheets[0].no, s.sheets[0].items.length, s.sheetNo], [1, 1, 3, 2]);
+  // N02: the same sheet ID on a different creation is a collision, not a retransmission.
+  v.add('sheet_created', { sheet: 's1', day: D2, no: 7, writing: 'de', items: [] });
+  v.add('sheet_result', { sheet:'s1',index:0,res:'no',day:D2,qid:'x' });
+  v.add('sheet_discarded', {sheet:'s1'});
+  s=run(v.list);
+  assert.deepEqual(s.sheets.map(sh=>[sh.no,sh.items.length]),[[1,3],[7,0]]);
+  assert.deepEqual([s.sheetNo,s.ev,s.attempts],[7,{},[]]);
   // 8 at most; a result for a sheet that fell out is ignored, what it wrote before stays
   const w = story(13);
   blatt(w, 'a1', 1);

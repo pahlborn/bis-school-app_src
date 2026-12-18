@@ -18,8 +18,16 @@ import {birthdayOnly} from './sicherung.mjs';
 //
 // Names: helpers start with "le"/"LE" because all modules and index.html share one scope in the app.
 
-import { derive } from './ableitung.mjs';
+import { derive, abSheetConflicts } from './ableitung.mjs';
 import { effectiveTime,mergeLog,lastWins } from './ereignisse.mjs';
+
+// Keep V1 ordering and restore checks inside the event-enabled build.
+// The initial legacy papers can also be superseded without a restore.
+export function leSheetEvents(events, now, initial) {
+  const ordered = mergeLog([events], now).events;
+  const track = ordered.some(e => e.type === 'sheet_created' || e.type === 'restore_state' && e.payload.field === 'learning');
+  return {ordered, blocked: track ? abSheetConflicts(ordered, initial()).blocked : new Set()};
+}
 
 /* the child's values that come from its log (werkzeug/speicherstellen.json: bereich kind/eltern, abgleich protokoll,
    abgeleitet or letzte-gilt; tests/module/lesen.test.mjs compares both lists). Not here: treeStage (a device note:
@@ -66,10 +74,11 @@ function leUpTo(list, now) {
 
 export function evProtokoll({ laden, speichern, basis = () => null, now } = {}) {
   for (const [n, f] of [['laden', laden], ['speichern', speichern], ['basis', basis], ['now', now]]) if (typeof f !== 'function') throw new Error('lesen: ' + n + ' fehlt.');
-  let liste = null, stand = null, upTo = -Infinity, nr = 0;
+  let liste = null, stand = null, upTo = -Infinity, nr = 0, initialSheets = [];
   const zaehler = { voll: 0, weiter: 0 };
   function voll() {
     const t = now(), b = basis(), l = holeListe();
+    initialSheets = leList(b?.sheets);
     stand = derive(l, b ? { now: t, base: { upTo: LESEN_ANFANG, state: b } } : { now: t });
     upTo = Math.max(leUpTo(l, t), Date.parse(LESEN_ANFANG));
     zaehler.voll++;
@@ -89,6 +98,17 @@ export function evProtokoll({ laden, speichern, basis = () => null, now } = {}) 
       const e = angehaengt ? l[l.length - 1] : null, t = now();
       const et = e && typeof e.at === 'string' ? effectiveTime(e.at, t) : NaN;
       if (!(et > upTo)) { stand = null; return; }                              // not simply "later": compute anew when read
+      // A V1 snapshot does not contain superseded sheet identities. Compare
+      // available log before applying a late operation to a reused identity.
+      if (e.type === 'sheet_result' || e.type === 'sheet_discarded') {
+        let seen = initialSheets.some(sh => sh?.id === e.payload?.sheet);
+        for (const x of alt) {
+          if (x?.type === 'restore_state' && x.payload?.field === 'learning') { stand = null; return; }
+          if (x?.type !== 'sheet_created' || x.payload?.sheet !== e.payload?.sheet) continue;
+          if (seen) { stand = null; return; }
+          seen = true;
+        }
+      }
       stand = derive([e], { now: t, base: { upTo: new Date(upTo).toISOString(), state: stand } });
       upTo = et;
       zaehler.weiter++;

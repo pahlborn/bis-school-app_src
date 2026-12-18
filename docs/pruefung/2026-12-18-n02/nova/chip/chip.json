@@ -1,0 +1,228 @@
+{
+  "sha": "cf501ea6ccd63ef16e130b5a1c2d98cde5c20c3da15f90c1ec782ed95a279780",
+  "css": "@media(max-width:500px){#play .topbar:has(> #worldChip[data-sheet-code]){flex-wrap:wrap}#worldChip[data-sheet-code]{max-width:100%;order:1;flex:1 0 100%;text-align:center}}",
+  "chromium": "141.0.7390.37",
+  "utc": "2026-12-18T12:16:10.282Z",
+  "results": [
+    {
+      "probe": false,
+      "width": 320,
+      "size": 100,
+      "text": "Sheet 1 · Dec 18 · DBD2BDBB",
+      "labelWidth": 73,
+      "height": 122,
+      "bar": 122,
+      "over": 0,
+      "codeLines": 2
+    },
+    {
+      "probe": false,
+      "width": 320,
+      "size": 150,
+      "text": "Sheet 1 · Dec 18 · DBD2BDBB",
+      "labelWidth": 45,
+      "height": 607,
+      "bar": 607,
+      "over": 0,
+      "codeLines": 8
+    },
+    {
+      "probe": false,
+      "width": 390,
+      "size": 100,
+      "text": "Sheet 1 · Dec 18 · DBD2BDBB",
+      "labelWidth": 143,
+      "height": 56,
+      "bar": 56,
+      "over": 0,
+      "codeLines": 1
+    },
+    {
+      "probe": false,
+      "width": 390,
+      "size": 150,
+      "text": "Sheet 1 · Dec 18 · DBD2BDBB",
+      "labelWidth": 115,
+      "height": 144,
+      "bar": 144,
+      "over": 0,
+      "codeLines": 2
+    },
+    {
+      "probe": false,
+      "width": 500,
+      "size": 100,
+      "text": "Sheet 1 · Dec 18 · DBD2BDBB",
+      "labelWidth": 213,
+      "height": 34,
+      "bar": 44,
+      "over": 0,
+      "codeLines": 1
+    },
+    {
+      "probe": false,
+      "width": 500,
+      "size": 150,
+      "text": "Sheet 1 · Dec 18 · DBD2BDBB",
+      "labelWidth": 219,
+      "height": 78,
+      "bar": 78,
+      "over": 0,
+      "codeLines": 1
+    },
+    {
+      "probe": false,
+      "width": 501,
+      "size": 100,
+      "text": "Sheet 1 · Dec 18 · DBD2BDBB",
+      "labelWidth": 213,
+      "height": 34,
+      "bar": 44,
+      "over": 0,
+      "codeLines": 1
+    },
+    {
+      "probe": false,
+      "width": 501,
+      "size": 150,
+      "text": "Sheet 1 · Dec 18 · DBD2BDBB",
+      "labelWidth": 220,
+      "height": 78,
+      "bar": 78,
+      "over": 0,
+      "codeLines": 1
+    },
+    {
+      "probe": false,
+      "width": 820,
+      "size": 100,
+      "text": "Sheet 1 · Dec 18 · DBD2BDBB",
+      "labelWidth": 213,
+      "height": 34,
+      "bar": 44,
+      "over": 0,
+      "codeLines": 1
+    },
+    {
+      "probe": false,
+      "width": 820,
+      "size": 150,
+      "text": "Sheet 1 · Dec 18 · DBD2BDBB",
+      "labelWidth": 263,
+      "height": 78,
+      "bar": 78,
+      "over": 0,
+      "codeLines": 1
+    },
+    {
+      "probe": true,
+      "width": 320,
+      "size": 100,
+      "text": "Sheet 1 · Dec 18 · DBD2BDBB",
+      "labelWidth": 284,
+      "height": 34,
+      "bar": 88,
+      "over": 0,
+      "codeLines": 1
+    },
+    {
+      "probe": true,
+      "width": 320,
+      "size": 150,
+      "text": "Sheet 1 · Dec 18 · DBD2BDBB",
+      "labelWidth": 284,
+      "height": 78,
+      "bar": 138,
+      "over": 0,
+      "codeLines": 1
+    },
+    {
+      "probe": true,
+      "width": 390,
+      "size": 100,
+      "text": "Sheet 1 · Dec 18 · DBD2BDBB",
+      "labelWidth": 354,
+      "height": 34,
+      "bar": 88,
+      "over": 0,
+      "codeLines": 1
+    },
+    {
+      "probe": true,
+      "width": 390,
+      "size": 150,
+      "text": "Sheet 1 · Dec 18 · DBD2BDBB",
+      "labelWidth": 354,
+      "height": 45,
+      "bar": 105,
+      "over": 0,
+      "codeLines": 1
+    },
+    {
+      "probe": true,
+      "width": 500,
+      "size": 100,
+      "text": "Sheet 1 · Dec 18 · DBD2BDBB",
+      "labelWidth": 464,
+      "height": 34,
+      "bar": 88,
+      "over": 0,
+      "codeLines": 1
+    },
+    {
+      "probe": true,
+      "width": 500,
+      "size": 150,
+      "text": "Sheet 1 · Dec 18 · DBD2BDBB",
+      "labelWidth": 464,
+      "height": 45,
+      "bar": 105,
+      "over": 0,
+      "codeLines": 1
+    },
+    {
+      "probe": true,
+      "width": 501,
+      "size": 100,
+      "text": "Sheet 1 · Dec 18 · DBD2BDBB",
+      "labelWidth": 213,
+      "height": 34,
+      "bar": 44,
+      "over": 0,
+      "codeLines": 1
+    },
+    {
+      "probe": true,
+      "width": 501,
+      "size": 150,
+      "text": "Sheet 1 · Dec 18 · DBD2BDBB",
+      "labelWidth": 220,
+      "height": 78,
+      "bar": 78,
+      "over": 0,
+      "codeLines": 1
+    },
+    {
+      "probe": true,
+      "width": 820,
+      "size": 100,
+      "text": "Sheet 1 · Dec 18 · DBD2BDBB",
+      "labelWidth": 213,
+      "height": 34,
+      "bar": 44,
+      "over": 0,
+      "codeLines": 1
+    },
+    {
+      "probe": true,
+      "width": 820,
+      "size": 150,
+      "text": "Sheet 1 · Dec 18 · DBD2BDBB",
+      "labelWidth": 263,
+      "height": 78,
+      "bar": 78,
+      "over": 0,
+      "codeLines": 1
+    }
+  ]
+}

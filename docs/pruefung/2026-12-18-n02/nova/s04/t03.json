@@ -1,0 +1,89 @@
+{
+  "start": "2026-12-18T12:43:27.630Z",
+  "end": "2026-12-18T12:43:32.552Z",
+  "chromium": "141.0.7390.37",
+  "inputs": {
+    "test": [
+      {
+        "day": "2026-12-18",
+        "no": 1,
+        "code": "A20FBC65",
+        "itemsHash": "ee2c81f73c6a5ba2151ae0e5899438439b787b3717ff45e93bb5c42c01193881",
+        "prompt": "Think about odd or even. Which number is <b>even</b>?"
+      },
+      {
+        "day": "2026-12-18",
+        "no": 1,
+        "code": "DBD2BDBB",
+        "itemsHash": "bc1c2cfc15599a3e96a0fb3ee6e2ad3375940d44a4378a9024bde0711d7c4152",
+        "prompt": "Think about odd or even. Which number is <b>odd</b>?"
+      }
+    ]
+  },
+  "help": [
+    {
+      "order": "AB",
+      "lang": "de",
+      "events": 14,
+      "counts": [
+        4,
+        2,
+        2
+      ],
+      "answers": [],
+      "status": "In Entwicklung",
+      "home": [
+        "💡 IDEEN FÜR ZU HAUSE\nSchreiben Sie 4.006 und 4.060 nebeneinander. Fragen Sie: „Welche Zahl ist größer? An welcher Stelle erkennst du das?“\nLesen Sie gemeinsam die Uhrzeit ab. Fragen Sie: „Wie spät ist es in 8 Minuten?“"
+      ]
+    },
+    {
+      "order": "AB",
+      "lang": "en",
+      "events": 14,
+      "counts": [
+        4,
+        2,
+        2
+      ],
+      "answers": [],
+      "status": "In development",
+      "home": [
+        "💡 IDEAS FOR HOME\nWrite 4,006 and 4,060 side by side. Ask, “Which number is greater? Which place tells you that?”\nRead the time on a clock together. Ask, “What time will it be in 8 minutes?”"
+      ]
+    },
+    {
+      "order": "BA",
+      "lang": "de",
+      "events": 14,
+      "counts": [
+        4,
+        2,
+        2
+      ],
+      "answers": [],
+      "status": "In Entwicklung",
+      "home": [
+        "💡 IDEEN FÜR ZU HAUSE\nSchreiben Sie 4.006 und 4.060 nebeneinander. Fragen Sie: „Welche Zahl ist größer? An welcher Stelle erkennst du das?“\nLesen Sie gemeinsam die Uhrzeit ab. Fragen Sie: „Wie spät ist es in 8 Minuten?“"
+      ]
+    },
+    {
+      "order": "BA",
+      "lang": "en",
+      "events": 14,
+      "counts": [
+        4,
+        2,
+        2
+      ],
+      "answers": [],
+      "status": "In development",
+      "home": [
+        "💡 IDEAS FOR HOME\nWrite 4,006 and 4,060 side by side. Ask, “Which number is greater? Which place tells you that?”\nRead the time on a clock together. Ask, “What time will it be in 8 minutes?”"
+      ]
+    }
+  ],
+  "images": {
+    "Hilfe-de.png": "14981ad7ef3bca546354f82eb4128b9de83a645b13f944ceb7a9e488c82fbde2",
+    "Hilfe-en.png": "592447447ce596838ef2a487cce7d8f6dce6ee8b19c8816f1dfb22bb5e251873"
+  }
+}

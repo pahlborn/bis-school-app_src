@@ -1,0 +1,15 @@
+pin 153e918ff99ae3b8e1a2752ac1da6b0c8be80a8e acb5ab9cb12e8907bc99bda196785f09fa0fcab62ac2d5a1854114b96ca6bb97
+pin 0950d3b49ab1875939fa012a6770863e1f69c7dc b0a2c7a0936305be42d33213a5f0f3a9b752a595d674334bb7c33acb1302c206
+start 2026-12-18T12:23:16.213Z v22.24.0 after
+canonical {"counts":{"mc":172,"type":30,"order":6}}
+opaque {"dueId":null,"readable":true}
+opaque {"dueId":"opaque-legacy","readable":true}
+label {"bauart":"live","kind":"newSameLabel","visible":0,"warning":true,"opened":"-"}
+label {"bauart":"live","kind":"newDistinct","visible":2,"warning":false,"opened":"round"}
+label {"bauart":"live","kind":"legacySameLabel","visible":0,"warning":true,"opened":"-"}
+label {"bauart":"live","kind":"legacyDistinct","visible":2,"warning":false,"opened":"round"}
+label {"bauart":"test","kind":"newSameLabel","visible":0,"warning":true,"opened":"-"}
+label {"bauart":"test","kind":"newDistinct","visible":2,"warning":false,"opened":"round"}
+label {"bauart":"test","kind":"legacySameLabel","visible":0,"warning":true,"opened":"-"}
+label {"bauart":"test","kind":"legacyDistinct","visible":2,"warning":false,"opened":"round"}
+end 2026-12-18T12:23:32.743Z

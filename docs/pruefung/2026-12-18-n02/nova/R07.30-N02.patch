@@ -1,0 +1,33 @@
+--- a/docs/styleguide/stand-8/Big-Quest-Styleguide-8-Doku-R07.30.html
++++ b/docs/styleguide/stand-8/Big-Quest-Styleguide-8-Doku-R07.30.html
+@@ -1210,2 +1210,26 @@
+ }
++// #477 N02 R01 · Entwurf im vorhandenen Register. F-014 und PI03 behalten ihre Zielstände.
++{
++ const auftrag=git+'issues/477#issuecomment-7839792241';
++ const pruefung=blob+'atlas1-bq/n02-blattzuordnung/docs/pruefung/2026-12-18-n02/README.md';
++ const blatt=by('BQ-PI05-E02'),abgleich=by('BQ-PI08-E01'),hilfe=by('BQ-PI03-E03');
++ const ziele=[
++  [by('BQ-PI05'),'Kinder können Aufgaben auf ihren Geräten und auf Papier bearbeiten. Ihre Ergebnisse bleiben der jeweiligen Aufgabe zugeordnet.'],
++  [blatt,'Kinder können das gewählte Übungsblatt bearbeiten. Die Familie erkennt, welche Aufgaben auf diesem Blatt noch offen sind. Jedes Ergebnis zählt nur für die gewählte Aufgabe und das zugehörige Kind.'],
++  [by('BQ-PI08'),'Familien können auf verschiedenen Geräten weiterarbeiten. Beim Abgleich bleiben die Angaben für jedes Kind getrennt und nachvollziehbar.']
++ ];
++ // Der vorhandene Entwurfsstatus verhindert ein Freigabezeichen bei vorgeschlagenen Zielen.
++ for(const [x,goal] of ziele)Object.assign(x,{draft24:true,recorded:true,goal,url:auftrag});
++ abgleich.n02Goal='Nach dem Abgleich lassen sich getrennt erstellte Blätter und ihre Ergebnisse weiterhin unterscheiden. Wiederholt übertragene Ergebnisse zählen einmal. Bei unklarer Zuordnung bleibt eine persönliche Antwort aus.';
++ for(const x of [...ziele.map(([item])=>item),abgleich,hilfe]){
++  x.n02Source=['N02 · Auftrag und Kriterien zur Blattzuordnung',auftrag];x.sources.unshift(x.n02Source);
++  x.history.unshift(['18.12.2026 · N02 R01 · '+(x===hilfe?'Prüfverweise zur Elternhilfe':'Blattzuordnung · Zielentwurf'),pruefung]);
++ }
++ blatt.stories.unshift(['N02-US01 · Das gewählte Übungsblatt bearbeiten',auftrag]);
++ abgleich.stories.unshift(['N02-US02 · Blätter und Versuche beim Abgleich zuordnen',auftrag]);
++ const fall=(id,titel)=>['N02-T0'+id+' · '+titel,pruefung+'#t0'+id];
++ blatt.tests.unshift(fall(1,'Gleichzeitig erstellte Blätter unterscheiden'),fall(2,'Das gewählte Blatt öffnen, bewerten und verwerfen'));
++ abgleich.tests.unshift(fall(3,'Zwei Geräte in beiden Reihenfolgen abgleichen'),fall(4,'Ältere Blätter bei unklarer Zuordnung schützen'),fall(5,'Wiederholungen, Blattwechsel und Kindwechsel prüfen'));
++ hilfe.tests.unshift(fall(3,'Nach einem Lösungsaufruf keine alte Antwort zeigen'),fall(4,'Bei unklarer Zuordnung allgemein helfen'),fall(5,'Nur belegte Antworten zum Kind und zum Thema zeigen'));
++}
+ const issues20=[
+@@ -1310,2 +1334,3 @@
+  (x.goal?'<p class="piGoal">'+x.goal+'</p>'+url([x.draft24?'Zielentwurf, Prozess und Prüfkriterien':x.recorded?'Ziel, Entscheidung und Prüfkriterien':'Freigabe durch Peter · 16.12.2026',id===subject?'https://github.com/pahlborn/bis-school-app_src/blob/1a7bb27080eebc00d695cd6ead9f6378835421e5/docs/konzept/entscheidungen/440/F-018-Ziel-R01.md':x.url]):'')+
++ (x.n02Goal?'<h3>Ziel für N02 im Epic</h3><span class="piTag">Ziel R01 · Entwurf zur Freigabe</span><p class="piGoal">'+x.n02Goal+'</p>'+url(x.n02Source):'')+
+  (x.ref?'<p><small>Im Gesamtstyleguide</small>'+x.place+'</p><p><small>Bisherige Bezüge</small>'+x.ref+'</p>':'')+

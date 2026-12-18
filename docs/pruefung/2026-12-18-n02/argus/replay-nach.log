@@ -1,0 +1,15 @@
+pin 4443df5bba30edada457e6c7917edb157ef836ac cf501ea6ccd63ef16e130b5a1c2d98cde5c20c3da15f90c1ec782ed95a279780
+pin 0950d3b49ab1875939fa012a6770863e1f69c7dc b0a2c7a0936305be42d33213a5f0f3a9b752a595d674334bb7c33acb1302c206
+start 2026-12-18T12:15:04.298Z v22.24.0 after
+unique {"expected":"89","shown":"89","full":{"sheets":1,"slots":1,"inconsistent":0,"results":"no","due":2},"incEqual":true,"splitDeltas":[],"oldSnapshotOnly":"89"}
+repeat {"expected":"89","shown":"89","full":{"sheets":1,"slots":1,"inconsistent":0,"results":"no","due":2},"incEqual":true,"splitDeltas":[],"oldSnapshotOnly":"89"}
+duplicate {"expected":"-","shown":"-","full":{"sheets":2,"slots":0,"inconsistent":0,"results":"-/-","due":2},"incEqual":true,"splitDeltas":[],"oldSnapshotOnly":"89"}
+fresh {"expected":"87","shown":"87","full":{"sheets":2,"slots":0,"inconsistent":0,"results":"-/-","due":2},"incEqual":true,"splitDeltas":[],"oldSnapshotOnly":"87"}
+swapped {"expected":"-","shown":"-","full":{"sheets":2,"slots":0,"inconsistent":0,"results":"-/-","due":2},"incEqual":true,"splitDeltas":[],"oldSnapshotOnly":"-"}
+foreign {"expected":"-","shown":"-","full":{"sheets":2,"slots":0,"inconsistent":0,"results":"-/-","due":1},"incEqual":true,"splitDeltas":[],"oldSnapshotOnly":"89"}
+mismatch {"expected":"-","shown":"-","full":{"sheets":1,"slots":1,"inconsistent":1,"results":"no","due":1},"incEqual":true,"splitDeltas":[],"oldSnapshotOnly":"-"}
+late {"expected":"-","shown":"-","full":{"sheets":8,"slots":0,"inconsistent":0,"results":"-/-/-/-/-/-/-/-","due":1},"incEqual":true,"splitDeltas":[],"oldSnapshotOnly":"89"}
+late-fresh {"expected":"87","shown":"87","full":{"sheets":8,"slots":0,"inconsistent":0,"results":"-/-/-/-/-/-/-/-","due":1},"incEqual":true,"splitDeltas":[],"oldSnapshotOnly":"87"}
+discard {"expected":"-","shown":"-","full":{"sheets":2,"slots":0,"inconsistent":0,"results":"-/-","due":0},"incEqual":true,"splitDeltas":[],"oldSnapshotOnly":"-"}
+end 2026-12-18T12:15:11.120Z
+legacyLimit {"eventsWithout":11,"eventsWith":13,"same":true,"changedKeys":[]}

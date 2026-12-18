@@ -1,7 +1,7 @@
 name: Parent styleguide Part3 and C20 screenshot artifacts
 on:
   pull_request:
-    branches: [main, atlas1-bq/i01-f017-f018]
+    branches: [main, atlas1-bq/i01-f017-f018, atlas1-bq/u01-elternuebersicht-v1]
     paths:
       - '.github/workflows/eltern-styleguide-artifact.yml'
       - 'werkzeug/eltern-styleguide/**'

@@ -1,0 +1,24 @@
+--- turnover-first.mjs
++++ turnover.mjs
+@@ -4,7 +4,7 @@
+ const cases=['same','place','round'].flatMap(label=>['initial','seven','eight','fresh'].map(step=>label+'-'+step)).concat(['same-distinct','place-distinct','round-distinct','dupe-same','dupe-reverse','dupe-fresh']);
+ const date='2026-12-16',prior=date+'-'+(clock-20000).toString(36);
+ const original=(q,no=1)=>({id:prior,no,day:date,writing:'en',items:[{q,res:null}]});
+-await run(cases,async({ctx,name,page,el,login,id,select,locale,put,read,shot,record,step,bauart})=>{
++await run(process.env.DUPES?cases.slice(-3):cases,async({ctx,name,page,el,login,id,select,locale,put,read,shot,record,step,bauart})=>{
+  const [key,which]=name.split('-'),dupe=key==='dupe',variant=key==='place'?a2:key==='round'?a3:a1;
+  const increments=which==='distinct'?1:0;
+  const n=dupe||which==='initial'?0:which==='seven'?7:8;
+@@ -29,7 +29,11 @@
+    const copy=original(a2,2),itm=copy.items[0];
+    itm.res='no';itm.rec={...saved.sheets[0].items[0].rec,due:[a2.prompt,a2.visual,a2.options.slice().sort().join('/'),'',a2.options[a2.answer]].join('|')};
+    const pair=[saved.sheets[0],copy];if(which==='reverse')pair.reverse();
+-   await put(a,{sheets:pair});
++   // Simulate a saved old base on BOTH builds, so the overwritten event log cannot shadow the artificial pair.
++   await put(a,{events:[],sheets:pair,attempts:saved.attempts,due:saved.due,ev:saved.ev});
++   const restored=await read();
++   for(const k of ['attempts','due','ev'])assert.equal(sha(saved[k]),sha(restored[k]));
++   assert.equal(sha(pair),sha(restored.sheets));
+  }else{
+    step('replacement');await ctx.setOffline(true);
+    for(let i=0;i<n;i++){
