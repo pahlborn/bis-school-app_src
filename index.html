@@ -48,6 +48,8 @@ summary:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-of
 .phelpq [data-ueh-text] strong{color:var(--bq-ink);font-weight:750}
 .phelpq [data-ueh-example] [data-ueh-check]{margin-top:10px}
 @media(max-width:550px){
+.phelpq [data-ueh-place] .dt :is(th,td){padding-inline:6px}
+.phelpq [data-ueh-place] .dt th{white-space:nowrap}
 .phelpq [data-ueh-visual]:has(svg[width="100%"]){margin-inline:-11px;max-width:none}
 .phelpq [data-ueh-visual] svg[aria-label^="Scale from"] text,.phelpq [data-ueh-visual] svg[aria-label="Number line with jumps"] text,.phelpq [data-ueh-visual] svg[aria-label="Metre stick with an arrow"] text{font-size:21px}
 .phelpq [data-ueh-visual] svg[aria-label="Bar graph"] text{font-size:21px}
@@ -5662,7 +5664,7 @@ function parentPracticeExample(d,rows,de){
     if(!fact||q.explain!==fact+' A variable is the thing you change. Controls stay exactly the same.')return '';
     context=`<br><span lang="en-US">${esc(fact)}</span>`;
   }
-  const visual=picture?`<div data-ueh-visual lang="${story?taskLanguage:originalLanguage}">${picture}</div>`:'';
+  const visual=picture?`<div data-ueh-visual${key==='04.1'&&!q.visual?' data-ueh-place':''} lang="${story?taskLanguage:originalLanguage}">${picture}</div>`:'';
   const transfer=check?`<p data-ueh-check><b>${de?'Woran Sie es erkennen':'What to look for'}</b><br>${check}</p>`:'';
   return `<aside data-ueh-example>
     <div lang="${language}"><h4 data-ueh-task lang="${taskLanguage}">${task}</h4>${slots}${options}</div>
