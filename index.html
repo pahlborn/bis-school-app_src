@@ -7656,6 +7656,67 @@ function helpViewHTML(){
    below, chapters that open in place. Each thing can be set in one place only: focus at the quest
    (overview), the rest under "For your child". Reading matter (guide, how the class supports,
    how Big Quest works, school website, version) is one chapter. */
+// PI 07 · Only synchronous background updates may inherit the current reading context.
+// Do not use the history key alone: the same URL can survive a revocation.
+let parentDisplayKey=null,parentUpdating=false;
+function parentUpdateKey(){
+  if(!KONTO_UI||!parentAccess||state.screen!=='about'||state.aboutTab!=='sheets')return null;
+  const k=kontoIch(),id=state.routeKidId||parentLinkKid(),access=id&&parentKidAccess(id);
+  if(!k||!adultUser||state.routeKidUnavailable||id&&!access||kontoNeuAnmelden())return null;
+  const g=access?.grant;
+  return JSON.stringify([parentEpoch,k.kennung,k.art,adultUser.user,adultUser.admin,isTeacher(),PL(),
+    location.hash,parentContextKey(parentContext()),id,access?.owner,g?.id,g?.scope,g?.until]);
+}
+function parentPosition(body,el){
+  const attributes=[...el.attributes].filter(a=>a.name==='href'||a.name==='id'||a.name.startsWith('data-')&&!a.name.startsWith('data-bq-'));
+  const path=readingPath(el,body);
+  return ()=>{
+    if(body.contains(el))return el;
+    const node=readingNode(body,path);
+    if(node?.tagName===el.tagName&&attributes.every(a=>node.getAttribute(a.name)===a.value))return node;
+    return null;
+  };
+}
+function parentFocusTarget(body,active){
+  const locate=parentPosition(body,active),load=active.closest('[data-parent-load-notice]'),sync=active.closest('#kSync');
+  const chapter=active.closest('article,section,[data-issue],.pcard,details');
+  const section=chapter&&parentPosition(body,chapter);
+  return ()=>{
+    const current=document.activeElement;
+    if(current!==document.body&&current!==active)return current;
+    const same=locate();
+    if(same&&!same.disabled&&same.getClientRects().length)return same;
+    if(load||sync)return body.querySelector('[data-parent-load-retry],[data-parent-load-help],[data-parent-work]')||body.querySelector('#kSync');
+    const scope=section?.()||body;
+    return [...scope.querySelectorAll('summary,a[href],button:enabled,h2,h3')].find(el=>
+      !el.closest('.bq-parent-head')&&el.getBoundingClientRect().height>0);
+  };
+}
+function showParentTarget(el){
+  const rect=el.getBoundingClientRect(),style=getComputedStyle(el);
+  const pad=(parseFloat(style.outlineWidth)||0)+(parseFloat(style.outlineOffset)||0);
+  const top=rect.top-pad,bottom=rect.bottom+pad-window.innerHeight;
+  if(top<0||bottom>0)window.scrollBy(0,top<0||rect.height+2*pad>window.innerHeight?Math.floor(top):Math.ceil(bottom));
+}
+function parentUpdate(update){
+  if(parentUpdating||parentRestoring)return update();
+  const key=parentUpdateKey();
+  if(!key||key!==parentDisplayKey)return update();
+  const body=$('#aboutBody'),active=document.activeElement;
+  const focus=body.contains(active)&&active!==body?parentFocusTarget(body,active):null;
+  const rect=focus&&active.getBoundingClientRect(),visible=rect&&rect.bottom>0&&rect.top<window.innerHeight;
+  parentUpdating=true;
+  try{update();}finally{parentUpdating=false;}
+  if(key!==parentUpdateKey())return;
+  const target=focus?.();
+  if(target&&body.contains(target)){
+    if(target!==document.activeElement){
+      if(target.tabIndex<0)target.setAttribute('tabindex','-1');
+      target.focus({preventScroll:true});
+    }
+    if(visible&&document.activeElement===target)showParentTarget(target);
+  }
+}
 function renderSheets(){
   const exitFocus=activeParentExit&&(activeParentExit.trigger===document.activeElement||activeParentExit.wrap.contains(document.activeElement))?activeParentExit.focusState:parentExitFocusNodes.get(document.activeElement);
   closeParentExit(false);
@@ -7711,6 +7772,7 @@ function renderSheets(){
   bqPresent(body);qualifyParentLinks(body);
   if(!parentEntry){if(!parentRoute())history.replaceState(null,'','#eltern');startParentEntry();}
   if(previousReading)restoreReading(body,window,previousReading);
+  parentDisplayKey=parentUpdateKey();
   parentRendered=parentContext();if(parentEntry){parentEntry.context=parentRendered;parentEntry.ready=!state.routeKidUnavailable;}
   if(KONTO_UI) kontoNativeHinweisZeigen();
   body.querySelectorAll('details.psec').forEach(d=>d.addEventListener('toggle',()=>{ const id=d.dataset.psec, i=open.indexOf(id); if(d.open && i<0) open.push(id); if(!d.open && i>=0) open.splice(i,1); if(d.open && id==='concept') markConceptSeen(); }));
@@ -9174,7 +9236,7 @@ function kontoNeuZeichnen(geaendert){
     const preview=restoreCandidate&&$('#pRestoreGo')&&restoreCandidate.child===kidAccount()?.id;
     const keepResult=view&&restoreCurrent(view)&&(preview||msg?.textContent.trim());
     const editing=document.activeElement?.matches?.('#aboutBody input, #aboutBody textarea, #aboutBody [contenteditable]');
-    if(geaendert&&!schoolEvaluationDraft&&!restoreBusy&&!keepResult&&!bqActivity.active(msg)&&!editing)renderSheets();
+    if(geaendert&&!schoolEvaluationDraft&&!restoreBusy&&!keepResult&&!bqActivity.active(msg)&&!editing)parentUpdate(renderSheets);
     return;
   }
   if(state.screen==='home' && geaendert && studentSession()) renderHome();
@@ -9234,11 +9296,13 @@ function kontoZeileHTML(){
 }
 const kontoUhrzeit = ms => { const d=new Date(ms); return pad(d.getHours())+':'+pad(d.getMinutes()); };
 /* Refresh sync labels in place so a form being filled in stays as it is. */
-function kontoKopfAuffrischen(){
+function kontoKopfAuffrischen(){return parentUpdate(kontoKopfAuffrischenInhalt);}
+function kontoKopfAuffrischenInhalt(){
   const line=$('#aboutBody').querySelector('[data-sync-line]');
   if(line){line.innerHTML=kontoZeileHTML();kontoZeileBinden(line);}
 }
-function kontoZeileAuffrischen(){
+function kontoZeileAuffrischen(){return parentUpdate(kontoZeileAuffrischenInhalt);}
+function kontoZeileAuffrischenInhalt(){
   if(!KONTO_UI || !parentAccess) return;
   kontoProfilAuffrischen();
   const body=$('#aboutBody');
@@ -9514,13 +9578,13 @@ function parentSyncReason(de){
     default:return de?'Ein Teil des Lernstands fehlt noch.':'Some progress is still missing.';
   }
 }
-function parentLoadingAuffrischen(){
+function parentLoadingAuffrischen(){return parentUpdate(parentLoadingAuffrischenInhalt);}
+function parentLoadingAuffrischenInhalt(){
   if(!parentAccess||state.aboutTab!=='sheets')return;
   const body=$('#aboutBody'),reading=readingState(body,window),old=body.querySelector('[data-parent-load-notice]'),html=parentLoadingHTML();
   if(!old&&!html)return;
   // In a foreground retry the status line can finish before the load notice clears.
   if(old&&!html)refreshPendingGlance();
-  const hadFocus=old?.contains?.(document.activeElement);
   bqActivity.finish(old?.querySelector('[data-parent-work]'));
   if(old){if(html)old.outerHTML=html;else old.remove();}
   else if(html){const header=body.querySelector('.bq-parent-head');if(header)header.insertAdjacentHTML('afterend',html);else body.insertAdjacentHTML('afterbegin',html);}
@@ -9534,10 +9598,6 @@ function parentLoadingAuffrischen(){
     next:PL()==='de'?'Sie können diese Seite weiter nutzen.':'You can keep using this page.'});
   else body.querySelector('#kSync')?.removeAttribute('aria-busy');
   bqPresent(body);restoreReading(body,window,reading);
-  if(hadFocus){
-    if(work)work.setAttribute('tabindex','-1');
-    (retry||help||work||body.querySelector('#pMenu'))?.focus({preventScroll:true});
-  }
 }
 function parentLoadingHTML(){
   if(!parentAccess||!parentLoadNotice)return '';
