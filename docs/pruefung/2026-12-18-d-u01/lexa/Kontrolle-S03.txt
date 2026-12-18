@@ -1,0 +1,9 @@
+fe23ed119b64e28dd1de0d4b64cf2fcad849d1bc 2026-12-18T17:23:22.838Z 2026-12-18T17:23:38.675Z
+en after ack ['SUMMARY', '', 'BQ-3002', 'Sync entries not accepted'] [6.546875, 50.546875] teilweise
+en after sync ['SUMMARY', '', 'BQ-3002', 'Sync entries not accepted'] [6.953125, 50.953125] bestaetigt
+en click This child is not available in your current view. Choose a child you can access. none of your children’s data on this device Kindwahl False Neuwahl #eltern/einstellungen/profil
+en refresh This child is not available in your current view. Choose a child you can access. none of your children’s data on this device Kindwahl False Neuwahl #eltern/einstellungen/profil
+de after ack ['SUMMARY', '', 'BQ-3002', 'Abgleicheinträge nicht übernommen'] [6.921875, 50.921875] teilweise
+de after sync ['SUMMARY', '', 'BQ-3002', 'Abgleicheinträge nicht übernommen'] [6.328125, 50.328125] bestaetigt
+de click Dieses Kind ist in dieser Ansicht nicht verfügbar. Wählen Sie ein Kind, auf das Sie Zugriff haben. keine Daten Ihrer Kinder auf diesem Gerät Kindwahl False Neuwahl #eltern/einstellungen/profil
+de refresh Dieses Kind ist in dieser Ansicht nicht verfügbar. Wählen Sie ein Kind, auf das Sie Zugriff haben. keine Daten Ihrer Kinder auf diesem Gerät Kindwahl False Neuwahl #eltern/einstellungen/profil

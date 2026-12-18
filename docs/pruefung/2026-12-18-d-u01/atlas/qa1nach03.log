@@ -1,0 +1,28 @@
+TAP version 13
+# Subtest: HISTORICAL through Stand 6 · UI 0.165 to 0.165.1: retained rendered facts, actions and logical fields with only ID-scoped approved projections
+not ok 1 - HISTORICAL through Stand 6 · UI 0.165 to 0.165.1: retained rendered facts, actions and logical fields with only ID-scoped approved projections
+  ---
+  duration_ms: 29921.553301
+  type: 'test'
+  location: '/workspace/work/du01/app/tests/ui-korrektur-erhalt.test.mjs:16:1'
+  failureType: 'testCodeFailure'
+  error: "ENOENT: no such file or directory, open '/workspace/work/du01/app/docs/styleguide/lieferung1-bilder/kopf-1-child-1280-dark.jpg'"
+  code: 'ENOENT'
+  stack: |-
+    Object.openSync (node:fs:560:18)
+    readFileSync (node:fs:444:35)
+    stand7Bytes (file:///workspace/work/du01/app/tests/eltern-styleguide-c20-guide-inversen.mjs:33:17)
+    assertC20ProtectedGuide (file:///workspace/work/du01/app/tests/eltern-styleguide-c20-guide-inversen.mjs:41:15)
+    TestContext.<anonymous> (file:///workspace/work/du01/app/tests/ui-korrektur-erhalt.test.mjs:42:2)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 30623.388036

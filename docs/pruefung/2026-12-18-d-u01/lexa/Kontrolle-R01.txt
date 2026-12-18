@@ -1,0 +1,12 @@
+A01 2026-12-18T17:00:45.140Z 2026-12-18T17:01:05.349Z 33
+V01 2026-12-18T17:03:33.412Z 2026-12-18T17:04:06.622Z 25
+K01 2026-12-18T17:01:44.171Z 2026-12-18T17:02:03.317Z 21
+de Tastatur nach Ausblenden / nach Abgleich [-0.078125, 43.921875] BODY
+en Tastatur nach Ausblenden / nach Abgleich [1.546875, 45.546875] BODY
+H01 2026-12-18T17:02:12.129Z 2026-12-18T17:03:52.754Z 89
+H02 2026-12-18T17:02:58.016Z 2026-12-18T17:03:44.099Z 95
+de Counter({('abgleich', '- button "Info": ⓘ', 'Abgleich', 'de', 2): 18, ('storycap', '- button "Info": ⓘ', 'Pisolala-Geschichten', 'en', 2): 18})
+en Counter({('abgleich', '- button "Info": ⓘ', 'Sync', 'en-US', 2): 18, ('storycap', '- button "Info": ⓘ', 'Pisolala stories', 'en', 2): 18})
+I01 2026-12-18T17:04:38.511Z 2026-12-18T17:04:39.868Z 2
+I02 2026-12-18T17:04:54.327Z 2026-12-18T17:04:55.119Z 26
+Daten, Zuordnung und Belegintegrität geprüft. Redaktionelle und funktionale Befunde im Bericht.

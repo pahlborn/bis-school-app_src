@@ -1,0 +1,8 @@
+de-390-32-light-limit invalid locator.waitFor: Timeout 7500ms exceeded. 2026-12-18T17:07:40.596Z
+de-390-32-light-automatic failed error-focus 2026-12-18T17:07:53.829Z
+de-390-32-light-navigate passed  2026-12-18T17:08:06.235Z
+de-390-32-light-scroll passed  2026-12-18T17:08:18.209Z
+de-390-32-light-child passed  2026-12-18T17:08:29.728Z
+de-390-32-light-delta failed final-focus 2026-12-18T17:08:42.819Z
+de-390-32-light-role passed  2026-12-18T17:08:57.287Z
+de-390-32-light-rights passed  2026-12-18T17:09:13.216Z
