@@ -61,3 +61,13 @@ done
 Keine weitere Änderung der Anwendung. Ein isolierter Dateiabgleich mit dem separaten #481 bei adfd8811 auf dessen Basis 282e0082 ergab genau die drei dort eingefügten Zeilen in index.html. Keine dieser Zeilen wurde in #478 übernommen.
 
 **Unabhängige Nachprüfung** · Argus, 18.12.2026 11:41:46–11:42:28 UTC. Bestätigt für T04 mit F6-SHA-256 `ba24eea03b2621fc2fef7c9dd59f0a3583a0cc9b69cc25f4437b734409293684`. [Protokoll der Gegenproben](atlas/argus-f6.log). An denselben Browserdaten ohne Vorname wurden vormals je zwei und jetzt je drei verschiedene Ziele gefunden. Zwölf simulierte Abweichungen wurden abgewiesen, darunter ein veralteter Verweis, falsche oder fehlende Quest-Überschrift und zu wenige Ziele. Die gesammelten Info-Texte enthielten in dieser Probe keinen entsprechenden Titel. Der separate Zusatzdialog ist in der Sentinel-Prüfung belegt.
+
+## Wiederholung der Vorlagenprüfung
+
+Beim Wiederholen auf [1f5be7f8](https://github.com/pahlborn/bis-school-app_src/commit/1f5be7f8328719163c9b01034b202a2e7ebd7d49) waren 170/170 App-Prüfungen erfolgreich. Danach wartete die separate Vorlagenprüfung einmal vergeblich auf die Themenzeile. Der automatische Tastendruck konnte sich mit der Fokusrückgabe des PI-Dialogs überschneiden. Chromium meldete in einem von 30 instrumentierten Aufrufen folgende Reihenfolge.
+
+```text
+focusin/piClose click/piClose focusin/piOpen focusin/f17tile close/piDoc focusin/piOpen keydown/piOpen click/piOpen focusin/piQuery
+```
+
+Der Tastendruck öffnete das Register erneut. Die unabhängige Variable war das Abwarten des close-Ereignisses vor dem Wechsel zur Fachkachel. Mit diesem Schritt öffnete sich die richtige Fachseite 30/30 Mal. [Der Prüfweg](styleguide/pruefen.mjs) wartet jetzt auf das Ereignis und verlangt zusätzlich den Fokus auf piOpen. Zwölf vollständige Einzelläufe entsprachen danach jeweils dem [Sollprotokoll](styleguide/pruefung.txt). Keine Änderung der Vorlage oder der Anwendung. Die unmittelbare programmatische Fokusverlagerung vor Abschluss des Schließens bleibt im Ausgangsstand als Sonderfall nachvollziehbar.

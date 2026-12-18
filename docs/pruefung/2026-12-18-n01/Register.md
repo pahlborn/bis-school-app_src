@@ -30,3 +30,5 @@ Einschränkungen der Leseprobe sind die Reichweite der Viertel-vor-Regel bei and
 ## Rückgabe
 
 Die [Gesamtübersicht](README.md) verweist zu den Nachweisen je Teilauftrag. Der GitHub-Kommentar in [#477](https://github.com/pahlborn/bis-school-app_src/issues/477) ergänzt den exakten letzten Dokumentationscommit, die GitHub-Protokolle und den Testbau. Kosten und projektübergreifender Abschlusszähler unbekannt. Keine eigenständige Freigabe oder Veröffentlichung.
+
+**Nachtrag Atlas1-BQ · 18.12.2026, 11:47 UTC** · T01, Vorlagenprüfung nach 1f5be7f8. [Fokusablauf und Gegenprobe](Pruefung.md#wiederholung-der-vorlagenprüfung) mit identischer R07.25-N01. Prüfskript wartet auf den Abschluss der Fokusrückgabe, 30/30 Themenwechsel und 12/12 vollständige Wiederholungen. Keine Änderung der Fachbefunde.

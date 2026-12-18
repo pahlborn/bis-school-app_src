@@ -30,7 +30,13 @@ try{
  }
  await page.locator('#piQuery').fill('N01');
  assert.equal(await page.locator('#piRows .piIndent').count(),2);
+ // The dialog restores focus in its asynchronous close handler.
+ await page.locator('#piDoc').evaluate(dialog=>{
+   dialog.addEventListener('close',()=>{window.piClosed=true},{once:true});
+ });
  await page.locator('#piClose').click();
+ await page.waitForFunction(()=>window.piClosed===true);
+ assert.equal(await page.evaluate(()=>document.activeElement.id),'piOpen');
  await page.locator('button.f17tile').press('Enter');
  await page.locator('[data-time17]').press('Enter');
  const f=page.frameLocator('#topic17 iframe');
