@@ -1,5 +1,5 @@
-erledigt: Gemeinsamen Laborstand aus PR #484 (@5c6bf27, Labor wie b05d03b) selbst gebaut und bedient. Alle fünf Prüffälle sind im Kern erfüllt. Ein Rückmeldefehler beim Venn stammt schon aus Teil A; ich hatte ihn in #470 und #480 übersehen.
-als Nächstes: Vor dem Kindtest die Venn-Rückmeldung (G-1) beheben lassen. Ein Papiertest kann sofort beginnen.
+erledigt: Gemeinsamen Laborstand aus PR #484 (@5c6bf27, Labor wie b05d03b) selbst gebaut und bedient. Alle fünf Prüffälle sind im Kern erfüllt. Ein Rückmeldefehler beim Venn (G-1) und ein Absturz aller drei BQ-Studios (G-4, nachgetragen) stammen schon aus Teil A; ich hatte beide in #470 und #480 übersehen.
+als Nächstes: Vor dem Kindtest G-1 und G-4 beheben lassen. Ein Papiertest kann sofort beginnen.
 brauche von dir: nichts.
 
 # Nachprüfung gemeinsames Lernlabor 2 (PR #484)
@@ -107,6 +107,15 @@ Hinweise, klein:
 
 **Die drei alten Uhrgrafiken.** [Sicher] Sie verhalten sich gleich wie am Basisstand `be4a9cb`: gleicher Ablauf, gleiche Zahl und gleicher Wortlaut der Meldungen `<svg> attribute width/height: Expected length, "undefined"`. Ursache bleibt BQ main: `src/module/neuland-grundlage.mjs` Z. 65 ruft `clockSVG(h, m)` ohne Größe auf. Das gemeinsame Labor ist daran unbeteiligt. Der Punkt gehört in `fehler-backlog.md` (deine Entscheidung). Eine Aussage „alle Konsolen fehlerfrei“ bleibt unzulässig.
 
+## 5a. Nachtrag G-4 · Die drei BQ-Studios lassen sich nicht öffnen — **offen** (am selben Tag ergänzt)
+
+[Sicher] Das habe ich erst bei der Gestaltungsarbeit bemerkt ([pahlborn/bis-school-app_src#491](https://github.com/pahlborn/bis-school-app_src/pull/491)), nicht im ursprünglichen Prüflauf.
+- Am Stand 5c6bf27 wirft die Seite beim Auswählen von `BQ-STUDIO:read`, `:grow` oder `:stage` den Fehler `TypeError: R.prompt is not a function`. Die Anzeige bleibt dann auf der vorigen Aufgabe stehen.
+- Ursache: `auswahl12.mjs` Z. 280 ruft `R.prompt(t)` ohne `?.` auf, und der BQ-Renderer hat keine Funktion `prompt`.
+- Seit wann: Der Fehler steckt in Teil A (`47e3870`). An `be4a9cb` und `bb8966e` öffnen alle drei Studios.
+- Fix: eine Zeile, `R.prompt?.(t)`.
+- Risiko im Kindtest: hoch, falls Studios gezeigt werden sollen.
+
 ## 6. Nicht geprüft
 
 - iPad, Touch, Safari/WKWebView, Kind, Papierfalten, Ausdruck, Lernwirkung: NOT_TESTED.
@@ -117,7 +126,7 @@ Hinweise, klein:
 ## 7. Empfehlung für Papier- und Kindtest
 
 1. **Papiertest: sofort möglich.** Die Papieraufträge der 12 Arten, des Netzes und der Karten sind vollständig. Kein Befund betrifft sie.
-2. **Kindtest am iPad: erst nach G-1.** Die Venn-Rückmeldung ist eine Zeile Logik. Danach Venn nur kurz nachprüfen, kein neuer Gesamtlauf.
+2. **Kindtest am iPad: erst nach G-1 und G-4.** Die Venn-Rückmeldung ist eine Zeile Logik. Danach Venn nur kurz nachprüfen, kein neuer Gesamtlauf.
 3. **G-2 und G-3 können warten.** Im Kindtest den BQ-Spiegel mit Begleitung zeigen, nicht allein.
 4. **Für den Kindtest beobachten:**
    - Findet das Kind am Netz den Unterschied zwischen Netz 1 und 2 ohne Text?
