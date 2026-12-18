@@ -1,0 +1,3074 @@
+{
+  "task": "Gemeinsam 18.12.2026 / B gegenüber PR 468",
+  "executor": "Atlas / native Codex; own real Chromium mouse checks",
+  "runId": "lauf-20261218T120925735Z",
+  "startedAt": "2026-12-18T12:09:25.735Z",
+  "sourceCommit": "b05d03b8720467cc4545e272dc95ea3cbc308be3",
+  "base": "47e38706bdb6ee552070e7ba75e400fa36aece9c",
+  "bqSource": "793b95c5291056023b617595c33992253082731e",
+  "htmlSha256": "a09b5f8270f31c54b2f759d6ff4309bbfe02ba824934cbdadb5c39eb5d18294f",
+  "checks": [
+    {
+      "id": "127 curriculum types + studios vs #468, with requested EN Venn wording",
+      "status": "LOCALLY_PASSED",
+      "observed": {
+        "variants": 257,
+        "sha256": "96b443160184970ac78303979f9b3673e4f74c90fff64ab7e3bd3a9cab6174e6",
+        "bytewiseFiles": 9
+      }
+    },
+    {
+      "id": "NET variant0 width1280",
+      "status": "LOCALLY_PASSED",
+      "observed": {
+        "independentFoldable": [
+          false,
+          true,
+          false
+        ],
+        "emptyUi": "incomplete",
+        "outOfRangeChoice": "Rejected in model only, not a fictional UI entry",
+        "labels": [
+          [
+            {
+              "text": "A",
+              "x": 522.5361328125,
+              "y": 624.2132568359375,
+              "width": 8.078125,
+              "height": 15
+            },
+            {
+              "text": "B",
+              "x": 562.837890625,
+              "y": 624.2132568359375,
+              "width": 7.46875,
+              "height": 15
+            },
+            {
+              "text": "C",
+              "x": 614.3095703125,
+              "y": 624.2132568359375,
+              "width": 7.375,
+              "height": 15
+            },
+            {
+              "text": "D",
+              "x": 528.15625,
+              "y": 586.1207885742188,
+              "width": 8.265625,
+              "height": 15
+            },
+            {
+              "text": "E",
+              "x": 555.7116088867188,
+              "y": 589.9300537109375,
+              "width": 6.48431396484375,
+              "height": 15
+            }
+          ],
+          [
+            {
+              "text": "A",
+              "x": 714.5361328125,
+              "y": 624.2132568359375,
+              "width": 8.078125,
+              "height": 15
+            },
+            {
+              "text": "B",
+              "x": 754.837890625,
+              "y": 624.2132568359375,
+              "width": 7.46875,
+              "height": 15
+            },
+            {
+              "text": "C",
+              "x": 806.3095703125,
+              "y": 624.2132568359375,
+              "width": 7.375,
+              "height": 15
+            },
+            {
+              "text": "D",
+              "x": 720.15625,
+              "y": 586.1207885742188,
+              "width": 8.265625,
+              "height": 15
+            },
+            {
+              "text": "E",
+              "x": 747.7116088867188,
+              "y": 658.4964599609375,
+              "width": 6.48431396484375,
+              "height": 15
+            }
+          ],
+          [
+            {
+              "text": "A",
+              "x": 908.41796875,
+              "y": 630.4107055664062,
+              "width": 9,
+              "height": 16
+            },
+            {
+              "text": "B",
+              "x": 951.82275390625,
+              "y": 630.4107055664062,
+              "width": 8.046875,
+              "height": 16
+            },
+            {
+              "text": "C",
+              "x": 1001.10009765625,
+              "y": 630.4107055664062,
+              "width": 8,
+              "height": 16
+            },
+            {
+              "text": "D",
+              "x": 914.47021484375,
+              "y": 589.3853149414062,
+              "width": 9,
+              "height": 16
+            },
+            {
+              "text": "E",
+              "x": 944.14892578125,
+              "y": 667.3335571289062,
+              "width": 7,
+              "height": 16
+            }
+          ]
+        ],
+        "twoDifferentTaskHints": true,
+        "otherExample": "NET-v0-1280-other-example.png",
+        "ownWorkRetained": true,
+        "paperAvailable": true,
+        "fit": {
+          "width": 1280,
+          "scrollWidth": 1280
+        }
+      }
+    },
+    {
+      "id": "NET variant0 width390",
+      "status": "LOCALLY_PASSED",
+      "observed": {
+        "independentFoldable": [
+          false,
+          true,
+          false
+        ],
+        "emptyUi": "incomplete",
+        "outOfRangeChoice": "Rejected in model only, not a fictional UI entry",
+        "labels": [
+          [
+            {
+              "text": "A",
+              "x": 116.1328125,
+              "y": 729.2687377929688,
+              "width": 12,
+              "height": 21
+            },
+            {
+              "text": "B",
+              "x": 173.4375,
+              "y": 729.2687377929688,
+              "width": 10.625,
+              "height": 21
+            },
+            {
+              "text": "C",
+              "x": 246.625,
+              "y": 729.2687377929688,
+              "width": 10.5,
+              "height": 21
+            },
+            {
+              "text": "D",
+              "x": 124.1171875,
+              "y": 675.1021118164062,
+              "width": 11.765625,
+              "height": 21
+            },
+            {
+              "text": "E",
+              "x": 163.3072967529297,
+              "y": 680.5187377929688,
+              "width": 9.21875,
+              "height": 21
+            }
+          ],
+          [
+            {
+              "text": "A",
+              "x": 116.1328125,
+              "y": 1100.112548828125,
+              "width": 12,
+              "height": 21
+            },
+            {
+              "text": "B",
+              "x": 173.4375,
+              "y": 1100.112548828125,
+              "width": 10.625,
+              "height": 21
+            },
+            {
+              "text": "C",
+              "x": 246.625,
+              "y": 1100.112548828125,
+              "width": 10.5,
+              "height": 21
+            },
+            {
+              "text": "D",
+              "x": 124.1171875,
+              "y": 1045.94580078125,
+              "width": 11.765625,
+              "height": 21
+            },
+            {
+              "text": "E",
+              "x": 163.3072967529297,
+              "y": 1148.862548828125,
+              "width": 9.21875,
+              "height": 21
+            }
+          ],
+          [
+            {
+              "text": "A",
+              "x": 124.2578125,
+              "y": 1470.956298828125,
+              "width": 12,
+              "height": 21
+            },
+            {
+              "text": "B",
+              "x": 181.5625,
+              "y": 1470.956298828125,
+              "width": 10.625,
+              "height": 21
+            },
+            {
+              "text": "C",
+              "x": 246.625,
+              "y": 1470.956298828125,
+              "width": 10.5,
+              "height": 21
+            },
+            {
+              "text": "D",
+              "x": 132.2421875,
+              "y": 1416.78955078125,
+              "width": 11.765625,
+              "height": 21
+            },
+            {
+              "text": "E",
+              "x": 171.4322967529297,
+              "y": 1519.706298828125,
+              "width": 9.21875,
+              "height": 21
+            }
+          ]
+        ],
+        "twoDifferentTaskHints": true,
+        "otherExample": "NET-v0-390-other-example.png",
+        "ownWorkRetained": true,
+        "paperAvailable": true,
+        "fit": {
+          "width": 390,
+          "scrollWidth": 390
+        }
+      }
+    },
+    {
+      "id": "NET variant1 width1280",
+      "status": "LOCALLY_PASSED",
+      "observed": {
+        "independentFoldable": [
+          false,
+          false,
+          true
+        ],
+        "emptyUi": "incomplete",
+        "outOfRangeChoice": "Rejected in model only, not a fictional UI entry",
+        "labels": [
+          [
+            {
+              "text": "A",
+              "x": 522.5323486328125,
+              "y": 622.79150390625,
+              "width": 8.078125,
+              "height": 15
+            },
+            {
+              "text": "B",
+              "x": 562.8370361328125,
+              "y": 622.79150390625,
+              "width": 7.46875,
+              "height": 15
+            },
+            {
+              "text": "C",
+              "x": 614.3125,
+              "y": 622.79150390625,
+              "width": 7.375,
+              "height": 15
+            },
+            {
+              "text": "D",
+              "x": 528.1528930664062,
+              "y": 590.4105834960938,
+              "width": 8.265625,
+              "height": 15
+            },
+            {
+              "text": "E",
+              "x": 555.710205078125,
+              "y": 594.2200927734375,
+              "width": 6.484375,
+              "height": 15
+            }
+          ],
+          [
+            {
+              "text": "A",
+              "x": 716.4192504882812,
+              "y": 624.25439453125,
+              "width": 9,
+              "height": 16
+            },
+            {
+              "text": "B",
+              "x": 759.8229370117188,
+              "y": 624.25439453125,
+              "width": 8.046875,
+              "height": 16
+            },
+            {
+              "text": "C",
+              "x": 809.0989379882812,
+              "y": 624.25439453125,
+              "width": 8.00006103515625,
+              "height": 16
+            },
+            {
+              "text": "D",
+              "x": 722.4713745117188,
+              "y": 589.3837280273438,
+              "width": 9,
+              "height": 16
+            },
+            {
+              "text": "E",
+              "x": 752.1492919921875,
+              "y": 655.0225830078125,
+              "width": 7,
+              "height": 16
+            }
+          ],
+          [
+            {
+              "text": "A",
+              "x": 906.5323486328125,
+              "y": 622.79150390625,
+              "width": 8.078125,
+              "height": 15
+            },
+            {
+              "text": "B",
+              "x": 946.8370361328125,
+              "y": 622.79150390625,
+              "width": 7.46875,
+              "height": 15
+            },
+            {
+              "text": "C",
+              "x": 998.3125,
+              "y": 622.79150390625,
+              "width": 7.375,
+              "height": 15
+            },
+            {
+              "text": "D",
+              "x": 912.1528930664062,
+              "y": 590.4105834960938,
+              "width": 8.265625,
+              "height": 15
+            },
+            {
+              "text": "E",
+              "x": 939.710205078125,
+              "y": 651.3629760742188,
+              "width": 6.484375,
+              "height": 15
+            }
+          ]
+        ],
+        "twoDifferentTaskHints": true,
+        "otherExample": "NET-v1-1280-other-example.png",
+        "ownWorkRetained": true,
+        "paperAvailable": true,
+        "fit": {
+          "width": 1280,
+          "scrollWidth": 1280
+        }
+      }
+    },
+    {
+      "id": "NET variant1 width390",
+      "status": "LOCALLY_PASSED",
+      "observed": {
+        "independentFoldable": [
+          false,
+          false,
+          true
+        ],
+        "emptyUi": "incomplete",
+        "outOfRangeChoice": "Rejected in model only, not a fictional UI entry",
+        "labels": [
+          [
+            {
+              "text": "A",
+              "x": 110.875,
+              "y": 728.4637451171875,
+              "width": 12.25,
+              "height": 23
+            },
+            {
+              "text": "B",
+              "x": 172.00259399414062,
+              "y": 728.4637451171875,
+              "width": 11.328125,
+              "height": 23
+            },
+            {
+              "text": "C",
+              "x": 250.06509399414062,
+              "y": 728.4637451171875,
+              "width": 11.203094482421875,
+              "height": 23
+            },
+            {
+              "text": "D",
+              "x": 119.39322662353516,
+              "y": 679.3526611328125,
+              "width": 12.546867370605469,
+              "height": 23
+            },
+            {
+              "text": "E",
+              "x": 161.19705200195312,
+              "y": 685.1304321289062,
+              "width": 10,
+              "height": 23
+            }
+          ],
+          [
+            {
+              "text": "A",
+              "x": 119.54166412353516,
+              "y": 1099.3074951171875,
+              "width": 12.249992370605469,
+              "height": 23
+            },
+            {
+              "text": "B",
+              "x": 180.6692657470703,
+              "y": 1099.3074951171875,
+              "width": 11.328125,
+              "height": 23
+            },
+            {
+              "text": "C",
+              "x": 250.0651092529297,
+              "y": 1099.3074951171875,
+              "width": 11.203109741210938,
+              "height": 23
+            },
+            {
+              "text": "D",
+              "x": 128.0598907470703,
+              "y": 1050.1964111328125,
+              "width": 12.546875,
+              "height": 23
+            },
+            {
+              "text": "E",
+              "x": 169.8637237548828,
+              "y": 1142.640869140625,
+              "width": 9.999984741210938,
+              "height": 23
+            }
+          ],
+          [
+            {
+              "text": "A",
+              "x": 110.875,
+              "y": 1470.1512451171875,
+              "width": 12.25,
+              "height": 23
+            },
+            {
+              "text": "B",
+              "x": 172.00259399414062,
+              "y": 1470.1512451171875,
+              "width": 11.328125,
+              "height": 23
+            },
+            {
+              "text": "C",
+              "x": 250.06509399414062,
+              "y": 1470.1512451171875,
+              "width": 11.203094482421875,
+              "height": 23
+            },
+            {
+              "text": "D",
+              "x": 119.39322662353516,
+              "y": 1421.0401611328125,
+              "width": 12.546867370605469,
+              "height": 23
+            },
+            {
+              "text": "E",
+              "x": 161.19705200195312,
+              "y": 1513.484619140625,
+              "width": 10,
+              "height": 23
+            }
+          ]
+        ],
+        "twoDifferentTaskHints": true,
+        "otherExample": "NET-v1-390-other-example.png",
+        "ownWorkRetained": true,
+        "paperAvailable": true,
+        "fit": {
+          "width": 390,
+          "scrollWidth": 390
+        }
+      }
+    },
+    {
+      "id": "CODE variant0 width1280",
+      "status": "LOCALLY_PASSED",
+      "observed": {
+        "cardsPerStrip": 3,
+        "sharedRows": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "sequentialRows": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "sameFinalPosition": true,
+        "differentIntermediateStatesAndElapsedBeats": true,
+        "exactlyOneCardChanged": true,
+        "predictionSavedBeforeExecution": true,
+        "abcRejected": true,
+        "wrongAndRightForecastFeedback": true,
+        "otherExample": "CODE-v0-1280-other-example.png",
+        "twoTaskHints": true,
+        "legacyAndPaperPreserved": true,
+        "legacyPredictionModelChecks": [
+          {
+            "route": "parallel-tracks",
+            "result": {
+              "status": "discuss",
+              "code": "dlc-discuss",
+              "evidence": "closed-parts-checked-open-explanation-unassessed"
+            }
+          },
+          {
+            "route": "beat-table",
+            "result": {
+              "status": "discuss",
+              "code": "dlc-discuss",
+              "evidence": "closed-parts-checked-open-explanation-unassessed"
+            }
+          }
+        ],
+        "fit": {
+          "width": 1280,
+          "scrollWidth": 1280
+        }
+      }
+    },
+    {
+      "id": "CODE variant0 width390",
+      "status": "LOCALLY_PASSED",
+      "observed": {
+        "cardsPerStrip": 3,
+        "sharedRows": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "sequentialRows": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "sameFinalPosition": true,
+        "differentIntermediateStatesAndElapsedBeats": true,
+        "exactlyOneCardChanged": true,
+        "predictionSavedBeforeExecution": true,
+        "abcRejected": true,
+        "wrongAndRightForecastFeedback": true,
+        "otherExample": "CODE-v0-390-other-example.png",
+        "twoTaskHints": true,
+        "legacyAndPaperPreserved": true,
+        "legacyPredictionModelChecks": [
+          {
+            "route": "parallel-tracks",
+            "result": {
+              "status": "discuss",
+              "code": "dlc-discuss",
+              "evidence": "closed-parts-checked-open-explanation-unassessed"
+            }
+          },
+          {
+            "route": "beat-table",
+            "result": {
+              "status": "discuss",
+              "code": "dlc-discuss",
+              "evidence": "closed-parts-checked-open-explanation-unassessed"
+            }
+          }
+        ],
+        "fit": {
+          "width": 390,
+          "scrollWidth": 390
+        }
+      }
+    },
+    {
+      "id": "CODE variant1 width1280",
+      "status": "LOCALLY_PASSED",
+      "observed": {
+        "cardsPerStrip": 4,
+        "sharedRows": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            8
+          ]
+        ],
+        "sequentialRows": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            8
+          ]
+        ],
+        "sameFinalPosition": true,
+        "differentIntermediateStatesAndElapsedBeats": true,
+        "exactlyOneCardChanged": true,
+        "predictionSavedBeforeExecution": true,
+        "abcRejected": true,
+        "wrongAndRightForecastFeedback": true,
+        "otherExample": "CODE-v1-1280-other-example.png",
+        "twoTaskHints": true,
+        "legacyAndPaperPreserved": true,
+        "legacyPredictionModelChecks": [
+          {
+            "route": "parallel-tracks",
+            "result": {
+              "status": "discuss",
+              "code": "dlc-discuss",
+              "evidence": "closed-parts-checked-open-explanation-unassessed"
+            }
+          },
+          {
+            "route": "beat-table",
+            "result": {
+              "status": "discuss",
+              "code": "dlc-discuss",
+              "evidence": "closed-parts-checked-open-explanation-unassessed"
+            }
+          }
+        ],
+        "fit": {
+          "width": 1280,
+          "scrollWidth": 1280
+        }
+      }
+    },
+    {
+      "id": "CODE variant1 width390",
+      "status": "LOCALLY_PASSED",
+      "observed": {
+        "cardsPerStrip": 4,
+        "sharedRows": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            8
+          ]
+        ],
+        "sequentialRows": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            8
+          ]
+        ],
+        "sameFinalPosition": true,
+        "differentIntermediateStatesAndElapsedBeats": true,
+        "exactlyOneCardChanged": true,
+        "predictionSavedBeforeExecution": true,
+        "abcRejected": true,
+        "wrongAndRightForecastFeedback": true,
+        "otherExample": "CODE-v1-390-other-example.png",
+        "twoTaskHints": true,
+        "legacyAndPaperPreserved": true,
+        "legacyPredictionModelChecks": [
+          {
+            "route": "parallel-tracks",
+            "result": {
+              "status": "discuss",
+              "code": "dlc-discuss",
+              "evidence": "closed-parts-checked-open-explanation-unassessed"
+            }
+          },
+          {
+            "route": "beat-table",
+            "result": {
+              "status": "discuss",
+              "code": "dlc-discuss",
+              "evidence": "closed-parts-checked-open-explanation-unassessed"
+            }
+          }
+        ],
+        "fit": {
+          "width": 390,
+          "scrollWidth": 390
+        }
+      }
+    },
+    {
+      "id": "BQ guidance(q,null,false).visual versus separate note for every sample",
+      "status": "LOCALLY_PASSED",
+      "observed": {
+        "notes": 53,
+        "without": 655,
+        "byCoach": {
+          "place-value": 1,
+          "missing-part": 24,
+          "round": 20,
+          "benchmark": 4,
+          "round-explain": 4
+        }
+      }
+    },
+    {
+      "id": "BQ existing source-SVG diagnostics bounded by baseline",
+      "status": "LOCALLY_PASSED",
+      "observed": {
+        "baseErrors": [
+          "Error: <svg> attribute width: Expected length, \"undefined\".",
+          "Error: <svg> attribute height: Expected length, \"undefined\".",
+          "Error: <svg> attribute width: Expected length, \"undefined\".",
+          "Error: <svg> attribute height: Expected length, \"undefined\".",
+          "Error: <svg> attribute width: Expected length, \"undefined\".",
+          "Error: <svg> attribute height: Expected length, \"undefined\"."
+        ],
+        "currentErrors": [
+          "Error: <svg> attribute width: Expected length, \"undefined\".",
+          "Error: <svg> attribute height: Expected length, \"undefined\".",
+          "Error: <svg> attribute width: Expected length, \"undefined\".",
+          "Error: <svg> attribute height: Expected length, \"undefined\".",
+          "Error: <svg> attribute width: Expected length, \"undefined\".",
+          "Error: <svg> attribute height: Expected length, \"undefined\"."
+        ],
+        "newDiagnostics": 0
+      }
+    },
+    {
+      "id": "BQ all708 primary text bindings and unchanged questions/answers",
+      "status": "LOCALLY_PASSED",
+      "observed": {
+        "withHint": 708,
+        "legitimatelyWithoutHint": 0,
+        "rendererWithHint": 708,
+        "mappedGroups": 98,
+        "unmappedGroups": 79,
+        "coverage": "All708 rendered strings checked programmatically; ten actual user-interface hint openings below, not708 UI clicks"
+      }
+    },
+    {
+      "id": "Diagram group and retained BQ choice on return",
+      "status": "LOCALLY_PASSED",
+      "observed": {
+        "examples": 6,
+        "image": "BQ-COMPLETE_MC-390.png"
+      }
+    },
+    {
+      "id": "BQ ten real UI text comparisons + G3 navigation",
+      "status": "LOCALLY_PASSED",
+      "observed": {
+        "sample": 10,
+        "allMatch": true,
+        "originalBqWorkRetained": true,
+        "newNavigationDiagnostics": 0
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "G3-GEO-NET",
+      "variant": 0,
+      "width": 1280,
+      "condition": "invalid/incomplete UI work: no selected net; no text field exists",
+      "status": "incomplete",
+      "image": "NET-v0-1280-invalid-empty.png"
+    },
+    {
+      "id": "G3-GEO-NET",
+      "variant": 0,
+      "width": 1280,
+      "condition": "wrong: both triangular caps at same end",
+      "status": "revise",
+      "image": "NET-v0-1280-wrong-same-end.png"
+    },
+    {
+      "id": "G3-GEO-NET",
+      "variant": 0,
+      "width": 1280,
+      "condition": "right: matched side edges and opposite caps",
+      "status": "match",
+      "image": "NET-v0-1280-right.png"
+    },
+    {
+      "id": "G3-GEO-NET",
+      "variant": 0,
+      "width": 390,
+      "condition": "invalid/incomplete UI work: no selected net; no text field exists",
+      "status": "incomplete",
+      "image": "NET-v0-390-invalid-empty.png"
+    },
+    {
+      "id": "G3-GEO-NET",
+      "variant": 0,
+      "width": 390,
+      "condition": "wrong: both triangular caps at same end",
+      "status": "revise",
+      "image": "NET-v0-390-wrong-same-end.png"
+    },
+    {
+      "id": "G3-GEO-NET",
+      "variant": 0,
+      "width": 390,
+      "condition": "right: matched side edges and opposite caps",
+      "status": "match",
+      "image": "NET-v0-390-right.png"
+    },
+    {
+      "id": "G3-GEO-NET",
+      "variant": 1,
+      "width": 1280,
+      "condition": "invalid/incomplete UI work: no selected net; no text field exists",
+      "status": "incomplete",
+      "image": "NET-v1-1280-invalid-empty.png"
+    },
+    {
+      "id": "G3-GEO-NET",
+      "variant": 1,
+      "width": 1280,
+      "condition": "wrong: both triangular caps at same end",
+      "status": "revise",
+      "image": "NET-v1-1280-wrong-same-end.png"
+    },
+    {
+      "id": "G3-GEO-NET",
+      "variant": 1,
+      "width": 1280,
+      "condition": "right: matched side edges and opposite caps",
+      "status": "match",
+      "image": "NET-v1-1280-right.png"
+    },
+    {
+      "id": "G3-GEO-NET",
+      "variant": 1,
+      "width": 390,
+      "condition": "invalid/incomplete UI work: no selected net; no text field exists",
+      "status": "incomplete",
+      "image": "NET-v1-390-invalid-empty.png"
+    },
+    {
+      "id": "G3-GEO-NET",
+      "variant": 1,
+      "width": 390,
+      "condition": "wrong: both triangular caps at same end",
+      "status": "revise",
+      "image": "NET-v1-390-wrong-same-end.png"
+    },
+    {
+      "id": "G3-GEO-NET",
+      "variant": 1,
+      "width": 390,
+      "condition": "right: matched side edges and opposite caps",
+      "status": "match",
+      "image": "NET-v1-390-right.png"
+    },
+    {
+      "id": "G3-CODE-CONCURRENT",
+      "variant": 0,
+      "width": 1280,
+      "condition": "invalid/incomplete work: missing command cards",
+      "status": "revise",
+      "image": "CODE-v0-1280-invalid-empty.png"
+    },
+    {
+      "id": "G3-CODE-CONCURRENT",
+      "variant": 0,
+      "width": 1280,
+      "condition": "invalid non-numeric forecast abc; execution remains locked",
+      "status": "revise",
+      "image": "CODE-v0-1280-invalid-forecast.png"
+    },
+    {
+      "id": "G3-CODE-CONCURRENT",
+      "variant": 0,
+      "width": 1280,
+      "condition": "wrong saved prediction A; valid creative program is not graded wrong",
+      "status": "revise",
+      "image": "CODE-v0-1280-wrong-forecast.png"
+    },
+    {
+      "id": "G3-CODE-CONCURRENT",
+      "variant": 0,
+      "width": 1280,
+      "condition": "Retained mistake, new B card, no early start, fresh prediction and serial run",
+      "status": "match",
+      "past": "Versuch 1\n\nA · Platz 1: +1 Feld → +3 Felder\n\nMeine Vorhersage: A 4, B 6\n\nAm Ende des Laufs: A 5, B 6",
+      "image": "CODE-v0-1280-retry.png"
+    },
+    {
+      "id": "G3-CODE-CONCURRENT",
+      "variant": 0,
+      "width": 1280,
+      "condition": "right prediction in a new attempt, saved before revised execution",
+      "status": "match",
+      "image": "CODE-v0-1280-right.png"
+    },
+    {
+      "id": "G3-CODE-CONCURRENT",
+      "variant": 0,
+      "width": 390,
+      "condition": "invalid/incomplete work: missing command cards",
+      "status": "revise",
+      "image": "CODE-v0-390-invalid-empty.png"
+    },
+    {
+      "id": "G3-CODE-CONCURRENT",
+      "variant": 0,
+      "width": 390,
+      "condition": "invalid non-numeric forecast abc; execution remains locked",
+      "status": "revise",
+      "image": "CODE-v0-390-invalid-forecast.png"
+    },
+    {
+      "id": "G3-CODE-CONCURRENT",
+      "variant": 0,
+      "width": 390,
+      "condition": "wrong saved prediction A; valid creative program is not graded wrong",
+      "status": "revise",
+      "image": "CODE-v0-390-wrong-forecast.png"
+    },
+    {
+      "id": "G3-CODE-CONCURRENT",
+      "variant": 0,
+      "width": 390,
+      "condition": "Retained mistake, new B card, no early start, fresh prediction and serial run",
+      "status": "match",
+      "past": "Versuch 1\n\nA · Platz 1: +1 Feld → +3 Felder\n\nMeine Vorhersage: A 4, B 6\n\nAm Ende des Laufs: A 5, B 6",
+      "image": "CODE-v0-390-retry.png"
+    },
+    {
+      "id": "G3-CODE-CONCURRENT",
+      "variant": 0,
+      "width": 390,
+      "condition": "right prediction in a new attempt, saved before revised execution",
+      "status": "match",
+      "image": "CODE-v0-390-right.png"
+    },
+    {
+      "id": "G3-CODE-CONCURRENT",
+      "variant": 1,
+      "width": 1280,
+      "condition": "invalid/incomplete work: missing command cards",
+      "status": "revise",
+      "image": "CODE-v1-1280-invalid-empty.png"
+    },
+    {
+      "id": "G3-CODE-CONCURRENT",
+      "variant": 1,
+      "width": 1280,
+      "condition": "invalid non-numeric forecast abc; execution remains locked",
+      "status": "revise",
+      "image": "CODE-v1-1280-invalid-forecast.png"
+    },
+    {
+      "id": "G3-CODE-CONCURRENT",
+      "variant": 1,
+      "width": 1280,
+      "condition": "wrong saved prediction A; valid creative program is not graded wrong",
+      "status": "revise",
+      "image": "CODE-v1-1280-wrong-forecast.png"
+    },
+    {
+      "id": "G3-CODE-CONCURRENT",
+      "variant": 1,
+      "width": 1280,
+      "condition": "Retained mistake, new B card, no early start, fresh prediction and serial run",
+      "status": "match",
+      "past": "Versuch 1\n\nA · Platz 1: +1 Feld → +3 Felder\n\nMeine Vorhersage: A 5, B 8\n\nAm Ende des Laufs: A 6, B 8",
+      "image": "CODE-v1-1280-retry.png"
+    },
+    {
+      "id": "G3-CODE-CONCURRENT",
+      "variant": 1,
+      "width": 1280,
+      "condition": "right prediction in a new attempt, saved before revised execution",
+      "status": "match",
+      "image": "CODE-v1-1280-right.png"
+    },
+    {
+      "id": "G3-CODE-CONCURRENT",
+      "variant": 1,
+      "width": 390,
+      "condition": "invalid/incomplete work: missing command cards",
+      "status": "revise",
+      "image": "CODE-v1-390-invalid-empty.png"
+    },
+    {
+      "id": "G3-CODE-CONCURRENT",
+      "variant": 1,
+      "width": 390,
+      "condition": "invalid non-numeric forecast abc; execution remains locked",
+      "status": "revise",
+      "image": "CODE-v1-390-invalid-forecast.png"
+    },
+    {
+      "id": "G3-CODE-CONCURRENT",
+      "variant": 1,
+      "width": 390,
+      "condition": "wrong saved prediction A; valid creative program is not graded wrong",
+      "status": "revise",
+      "image": "CODE-v1-390-wrong-forecast.png"
+    },
+    {
+      "id": "G3-CODE-CONCURRENT",
+      "variant": 1,
+      "width": 390,
+      "condition": "Retained mistake, new B card, no early start, fresh prediction and serial run",
+      "status": "match",
+      "past": "Versuch 1\n\nA · Platz 1: +1 Feld → +3 Felder\n\nMeine Vorhersage: A 5, B 8\n\nAm Ende des Laufs: A 6, B 8",
+      "image": "CODE-v1-390-retry.png"
+    },
+    {
+      "id": "G3-CODE-CONCURRENT",
+      "variant": 1,
+      "width": 390,
+      "condition": "right prediction in a new attempt, saved before revised execution",
+      "status": "match",
+      "image": "CODE-v1-390-right.png"
+    }
+  ],
+  "images": [
+    {
+      "file": "NET-v0-1280-invalid-empty.png",
+      "width": 1280,
+      "captureViewportHeight": 1336,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "NET-v0-1280-wrong-same-end.png",
+      "width": 1280,
+      "captureViewportHeight": 1336,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "NET-v0-1280-right.png",
+      "width": 1280,
+      "captureViewportHeight": 1394,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "NET-v0-1280-other-example.png",
+      "width": 1280,
+      "captureViewportHeight": 2259,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "NET-v0-390-invalid-empty.png",
+      "width": 390,
+      "captureViewportHeight": 2400,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "NET-v0-390-wrong-same-end.png",
+      "width": 390,
+      "captureViewportHeight": 2423,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "NET-v0-390-right.png",
+      "width": 390,
+      "captureViewportHeight": 2458,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "NET-v0-390-other-example.png",
+      "width": 390,
+      "captureViewportHeight": 3371,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "NET-v1-1280-invalid-empty.png",
+      "width": 1280,
+      "captureViewportHeight": 1323,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "NET-v1-1280-wrong-same-end.png",
+      "width": 1280,
+      "captureViewportHeight": 1323,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "NET-v1-1280-right.png",
+      "width": 1280,
+      "captureViewportHeight": 1382,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "NET-v1-1280-other-example.png",
+      "width": 1280,
+      "captureViewportHeight": 2246,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "NET-v1-390-invalid-empty.png",
+      "width": 390,
+      "captureViewportHeight": 2400,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "NET-v1-390-wrong-same-end.png",
+      "width": 390,
+      "captureViewportHeight": 2423,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "NET-v1-390-right.png",
+      "width": 390,
+      "captureViewportHeight": 2458,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "NET-v1-390-other-example.png",
+      "width": 390,
+      "captureViewportHeight": 3371,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "CODE-v0-1280-invalid-empty.png",
+      "width": 1280,
+      "captureViewportHeight": 1301,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "CODE-v0-1280-invalid-forecast.png",
+      "width": 1280,
+      "captureViewportHeight": 1689,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "CODE-v0-1280-wrong-forecast.png",
+      "width": 1280,
+      "captureViewportHeight": 1866,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "CODE-v0-1280-retry.png",
+      "width": 1280,
+      "captureViewportHeight": 1956,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "CODE-v0-1280-right.png",
+      "width": 1280,
+      "captureViewportHeight": 1787,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "CODE-v0-1280-other-example.png",
+      "width": 1280,
+      "captureViewportHeight": 2802,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "CODE-v0-390-invalid-empty.png",
+      "width": 390,
+      "captureViewportHeight": 2069,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "CODE-v0-390-invalid-forecast.png",
+      "width": 390,
+      "captureViewportHeight": 2461,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "CODE-v0-390-wrong-forecast.png",
+      "width": 390,
+      "captureViewportHeight": 2559,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "CODE-v0-390-retry.png",
+      "width": 390,
+      "captureViewportHeight": 2626,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "CODE-v0-390-right.png",
+      "width": 390,
+      "captureViewportHeight": 2457,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "CODE-v0-390-other-example.png",
+      "width": 390,
+      "captureViewportHeight": 3557,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "CODE-v1-1280-invalid-empty.png",
+      "width": 1280,
+      "captureViewportHeight": 1353,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "CODE-v1-1280-invalid-forecast.png",
+      "width": 1280,
+      "captureViewportHeight": 1741,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "CODE-v1-1280-wrong-forecast.png",
+      "width": 1280,
+      "captureViewportHeight": 1918,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "CODE-v1-1280-retry.png",
+      "width": 1280,
+      "captureViewportHeight": 2008,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "CODE-v1-1280-right.png",
+      "width": 1280,
+      "captureViewportHeight": 1839,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "CODE-v1-1280-other-example.png",
+      "width": 1280,
+      "captureViewportHeight": 2956,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "CODE-v1-390-invalid-empty.png",
+      "width": 390,
+      "captureViewportHeight": 2173,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "CODE-v1-390-invalid-forecast.png",
+      "width": 390,
+      "captureViewportHeight": 2565,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "CODE-v1-390-wrong-forecast.png",
+      "width": 390,
+      "captureViewportHeight": 2663,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "CODE-v1-390-retry.png",
+      "width": 390,
+      "captureViewportHeight": 2730,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "CODE-v1-390-right.png",
+      "width": 390,
+      "captureViewportHeight": 2561,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "CODE-v1-390-other-example.png",
+      "width": 390,
+      "captureViewportHeight": 3810,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "BQ-original-1-1280.png",
+      "width": 1280,
+      "captureViewportHeight": 1472,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "BQ-original-2-390.png",
+      "width": 390,
+      "captureViewportHeight": 1427,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "BQ-original-3-1280.png",
+      "width": 1280,
+      "captureViewportHeight": 1151,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "BQ-original-4-390.png",
+      "width": 390,
+      "captureViewportHeight": 1559,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "BQ-original-5-1280.png",
+      "width": 1280,
+      "captureViewportHeight": 1307,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "BQ-original-6-390.png",
+      "width": 390,
+      "captureViewportHeight": 1601,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "BQ-original-7-1280.png",
+      "width": 1280,
+      "captureViewportHeight": 1131,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "BQ-original-8-390.png",
+      "width": 390,
+      "captureViewportHeight": 1751,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "BQ-original-9-1280.png",
+      "width": 1280,
+      "captureViewportHeight": 1131,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "BQ-original-10-390.png",
+      "width": 390,
+      "captureViewportHeight": 1456,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    },
+    {
+      "file": "BQ-COMPLETE_MC-390.png",
+      "width": 390,
+      "captureViewportHeight": 1234,
+      "method": "Unmodified browser element at temporary taller viewport; interactions at900px; no CSS/image edits"
+    }
+  ],
+  "limits": [
+    "Touch and iPad NOT_TESTED; only Peter feedback may establish them",
+    "No child, physical printing/folding/partner activity, or learning-effect result",
+    "No product publication, merge, or external Claude review",
+    "Independent review remains separately scoped; no full UI re-test of all127 unchanged curriculum types",
+    "Six verified unchanged source-SVG console diagnostics in the exhaustive BQ scan; no global console-clean claim"
+  ],
+  "browser": "156.0.8078.79",
+  "node": "v24.22.1",
+  "mainGuidanceSourceSha256": "dbefcb31897326b3ed326b933b7f1931320b5776b508763da61b5754e44be36f",
+  "mainHintWithHelpersSha256": "a1d1c37a6943515f5c7565326de942828514d25be5d3824b5ab79d2dd5175e5f",
+  "bqPictures": [
+    {
+      "id": "BQ:numbers:generator:placeValue",
+      "variant": 1,
+      "coach": "place-value"
+    },
+    {
+      "id": "BQ:numbers:generator:numberParts",
+      "variant": 0,
+      "coach": "missing-part"
+    },
+    {
+      "id": "BQ:numbers:generator:numberParts",
+      "variant": 1,
+      "coach": "missing-part"
+    },
+    {
+      "id": "BQ:numbers:generator:numberParts",
+      "variant": 2,
+      "coach": "missing-part"
+    },
+    {
+      "id": "BQ:numbers:generator:numberParts",
+      "variant": 3,
+      "coach": "missing-part"
+    },
+    {
+      "id": "BQ:round:generator:roundThousandQ",
+      "variant": 0,
+      "coach": "round"
+    },
+    {
+      "id": "BQ:round:generator:roundThousandQ",
+      "variant": 1,
+      "coach": "round"
+    },
+    {
+      "id": "BQ:round:generator:roundThousandQ",
+      "variant": 2,
+      "coach": "round"
+    },
+    {
+      "id": "BQ:round:generator:roundThousandQ",
+      "variant": 3,
+      "coach": "round"
+    },
+    {
+      "id": "BQ:round:generator:nearestHundredQ",
+      "variant": 0,
+      "coach": "round"
+    },
+    {
+      "id": "BQ:round:generator:nearestHundredQ",
+      "variant": 1,
+      "coach": "round"
+    },
+    {
+      "id": "BQ:round:generator:nearestHundredQ",
+      "variant": 2,
+      "coach": "round"
+    },
+    {
+      "id": "BQ:round:generator:nearestHundredQ",
+      "variant": 3,
+      "coach": "round"
+    },
+    {
+      "id": "BQ:round:generator:benchmarkQ",
+      "variant": 0,
+      "coach": "benchmark"
+    },
+    {
+      "id": "BQ:round:generator:benchmarkQ",
+      "variant": 1,
+      "coach": "benchmark"
+    },
+    {
+      "id": "BQ:round:generator:benchmarkQ",
+      "variant": 2,
+      "coach": "benchmark"
+    },
+    {
+      "id": "BQ:round:generator:benchmarkQ",
+      "variant": 3,
+      "coach": "benchmark"
+    },
+    {
+      "id": "BQ:round:generator:roundWordQ",
+      "variant": 0,
+      "coach": "round"
+    },
+    {
+      "id": "BQ:round:generator:roundWordQ",
+      "variant": 1,
+      "coach": "round"
+    },
+    {
+      "id": "BQ:round:generator:roundWordQ",
+      "variant": 2,
+      "coach": "round"
+    },
+    {
+      "id": "BQ:round:generator:roundWordQ",
+      "variant": 3,
+      "coach": "round"
+    },
+    {
+      "id": "BQ:round:generator:roundTenQ",
+      "variant": 0,
+      "coach": "round"
+    },
+    {
+      "id": "BQ:round:generator:roundTenQ",
+      "variant": 1,
+      "coach": "round"
+    },
+    {
+      "id": "BQ:round:generator:roundTenQ",
+      "variant": 2,
+      "coach": "round"
+    },
+    {
+      "id": "BQ:round:generator:roundTenQ",
+      "variant": 3,
+      "coach": "round"
+    },
+    {
+      "id": "BQ:round:generator:distanceExplainQ",
+      "variant": 0,
+      "coach": "round-explain"
+    },
+    {
+      "id": "BQ:round:generator:distanceExplainQ",
+      "variant": 1,
+      "coach": "round-explain"
+    },
+    {
+      "id": "BQ:round:generator:distanceExplainQ",
+      "variant": 2,
+      "coach": "round-explain"
+    },
+    {
+      "id": "BQ:round:generator:distanceExplainQ",
+      "variant": 3,
+      "coach": "round-explain"
+    },
+    {
+      "id": "BQ:combos:generator:missingAddendQ",
+      "variant": 0,
+      "coach": "missing-part"
+    },
+    {
+      "id": "BQ:combos:generator:missingAddendQ",
+      "variant": 1,
+      "coach": "missing-part"
+    },
+    {
+      "id": "BQ:combos:generator:missingAddendQ",
+      "variant": 2,
+      "coach": "missing-part"
+    },
+    {
+      "id": "BQ:combos:generator:missingAddendQ",
+      "variant": 3,
+      "coach": "missing-part"
+    },
+    {
+      "id": "BQ:wordprob:generator:twoStepQ",
+      "variant": 0,
+      "coach": "missing-part"
+    },
+    {
+      "id": "BQ:wordprob:generator:twoStepQ",
+      "variant": 1,
+      "coach": "missing-part"
+    },
+    {
+      "id": "BQ:wordprob:generator:twoStepQ",
+      "variant": 2,
+      "coach": "missing-part"
+    },
+    {
+      "id": "BQ:wordprob:generator:twoStepQ",
+      "variant": 3,
+      "coach": "missing-part"
+    },
+    {
+      "id": "BQ:wordprob:generator:stickerMissingQ",
+      "variant": 0,
+      "coach": "missing-part"
+    },
+    {
+      "id": "BQ:wordprob:generator:stickerMissingQ",
+      "variant": 1,
+      "coach": "missing-part"
+    },
+    {
+      "id": "BQ:wordprob:generator:stickerMissingQ",
+      "variant": 2,
+      "coach": "missing-part"
+    },
+    {
+      "id": "BQ:wordprob:generator:stickerMissingQ",
+      "variant": 3,
+      "coach": "missing-part"
+    },
+    {
+      "id": "BQ:wordprob:generator:funnyFaceQ",
+      "variant": 0,
+      "coach": "missing-part"
+    },
+    {
+      "id": "BQ:wordprob:generator:funnyFaceQ",
+      "variant": 1,
+      "coach": "missing-part"
+    },
+    {
+      "id": "BQ:wordprob:generator:funnyFaceQ",
+      "variant": 2,
+      "coach": "missing-part"
+    },
+    {
+      "id": "BQ:wordprob:generator:funnyFaceQ",
+      "variant": 3,
+      "coach": "missing-part"
+    },
+    {
+      "id": "BQ:wordprob:generator:missingAddendQ",
+      "variant": 0,
+      "coach": "missing-part"
+    },
+    {
+      "id": "BQ:wordprob:generator:missingAddendQ",
+      "variant": 1,
+      "coach": "missing-part"
+    },
+    {
+      "id": "BQ:wordprob:generator:missingAddendQ",
+      "variant": 2,
+      "coach": "missing-part"
+    },
+    {
+      "id": "BQ:wordprob:generator:missingAddendQ",
+      "variant": 3,
+      "coach": "missing-part"
+    },
+    {
+      "id": "BQ:detective:generator:nearestHundredQ",
+      "variant": 0,
+      "coach": "round"
+    },
+    {
+      "id": "BQ:detective:generator:nearestHundredQ",
+      "variant": 1,
+      "coach": "round"
+    },
+    {
+      "id": "BQ:detective:generator:nearestHundredQ",
+      "variant": 2,
+      "coach": "round"
+    },
+    {
+      "id": "BQ:detective:generator:nearestHundredQ",
+      "variant": 3,
+      "coach": "round"
+    }
+  ],
+  "knownSourceConsoleDiagnostics": {
+    "count": 6,
+    "cases": [
+      {
+        "id": "BQ:elapsed:foundation:neuland",
+        "variant": 0,
+        "errors": [
+          "Error: <svg> attribute width: Expected length, \"undefined\".",
+          "Error: <svg> attribute height: Expected length, \"undefined\"."
+        ]
+      },
+      {
+        "id": "BQ:elapsed:foundation:neuland",
+        "variant": 1,
+        "errors": [
+          "Error: <svg> attribute width: Expected length, \"undefined\".",
+          "Error: <svg> attribute height: Expected length, \"undefined\"."
+        ]
+      },
+      {
+        "id": "BQ:elapsed:foundation:neuland",
+        "variant": 2,
+        "errors": [
+          "Error: <svg> attribute width: Expected length, \"undefined\".",
+          "Error: <svg> attribute height: Expected length, \"undefined\"."
+        ]
+      }
+    ],
+    "countercheck": "../bq-bestandsdiagnose.json",
+    "boundary": "Preserved raw mirror inventory has width/height=\"undefined\" in three SVGs. This is not a claim about live BQ. Both base and R2B report the same six diagnostics during the708 renderer scan. Overall artifact is not claimed console-clean; ten actual BQ hint views below and new NET/CODE contexts require zero errors."
+  },
+  "bqGroups": [
+    {
+      "family": "numbers:generator:clockRead",
+      "subject": "maths",
+      "links": [
+        "G3-TIME-READ"
+      ]
+    },
+    {
+      "family": "numbers:generator:clockPick",
+      "subject": "maths",
+      "links": [
+        "G3-TIME-TRANSLATE",
+        "G3-TIME-SET"
+      ]
+    },
+    {
+      "family": "numbers:generator:ampm",
+      "subject": "maths",
+      "links": [
+        "G3-TIME-TRANSLATE"
+      ]
+    },
+    {
+      "family": "numbers:generator:numberLine",
+      "subject": "maths",
+      "links": [
+        "G3-OPS-LINE-ADD",
+        "G3-OPS-LINE-SUB",
+        "G3-OPS-COMPENSATE"
+      ]
+    },
+    {
+      "family": "numbers:generator:placeValue",
+      "subject": "maths",
+      "links": [
+        "G3-NUM-DIGIT",
+        "G3-NUM-ORDER",
+        "G3-NUM-READ",
+        "G3-NUM-CHANGE"
+      ]
+    },
+    {
+      "family": "numbers:generator:expandedZeroQ",
+      "subject": "maths",
+      "links": [
+        "G3-NUM-READ",
+        "G3-NUM-DIGIT"
+      ]
+    },
+    {
+      "family": "numbers:generator:oddEven",
+      "subject": "maths",
+      "links": [
+        "G3-NUM-PARITY"
+      ]
+    },
+    {
+      "family": "numbers:generator:numberParts",
+      "subject": "maths",
+      "links": [
+        "G3-ALG-UNKNOWN",
+        "G3-OPS-WORD-COMBINE"
+      ]
+    },
+    {
+      "family": "numbers:generator:mental",
+      "subject": "maths",
+      "links": [
+        "G3-OPS-PARTITION",
+        "G3-OPS-STRATEGY"
+      ]
+    },
+    {
+      "family": "round:generator:roundThousandQ",
+      "subject": "maths",
+      "links": [
+        "G3-NUM-ROUND"
+      ]
+    },
+    {
+      "family": "round:generator:nearestHundredQ",
+      "subject": "maths",
+      "links": [
+        "G3-NUM-ROUND"
+      ]
+    },
+    {
+      "family": "round:generator:benchmarkQ",
+      "subject": "maths",
+      "links": [
+        "G3-NUM-ROUND",
+        "G3-NUM-ORDER"
+      ]
+    },
+    {
+      "family": "round:generator:roundWordQ",
+      "subject": "maths",
+      "links": [
+        "G3-NUM-ROUND"
+      ]
+    },
+    {
+      "family": "round:generator:roundTenQ",
+      "subject": "maths",
+      "links": [
+        "G3-NUM-ROUND"
+      ]
+    },
+    {
+      "family": "round:generator:estimateQ",
+      "subject": "maths",
+      "links": [
+        "G3-OPS-ESTIMATE"
+      ]
+    },
+    {
+      "family": "round:generator:threeAddendsQ",
+      "subject": "maths",
+      "links": [
+        "G3-OPS-ESTIMATE"
+      ]
+    },
+    {
+      "family": "round:generator:distanceExplainQ",
+      "subject": "maths",
+      "links": [
+        "G3-NUM-ROUND"
+      ]
+    },
+    {
+      "family": "round:generator:halfwayQ",
+      "subject": "maths",
+      "links": [
+        "G3-NUM-ROUND"
+      ]
+    },
+    {
+      "family": "round:generator:tenVsHundredQ",
+      "subject": "maths",
+      "links": [
+        "G3-NUM-ROUND"
+      ]
+    },
+    {
+      "family": "combos:generator:combosQ",
+      "subject": "maths",
+      "links": [
+        "G3-NUM-RENAME"
+      ]
+    },
+    {
+      "family": "combos:generator:missingAddendQ",
+      "subject": "maths",
+      "links": [
+        "G3-ALG-UNKNOWN",
+        "G3-OPS-INVERSE-ADD"
+      ]
+    },
+    {
+      "family": "combos:generator:anotherWayQ",
+      "subject": "maths",
+      "links": [
+        "G3-NUM-RENAME"
+      ]
+    },
+    {
+      "family": "combos:generator:reasonableQ",
+      "subject": "maths",
+      "links": [
+        "G3-OPS-ESTIMATE"
+      ]
+    },
+    {
+      "family": "wordprob:generator:findTotalQ",
+      "subject": "maths",
+      "links": [
+        "G3-OPS-WORD-COMBINE"
+      ]
+    },
+    {
+      "family": "wordprob:generator:subtract4Q",
+      "subject": "maths",
+      "links": [
+        "G3-OPS-PARTITION",
+        "G3-OPS-LINE-SUB"
+      ]
+    },
+    {
+      "family": "wordprob:generator:twoStepQ",
+      "subject": "maths",
+      "links": [
+        "G3-OPS-MULTISTEP"
+      ]
+    },
+    {
+      "family": "wordprob:generator:operationQ",
+      "subject": "maths",
+      "links": [
+        "G3-OPS-WORD-CHANGE",
+        "G3-OPS-MULTISTEP"
+      ]
+    },
+    {
+      "family": "wordprob:generator:calcCheckQ",
+      "subject": "maths",
+      "links": [
+        "G3-OPS-INVERSE-ADD"
+      ]
+    },
+    {
+      "family": "wordprob:generator:partQ",
+      "subject": "maths",
+      "links": [
+        "G3-OPS-WORD-COMBINE"
+      ]
+    },
+    {
+      "family": "wordprob:generator:stickerMissingQ",
+      "subject": "maths",
+      "links": [
+        "G3-ALG-UNKNOWN",
+        "G3-OPS-WORD-COMBINE"
+      ]
+    },
+    {
+      "family": "wordprob:generator:stickerComboQ",
+      "subject": "maths",
+      "links": [
+        "G3-NUM-RENAME",
+        "G3-OPS-WORD-COMBINE"
+      ]
+    },
+    {
+      "family": "wordprob:generator:funnyFaceQ",
+      "subject": "maths",
+      "links": [
+        "G3-OPS-WORD-COMBINE"
+      ]
+    },
+    {
+      "family": "wordprob:generator:roundTenAddQ",
+      "subject": "maths",
+      "links": [
+        "G3-OPS-ESTIMATE"
+      ]
+    },
+    {
+      "family": "wordprob:generator:missingAddendQ",
+      "subject": "maths",
+      "links": [
+        "G3-ALG-UNKNOWN",
+        "G3-OPS-INVERSE-ADD"
+      ]
+    },
+    {
+      "family": "detective:generator:travelTableQ",
+      "subject": "maths",
+      "links": [
+        "G3-DATA-COMPARE"
+      ]
+    },
+    {
+      "family": "detective:generator:estimateTotalQ",
+      "subject": "maths",
+      "links": [
+        "G3-OPS-ESTIMATE"
+      ]
+    },
+    {
+      "family": "detective:generator:betweenHundredsQ",
+      "subject": "maths",
+      "links": [
+        "G3-NUM-ROUND",
+        "G3-NUM-ORDER"
+      ]
+    },
+    {
+      "family": "detective:generator:splitQ",
+      "subject": "maths",
+      "links": [
+        "G3-NUM-RENAME"
+      ]
+    },
+    {
+      "family": "detective:generator:compareQ",
+      "subject": "maths",
+      "links": [
+        "G3-NUM-ORDER"
+      ]
+    },
+    {
+      "family": "forces:generator:frictionTableQ",
+      "subject": "science",
+      "links": [
+        "G3-DATA-COMPARE",
+        "G3-DATA-ARGUMENT"
+      ]
+    },
+    {
+      "family": "units:generator:unitPickQ",
+      "subject": "science",
+      "links": [
+        "G3-MEASURE-LENGTH-ESTIMATE",
+        "G3-MEASURE-MASS-METRIC",
+        "G3-MEASURE-CAPACITY-METRIC"
+      ]
+    },
+    {
+      "family": "units:generator:convertQ",
+      "subject": "science",
+      "links": [
+        "G3-MEASURE-LENGTH-UNITS"
+      ]
+    },
+    {
+      "family": "units:generator:rulerQ",
+      "subject": "science",
+      "links": [
+        "G3-MEASURE-LENGTH"
+      ]
+    },
+    {
+      "family": "units:generator:massRecordQ",
+      "subject": "science",
+      "links": [
+        "G3-MEASURE-MASS-METRIC"
+      ]
+    },
+    {
+      "family": "graphs:generator:barReadQ",
+      "subject": "science",
+      "links": [
+        "G3-DATA-GRAPH-READ",
+        "G3-DATA-COMPARE"
+      ]
+    },
+    {
+      "family": "graphs:generator:scaleStepQ",
+      "subject": "science",
+      "links": [
+        "G3-MEASURE-SCALE"
+      ]
+    },
+    {
+      "family": "graphs:generator:lineGraphQ",
+      "subject": "science",
+      "links": [
+        "G3-DATA-GRAPH-READ"
+      ]
+    },
+    {
+      "family": "graphs:generator:barMissingQ",
+      "subject": "science",
+      "links": [
+        "G3-DATA-BAR-BUILD"
+      ]
+    },
+    {
+      "family": "graphs:generator:tableConclusionQ",
+      "subject": "science",
+      "links": [
+        "G3-DATA-ARGUMENT",
+        "G3-DATA-COMPARE"
+      ]
+    },
+    {
+      "family": "times:generator:groupsQ",
+      "subject": "maths",
+      "links": [
+        "G3-OPS-GROUP-MULT"
+      ]
+    },
+    {
+      "family": "times:generator:arrayQ",
+      "subject": "maths",
+      "links": [
+        "G3-OPS-GROUP-MULT"
+      ]
+    },
+    {
+      "family": "times:generator:factQ",
+      "subject": "maths",
+      "links": [
+        "G3-OPS-FACT-MULT"
+      ]
+    },
+    {
+      "family": "times:generator:skipQ",
+      "subject": "maths",
+      "links": [
+        "G3-NUM-COUNT",
+        "G3-PAT-OPERATE"
+      ]
+    },
+    {
+      "family": "fractions:generator:shadedQ",
+      "subject": "maths",
+      "links": [
+        "G3-FRAC-READ"
+      ]
+    },
+    {
+      "family": "fractions:generator:ofSetQ",
+      "subject": "maths",
+      "links": [
+        "G3-OPS-DIV-SHARE",
+        "G3-FRAC-FAIRSHARE"
+      ]
+    },
+    {
+      "family": "fractions:generator:unitCompareQ",
+      "subject": "maths",
+      "links": [
+        "G3-FRAC-COMPARE"
+      ]
+    },
+    {
+      "family": "area:generator:areaQ",
+      "subject": "maths",
+      "links": [
+        "G3-MEASURE-AREA-TILE",
+        "G3-MEASURE-AREA-GRID"
+      ]
+    },
+    {
+      "family": "area:generator:perimQ",
+      "subject": "maths",
+      "links": [
+        "G3-MEASURE-PERIMETER"
+      ]
+    },
+    {
+      "family": "area:generator:areaWhichQ",
+      "subject": "maths",
+      "links": [
+        "G3-MEASURE-AREA-GRID",
+        "G3-MEASURE-PERIMETER"
+      ]
+    },
+    {
+      "family": "elapsed:generator:elapsedQ",
+      "subject": "maths",
+      "links": [
+        "G3-TIME-ELAPSED"
+      ]
+    },
+    {
+      "family": "elapsed:generator:laterQ",
+      "subject": "maths",
+      "links": [
+        "G3-TIME-ELAPSED"
+      ]
+    },
+    {
+      "family": "elapsed:generator:timeFactQ",
+      "subject": "maths",
+      "links": [
+        "G3-TIME-UNITS"
+      ]
+    },
+    {
+      "family": "mass:generator:massUnitQ",
+      "subject": "maths",
+      "links": [
+        "G3-MEASURE-MASS-METRIC",
+        "G3-MEASURE-CAPACITY-METRIC"
+      ]
+    },
+    {
+      "family": "mass:generator:kgQ",
+      "subject": "maths",
+      "links": [
+        "G3-MEASURE-MASS-METRIC",
+        "G3-MEASURE-CAPACITY-METRIC"
+      ]
+    },
+    {
+      "family": "mass:generator:kitchenScaleQ",
+      "subject": "maths",
+      "links": [
+        "G3-MEASURE-SCALE"
+      ]
+    },
+    {
+      "family": "detective:generator:nearestHundredQ",
+      "subject": "maths",
+      "links": [
+        "G3-NUM-ROUND"
+      ]
+    },
+    {
+      "family": "forces:generator:varCtrlQ:VARCTRL",
+      "subject": "science",
+      "links": []
+    },
+    {
+      "family": "round:bank:ROUND_MC",
+      "subject": "maths",
+      "links": [
+        "G3-NUM-ROUND",
+        "G3-OPS-ESTIMATE"
+      ]
+    },
+    {
+      "family": "wordprob:bank:WPR_MC",
+      "subject": "maths",
+      "links": [
+        "G3-OPS-WORD-COMBINE",
+        "G3-OPS-WORD-CHANGE",
+        "G3-OPS-MULTISTEP"
+      ]
+    },
+    {
+      "family": "wordprob:bank:STK_MC",
+      "subject": "maths",
+      "links": [
+        "G3-NUM-RENAME",
+        "G3-OPS-INVERSE-ADD"
+      ]
+    },
+    {
+      "family": "forces:bank:SCI",
+      "subject": "science",
+      "links": []
+    },
+    {
+      "family": "forces:bank:CHAMP_MC",
+      "subject": "science",
+      "links": []
+    },
+    {
+      "family": "graphs:bank:COMPLETE_MC",
+      "subject": "science",
+      "links": [
+        "G3-DATA-BAR-BUILD"
+      ]
+    },
+    {
+      "family": "opinion:bank:OPINION_MC",
+      "subject": "english",
+      "links": []
+    },
+    {
+      "family": "examples:bank:HYPO",
+      "subject": "english",
+      "links": []
+    },
+    {
+      "family": "anleitung:bank:ANL_MC",
+      "subject": "deutsch",
+      "links": []
+    },
+    {
+      "family": "library:bank:LIB_MC",
+      "subject": "reading",
+      "links": []
+    },
+    {
+      "family": "poetry:bank:POE_MC",
+      "subject": "reading",
+      "links": []
+    },
+    {
+      "family": "finish:bank:COMPLETE_MC",
+      "subject": "learner",
+      "links": []
+    },
+    {
+      "family": "finish:bank:RESP_MC",
+      "subject": "learner",
+      "links": []
+    },
+    {
+      "family": "team:bank:COOP_MC",
+      "subject": "learner",
+      "links": []
+    },
+    {
+      "family": "team:bank:TEAM_MC",
+      "subject": "learner",
+      "links": []
+    },
+    {
+      "family": "school:bank:SCH_MC",
+      "subject": "learner",
+      "links": []
+    },
+    {
+      "family": "music:bank:MUS_MC",
+      "subject": "events",
+      "links": []
+    },
+    {
+      "family": "trip:bank:TRIP_MC",
+      "subject": "events",
+      "links": []
+    },
+    {
+      "family": "forces:bank:SCI_READ",
+      "subject": "science",
+      "links": []
+    },
+    {
+      "family": "words:bank:INFER",
+      "subject": "english",
+      "links": []
+    },
+    {
+      "family": "forces:order:SCI_ORDER",
+      "subject": "science",
+      "links": []
+    },
+    {
+      "family": "opinion:order:OREO_SETS",
+      "subject": "english",
+      "links": []
+    },
+    {
+      "family": "examples:order:SEQ_SETS",
+      "subject": "english",
+      "links": []
+    },
+    {
+      "family": "anleitung:order:ANL_ORDER",
+      "subject": "deutsch",
+      "links": []
+    },
+    {
+      "family": "opinion:generator:sentenceType:SENT",
+      "subject": "english",
+      "links": []
+    },
+    {
+      "family": "opinion:generator:oreoMC:OREO_MC",
+      "subject": "english",
+      "links": []
+    },
+    {
+      "family": "opinion:generator:opinionFact:OPFACT",
+      "subject": "english",
+      "links": []
+    },
+    {
+      "family": "sentences:generator:capitalFixQ:SENTS",
+      "subject": "english",
+      "links": []
+    },
+    {
+      "family": "sentences:generator:properNounQ:SENTS",
+      "subject": "english",
+      "links": []
+    },
+    {
+      "family": "sentences:generator:endMarkQ:ENDS",
+      "subject": "english",
+      "links": []
+    },
+    {
+      "family": "sentences:generator:countCapsQ:SENTS",
+      "subject": "english",
+      "links": []
+    },
+    {
+      "family": "examples:generator:specificExampleQ:SPECIFIC",
+      "subject": "english",
+      "links": []
+    },
+    {
+      "family": "words:generator:affixQ:PREFIX",
+      "subject": "english",
+      "links": []
+    },
+    {
+      "family": "words:generator:affixQ:SUFFIX",
+      "subject": "english",
+      "links": []
+    },
+    {
+      "family": "anleitung:generator:trennbarQ:TRENNBAR",
+      "subject": "deutsch",
+      "links": []
+    },
+    {
+      "family": "anleitung:generator:zusammenQ:ZUSAMMEN",
+      "subject": "deutsch",
+      "links": []
+    },
+    {
+      "family": "library:generator:sourceQ:SOURCES",
+      "subject": "reading",
+      "links": []
+    },
+    {
+      "family": "trip:generator:packQ:PACK",
+      "subject": "events",
+      "links": []
+    },
+    {
+      "family": "numbers:foundation:numbersBaseQ:0",
+      "subject": "maths",
+      "links": [
+        "G3-NUM-READ"
+      ]
+    },
+    {
+      "family": "numbers:foundation:numbersBaseQ:1",
+      "subject": "maths",
+      "links": [
+        "G3-TIME-READ"
+      ]
+    },
+    {
+      "family": "numbers:foundation:numbersBaseQ:2",
+      "subject": "maths",
+      "links": [
+        "G3-OPS-LINE-ADD",
+        "G3-OPS-LINE-SUB"
+      ]
+    },
+    {
+      "family": "numbers:foundation:numbersBaseQ:3",
+      "subject": "maths",
+      "links": [
+        "G3-NUM-CHANGE"
+      ]
+    },
+    {
+      "family": "numbers:foundation:numbersBaseQ:4",
+      "subject": "maths",
+      "links": [
+        "G3-NUM-PARITY"
+      ]
+    },
+    {
+      "family": "numbers:foundation:numbersBaseQ:5",
+      "subject": "maths",
+      "links": [
+        "G3-NUM-ORDER"
+      ]
+    },
+    {
+      "family": "combos:foundation:combosBaseQ:0",
+      "subject": "maths",
+      "links": [
+        "G3-NUM-RENAME"
+      ]
+    },
+    {
+      "family": "combos:foundation:combosBaseQ:1",
+      "subject": "maths",
+      "links": [
+        "G3-ALG-UNKNOWN"
+      ]
+    },
+    {
+      "family": "combos:foundation:combosBaseQ:2",
+      "subject": "maths",
+      "links": [
+        "G3-OPS-FACT-EXTEND",
+        "G3-OPS-PARTITION"
+      ]
+    },
+    {
+      "family": "combos:foundation:combosBaseQ:3",
+      "subject": "maths",
+      "links": [
+        "G3-ALG-UNKNOWN"
+      ]
+    },
+    {
+      "family": "combos:foundation:combosBaseQ:4",
+      "subject": "maths",
+      "links": [
+        "G3-OPS-INVERSE-ADD"
+      ]
+    },
+    {
+      "family": "wordprob:foundation:wordprobBaseQ:0",
+      "subject": "maths",
+      "links": [
+        "G3-OPS-WORD-CHANGE"
+      ]
+    },
+    {
+      "family": "wordprob:foundation:wordprobBaseQ:1",
+      "subject": "maths",
+      "links": [
+        "G3-OPS-WORD-COMBINE"
+      ]
+    },
+    {
+      "family": "wordprob:foundation:wordprobBaseQ:2",
+      "subject": "maths",
+      "links": [
+        "G3-OPS-WORD-COMBINE"
+      ]
+    },
+    {
+      "family": "wordprob:foundation:wordprobBaseQ:3",
+      "subject": "maths",
+      "links": [
+        "G3-OPS-WORD-CHANGE"
+      ]
+    },
+    {
+      "family": "units:foundation:unitsBaseQ:0",
+      "subject": "science",
+      "links": [
+        "G3-MEASURE-LENGTH"
+      ]
+    },
+    {
+      "family": "units:foundation:unitsBaseQ:1",
+      "subject": "science",
+      "links": [
+        "G3-MEASURE-LENGTH-ESTIMATE"
+      ]
+    },
+    {
+      "family": "units:foundation:unitsBaseQ:2",
+      "subject": "science",
+      "links": [
+        "G3-MEASURE-MASS-METRIC"
+      ]
+    },
+    {
+      "family": "units:foundation:unitsBaseQ:3",
+      "subject": "science",
+      "links": [
+        "G3-MEASURE-LENGTH-UNITS"
+      ]
+    },
+    {
+      "family": "graphs:foundation:graphsBaseQ:0",
+      "subject": "science",
+      "links": [
+        "G3-DATA-GRAPH-READ"
+      ]
+    },
+    {
+      "family": "graphs:foundation:graphsBaseQ:1",
+      "subject": "science",
+      "links": [
+        "G3-DATA-COMPARE",
+        "G3-DATA-GRAPH-READ"
+      ]
+    },
+    {
+      "family": "graphs:foundation:graphsBaseQ:2",
+      "subject": "science",
+      "links": [
+        "G3-DATA-TALLY"
+      ]
+    },
+    {
+      "family": "forces:foundation:GRUNDLAGE:0",
+      "subject": "science",
+      "links": []
+    },
+    {
+      "family": "forces:foundation:GRUNDLAGE:1",
+      "subject": "science",
+      "links": []
+    },
+    {
+      "family": "forces:foundation:GRUNDLAGE:2",
+      "subject": "science",
+      "links": []
+    },
+    {
+      "family": "forces:foundation:GRUNDLAGE:3",
+      "subject": "science",
+      "links": []
+    },
+    {
+      "family": "forces:foundation:GRUNDLAGE:4",
+      "subject": "science",
+      "links": []
+    },
+    {
+      "family": "forces:foundation:GRUNDLAGE:5",
+      "subject": "science",
+      "links": [
+        "G3-NUM-ORDER"
+      ]
+    },
+    {
+      "family": "forces:foundation:GRUNDLAGE:6",
+      "subject": "science",
+      "links": []
+    },
+    {
+      "family": "forces:foundation:GRUNDLAGE:7",
+      "subject": "science",
+      "links": []
+    },
+    {
+      "family": "sentences:foundation:GRUNDLAGE:0",
+      "subject": "english",
+      "links": []
+    },
+    {
+      "family": "sentences:foundation:GRUNDLAGE:1",
+      "subject": "english",
+      "links": []
+    },
+    {
+      "family": "sentences:foundation:GRUNDLAGE:2",
+      "subject": "english",
+      "links": []
+    },
+    {
+      "family": "sentences:foundation:GRUNDLAGE:3",
+      "subject": "english",
+      "links": []
+    },
+    {
+      "family": "sentences:foundation:GRUNDLAGE:4",
+      "subject": "english",
+      "links": []
+    },
+    {
+      "family": "sentences:foundation:GRUNDLAGE:5",
+      "subject": "english",
+      "links": []
+    },
+    {
+      "family": "sentences:foundation:GRUNDLAGE:6",
+      "subject": "english",
+      "links": []
+    },
+    {
+      "family": "sentences:foundation:GRUNDLAGE:7",
+      "subject": "english",
+      "links": []
+    },
+    {
+      "family": "words:foundation:GRUNDLAGE:0",
+      "subject": "english",
+      "links": []
+    },
+    {
+      "family": "words:foundation:GRUNDLAGE:1",
+      "subject": "english",
+      "links": []
+    },
+    {
+      "family": "words:foundation:GRUNDLAGE:2",
+      "subject": "english",
+      "links": []
+    },
+    {
+      "family": "words:foundation:GRUNDLAGE:3",
+      "subject": "english",
+      "links": []
+    },
+    {
+      "family": "words:foundation:GRUNDLAGE:4",
+      "subject": "english",
+      "links": []
+    },
+    {
+      "family": "words:foundation:GRUNDLAGE:5",
+      "subject": "english",
+      "links": []
+    },
+    {
+      "family": "words:foundation:GRUNDLAGE:6",
+      "subject": "english",
+      "links": []
+    },
+    {
+      "family": "words:foundation:GRUNDLAGE:7",
+      "subject": "english",
+      "links": []
+    },
+    {
+      "family": "anleitung:foundation:GRUNDLAGE:0",
+      "subject": "deutsch",
+      "links": []
+    },
+    {
+      "family": "anleitung:foundation:GRUNDLAGE:1",
+      "subject": "deutsch",
+      "links": []
+    },
+    {
+      "family": "anleitung:foundation:GRUNDLAGE:2",
+      "subject": "deutsch",
+      "links": []
+    },
+    {
+      "family": "anleitung:foundation:GRUNDLAGE:3",
+      "subject": "deutsch",
+      "links": []
+    },
+    {
+      "family": "anleitung:foundation:GRUNDLAGE:4",
+      "subject": "deutsch",
+      "links": []
+    },
+    {
+      "family": "anleitung:foundation:GRUNDLAGE:5",
+      "subject": "deutsch",
+      "links": []
+    },
+    {
+      "family": "anleitung:foundation:GRUNDLAGE:6",
+      "subject": "deutsch",
+      "links": []
+    },
+    {
+      "family": "anleitung:foundation:GRUNDLAGE:7",
+      "subject": "deutsch",
+      "links": []
+    },
+    {
+      "family": "library:foundation:GRUNDLAGE:0",
+      "subject": "reading",
+      "links": []
+    },
+    {
+      "family": "library:foundation:GRUNDLAGE:1",
+      "subject": "reading",
+      "links": []
+    },
+    {
+      "family": "library:foundation:GRUNDLAGE:2",
+      "subject": "reading",
+      "links": []
+    },
+    {
+      "family": "library:foundation:GRUNDLAGE:3",
+      "subject": "reading",
+      "links": []
+    },
+    {
+      "family": "library:foundation:GRUNDLAGE:4",
+      "subject": "reading",
+      "links": []
+    },
+    {
+      "family": "library:foundation:GRUNDLAGE:5",
+      "subject": "reading",
+      "links": []
+    },
+    {
+      "family": "library:foundation:GRUNDLAGE:6",
+      "subject": "reading",
+      "links": []
+    },
+    {
+      "family": "library:foundation:GRUNDLAGE:7",
+      "subject": "reading",
+      "links": []
+    },
+    {
+      "family": "poetry:foundation:neuland",
+      "subject": "reading",
+      "links": []
+    },
+    {
+      "family": "finish:foundation:neuland",
+      "subject": "learner",
+      "links": []
+    },
+    {
+      "family": "team:foundation:neuland",
+      "subject": "learner",
+      "links": []
+    },
+    {
+      "family": "school:foundation:neuland",
+      "subject": "learner",
+      "links": []
+    },
+    {
+      "family": "music:foundation:neuland",
+      "subject": "events",
+      "links": []
+    },
+    {
+      "family": "times:foundation:neuland",
+      "subject": "maths",
+      "links": [
+        "G3-OPS-GROUP-MULT"
+      ]
+    },
+    {
+      "family": "fractions:foundation:neuland",
+      "subject": "maths",
+      "links": [
+        "G3-FRAC-READ"
+      ]
+    },
+    {
+      "family": "area:foundation:neuland",
+      "subject": "maths",
+      "links": [
+        "G3-MEASURE-AREA-TILE"
+      ]
+    },
+    {
+      "family": "elapsed:foundation:neuland",
+      "subject": "maths",
+      "links": [
+        "G3-TIME-ELAPSED"
+      ]
+    },
+    {
+      "family": "mass:foundation:neuland",
+      "subject": "maths",
+      "links": [
+        "G3-MEASURE-MASS-METRIC"
+      ]
+    }
+  ],
+  "bqTextSample": [
+    {
+      "id": "BQ:numbers:generator:clockRead",
+      "variant": 0,
+      "mainText": "Look at the short hand for the hour. Then count the long hand’s minutes in steps of five.",
+      "visibleText": "Look at the short hand for the hour. Then count the long hand’s minutes in steps of five.",
+      "match": true,
+      "image": "BQ-original-1-1280.png"
+    },
+    {
+      "id": "BQ:forces:generator:varCtrlQ:VARCTRL",
+      "variant": 0,
+      "mainText": "Think about one fair change at a time. Rougher surfaces rub more; compare distances to test your idea.",
+      "visibleText": "Think about one fair change at a time. Rougher surfaces rub more; compare distances to test your idea.",
+      "match": true,
+      "image": "BQ-original-2-390.png"
+    },
+    {
+      "id": "BQ:round:generator:roundThousandQ",
+      "variant": 0,
+      "mainText": "Find 8730 between 8000 and 9000. The halfway point is 8500. Which end is nearer?",
+      "visibleText": "Find 8730 between 8000 and 9000. The halfway point is 8500. Which end is nearer?",
+      "match": true,
+      "image": "BQ-original-3-1280.png"
+    },
+    {
+      "id": "BQ:numbers:generator:numberParts",
+      "variant": 0,
+      "mainText": "Keep the whole (500) separate from the known part (270). Mark them on a number line. What needs to be added to reach the whole?",
+      "visibleText": "Keep the whole (500) separate from the known part (270). Mark them on a number line. What needs to be added to reach the whole?",
+      "match": true,
+      "image": "BQ-original-4-390.png"
+    },
+    {
+      "id": "BQ:numbers:generator:placeValue",
+      "variant": 1,
+      "mainText": "Match each digit with its column. A digit has a different value in each column. Start with the ones on the right.",
+      "visibleText": "Match each digit with its column. A digit has a different value in each column. Start with the ones on the right.",
+      "match": true,
+      "image": "BQ-original-5-1280.png"
+    },
+    {
+      "id": "BQ:wordprob:generator:subtract4Q",
+      "variant": 0,
+      "mainText": "Take it away in two steps: first the thousands (5,415 − 2,000), write the middle result, then take away the rest (630).",
+      "visibleText": "Take it away in two steps: first the thousands (5,415 − 2,000), write the middle result, then take away the rest (630).",
+      "match": true,
+      "image": "BQ-original-6-390.png"
+    },
+    {
+      "id": "BQ:anleitung:bank:ANL_MC",
+      "variant": 0,
+      "mainText": "Prüfe den Satz Schritt für Schritt: Wer handelt? Was wird gemacht? Bei einem trennbaren Verb steht die Vorsilbe am Ende.",
+      "visibleText": "Prüfe den Satz Schritt für Schritt: Wer handelt? Was wird gemacht? Bei einem trennbaren Verb steht die Vorsilbe am Ende.",
+      "match": true,
+      "image": "BQ-original-7-1280.png"
+    },
+    {
+      "id": "BQ:graphs:generator:barReadQ",
+      "variant": 0,
+      "mainText": "Read the title, labels and scale. Match one bar to its label and follow it to the numbered scale.",
+      "visibleText": "Read the title, labels and scale. Match one bar to its label and follow it to the numbered scale.",
+      "match": true,
+      "image": "BQ-original-8-390.png"
+    },
+    {
+      "id": "BQ:opinion:bank:OPINION_MC",
+      "variant": 0,
+      "mainText": "Use OREO: Opinion, Reason, Example, Opinion again. Ask whether this sentence says what someone thinks, why, or what happened.",
+      "visibleText": "Use OREO: Opinion, Reason, Example, Opinion again. Ask whether this sentence says what someone thinks, why, or what happened.",
+      "match": true,
+      "image": "BQ-original-9-1280.png"
+    },
+    {
+      "id": "BQ:words:bank:INFER",
+      "variant": 0,
+      "mainText": "Find the base word. Read the part added at the front or end, or look for a clue in the text.",
+      "visibleText": "Find the base word. Read the part added at the front or end, or look for a clue in the text.",
+      "match": true,
+      "image": "BQ-original-10-390.png"
+    }
+  ],
+  "status": "LOCALLY_PASSED: requested R2B mouse/Chromium scope; six confirmed unchanged source-SVG diagnostics in exhaustive BQ scan, no global console-clean claim; Touch/iPad and external Claude not tested",
+  "finishedAt": "2026-12-18T12:10:33.741Z"
+}

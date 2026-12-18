@@ -77,12 +77,28 @@ export function createDatenLogikRenderer(M,H,C){
   return `${bank}<div class="dlc-data-rows">${seed.categories.map((v,i)=>`<section class="dlc-data-row"><h4>${e(w(v))}</h4>${r==='data-strips'?`${cubePile(ownCounts[i])}<p>${s.placements.map((p,j)=>p===i?`${j+1}: ${e(w(seed.values[j]))}`:'').filter(Boolean).join(' · ')}</p>${b(r,{type:'place',region:i},`${L.place}: ${w(v)}`,'',s.selected===null)}`:`${tallies(ownCounts[i])}<div class="dlc-controls">${b(r,{type:'count',index:i,delta:1},`${L.addTally}: ${w(v)}`)}${b(r,{type:'count',index:i,delta:-1},`${L.removeTally}: ${w(v)}`,'',ownCounts[i]===0)}</div>`}${numeric(t,r,'frequency',s.frequencies[i],`frequency-${i}`,`${L.frequency}: ${w(v)}`,{index:i})}${t.kind==='mode'?b(r,{type:'mark',index:i},`${L.markMode}: ${w(v)}`,`aria-pressed="${s.marked.includes(i)}"`):''}</section>`).join('')}</div>${t.kind==='mode'?note(t,r,s):''}`;
  }
  function sortRoute(t,r,s){
-  const seed=t.seed,a=w(seed.rules[0]),bb=w(seed.rules[1]),members=region=>s.placements.map((p,i)=>p===region?cardLabel(seed,i):'').filter(Boolean).join(' · '),regionNames=[L.neither,L.onlyB,L.onlyA,L.both];
-  const short=[L.neitherShort,`${L.only} ${bb}`,`${L.only} ${a}`,L.bothShort];
+  const seed=t.seed,a=w(seed.rules[0]),bb=w(seed.rules[1]),members=region=>s.placements.map((p,i)=>p===region?cardLabel(seed,i):'').filter(Boolean).join(' · ');
+  const numberVenn=t.typeId==='G3-DATA-VENN';
+  const regionNames=numberVenn?L.vennRegions:[L.neither,L.onlyB,L.onlyA,L.both];
+  const short=numberVenn?regionNames:[L.neitherShort,`${L.only} ${bb}`,`${L.only} ${a}`,L.bothShort];
   const drop=region=>`<div class="dlc-region"><strong>${e(short[region])}</strong><p>${e(members(region)||'—')}</p>${b(r,{type:'place',region},L.place,`aria-label="${e(`${L.place}: ${regionNames[region]}`)}"`,s.selected===null)}</div>`;
   const table=()=>`<div class="dlc-sort-table"><span></span><strong>${e(bb)}</strong><strong>${e(bb)}: ${e(L.no)}</strong><strong>${e(a)}</strong>${drop(3)}${drop(2)}<strong>${e(a)}: ${e(L.no)}</strong>${drop(1)}${drop(0)}</div>`;
   const tree=()=>`<div class="dlc-sort-tree">${[true,false].map(isA=>`<section><h4>${e(a)}: ${e(isA?L.yes:L.no)}</h4><div>${[true,false].map(isB=>`<section><p>${e(bb)}: ${e(isB?L.yes:L.no)}</p>${drop((isA?2:0)+(isB?1:0))}</section>`).join('')}</div></section>`).join('')}</div>`;
-  const venn=()=>`<div class="dlc-venn"><svg viewBox="0 0 360 235" aria-hidden="true"><circle cx="132" cy="105" r="90" fill="#c9e1f0" stroke="#246eab"/><circle cx="228" cy="105" r="90" fill="#efda91" fill-opacity=".65" stroke="#946a0b"/></svg><p><strong>${e(a)}</strong> ∩ <strong>${e(bb)}</strong></p><div class="dlc-venn-regions">${[2,3,1,0].map(drop).join('')}</div></div>`;
+  function venn(){
+   const alt=lang==='de'?`Linker Kreis: ${a}. Rechter Kreis: ${bb}.`:`Left circle: ${a}. Right circle: ${bb}.`;
+   const right=numberVenn?L.vennRightLines:[bb];
+   return `<div class="dlc-venn">
+    <svg viewBox="0 0 360 210" role="img" aria-label="${e(alt)}">
+     <circle cx="125" cy="105" r="96" fill="#c9e1f0" stroke="#246eab"/>
+     <circle cx="235" cy="105" r="96" fill="#efda91" fill-opacity=".65" stroke="#946a0b"/>
+     <g fill="#202c40" text-anchor="middle" font-weight="700" font-size="18">
+      <text x="84" y="111">${e(a)}</text>
+      <text x="276" y="${numberVenn?100:111}">${right.map((line,i)=>`<tspan x="276" dy="${i?22:0}">${e(line)}</tspan>`).join(' ')}</text>
+     </g>
+    </svg>
+    <div class="dlc-venn-regions">${[2,3,1,0].map(drop).join('')}</div>
+   </div>`;
+  }
   return `${cards(t,r,s)}${r==='venn'?venn():r==='classification-tree'?tree():table()}${answer(t,r,s)}${note(t,r,s)}`;
  }
  const combinations=attributes=>attributes.reduce((acc,vs)=>acc.flatMap(p=>vs.map(v=>[...p,v])),[[]]);
@@ -211,9 +227,9 @@ export function createDatenLogikRenderer(M,H,C){
     const highest=Math.max(...a.counts),values=a.modes.join(lang==='de'?' und ':' and ');
     body=`<p>${e(L.workedMode)}</p><table class="dlc-worked-frequency"><caption>${e(L.workedOriginalFrequencies)}</caption><thead><tr><th scope="col">${e(L.workedOriginalValue)}</th><th scope="col">${e(L.workedTallies)}</th><th scope="col">${e(L.workedFrequency)}</th></tr></thead><tbody>${s.categories.map((v,i)=>`<tr class="${a.modes.includes(v)?'dlc-worked-mode':''}"><th scope="row">${e(w(v))}</th><td>${tallies(a.counts[i])}</td><td><strong>${a.counts[i]}</strong>${a.modes.includes(v)?`<span class="dlc-mode-badge">${e(L.workedHighestFrequency)}</span>`:''}</td></tr>`).join('')}</tbody></table><p>${e(format(a.modes.length===1?L.workedModeOne:L.workedModeMany,{values,frequency:highest}))}</p>`;break;
    }
-   case 'sort':body=`<ul>${a.placements.map((region,i)=>`<li>${e(cardLabel(s,i))} → ${e([L.neither,L.onlyB,L.onlyA,L.both][region])}</li>`).join('')}</ul><p>${e(L.sortingReason)}</p>`;break;
+   case 'sort':body=`<ul>${a.placements.map((region,i)=>`<li>${e(cardLabel(s,i))} → ${e((task.typeId==='G3-DATA-VENN'?L.vennRegions:[L.neither,L.onlyB,L.onlyA,L.both])[region])}</li>`).join('')}</ul><p>${e(L.sortingReason)}</p>`;break;
    case 'combinations':body=`${tree(a.outcomes)}<p>${e(L.outcomeCount)}: ${a.denominator}</p>${a.numerator!==null?`<p>${e(L.fraction)}: ${a.numerator}/${a.denominator}</p><p>${e(L.sequenceReason)}</p>`:`<p>${e(L.treeReason)}</p>`}`;break;
-   case 'read-graph':body=`${pictures([s.pictures*2],s.key,[s.name])}<p>${s.pictures} × ${s.key} = ${a.answer}</p><p>${e(L.readReason)}</p>`;break;
+   case 'read-graph':body=`${pictures([s.pictures*2],s.key,[s.name])}<p>${new Intl.NumberFormat(lang==='de'?'de-DE':'en-US').format(s.pictures)} × ${s.key} = ${a.answer}</p><p>${e(L.readReason)}</p>`;break;
    case 'build-graph':body=`${barGraph(a.values,s.categories,a.barKey)}${pictures(a.pictureHalves,a.key,s.categories)}<p>${a.values.map((n,i)=>`${s.categories[i]} = ${n}`).join(' · ')}</p><p>${e(L.scaleReason)}</p>`;break;
    case 'compare':body=`<p>${a.equal.join(' = ')} · ${e(L.difference)}: ${a.difference}</p>`;break;
    case 'mean':{

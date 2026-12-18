@@ -75,13 +75,17 @@ export function candidateBqHint(q){
 // Only exact, editorially approved finite fixtures receive this field at build time.
 export function currentBqHint(q){return typeof q.mockOpenHint==='string'?q.mockOpenHint:null;}
 
-export function createBqRenderer(M,H,C,hintFunction){
+export function originalBqHint(q,task,binding){const row=binding?.byId?.[task?.id];return row&&typeof row.text==='string'?row.text:null;}
+
+export function createBqRenderer(M,H,C,hintFunction,g3Links={}){
  const {esc,button,input}=H,de=H.language==='de';
  const q=task=>task.seed.question;
  const text=(a,b)=>de?a:b;
  function given(task){
   if(task.seed.studio){const s=task.seed.studio;return `<p>${esc(s.recorder?text('Wähle eine Seite aus deinem Lesebuch. Lies sie mehrmals laut. Wenn du dich aufnehmen möchtest, nutze dein eigenes Aufnahmegerät und besprich die Aufnahme mit einem Erwachsenen.','Choose a page from your reading book. Read it aloud several times. To record, use your own recording tool and discuss it with a grown-up.'):s.intro)}</p>`;}
-  return `<div class='bqs-visual'>${q(task).visual||''}</div>`;
+  const links=g3Links[task.seed.familyId]||[];
+  const related=links.length?`<aside class='bqs-g3-links'><p>${esc(text('Hier öffnest du ein anderes Beispiel. Deine BQ-Aufgabe bleibt erhalten.','This opens a different example. Your BQ task stays as it is.'))}</p>${links.map(link=>`<button type='button' class='bq-button bq-button--secondary' data-action='select' data-type='${esc(link.typeId)}'>${esc(text('Andere Bedienwege: ','Other ways to work: ')+(link.title?.[de?'de':'en']||link.typeId))}</button>`).join('')}</aside>`:'';
+  return `<div class='bqs-visual'>${q(task).visual||''}</div>${related}`;
  }
  function route(task,route,s){
   let work;
@@ -103,8 +107,16 @@ export function createBqRenderer(M,H,C,hintFunction){
   const answer=Array.isArray(s.answer)?`<ol>${s.answer.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:s.html?s.answer:`<p><strong>${esc(s.answer)}</strong></p>`;
   return `${answer}<p>${esc(s.explain)}</p>`;
  }
- function hint(task){return `<p>${esc(task.seed.studio?task.seed.studio.tips[0]:hintFunction(q(task)))}</p>`;}
- const hintCount=task=>task.seed.studio||hintFunction(q(task))?1:0;
+ function hint(task){
+  if(task.seed.studio)return `<p>${esc(task.seed.studio.tips[0])}</p>`;
+  const value=hintFunction(q(task),task);
+  if(value===null)return `<p>${esc(text('BQ zeigt zu diesem Beispiel keinen Tipp.','BQ does not show a hint for this example.'))}</p>`;
+  // The pinned BQ hint renderer returns a number line, card or table for these coaches.
+  const hasVisual=['round','round-explain','benchmark','missing-part','place-value'].includes(q(task).coach?.family);
+  const note=hasVisual?`<p class="bq-muted bqs-hint-visual-note">${esc(text('BQ zeigt dazu zusätzlich ein Bild','BQ also shows a picture with this hint.'))}</p>`:'';
+  return `<p class="ll2-badge bqs-original-hint-badge">${esc(text('So zeigt BQ diesen Tipp','This is how BQ shows this hint'))}</p><p class="bqs-original-hint">${esc(value)}</p>${note}`;
+ }
+ const hintCount=task=>task.seed.studio||hintFunction(q(task),task)?1:0;
  return {given,route,worked,hint,hintCount};
 }
 

@@ -156,7 +156,7 @@ export const DATEN_LOGIK_TEXTS = {
       "G3-DATA-VENN": {
         "title": "Mit Schnittmenge und Außenbereich sortieren",
         "goal": "Mit Schnittmenge und Außenbereich sortieren",
-        "prompt": "Sortiere die Zahlen nach „gerade“ und „Vielfaches von 3“. Nutze auch Schnittmenge und Außenbereich. Wie viele gehören zu beiden? Erkläre eine Zuordnung.",
+        "prompt": "Sortiere die Zahlen nach „gerade“ und „durch 3 teilbar“. Nutze auch Schnittmenge und Außenbereich. Wie viele gehören zu beiden? Erkläre eine Zuordnung.",
         "hints": [
           "Prüfe die beiden Eigenschaften unabhängig voneinander. Eine Zahl kann beide erfüllen.",
           "Der Außenbereich bedeutet, dass keine der beiden Eigenschaften passt."
@@ -457,7 +457,7 @@ export const DATEN_LOGIK_TEXTS = {
         "mint": "Minze",
         "basil": "Basilikum",
         "even": "gerade",
-        "multiple3": "Vielfaches von 3"
+        "multiple3": "durch 3 teilbar"
       },
       "directions": {
         "E": "→ rechts",
@@ -554,6 +554,8 @@ export const DATEN_LOGIK_TEXTS = {
       "unplaced": "Noch nicht zugeordnet",
       "both": "Beide Eigenschaften",
       "onlyA": "Nur erste Eigenschaft",
+      "vennRightLines": ["durch 3", "teilbar"],
+      "vennRegions": ["weder gerade noch durch 3 teilbar", "nur durch 3 teilbar", "nur gerade", "gerade und durch 3 teilbar"],
       "onlyB": "Nur zweite Eigenschaft",
       "neither": "Keine der beiden Eigenschaften",
       "yes": "trifft zu",
@@ -562,7 +564,7 @@ export const DATEN_LOGIK_TEXTS = {
       "notCircle": "kein Kreis",
       "red": "rot",
       "circle": "Kreis",
-      "sortingReason": "Jede Karte wird auf beide Eigenschaften geprüft. Die beiden Ja-/Nein-Entscheidungen bestimmen genau eine Region. Nicht rot umfasst auch andere Farben als blau.",
+      "sortingReason": "Prüfe für jede Karte beide Regeln. Deine beiden Antworten zeigen den Platz. Karten, die zu keiner Regel passen, liegen außerhalb beider Gruppen.",
       "path": "Endpfad",
       "choice": "Auswahlstufe",
       "addOutcome": "Diese Kombination aufnehmen",
@@ -598,7 +600,7 @@ export const DATEN_LOGIK_TEXTS = {
       "bundle": "Fünf Einzelwerte hinzufügen",
       "units": "Einzelwerte in selbst gebauten Bündeln",
       "scaleReason": "Die Höhe zählt gleich große Intervalle; jedes Intervall hat den Wert der Skala. Beim Bilddiagramm zählt ein halbes Bild halb so viel wie ein ganzes.",
-      "readReason": "Die Legende gibt den Wert eines ganzen Bildes an. Volle Bilder und das halbe Bild ergeben zusammen die Anzahl. Am Balken liest du vom Ende waagerecht zur Skala.",
+      "readReason": "Nutze die Legende. Zähle ganze Bilder und das halbe Bild getrennt. Rechne ihre Werte zusammen.",
       "equal": "Kategorien mit gleicher Häufigkeit markieren",
       "difference": "Mein berechneter Unterschied",
       "decision": "Meine Entscheidung",
@@ -845,7 +847,7 @@ export const DATEN_LOGIK_TEXTS = {
       "G3-DATA-VENN": {
         "title": "Sort with overlap and outside regions",
         "goal": "Sort with overlap and outside regions",
-        "prompt": "Sort the numbers by “even” and “multiple of 3”, including the overlap and outside. How many belong to both? Explain one placement.",
+        "prompt": "Sort the numbers by “even” and “divisible by 3”, including the overlap and outside. How many belong to both? Explain one placement.",
         "hints": [
           "Check the two properties independently. One number can satisfy both.",
           "The outside region means that neither property fits."
@@ -1146,7 +1148,7 @@ export const DATEN_LOGIK_TEXTS = {
         "mint": "mint",
         "basil": "basil",
         "even": "even",
-        "multiple3": "multiple of 3"
+        "multiple3": "divisible by 3"
       },
       "directions": {
         "E": "→ right",
@@ -1243,6 +1245,8 @@ export const DATEN_LOGIK_TEXTS = {
       "unplaced": "Not placed yet",
       "both": "Both properties",
       "onlyA": "First property only",
+      "vennRightLines": ["divisible", "by 3"],
+      "vennRegions": ["neither even nor divisible by 3", "divisible by 3 only", "even only", "even and divisible by 3"],
       "onlyB": "Second property only",
       "neither": "Neither property",
       "yes": "yes",
@@ -1251,7 +1255,7 @@ export const DATEN_LOGIK_TEXTS = {
       "notCircle": "not a circle",
       "red": "red",
       "circle": "circle",
-      "sortingReason": "Check each card against both properties. Those yes/no decisions determine exactly one region. Not red includes colors other than blue.",
+      "sortingReason": "Check both rules for each card. Your two answers show where it belongs. Cards that match neither rule go outside both groups.",
       "path": "End path",
       "choice": "Choice stage",
       "addOutcome": "Record this combination",
@@ -1287,7 +1291,7 @@ export const DATEN_LOGIK_TEXTS = {
       "bundle": "Add five units",
       "units": "Units in bundles you built",
       "scaleReason": "The height counts equal intervals, each worth the scale value. Half a picture is worth half of a full picture.",
-      "readReason": "The key gives the value of a full picture. Full and half pictures together give the count. On the bar graph, read horizontally from the endpoint to the scale.",
+      "readReason": "Use the key. Count the whole pictures and the half picture separately, then add their values.",
       "equal": "Mark categories with the same frequency",
       "difference": "The difference I calculated",
       "decision": "My decision",

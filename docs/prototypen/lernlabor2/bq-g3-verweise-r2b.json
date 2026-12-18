@@ -1,0 +1,3728 @@
+{
+  "task": "BQ-LL2-NACHARBEIT-R2-20261217 Part B3",
+  "sourceCommit": "793b95c5291056023b617595c33992253082731e",
+  "inventorySha256": "2a2abf4874391739e01c3dc4823417005d9ef8049512137f0a357b37448c7c61",
+  "sourceMatrixSha256": "7ce472dfe21e88d834ffc20d3937fdee7a5540d690cda94412af014f9a8109c8",
+  "method": "Explicit group-by-group learning-action decisions from current source generator/foundation definitions and finite fixtures, compared with the129source-typegoals. No keyword matcher. Links open a different lab task, not the same BQ dataset. Partial relations and unmapped non-mathematics goals are stated.",
+  "groups": [
+    {
+      "groupId": "numbers:generator:clockRead",
+      "decision": "linked",
+      "typeIds": [
+        "G3-TIME-READ"
+      ],
+      "rationale": "Uhrbild in Stunden/Minuten lesen.",
+      "limits": "BQ nutzt Auswahl und meist Fünferminuten; G3 hat eigene Eingabe und andere Zeiten.",
+      "sourceRefs": [
+        {
+          "path": "src/module/zahlenfragen.mjs",
+          "line": 32,
+          "symbol": "clockRead"
+        }
+      ],
+      "sourceGroupName": [
+        "Uhrzeit ablesen",
+        "Read a clock"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "numbers:generator:clockPick",
+      "decision": "linked",
+      "typeIds": [
+        "G3-TIME-TRANSLATE",
+        "G3-TIME-SET"
+      ],
+      "rationale": "Zeitwörter und Zeigerbild verbinden; gewünschte Uhrlage herstellen.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "src/module/zahlenfragen.mjs",
+          "line": 45,
+          "symbol": "clockPick"
+        }
+      ],
+      "sourceGroupName": [
+        "Passendes Uhrbild wählen",
+        "Choose a matching clock"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "numbers:generator:ampm",
+      "decision": "linked",
+      "typeIds": [
+        "G3-TIME-TRANSLATE"
+      ],
+      "rationale": "Vormittag/Nachmittag mit Zeitdarstellung verbinden.",
+      "limits": "G3 ergänzt die 24-Stunden-Schreibweise.",
+      "sourceRefs": [
+        {
+          "path": "src/module/zahlenfragen.mjs",
+          "line": 57,
+          "symbol": "ampm"
+        }
+      ],
+      "sourceGroupName": [
+        "Vormittag oder Nachmittag",
+        "AM or PM"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "numbers:generator:numberLine",
+      "decision": "linked",
+      "typeIds": [
+        "G3-OPS-LINE-ADD",
+        "G3-OPS-LINE-SUB",
+        "G3-OPS-COMPENSATE"
+      ],
+      "rationale": "Der Generator hat positive, negative und überschießende Sprungfolgen; G3 bietet geplante eigene Sprünge statt Ablesen.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "src/module/zahlenfragen.mjs",
+          "line": 65,
+          "symbol": "numberLine"
+        }
+      ],
+      "sourceGroupName": [
+        "Zahlenstrahlsprünge ablesen",
+        "Read number-line jumps"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "numbers:generator:placeValue",
+      "decision": "linked",
+      "typeIds": [
+        "G3-NUM-DIGIT",
+        "G3-NUM-ORDER",
+        "G3-NUM-READ",
+        "G3-NUM-CHANGE"
+      ],
+      "rationale": "Quellzweige bestimmen Ziffernwerte, vergleichen, setzen Stellen zusammen oder verändern eine Stelle.",
+      "limits": "BQ umfasst vierstellige Zahlen; G3-Beispiele sind teilweise dreistellig.",
+      "sourceRefs": [
+        {
+          "path": "src/module/zahlenfragen.mjs",
+          "line": 76,
+          "symbol": "placeValue"
+        }
+      ],
+      "sourceGroupName": [
+        "Stellenwert bestimmen",
+        "Identify place value"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "numbers:generator:expandedZeroQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-NUM-READ",
+        "G3-NUM-DIGIT"
+      ],
+      "rationale": "Nullstelle und Stellenanteile beim Übersetzen der Zahl erhalten.",
+      "limits": "Andere Stellenzahl und Zahlenwerte im Labor.",
+      "sourceRefs": [
+        {
+          "path": "src/module/zahlenfragen.mjs",
+          "line": 107,
+          "symbol": "expandedZeroQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Null im Stellenwert",
+        "Zero as a placeholder"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "numbers:generator:oddEven",
+      "decision": "linked",
+      "typeIds": [
+        "G3-NUM-PARITY"
+      ],
+      "rationale": "Gerade/ungerade über Einerstelle bzw. Paarbildung erkennen.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "src/module/zahlenfragen.mjs",
+          "line": 122,
+          "symbol": "oddEven"
+        }
+      ],
+      "sourceGroupName": [
+        "Gerade und ungerade",
+        "Even and odd"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "numbers:generator:numberParts",
+      "decision": "linked",
+      "typeIds": [
+        "G3-ALG-UNKNOWN",
+        "G3-OPS-WORD-COMBINE"
+      ],
+      "rationale": "numberParts delegiert an fehlenden Teil; bekanntes Ganzes und bekannte Teile unterscheiden.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "index.html",
+          "line": 1710,
+          "symbol": "numberParts"
+        }
+      ],
+      "sourceGroupName": [
+        "Zahlenteile ergänzen",
+        "Find missing number parts"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "numbers:generator:mental",
+      "decision": "linked",
+      "typeIds": [
+        "G3-OPS-PARTITION",
+        "G3-OPS-STRATEGY"
+      ],
+      "rationale": "Addition/Subtraktion in Hunderter- und Zehnerschritten; G3 erlaubt eigenen Rechenweg.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "src/module/zahlenfragen.mjs",
+          "line": 130,
+          "symbol": "mental"
+        }
+      ],
+      "sourceGroupName": [
+        "Im Kopf rechnen",
+        "Mental arithmetic"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "round:generator:roundThousandQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-NUM-ROUND"
+      ],
+      "rationale": "Dasselbe Abstands-/Mittelpunktprinzip beim Runden.",
+      "limits": "Nur Teilzielverwandtschaft: BQ rundet auf Tausender, G3-Beispiele auf Zehner/Hunderter.",
+      "sourceRefs": [
+        {
+          "path": "src/module/rundungsfragen.mjs",
+          "line": 58,
+          "symbol": "roundThousandQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Auf Tausender runden",
+        "Round to thousands"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "round:generator:nearestHundredQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-NUM-ROUND"
+      ],
+      "rationale": "Nachbarwerte, Mitte und Abstände beim Runden verwenden.",
+      "limits": "Je nach BQ-Zweig anderer Zusammenhang oder Rundungsmaßstab als im G3-Beispiel.",
+      "sourceRefs": [
+        {
+          "path": "src/module/rundungsfragen.mjs",
+          "line": 37,
+          "symbol": "nearestHundredQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Zum nächsten Hunderter runden",
+        "Round to the nearest hundred"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "round:generator:benchmarkQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-NUM-ROUND",
+        "G3-NUM-ORDER"
+      ],
+      "rationale": "Nachbarhunderter und Lage zur Vergleichszahl finden.",
+      "limits": "Nachbarwert wählen ist nicht dasselbe wie auf den näheren Nachbarn runden.",
+      "sourceRefs": [
+        {
+          "path": "src/module/rundungsfragen.mjs",
+          "line": 43,
+          "symbol": "benchmarkQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Nachbarhunderter bestimmen",
+        "Find neighboring hundreds"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "round:generator:roundWordQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-NUM-ROUND"
+      ],
+      "rationale": "Nachbarwerte, Mitte und Abstände beim Runden verwenden.",
+      "limits": "Je nach BQ-Zweig anderer Zusammenhang oder Rundungsmaßstab als im G3-Beispiel.",
+      "sourceRefs": [
+        {
+          "path": "src/module/rundungsfragen.mjs",
+          "line": 50,
+          "symbol": "roundWordQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Runden im Zusammenhang",
+        "Rounding in context"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "round:generator:roundTenQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-NUM-ROUND"
+      ],
+      "rationale": "Nachbarwerte, Mitte und Abstände beim Runden verwenden.",
+      "limits": "Je nach BQ-Zweig anderer Zusammenhang oder Rundungsmaßstab als im G3-Beispiel.",
+      "sourceRefs": [
+        {
+          "path": "src/module/rundungsfragen.mjs",
+          "line": 117,
+          "symbol": "roundTenQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Auf Zehner runden",
+        "Round to tens"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "round:generator:estimateQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-OPS-ESTIMATE"
+      ],
+      "rationale": "Gerundete Summanden zum Überschlagen und Plausibilisieren nutzen.",
+      "limits": "G3 nutzt einen eigenen Zahlensatz und gegebenenfalls andere Summandenzahl.",
+      "sourceRefs": [
+        {
+          "path": "src/module/rundungsfragen.mjs",
+          "line": 74,
+          "symbol": "estimateQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Summe überschlagen",
+        "Estimate a sum"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "round:generator:threeAddendsQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-OPS-ESTIMATE"
+      ],
+      "rationale": "Gerundete Summanden zum Überschlagen und Plausibilisieren nutzen.",
+      "limits": "G3 nutzt einen eigenen Zahlensatz und gegebenenfalls andere Summandenzahl.",
+      "sourceRefs": [
+        {
+          "path": "src/module/rundungsfragen.mjs",
+          "line": 81,
+          "symbol": "threeAddendsQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Drei Summanden überschlagen",
+        "Estimate three addends"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "round:generator:distanceExplainQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-NUM-ROUND"
+      ],
+      "rationale": "Nachbarwerte, Mitte und Abstände beim Runden verwenden.",
+      "limits": "Je nach BQ-Zweig anderer Zusammenhang oder Rundungsmaßstab als im G3-Beispiel.",
+      "sourceRefs": [
+        {
+          "path": "src/module/rundungsfragen.mjs",
+          "line": 96,
+          "symbol": "distanceExplainQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Runden begründen",
+        "Explain rounding"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "round:generator:halfwayQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-NUM-ROUND"
+      ],
+      "rationale": "Nachbarwerte, Mitte und Abstände beim Runden verwenden.",
+      "limits": "Je nach BQ-Zweig anderer Zusammenhang oder Rundungsmaßstab als im G3-Beispiel.",
+      "sourceRefs": [
+        {
+          "path": "src/module/rundungsfragen.mjs",
+          "line": 101,
+          "symbol": "halfwayQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Die Mitte finden",
+        "Find the halfway point"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "round:generator:tenVsHundredQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-NUM-ROUND"
+      ],
+      "rationale": "Nachbarwerte, Mitte und Abstände beim Runden verwenden.",
+      "limits": "Je nach BQ-Zweig anderer Zusammenhang oder Rundungsmaßstab als im G3-Beispiel.",
+      "sourceRefs": [
+        {
+          "path": "src/module/rundungsfragen.mjs",
+          "line": 108,
+          "symbol": "tenVsHundredQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Zehner- und Hunderterschätzung vergleichen",
+        "Compare estimates"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "combos:generator:combosQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-NUM-RENAME"
+      ],
+      "rationale": "Mehrere verschiedene wertgleiche Zerlegungen einer Gesamtzahl.",
+      "limits": "G3 nutzt Stellenwertmaterial, BQ wählt drei Summenzeilen.",
+      "sourceRefs": [
+        {
+          "path": "src/module/zahlenfragen.mjs",
+          "line": 224,
+          "symbol": "combosQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Zahlen zerlegen",
+        "Decompose numbers"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "combos:generator:missingAddendQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-ALG-UNKNOWN",
+        "G3-OPS-INVERSE-ADD"
+      ],
+      "rationale": "Fehlenden Summanden durch Ergänzen oder Umkehroperation bestimmen.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "index.html",
+          "line": 1844,
+          "symbol": "missingAddendQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Fehlenden Summanden finden",
+        "Find a missing addend"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "combos:generator:anotherWayQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-NUM-RENAME"
+      ],
+      "rationale": "Eine andere Zerlegung mit gleichem Gesamtwert finden.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "src/module/zahlenfragen.mjs",
+          "line": 235,
+          "symbol": "anotherWayQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Einen anderen Rechenweg wählen",
+        "Choose another calculation"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "combos:generator:reasonableQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-OPS-ESTIMATE"
+      ],
+      "rationale": "Ein behauptetes Ergebnis mit gerundeter Schätzung prüfen.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "src/module/zahlenfragen.mjs",
+          "line": 241,
+          "symbol": "reasonableQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Ergebnis auf Plausibilität prüfen",
+        "Check whether a result is reasonable"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "wordprob:generator:findTotalQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-OPS-WORD-COMBINE"
+      ],
+      "rationale": "Ganzes und Teile in einer Geschichte unterscheiden.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "src/module/zahlenfragen.mjs",
+          "line": 302,
+          "symbol": "findTotalQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Gesamtmenge bestimmen",
+        "Find a total"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "wordprob:generator:subtract4Q",
+      "decision": "linked",
+      "typeIds": [
+        "G3-OPS-PARTITION",
+        "G3-OPS-LINE-SUB"
+      ],
+      "rationale": "Subtraktion in passende Teilabzüge zerlegen.",
+      "limits": "BQ ist vierstellig; G3 demonstriert die Strategie mit anderen, kleineren Zahlen.",
+      "sourceRefs": [
+        {
+          "path": "index.html",
+          "line": 1909,
+          "symbol": "subtract4Q"
+        }
+      ],
+      "sourceGroupName": [
+        "Vierstellige Zahlen subtrahieren",
+        "Subtract four-digit numbers"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "wordprob:generator:twoStepQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-OPS-MULTISTEP"
+      ],
+      "rationale": "Relevante Angaben für mehrere Rechenschritte verbinden.",
+      "limits": "BQ zieht zwei Teile ab; das G3-Beispiel verbindet Multiplikation und Subtraktion. Gemeinsames Planungsziel, andere Rechenstruktur.",
+      "sourceRefs": [
+        {
+          "path": "index.html",
+          "line": 1897,
+          "symbol": "twoStepQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Zweischrittige Sachaufgabe",
+        "Two-step word problem"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "wordprob:generator:operationQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-OPS-WORD-CHANGE",
+        "G3-OPS-MULTISTEP"
+      ],
+      "rationale": "Mehr und weniger in passende Rechenhandlungen einer veränderten Menge übersetzen.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "src/module/zahlenfragen.mjs",
+          "line": 307,
+          "symbol": "operationQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Rechenart auswählen",
+        "Choose an operation"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "wordprob:generator:calcCheckQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-OPS-INVERSE-ADD"
+      ],
+      "rationale": "Subtraktion mit der Umkehroperation kontrollieren.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "src/module/zahlenfragen.mjs",
+          "line": 314,
+          "symbol": "calcCheckQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Rechnung überprüfen",
+        "Check a calculation"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "wordprob:generator:partQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-OPS-WORD-COMBINE"
+      ],
+      "rationale": "Nur die verlangten Teile einer Gesamtmenge zusammenfassen.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "index.html",
+          "line": 1902,
+          "symbol": "partQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Teil einer Gesamtmenge",
+        "Part of a total"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "wordprob:generator:stickerMissingQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-ALG-UNKNOWN",
+        "G3-OPS-WORD-COMBINE"
+      ],
+      "rationale": "Einen unbekannten Teil aus Ganzem und bekanntem Teil finden.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "index.html",
+          "line": 1878,
+          "symbol": "stickerMissingQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Fehlende Sticker bestimmen",
+        "Find missing stickers"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "wordprob:generator:stickerComboQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-NUM-RENAME",
+        "G3-OPS-WORD-COMBINE"
+      ],
+      "rationale": "Zwei Teilmengen auf denselben Gesamtwert prüfen.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "src/module/zahlenfragen.mjs",
+          "line": 285,
+          "symbol": "stickerComboQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Stickermengen zerlegen",
+        "Decompose sticker quantities"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "wordprob:generator:funnyFaceQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-OPS-WORD-COMBINE"
+      ],
+      "rationale": "Restmenge als fehlenden Teil darstellen.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "index.html",
+          "line": 1883,
+          "symbol": "funnyFaceQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Restmenge bestimmen",
+        "Find a remaining quantity"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "wordprob:generator:roundTenAddQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-OPS-ESTIMATE"
+      ],
+      "rationale": "Mehrere Werte runden und danach addieren.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "src/module/zahlenfragen.mjs",
+          "line": 291,
+          "symbol": "roundTenAddQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Mit Zehnern addieren",
+        "Add tens"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "wordprob:generator:missingAddendQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-ALG-UNKNOWN",
+        "G3-OPS-INVERSE-ADD"
+      ],
+      "rationale": "Fehlenden Summanden ergänzen und mit Addition/Subtraktion prüfen.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "index.html",
+          "line": 1844,
+          "symbol": "missingAddendQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Fehlenden Summanden finden",
+        "Find a missing addend"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "detective:generator:travelTableQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-DATA-COMPARE"
+      ],
+      "rationale": "Datenzeilen lesen und größte/kleinste Werte samt Kategorie vergleichen.",
+      "limits": "G3 nutzt einen anderen Datensatz und andere Darstellung.",
+      "sourceRefs": [
+        {
+          "path": "src/module/zahlenfragen.mjs",
+          "line": 257,
+          "symbol": "travelTableQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Werte aus einer Tabelle lesen",
+        "Read table values"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "detective:generator:estimateTotalQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-OPS-ESTIMATE"
+      ],
+      "rationale": "Tabellenwerte gerundet zusammenfassen.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "src/module/zahlenfragen.mjs",
+          "line": 262,
+          "symbol": "estimateTotalQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Tabellensumme überschlagen",
+        "Estimate a table total"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "detective:generator:betweenHundredsQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-NUM-ROUND",
+        "G3-NUM-ORDER"
+      ],
+      "rationale": "Zahl zwischen benachbarten Hundertern lokalisieren.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "src/module/zahlenfragen.mjs",
+          "line": 267,
+          "symbol": "betweenHundredsQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Zahl zwischen Hundertern",
+        "Locate a number between hundreds"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "detective:generator:splitQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-NUM-RENAME"
+      ],
+      "rationale": "Verschiedene Teilmengen mit demselben Gesamtwert verbinden.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "src/module/zahlenfragen.mjs",
+          "line": 272,
+          "symbol": "splitQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Zahl aufteilen",
+        "Split a number"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "detective:generator:compareQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-NUM-ORDER"
+      ],
+      "rationale": "Zahlenwerte ordnen und die Vergleichsrichtung begründen.",
+      "limits": "BQ vergleicht vierstellige Zahlen, G3 hat andere Beispiele.",
+      "sourceRefs": [
+        {
+          "path": "src/module/zahlenfragen.mjs",
+          "line": 278,
+          "symbol": "compareQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Zahlen vergleichen",
+        "Compare numbers"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "forces:generator:frictionTableQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-DATA-COMPARE",
+        "G3-DATA-ARGUMENT"
+      ],
+      "rationale": "Tabellenwerte vergleichen und eine begrenzte Aussage mit Daten verbinden.",
+      "limits": "Nur mathematischer Datenteil; Reibungskonzept wird im G3-Mathematikbeispiel nicht gelehrt.",
+      "sourceRefs": [
+        {
+          "path": "src/module/zahlenfragen.mjs",
+          "line": 250,
+          "symbol": "frictionTableQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Reibungsdaten lesen",
+        "Read friction data"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "units:generator:unitPickQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-MEASURE-LENGTH-ESTIMATE",
+        "G3-MEASURE-MASS-METRIC",
+        "G3-MEASURE-CAPACITY-METRIC"
+      ],
+      "rationale": "Quelle unterscheidet Länge, Masse und Fassungsvermögen mit passenden Einheiten.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "src/module/zahlenfragen.mjs",
+          "line": 138,
+          "symbol": "unitPickQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Eine passende Einheit wählen",
+        "Choose a suitable unit"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "units:generator:convertQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-MEASURE-LENGTH-UNITS"
+      ],
+      "rationale": "cm/m umrechnen und Längen in gemeinsamen Einheiten vergleichen.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "src/module/zahlenfragen.mjs",
+          "line": 152,
+          "symbol": "convertQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Einheiten umrechnen",
+        "Convert units"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "units:generator:rulerQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-MEASURE-LENGTH"
+      ],
+      "rationale": "Linealskala ablesen und Längeneinheit benennen.",
+      "limits": "BQ hat eine feste Zeichnung, G3 zusätzlich Ausrichtung und Messhandlung.",
+      "sourceRefs": [
+        {
+          "path": "src/module/zahlenfragen.mjs",
+          "line": 166,
+          "symbol": "rulerQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Lineal ablesen",
+        "Read a ruler"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "units:generator:massRecordQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-MEASURE-MASS-METRIC"
+      ],
+      "rationale": "Zahlenwert und Masseeinheit gemeinsam erfassen.",
+      "limits": "G3 ergänzt Vergleichen/Bezugsgrößen statt identischer Tabelleneintragung.",
+      "sourceRefs": [
+        {
+          "path": "src/module/zahlenfragen.mjs",
+          "line": 219,
+          "symbol": "massRecordQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Masse mit Einheit erfassen",
+        "Record mass and unit"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "graphs:generator:barReadQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-DATA-GRAPH-READ",
+        "G3-DATA-COMPARE"
+      ],
+      "rationale": "Balkenwert/Skala lesen und größte/kleinste Kategorie vergleichen.",
+      "limits": "Physikalische Reibungsdeutung bleibt außerhalb des verlinkten G3-Mathematikbeispiels.",
+      "sourceRefs": [
+        {
+          "path": "src/module/zahlenfragen.mjs",
+          "line": 174,
+          "symbol": "barReadQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Balkendiagramm lesen",
+        "Read a bar chart"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "graphs:generator:scaleStepQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-MEASURE-SCALE"
+      ],
+      "rationale": "Wert eines unbeschrifteten Skalenabstands aus Nachbarzahlen bestimmen.",
+      "limits": "BQ zeigt eine lineare Zahlenskala; G3 eine Waagenskala mit Gramm.",
+      "sourceRefs": [
+        {
+          "path": "src/module/zahlenfragen.mjs",
+          "line": 201,
+          "symbol": "scaleStepQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Skalenschritte erkennen",
+        "Identify scale steps"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "graphs:generator:lineGraphQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-DATA-GRAPH-READ"
+      ],
+      "rationale": "Achsen, Skala und höchste/niedrigste Datenwerte lesen.",
+      "limits": "Nur Teilziel: BQ hat ein Liniendiagramm, G3 derzeit Bild-/Balkendiagramm; kein digitaler Linienweg behauptet.",
+      "sourceRefs": [
+        {
+          "path": "src/module/zahlenfragen.mjs",
+          "line": 209,
+          "symbol": "lineGraphQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Liniendiagramm lesen",
+        "Read a line graph"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "graphs:generator:barMissingQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-DATA-BAR-BUILD"
+      ],
+      "rationale": "Titel, Achsenbeschriftung und Skala eines vollständigen Balkendiagramms herstellen.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "src/module/zahlenfragen.mjs",
+          "line": 183,
+          "symbol": "barMissingQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Fehlenden Balkenwert bestimmen",
+        "Find a missing bar value"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "graphs:generator:tableConclusionQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-DATA-ARGUMENT",
+        "G3-DATA-COMPARE"
+      ],
+      "rationale": "Aus Tabellenwerten eine belegte Aussage wählen.",
+      "limits": "Gemeinsamer Datenteil, andere Sachfragen; Reibungserklärung wird nicht ersetzt.",
+      "sourceRefs": [
+        {
+          "path": "src/module/zahlenfragen.mjs",
+          "line": 192,
+          "symbol": "tableConclusionQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Eine Folgerung aus Daten wählen",
+        "Choose a conclusion from data"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "times:generator:groupsQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-OPS-GROUP-MULT"
+      ],
+      "rationale": "Gleich große Gruppen als wiederholte Menge/Malaufgabe darstellen.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "index.html",
+          "line": 2101,
+          "symbol": "groupsQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Gleich große Gruppen",
+        "Equal groups"
+      ],
+      "inspectedFiniteSamples": 3
+    },
+    {
+      "groupId": "times:generator:arrayQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-OPS-GROUP-MULT"
+      ],
+      "rationale": "Reihen und Spalten eines Punktefeldes als Produkt lesen.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "src/module/zahlenfragen.mjs",
+          "line": 325,
+          "symbol": "arrayQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Punktefelder lesen",
+        "Read arrays"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "times:generator:factQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-OPS-FACT-MULT"
+      ],
+      "rationale": "Mal-Fakten mit Darstellung verbinden.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "index.html",
+          "line": 2112,
+          "symbol": "factQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Malfakten",
+        "Multiplication facts"
+      ],
+      "inspectedFiniteSamples": 3
+    },
+    {
+      "groupId": "times:generator:skipQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-NUM-COUNT",
+        "G3-PAT-OPERATE"
+      ],
+      "rationale": "Gleiche Zählschritte fortsetzen und Rechenregel erkennen.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "index.html",
+          "line": 2116,
+          "symbol": "skipQ"
+        }
+      ],
+      "sourceGroupName": [
+        "In gleichen Schritten zählen",
+        "Skip-count"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "fractions:generator:shadedQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-FRAC-READ"
+      ],
+      "rationale": "Markierten Anteil mit Zähler/Nenner verbinden.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "src/module/zahlenfragen.mjs",
+          "line": 331,
+          "symbol": "shadedQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Bruchanteile ablesen",
+        "Read shaded fractions"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "fractions:generator:ofSetQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-OPS-DIV-SHARE",
+        "G3-FRAC-FAIRSHARE"
+      ],
+      "rationale": "Eine Menge in gleich große Teile teilen und einen Teil bestimmen.",
+      "limits": "BQ hat ganzzahlige Gruppen; G3-Fairshare kann gebrochene Ergebnisse enthalten.",
+      "sourceRefs": [
+        {
+          "path": "index.html",
+          "line": 2128,
+          "symbol": "ofSetQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Bruchteil einer Menge",
+        "Fraction of a set"
+      ],
+      "inspectedFiniteSamples": 3
+    },
+    {
+      "groupId": "fractions:generator:unitCompareQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-FRAC-COMPARE"
+      ],
+      "rationale": "Stammbrüche desselben Ganzen vergleichen.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "src/module/zahlenfragen.mjs",
+          "line": 341,
+          "symbol": "unitCompareQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Stammbrüche vergleichen",
+        "Compare unit fractions"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "area:generator:areaQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-MEASURE-AREA-TILE",
+        "G3-MEASURE-AREA-GRID"
+      ],
+      "rationale": "Fläche aus lückenlos belegten Quadrateinheiten bestimmen.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "index.html",
+          "line": 2143,
+          "symbol": "areaQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Fläche bestimmen",
+        "Find area"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "area:generator:perimQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-MEASURE-PERIMETER"
+      ],
+      "rationale": "Alle Randlängen zur gesamten Umrandung verbinden.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "index.html",
+          "line": 2147,
+          "symbol": "perimQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Umfang bestimmen",
+        "Find perimeter"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "area:generator:areaWhichQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-MEASURE-AREA-GRID",
+        "G3-MEASURE-PERIMETER"
+      ],
+      "rationale": "Flächeninhalt und Randlänge als verschiedene Größen unterscheiden.",
+      "limits": "Zwei getrennte G3-Beispiele statt derselben BQ-Frage.",
+      "sourceRefs": [
+        {
+          "path": "src/module/zahlenfragen.mjs",
+          "line": 347,
+          "symbol": "areaWhichQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Fläche und Umfang unterscheiden",
+        "Distinguish area and perimeter"
+      ],
+      "inspectedFiniteSamples": 3
+    },
+    {
+      "groupId": "elapsed:generator:elapsedQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-TIME-ELAPSED"
+      ],
+      "rationale": "Dauer zwischen Start- und Endzeit durch Weiterzählen bestimmen.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "index.html",
+          "line": 2155,
+          "symbol": "elapsedQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Zeitdauer bestimmen",
+        "Find elapsed time"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "elapsed:generator:laterQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-TIME-ELAPSED"
+      ],
+      "rationale": "Aus Startzeit und Dauer eine spätere Uhrzeit finden.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "src/module/zahlenfragen.mjs",
+          "line": 352,
+          "symbol": "laterQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Spätere Uhrzeit bestimmen",
+        "Find a later time"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "elapsed:generator:timeFactQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-TIME-UNITS"
+      ],
+      "rationale": "Stunde/Minute/Sekunde und Viertelstunde verbinden.",
+      "limits": "G3 deckt nicht jeden Wissenssatz der gemischten BQ-Gruppe in einem Beispiel ab.",
+      "sourceRefs": [
+        {
+          "path": "index.html",
+          "line": 2161,
+          "symbol": "timeFactQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Zeiteinheiten kennen",
+        "Know time units"
+      ],
+      "inspectedFiniteSamples": 3
+    },
+    {
+      "groupId": "mass:generator:massUnitQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-MEASURE-MASS-METRIC",
+        "G3-MEASURE-CAPACITY-METRIC"
+      ],
+      "rationale": "Passende g/kg bzw. mL/L verwenden; Quellzweige umfassen Masse und Fassungsvermögen.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "src/module/zahlenfragen.mjs",
+          "line": 358,
+          "symbol": "massUnitQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Masse- und Hohlmaßeinheit wählen",
+        "Choose mass or capacity units"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "mass:generator:kgQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-MEASURE-MASS-METRIC",
+        "G3-MEASURE-CAPACITY-METRIC"
+      ],
+      "rationale": "Beziehungen g/kg und mL/L anwenden.",
+      "limits": "G3 hat Vergleichs-/Kombinationsbeispiele statt identischer Umrechnungsfrage.",
+      "sourceRefs": [
+        {
+          "path": "index.html",
+          "line": 2166,
+          "symbol": "kgQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Gramm und Kilogramm",
+        "Grams and kilograms"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "mass:generator:kitchenScaleQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-MEASURE-SCALE"
+      ],
+      "rationale": "Skalenabstand bestimmen und Zeigerwert ablesen.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "src/module/zahlenfragen.mjs",
+          "line": 363,
+          "symbol": "kitchenScaleQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Waage ablesen",
+        "Read a scale"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "detective:generator:nearestHundredQ",
+      "decision": "linked",
+      "typeIds": [
+        "G3-NUM-ROUND"
+      ],
+      "rationale": "Nachbarwerte, Mitte und Abstände beim Runden verwenden.",
+      "limits": "Je nach BQ-Zweig anderer Zusammenhang oder Rundungsmaßstab als im G3-Beispiel.",
+      "sourceRefs": [
+        {
+          "path": "src/module/rundungsfragen.mjs",
+          "line": 37,
+          "symbol": "nearestHundredQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Zum nächsten Hunderter runden",
+        "Round to the nearest hundred"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "forces:generator:varCtrlQ:VARCTRL",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Physikalische Erklärung, Versuchsplanung oder Arbeitsvollständigkeit ist hier das führende Lernziel; kein verlässlich passender G3-Mathematikweg im begrenzten Abgleich.",
+      "limits": "Eine allgemeine Daten-/Modellbeziehung ist kein belegter Ersatz für dieses Sachziel.",
+      "sourceRefs": [
+        {
+          "path": "src/module/sprachfragen.mjs",
+          "line": 82,
+          "symbol": "varCtrlQ"
+        },
+        {
+          "path": "src/module/sprachfragen.mjs",
+          "line": 3,
+          "symbol": "VARCTRL"
+        }
+      ],
+      "sourceGroupName": [
+        "Variable und Kontrolle unterscheiden",
+        "Distinguish variables and controls"
+      ],
+      "inspectedFiniteSamples": 6
+    },
+    {
+      "groupId": "round:bank:ROUND_MC",
+      "decision": "linked",
+      "typeIds": [
+        "G3-NUM-ROUND",
+        "G3-OPS-ESTIMATE"
+      ],
+      "rationale": "Rundungsentscheidungen und Nutzen des Überschlagens begründen.",
+      "limits": "Gemischte Strategiefragen; verlinkte Arten üben benannte Teilziele.",
+      "sourceRefs": [
+        {
+          "path": "src/module/rundungsfragen.mjs",
+          "line": 88,
+          "symbol": "ROUND_MC"
+        }
+      ],
+      "sourceGroupName": [
+        "Rundungsstrategien auswählen",
+        "Choose rounding strategies"
+      ],
+      "inspectedFiniteSamples": 5
+    },
+    {
+      "groupId": "wordprob:bank:WPR_MC",
+      "decision": "linked",
+      "typeIds": [
+        "G3-OPS-WORD-COMBINE",
+        "G3-OPS-WORD-CHANGE",
+        "G3-OPS-MULTISTEP"
+      ],
+      "rationale": "Teile/Ganzes, Veränderung und mehrschrittigen Lösungsplan verstehen.",
+      "limits": "Gemischte Bank; kein Eins-zu-eins-Ersatz jeder Lesefrage.",
+      "sourceRefs": [
+        {
+          "path": "src/module/aufgabenbanken.mjs",
+          "line": 172,
+          "symbol": "WPR_MC"
+        }
+      ],
+      "sourceGroupName": [
+        "Sachaufgaben verstehen",
+        "Understand word problems"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "wordprob:bank:STK_MC",
+      "decision": "linked",
+      "typeIds": [
+        "G3-NUM-RENAME",
+        "G3-OPS-INVERSE-ADD"
+      ],
+      "rationale": "Zerlegungen und Ergebnisprüfung in Stickeraufgaben.",
+      "limits": "Gemischte Bank; andere G3-Zahlen und Kontexte.",
+      "sourceRefs": [
+        {
+          "path": "src/module/aufgabenbanken.mjs",
+          "line": 163,
+          "symbol": "STK_MC"
+        }
+      ],
+      "sourceGroupName": [
+        "Stickermengen und Strategien",
+        "Sticker quantities and strategies"
+      ],
+      "inspectedFiniteSamples": 6
+    },
+    {
+      "groupId": "forces:bank:SCI",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Physikalische Erklärung, Versuchsplanung oder Arbeitsvollständigkeit ist hier das führende Lernziel; kein verlässlich passender G3-Mathematikweg im begrenzten Abgleich.",
+      "limits": "Eine allgemeine Daten-/Modellbeziehung ist kein belegter Ersatz für dieses Sachziel.",
+      "sourceRefs": [
+        {
+          "path": "src/module/aufgabenbanken.mjs",
+          "line": 4,
+          "symbol": "SCI"
+        }
+      ],
+      "sourceGroupName": [
+        "Kräfte und Reibung verstehen",
+        "Understand forces and friction"
+      ],
+      "inspectedFiniteSamples": 26
+    },
+    {
+      "groupId": "forces:bank:CHAMP_MC",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Physikalische Erklärung, Versuchsplanung oder Arbeitsvollständigkeit ist hier das führende Lernziel; kein verlässlich passender G3-Mathematikweg im begrenzten Abgleich.",
+      "limits": "Eine allgemeine Daten-/Modellbeziehung ist kein belegter Ersatz für dieses Sachziel.",
+      "sourceRefs": [
+        {
+          "path": "src/module/aufgabenbanken.mjs",
+          "line": 132,
+          "symbol": "CHAMP_MC"
+        }
+      ],
+      "sourceGroupName": [
+        "Versuchsplanung und Begründung",
+        "Experimental design and reasoning"
+      ],
+      "inspectedFiniteSamples": 13
+    },
+    {
+      "groupId": "graphs:bank:COMPLETE_MC",
+      "decision": "linked",
+      "typeIds": [
+        "G3-DATA-BAR-BUILD"
+      ],
+      "rationale": "Im Balkendiagramm erkennen, welche Namen unter den Balken fehlen, und die Achse beschriften.",
+      "limits": "Der Verweis betrifft die Diagrammfrage dieser gemischten Gruppe. Die übrigen Fragen behandeln unter anderem Maßeinheiten und Versuchsplanung.",
+      "sourceRefs": [
+        {
+          "path": "src/module/aufgabenbanken.mjs",
+          "line": 114,
+          "symbol": "COMPLETE_MC"
+        }
+      ],
+      "sourceGroupName": [
+        "Vollständig dokumentieren",
+        "Record every part"
+      ],
+      "inspectedFiniteSamples": 6
+    },
+    {
+      "groupId": "opinion:bank:OPINION_MC",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/textfragen.mjs",
+          "line": 61,
+          "symbol": "OPINION_MC"
+        }
+      ],
+      "sourceGroupName": [
+        "Meinungen begründen",
+        "Support opinions"
+      ],
+      "inspectedFiniteSamples": 12
+    },
+    {
+      "groupId": "examples:bank:HYPO",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/textfragen.mjs",
+          "line": 18,
+          "symbol": "HYPO"
+        }
+      ],
+      "sourceGroupName": [
+        "Prüfbare Vorhersagen erkennen",
+        "Identify testable predictions"
+      ],
+      "inspectedFiniteSamples": 12
+    },
+    {
+      "groupId": "anleitung:bank:ANL_MC",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/aufgabenbanken.mjs",
+          "line": 179,
+          "symbol": "ANL_MC"
+        }
+      ],
+      "sourceGroupName": [
+        "Anleitungen verstehen",
+        "Understand instructions"
+      ],
+      "inspectedFiniteSamples": 10
+    },
+    {
+      "groupId": "library:bank:LIB_MC",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/aufgabenbanken.mjs",
+          "line": 70,
+          "symbol": "LIB_MC"
+        }
+      ],
+      "sourceGroupName": [
+        "Bibliothek und Recherche",
+        "Library and research"
+      ],
+      "inspectedFiniteSamples": 15
+    },
+    {
+      "groupId": "poetry:bank:POE_MC",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/aufgabenbanken.mjs",
+          "line": 212,
+          "symbol": "POE_MC"
+        }
+      ],
+      "sourceGroupName": [
+        "Gedichte und gemeinsame Gestaltung",
+        "Poetry and group work"
+      ],
+      "inspectedFiniteSamples": 8
+    },
+    {
+      "groupId": "finish:bank:COMPLETE_MC",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/aufgabenbanken.mjs",
+          "line": 114,
+          "symbol": "COMPLETE_MC"
+        }
+      ],
+      "sourceGroupName": [
+        "Arbeit vollständig bearbeiten",
+        "Complete every part"
+      ],
+      "inspectedFiniteSamples": 6
+    },
+    {
+      "groupId": "finish:bank:RESP_MC",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/aufgabenbanken.mjs",
+          "line": 123,
+          "symbol": "RESP_MC"
+        }
+      ],
+      "sourceGroupName": [
+        "Verantwortung für Lernarbeit",
+        "Responsibility for learning"
+      ],
+      "inspectedFiniteSamples": 6
+    },
+    {
+      "groupId": "team:bank:COOP_MC",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/aufgabenbanken.mjs",
+          "line": 156,
+          "symbol": "COOP_MC"
+        }
+      ],
+      "sourceGroupName": [
+        "Zusammenarbeiten",
+        "Cooperate"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "team:bank:TEAM_MC",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/aufgabenbanken.mjs",
+          "line": 148,
+          "symbol": "TEAM_MC"
+        }
+      ],
+      "sourceGroupName": [
+        "Im Team handeln",
+        "Work as a team"
+      ],
+      "inspectedFiniteSamples": 5
+    },
+    {
+      "groupId": "school:bank:SCH_MC",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/aufgabenbanken.mjs",
+          "line": 213,
+          "symbol": "SCH_MC"
+        }
+      ],
+      "sourceGroupName": [
+        "Über Lernen und Schulalltag nachdenken",
+        "Reflect on learning and school life"
+      ],
+      "inspectedFiniteSamples": 10
+    },
+    {
+      "groupId": "music:bank:MUS_MC",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/aufgabenbanken.mjs",
+          "line": 97,
+          "symbol": "MUS_MC"
+        }
+      ],
+      "sourceGroupName": [
+        "Musik und Bühnenarbeit",
+        "Music and stage work"
+      ],
+      "inspectedFiniteSamples": 14
+    },
+    {
+      "groupId": "trip:bank:TRIP_MC",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/aufgabenbanken.mjs",
+          "line": 88,
+          "symbol": "TRIP_MC"
+        }
+      ],
+      "sourceGroupName": [
+        "Eine Fahrt vorbereiten",
+        "Prepare for a trip"
+      ],
+      "inspectedFiniteSamples": 6
+    },
+    {
+      "groupId": "forces:bank:SCI_READ",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Physikalische Erklärung, Versuchsplanung oder Arbeitsvollständigkeit ist hier das führende Lernziel; kein verlässlich passender G3-Mathematikweg im begrenzten Abgleich.",
+      "limits": "Eine allgemeine Daten-/Modellbeziehung ist kein belegter Ersatz für dieses Sachziel.",
+      "sourceRefs": [
+        {
+          "path": "src/module/aufgabenbanken.mjs",
+          "line": 33,
+          "symbol": "SCI_READ"
+        }
+      ],
+      "sourceGroupName": [
+        "Versuchstexte verstehen",
+        "Understand experiment texts"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "words:bank:INFER",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/aufgabenbanken.mjs",
+          "line": 60,
+          "symbol": "INFER"
+        }
+      ],
+      "sourceGroupName": [
+        "Aus Texten folgern",
+        "Infer from text"
+      ],
+      "inspectedFiniteSamples": 7
+    },
+    {
+      "groupId": "forces:order:SCI_ORDER",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Physikalische Erklärung, Versuchsplanung oder Arbeitsvollständigkeit ist hier das führende Lernziel; kein verlässlich passender G3-Mathematikweg im begrenzten Abgleich.",
+      "limits": "Eine allgemeine Daten-/Modellbeziehung ist kein belegter Ersatz für dieses Sachziel.",
+      "sourceRefs": [
+        {
+          "path": "index.html",
+          "line": 1677,
+          "symbol": "SCI_ORDER"
+        }
+      ],
+      "sourceGroupName": [
+        "Versuchs- und Methodenschritte ordnen",
+        "Sequence investigation and method steps"
+      ],
+      "inspectedFiniteSamples": 3
+    },
+    {
+      "groupId": "opinion:order:OREO_SETS",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "index.html",
+          "line": 1725,
+          "symbol": "OREO_SETS"
+        }
+      ],
+      "sourceGroupName": [
+        "Einen OREO-Absatz ordnen",
+        "Sequence an OREO paragraph"
+      ],
+      "inspectedFiniteSamples": 6
+    },
+    {
+      "groupId": "examples:order:SEQ_SETS",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "index.html",
+          "line": 1824,
+          "symbol": "SEQ_SETS"
+        }
+      ],
+      "sourceGroupName": [
+        "Erzähl- und Methodenschritte ordnen",
+        "Sequence narrative and method steps"
+      ],
+      "inspectedFiniteSamples": 4
+    },
+    {
+      "groupId": "anleitung:order:ANL_ORDER",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "index.html",
+          "line": 1920,
+          "symbol": "ANL_ORDER"
+        }
+      ],
+      "sourceGroupName": [
+        "Eine Anleitung ordnen",
+        "Sequence instructions"
+      ],
+      "inspectedFiniteSamples": 3
+    },
+    {
+      "groupId": "opinion:generator:sentenceType:SENT",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/sprachfragen.mjs",
+          "line": 97,
+          "symbol": "sentenceType"
+        },
+        {
+          "path": "src/module/sprachfragen.mjs",
+          "line": 14,
+          "symbol": "SENT"
+        }
+      ],
+      "sourceGroupName": [
+        "Satzfunktion erkennen",
+        "Identify a sentence role"
+      ],
+      "inspectedFiniteSamples": 12
+    },
+    {
+      "groupId": "opinion:generator:oreoMC:OREO_MC",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/sprachfragen.mjs",
+          "line": 88,
+          "symbol": "oreoMC"
+        },
+        {
+          "path": "src/module/textfragen.mjs",
+          "line": 80,
+          "symbol": "OREO_MC"
+        }
+      ],
+      "sourceGroupName": [
+        "Eine OREO-Komponente erkennen",
+        "Identify an OREO component"
+      ],
+      "inspectedFiniteSamples": 16
+    },
+    {
+      "groupId": "opinion:generator:opinionFact:OPFACT",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/sprachfragen.mjs",
+          "line": 90,
+          "symbol": "opinionFact"
+        },
+        {
+          "path": "src/module/textfragen.mjs",
+          "line": 105,
+          "symbol": "OPFACT"
+        }
+      ],
+      "sourceGroupName": [
+        "Meinung und Tatsache unterscheiden",
+        "Distinguish opinion and fact"
+      ],
+      "inspectedFiniteSamples": 5
+    },
+    {
+      "groupId": "sentences:generator:capitalFixQ:SENTS",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/sprachfragen.mjs",
+          "line": 116,
+          "symbol": "capitalFixQ"
+        },
+        {
+          "path": "src/module/sprachfragen.mjs",
+          "line": 44,
+          "symbol": "SENTS"
+        }
+      ],
+      "sourceGroupName": [
+        "Großschreibung korrigieren",
+        "Correct capitalization"
+      ],
+      "inspectedFiniteSamples": 12
+    },
+    {
+      "groupId": "sentences:generator:properNounQ:SENTS",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/sprachfragen.mjs",
+          "line": 127,
+          "symbol": "properNounQ"
+        },
+        {
+          "path": "src/module/sprachfragen.mjs",
+          "line": 44,
+          "symbol": "SENTS"
+        }
+      ],
+      "sourceGroupName": [
+        "Eigennamen großschreiben",
+        "Capitalize proper names"
+      ],
+      "inspectedFiniteSamples": 12
+    },
+    {
+      "groupId": "sentences:generator:endMarkQ:ENDS",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/sprachfragen.mjs",
+          "line": 137,
+          "symbol": "endMarkQ"
+        },
+        {
+          "path": "src/module/sprachfragen.mjs",
+          "line": 59,
+          "symbol": "ENDS"
+        }
+      ],
+      "sourceGroupName": [
+        "Satzzeichen wählen",
+        "Choose an end mark"
+      ],
+      "inspectedFiniteSamples": 10
+    },
+    {
+      "groupId": "sentences:generator:countCapsQ:SENTS",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "index.html",
+          "line": 1831,
+          "symbol": "countCapsQ"
+        },
+        {
+          "path": "src/module/sprachfragen.mjs",
+          "line": 44,
+          "symbol": "SENTS"
+        }
+      ],
+      "sourceGroupName": [
+        "Fehlende Großbuchstaben zählen",
+        "Count missing capitals"
+      ],
+      "inspectedFiniteSamples": 12
+    },
+    {
+      "groupId": "examples:generator:specificExampleQ:SPECIFIC",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/sprachfragen.mjs",
+          "line": 143,
+          "symbol": "specificExampleQ"
+        },
+        {
+          "path": "src/module/textfragen.mjs",
+          "line": 39,
+          "symbol": "SPECIFIC"
+        }
+      ],
+      "sourceGroupName": [
+        "Konkrete Beispiele erkennen",
+        "Identify specific examples"
+      ],
+      "inspectedFiniteSamples": 9
+    },
+    {
+      "groupId": "words:generator:affixQ:PREFIX",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/sprachfragen.mjs",
+          "line": 103,
+          "symbol": "affixQ"
+        },
+        {
+          "path": "src/module/aufgabenbanken.mjs",
+          "line": 40,
+          "symbol": "PREFIX"
+        }
+      ],
+      "sourceGroupName": [
+        "Vorsilben verwenden",
+        "Use prefixes"
+      ],
+      "inspectedFiniteSamples": 7
+    },
+    {
+      "groupId": "words:generator:affixQ:SUFFIX",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/sprachfragen.mjs",
+          "line": 103,
+          "symbol": "affixQ"
+        },
+        {
+          "path": "src/module/aufgabenbanken.mjs",
+          "line": 50,
+          "symbol": "SUFFIX"
+        }
+      ],
+      "sourceGroupName": [
+        "Nachsilben verwenden",
+        "Use suffixes"
+      ],
+      "inspectedFiniteSamples": 7
+    },
+    {
+      "groupId": "anleitung:generator:trennbarQ:TRENNBAR",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/sprachfragen.mjs",
+          "line": 152,
+          "symbol": "trennbarQ"
+        },
+        {
+          "path": "src/module/sprachfragen.mjs",
+          "line": 61,
+          "symbol": "TRENNBAR"
+        }
+      ],
+      "sourceGroupName": [
+        "Trennbare Verben verwenden",
+        "Use separable verbs"
+      ],
+      "inspectedFiniteSamples": 6
+    },
+    {
+      "groupId": "anleitung:generator:zusammenQ:ZUSAMMEN",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/sprachfragen.mjs",
+          "line": 154,
+          "symbol": "zusammenQ"
+        },
+        {
+          "path": "src/module/sprachfragen.mjs",
+          "line": 70,
+          "symbol": "ZUSAMMEN"
+        }
+      ],
+      "sourceGroupName": [
+        "Zusammengesetzte Wörter bilden",
+        "Build compound words"
+      ],
+      "inspectedFiniteSamples": 8
+    },
+    {
+      "groupId": "library:generator:sourceQ:SOURCES",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/sprachfragen.mjs",
+          "line": 107,
+          "symbol": "sourceQ"
+        },
+        {
+          "path": "src/module/sprachfragen.mjs",
+          "line": 20,
+          "symbol": "SOURCES"
+        }
+      ],
+      "sourceGroupName": [
+        "Recherchequelle auswählen",
+        "Choose a research source"
+      ],
+      "inspectedFiniteSamples": 6
+    },
+    {
+      "groupId": "trip:generator:packQ:PACK",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/sprachfragen.mjs",
+          "line": 112,
+          "symbol": "packQ"
+        },
+        {
+          "path": "src/module/sprachfragen.mjs",
+          "line": 29,
+          "symbol": "PACK"
+        }
+      ],
+      "sourceGroupName": [
+        "Packliste anwenden",
+        "Use a packing list"
+      ],
+      "inspectedFiniteSamples": 12
+    },
+    {
+      "groupId": "numbers:foundation:numbersBaseQ:0",
+      "decision": "linked",
+      "typeIds": [
+        "G3-NUM-READ"
+      ],
+      "rationale": "Eine Zahl aus Hunderter-/Zehner-/Einertafel lesen.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "index.html",
+          "line": 1963,
+          "symbol": "numbersBaseQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 1: Time & Numbers",
+        "Foundation 1: Time & Numbers"
+      ],
+      "inspectedFiniteSamples": 2
+    },
+    {
+      "groupId": "numbers:foundation:numbersBaseQ:1",
+      "decision": "linked",
+      "typeIds": [
+        "G3-TIME-READ"
+      ],
+      "rationale": "Volle/halbe Stunde im Zeigerbild lesen.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "index.html",
+          "line": 1963,
+          "symbol": "numbersBaseQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 2: Time & Numbers",
+        "Foundation 2: Time & Numbers"
+      ],
+      "inspectedFiniteSamples": 2
+    },
+    {
+      "groupId": "numbers:foundation:numbersBaseQ:2",
+      "decision": "linked",
+      "typeIds": [
+        "G3-OPS-LINE-ADD",
+        "G3-OPS-LINE-SUB"
+      ],
+      "rationale": "Einen positiven oder negativen Zahlengeradensprung verfolgen.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "index.html",
+          "line": 1963,
+          "symbol": "numbersBaseQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 3: Time & Numbers",
+        "Foundation 3: Time & Numbers"
+      ],
+      "inspectedFiniteSamples": 2
+    },
+    {
+      "groupId": "numbers:foundation:numbersBaseQ:3",
+      "decision": "linked",
+      "typeIds": [
+        "G3-NUM-CHANGE"
+      ],
+      "rationale": "10/100 mehr oder weniger mit Stellenwert verbinden.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "index.html",
+          "line": 1963,
+          "symbol": "numbersBaseQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 4: Time & Numbers",
+        "Foundation 4: Time & Numbers"
+      ],
+      "inspectedFiniteSamples": 2
+    },
+    {
+      "groupId": "numbers:foundation:numbersBaseQ:4",
+      "decision": "linked",
+      "typeIds": [
+        "G3-NUM-PARITY"
+      ],
+      "rationale": "Paarbildung mit gerade/ungerade verbinden.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "index.html",
+          "line": 1963,
+          "symbol": "numbersBaseQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 5: Time & Numbers",
+        "Foundation 5: Time & Numbers"
+      ],
+      "inspectedFiniteSamples": 2
+    },
+    {
+      "groupId": "numbers:foundation:numbersBaseQ:5",
+      "decision": "linked",
+      "typeIds": [
+        "G3-NUM-ORDER"
+      ],
+      "rationale": "Hunderter zuerst vergleichen.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "index.html",
+          "line": 1963,
+          "symbol": "numbersBaseQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 6: Time & Numbers",
+        "Foundation 6: Time & Numbers"
+      ],
+      "inspectedFiniteSamples": 2
+    },
+    {
+      "groupId": "combos:foundation:combosBaseQ:0",
+      "decision": "linked",
+      "typeIds": [
+        "G3-NUM-RENAME"
+      ],
+      "rationale": "Zwei Hunderterteile zu einem Ganzen verbinden.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "index.html",
+          "line": 1993,
+          "symbol": "combosBaseQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 1: Number Combinations",
+        "Foundation 1: Number Combinations"
+      ],
+      "inspectedFiniteSamples": 2
+    },
+    {
+      "groupId": "combos:foundation:combosBaseQ:1",
+      "decision": "linked",
+      "typeIds": [
+        "G3-ALG-UNKNOWN"
+      ],
+      "rationale": "Fehlenden Hunderterteil ergänzen.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "index.html",
+          "line": 1993,
+          "symbol": "combosBaseQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 2: Number Combinations",
+        "Foundation 2: Number Combinations"
+      ],
+      "inspectedFiniteSamples": 2
+    },
+    {
+      "groupId": "combos:foundation:combosBaseQ:2",
+      "decision": "linked",
+      "typeIds": [
+        "G3-OPS-FACT-EXTEND",
+        "G3-OPS-PARTITION"
+      ],
+      "rationale": "Hunderter addieren und kleine Zahlensätze übertragen.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "index.html",
+          "line": 1993,
+          "symbol": "combosBaseQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 3: Number Combinations",
+        "Foundation 3: Number Combinations"
+      ],
+      "inspectedFiniteSamples": 2
+    },
+    {
+      "groupId": "combos:foundation:combosBaseQ:3",
+      "decision": "linked",
+      "typeIds": [
+        "G3-ALG-UNKNOWN"
+      ],
+      "rationale": "Zu100 in Zehnerschritten ergänzen.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "index.html",
+          "line": 1993,
+          "symbol": "combosBaseQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 4: Number Combinations",
+        "Foundation 4: Number Combinations"
+      ],
+      "inspectedFiniteSamples": 2
+    },
+    {
+      "groupId": "combos:foundation:combosBaseQ:4",
+      "decision": "linked",
+      "typeIds": [
+        "G3-OPS-INVERSE-ADD"
+      ],
+      "rationale": "Hunderter abziehen und durch Ergänzen prüfen.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "index.html",
+          "line": 1993,
+          "symbol": "combosBaseQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 5: Number Combinations",
+        "Foundation 5: Number Combinations"
+      ],
+      "inspectedFiniteSamples": 2
+    },
+    {
+      "groupId": "wordprob:foundation:wordprobBaseQ:0",
+      "decision": "linked",
+      "typeIds": [
+        "G3-OPS-WORD-CHANGE"
+      ],
+      "rationale": "Eine durch Dazubekommen veränderte Menge darstellen.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "index.html",
+          "line": 2018,
+          "symbol": "wordprobBaseQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 1: Word Problems",
+        "Foundation 1: Word Problems"
+      ],
+      "inspectedFiniteSamples": 2
+    },
+    {
+      "groupId": "wordprob:foundation:wordprobBaseQ:1",
+      "decision": "linked",
+      "typeIds": [
+        "G3-OPS-WORD-COMBINE"
+      ],
+      "rationale": "Fehlenden Teil einer Gesamtmenge finden.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "index.html",
+          "line": 2018,
+          "symbol": "wordprobBaseQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 2: Word Problems",
+        "Foundation 2: Word Problems"
+      ],
+      "inspectedFiniteSamples": 2
+    },
+    {
+      "groupId": "wordprob:foundation:wordprobBaseQ:2",
+      "decision": "linked",
+      "typeIds": [
+        "G3-OPS-WORD-COMBINE"
+      ],
+      "rationale": "Das Ganze von einer Teilmenge unterscheiden.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "index.html",
+          "line": 2018,
+          "symbol": "wordprobBaseQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 3: Word Problems",
+        "Foundation 3: Word Problems"
+      ],
+      "inspectedFiniteSamples": 2
+    },
+    {
+      "groupId": "wordprob:foundation:wordprobBaseQ:3",
+      "decision": "linked",
+      "typeIds": [
+        "G3-OPS-WORD-CHANGE"
+      ],
+      "rationale": "Weggeben als Subtraktion einer Menge verstehen.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "index.html",
+          "line": 2018,
+          "symbol": "wordprobBaseQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 4: Word Problems",
+        "Foundation 4: Word Problems"
+      ],
+      "inspectedFiniteSamples": 2
+    },
+    {
+      "groupId": "units:foundation:unitsBaseQ:0",
+      "decision": "linked",
+      "typeIds": [
+        "G3-MEASURE-LENGTH"
+      ],
+      "rationale": "Linealposition mit Längenwert und Einheit verbinden.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "index.html",
+          "line": 2040,
+          "symbol": "unitsBaseQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 1: Units & Measuring",
+        "Foundation 1: Units & Measuring"
+      ],
+      "inspectedFiniteSamples": 2
+    },
+    {
+      "groupId": "units:foundation:unitsBaseQ:1",
+      "decision": "linked",
+      "typeIds": [
+        "G3-MEASURE-LENGTH-ESTIMATE"
+      ],
+      "rationale": "cm/m nach plausibler Größenordnung wählen.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "index.html",
+          "line": 2040,
+          "symbol": "unitsBaseQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 2: Units & Measuring",
+        "Foundation 2: Units & Measuring"
+      ],
+      "inspectedFiniteSamples": 2
+    },
+    {
+      "groupId": "units:foundation:unitsBaseQ:2",
+      "decision": "linked",
+      "typeIds": [
+        "G3-MEASURE-MASS-METRIC"
+      ],
+      "rationale": "g/kg nach plausibler Größenordnung wählen.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "index.html",
+          "line": 2040,
+          "symbol": "unitsBaseQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 3: Units & Measuring",
+        "Foundation 3: Units & Measuring"
+      ],
+      "inspectedFiniteSamples": 2
+    },
+    {
+      "groupId": "units:foundation:unitsBaseQ:3",
+      "decision": "linked",
+      "typeIds": [
+        "G3-MEASURE-LENGTH-UNITS"
+      ],
+      "rationale": "1m mit einer in cm angegebenen Länge vergleichen.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "index.html",
+          "line": 2040,
+          "symbol": "unitsBaseQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 4: Units & Measuring",
+        "Foundation 4: Units & Measuring"
+      ],
+      "inspectedFiniteSamples": 2
+    },
+    {
+      "groupId": "graphs:foundation:graphsBaseQ:0",
+      "decision": "linked",
+      "typeIds": [
+        "G3-DATA-GRAPH-READ"
+      ],
+      "rationale": "Wert eines benannten Balkens ablesen.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "index.html",
+          "line": 2070,
+          "symbol": "graphsBaseQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 1: Bar Graphs & Worksheets",
+        "Foundation 1: Bar Graphs & Worksheets"
+      ],
+      "inspectedFiniteSamples": 2
+    },
+    {
+      "groupId": "graphs:foundation:graphsBaseQ:1",
+      "decision": "linked",
+      "typeIds": [
+        "G3-DATA-COMPARE",
+        "G3-DATA-GRAPH-READ"
+      ],
+      "rationale": "Höchsten Balken mit seiner Kategorie verbinden.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "index.html",
+          "line": 2070,
+          "symbol": "graphsBaseQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 2: Bar Graphs & Worksheets",
+        "Foundation 2: Bar Graphs & Worksheets"
+      ],
+      "inspectedFiniteSamples": 2
+    },
+    {
+      "groupId": "graphs:foundation:graphsBaseQ:2",
+      "decision": "linked",
+      "typeIds": [
+        "G3-DATA-TALLY"
+      ],
+      "rationale": "Fünfer-Strichgruppen und einzelne Striche zählen.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "index.html",
+          "line": 2070,
+          "symbol": "graphsBaseQ"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 3: Bar Graphs & Worksheets",
+        "Foundation 3: Bar Graphs & Worksheets"
+      ],
+      "inspectedFiniteSamples": 2
+    },
+    {
+      "groupId": "forces:foundation:GRUNDLAGE:0",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Physikalische Erklärung, Versuchsplanung oder Arbeitsvollständigkeit ist hier das führende Lernziel; kein verlässlich passender G3-Mathematikweg im begrenzten Abgleich.",
+      "limits": "Eine allgemeine Daten-/Modellbeziehung ist kein belegter Ersatz für dieses Sachziel.",
+      "sourceRefs": [
+        {
+          "path": "src/module/grundlage.mjs",
+          "line": 13,
+          "symbol": "GRUNDLAGE",
+          "entry": "forces[0]"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 1: Which one is a push?",
+        "Foundation 1: Which one is a push?"
+      ],
+      "inspectedFiniteSamples": 1
+    },
+    {
+      "groupId": "forces:foundation:GRUNDLAGE:1",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Physikalische Erklärung, Versuchsplanung oder Arbeitsvollständigkeit ist hier das führende Lernziel; kein verlässlich passender G3-Mathematikweg im begrenzten Abgleich.",
+      "limits": "Eine allgemeine Daten-/Modellbeziehung ist kein belegter Ersatz für dieses Sachziel.",
+      "sourceRefs": [
+        {
+          "path": "src/module/grundlage.mjs",
+          "line": 13,
+          "symbol": "GRUNDLAGE",
+          "entry": "forces[1]"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 2: Which one is a pull?",
+        "Foundation 2: Which one is a pull?"
+      ],
+      "inspectedFiniteSamples": 1
+    },
+    {
+      "groupId": "forces:foundation:GRUNDLAGE:2",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Physikalische Erklärung, Versuchsplanung oder Arbeitsvollständigkeit ist hier das führende Lernziel; kein verlässlich passender G3-Mathematikweg im begrenzten Abgleich.",
+      "limits": "Eine allgemeine Daten-/Modellbeziehung ist kein belegter Ersatz für dieses Sachziel.",
+      "sourceRefs": [
+        {
+          "path": "src/module/grundlage.mjs",
+          "line": 13,
+          "symbol": "GRUNDLAGE",
+          "entry": "forces[2]"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 3: Which surface is rough?",
+        "Foundation 3: Which surface is rough?"
+      ],
+      "inspectedFiniteSamples": 1
+    },
+    {
+      "groupId": "forces:foundation:GRUNDLAGE:3",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Physikalische Erklärung, Versuchsplanung oder Arbeitsvollständigkeit ist hier das führende Lernziel; kein verlässlich passender G3-Mathematikweg im begrenzten Abgleich.",
+      "limits": "Eine allgemeine Daten-/Modellbeziehung ist kein belegter Ersatz für dieses Sachziel.",
+      "sourceRefs": [
+        {
+          "path": "src/module/grundlage.mjs",
+          "line": 13,
+          "symbol": "GRUNDLAGE",
+          "entry": "forces[3]"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 4: On which floor does a toy car roll farther?",
+        "Foundation 4: On which floor does a toy car roll farther?"
+      ],
+      "inspectedFiniteSamples": 1
+    },
+    {
+      "groupId": "forces:foundation:GRUNDLAGE:4",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Physikalische Erklärung, Versuchsplanung oder Arbeitsvollständigkeit ist hier das führende Lernziel; kein verlässlich passender G3-Mathematikweg im begrenzten Abgleich.",
+      "limits": "Eine allgemeine Daten-/Modellbeziehung ist kein belegter Ersatz für dieses Sachziel.",
+      "sourceRefs": [
+        {
+          "path": "src/module/grundlage.mjs",
+          "line": 13,
+          "symbol": "GRUNDLAGE",
+          "entry": "forces[4]"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 5: What slows a rolling ball down?",
+        "Foundation 5: What slows a rolling ball down?"
+      ],
+      "inspectedFiniteSamples": 1
+    },
+    {
+      "groupId": "forces:foundation:GRUNDLAGE:5",
+      "decision": "linked",
+      "typeIds": [
+        "G3-NUM-ORDER"
+      ],
+      "rationale": "Zwei gegebene Entfernungen nach Größe vergleichen.",
+      "limits": "Nur Zahlenvergleich; die physikalische Reibungsaussage bleibt beim BQ-Beispiel.",
+      "sourceRefs": [
+        {
+          "path": "src/module/grundlage.mjs",
+          "line": 13,
+          "symbol": "GRUNDLAGE",
+          "entry": "forces[5]"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 6: A car rolled 20 cm on carpet and 80 cm on wood. Where did it roll farther?",
+        "Foundation 6: A car rolled 20 cm on carpet and 80 cm on wood. Where did it roll farther?"
+      ],
+      "inspectedFiniteSamples": 1
+    },
+    {
+      "groupId": "forces:foundation:GRUNDLAGE:6",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Physikalische Erklärung, Versuchsplanung oder Arbeitsvollständigkeit ist hier das führende Lernziel; kein verlässlich passender G3-Mathematikweg im begrenzten Abgleich.",
+      "limits": "Eine allgemeine Daten-/Modellbeziehung ist kein belegter Ersatz für dieses Sachziel.",
+      "sourceRefs": [
+        {
+          "path": "src/module/grundlage.mjs",
+          "line": 13,
+          "symbol": "GRUNDLAGE",
+          "entry": "forces[6]"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 7: In a fair test you change…",
+        "Foundation 7: In a fair test you change…"
+      ],
+      "inspectedFiniteSamples": 1
+    },
+    {
+      "groupId": "forces:foundation:GRUNDLAGE:7",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Physikalische Erklärung, Versuchsplanung oder Arbeitsvollständigkeit ist hier das führende Lernziel; kein verlässlich passender G3-Mathematikweg im begrenzten Abgleich.",
+      "limits": "Eine allgemeine Daten-/Modellbeziehung ist kein belegter Ersatz für dieses Sachziel.",
+      "sourceRefs": [
+        {
+          "path": "src/module/grundlage.mjs",
+          "line": 13,
+          "symbol": "GRUNDLAGE",
+          "entry": "forces[7]"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 8: Gravity pulls things…",
+        "Foundation 8: Gravity pulls things…"
+      ],
+      "inspectedFiniteSamples": 1
+    },
+    {
+      "groupId": "sentences:foundation:GRUNDLAGE:0",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/grundlage.mjs",
+          "line": 13,
+          "symbol": "GRUNDLAGE",
+          "entry": "sentences[0]"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 1: Which sentence starts with a capital letter?",
+        "Foundation 1: Which sentence starts with a capital letter?"
+      ],
+      "inspectedFiniteSamples": 1
+    },
+    {
+      "groupId": "sentences:foundation:GRUNDLAGE:1",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/grundlage.mjs",
+          "line": 13,
+          "symbol": "GRUNDLAGE",
+          "entry": "sentences[1]"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 2: Which word is a name and needs a capital letter?",
+        "Foundation 2: Which word is a name and needs a capital letter?"
+      ],
+      "inspectedFiniteSamples": 1
+    },
+    {
+      "groupId": "sentences:foundation:GRUNDLAGE:2",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/grundlage.mjs",
+          "line": 13,
+          "symbol": "GRUNDLAGE",
+          "entry": "sentences[2]"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 3: Which end mark does this sentence need?",
+        "Foundation 3: Which end mark does this sentence need?"
+      ],
+      "inspectedFiniteSamples": 1
+    },
+    {
+      "groupId": "sentences:foundation:GRUNDLAGE:3",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/grundlage.mjs",
+          "line": 13,
+          "symbol": "GRUNDLAGE",
+          "entry": "sentences[3]"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 4: Which end mark does this sentence need?",
+        "Foundation 4: Which end mark does this sentence need?"
+      ],
+      "inspectedFiniteSamples": 1
+    },
+    {
+      "groupId": "sentences:foundation:GRUNDLAGE:4",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/grundlage.mjs",
+          "line": 13,
+          "symbol": "GRUNDLAGE",
+          "entry": "sentences[4]"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 5: Which sentence ends correctly?",
+        "Foundation 5: Which sentence ends correctly?"
+      ],
+      "inspectedFiniteSamples": 1
+    },
+    {
+      "groupId": "sentences:foundation:GRUNDLAGE:5",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/grundlage.mjs",
+          "line": 13,
+          "symbol": "GRUNDLAGE",
+          "entry": "sentences[5]"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 6: Which day of the week is written correctly?",
+        "Foundation 6: Which day of the week is written correctly?"
+      ],
+      "inspectedFiniteSamples": 1
+    },
+    {
+      "groupId": "sentences:foundation:GRUNDLAGE:6",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/grundlage.mjs",
+          "line": 13,
+          "symbol": "GRUNDLAGE",
+          "entry": "sentences[6]"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 7: Which place is written correctly?",
+        "Foundation 7: Which place is written correctly?"
+      ],
+      "inspectedFiniteSamples": 1
+    },
+    {
+      "groupId": "sentences:foundation:GRUNDLAGE:7",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/grundlage.mjs",
+          "line": 13,
+          "symbol": "GRUNDLAGE",
+          "entry": "sentences[7]"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 8: Which word is always a capital letter, even in the middle of a sentence?",
+        "Foundation 8: Which word is always a capital letter, even in the middle of a sentence?"
+      ],
+      "inspectedFiniteSamples": 1
+    },
+    {
+      "groupId": "words:foundation:GRUNDLAGE:0",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/grundlage.mjs",
+          "line": 13,
+          "symbol": "GRUNDLAGE",
+          "entry": "words[0]"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 1: What is the base word in unhappy?",
+        "Foundation 1: What is the base word in unhappy?"
+      ],
+      "inspectedFiniteSamples": 1
+    },
+    {
+      "groupId": "words:foundation:GRUNDLAGE:1",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/grundlage.mjs",
+          "line": 13,
+          "symbol": "GRUNDLAGE",
+          "entry": "words[1]"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 2: What is the base word in helpful?",
+        "Foundation 2: What is the base word in helpful?"
+      ],
+      "inspectedFiniteSamples": 1
+    },
+    {
+      "groupId": "words:foundation:GRUNDLAGE:2",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/grundlage.mjs",
+          "line": 13,
+          "symbol": "GRUNDLAGE",
+          "entry": "words[2]"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 3: Which part of redo is the prefix?",
+        "Foundation 3: Which part of redo is the prefix?"
+      ],
+      "inspectedFiniteSamples": 1
+    },
+    {
+      "groupId": "words:foundation:GRUNDLAGE:3",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/grundlage.mjs",
+          "line": 13,
+          "symbol": "GRUNDLAGE",
+          "entry": "words[3]"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 4: Which part of kindness is the suffix?",
+        "Foundation 4: Which part of kindness is the suffix?"
+      ],
+      "inspectedFiniteSamples": 1
+    },
+    {
+      "groupId": "words:foundation:GRUNDLAGE:4",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/grundlage.mjs",
+          "line": 13,
+          "symbol": "GRUNDLAGE",
+          "entry": "words[4]"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 5: One cat, two …",
+        "Foundation 5: One cat, two …"
+      ],
+      "inspectedFiniteSamples": 1
+    },
+    {
+      "groupId": "words:foundation:GRUNDLAGE:5",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/grundlage.mjs",
+          "line": 13,
+          "symbol": "GRUNDLAGE",
+          "entry": "words[5]"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 6: Add un- to the front of lock. What word do you get?",
+        "Foundation 6: Add un- to the front of lock. What word do you get?"
+      ],
+      "inspectedFiniteSamples": 1
+    },
+    {
+      "groupId": "words:foundation:GRUNDLAGE:6",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/grundlage.mjs",
+          "line": 13,
+          "symbol": "GRUNDLAGE",
+          "entry": "words[6]"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 7: Which word has a prefix at the front?",
+        "Foundation 7: Which word has a prefix at the front?"
+      ],
+      "inspectedFiniteSamples": 1
+    },
+    {
+      "groupId": "words:foundation:GRUNDLAGE:7",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/grundlage.mjs",
+          "line": 13,
+          "symbol": "GRUNDLAGE",
+          "entry": "words[7]"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 8: Which word means not happy?",
+        "Foundation 8: Which word means not happy?"
+      ],
+      "inspectedFiniteSamples": 1
+    },
+    {
+      "groupId": "anleitung:foundation:GRUNDLAGE:0",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/grundlage.mjs",
+          "line": 13,
+          "symbol": "GRUNDLAGE",
+          "entry": "anleitung[0]"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 1: Schritt 1 einer Anleitung. Welcher Satzanfang passt?",
+        "Foundation 1: Schritt 1 einer Anleitung. Welcher Satzanfang passt?"
+      ],
+      "inspectedFiniteSamples": 1
+    },
+    {
+      "groupId": "anleitung:foundation:GRUNDLAGE:1",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/grundlage.mjs",
+          "line": 13,
+          "symbol": "GRUNDLAGE",
+          "entry": "anleitung[1]"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 2: Welcher Satz steht in der Man-Form?",
+        "Foundation 2: Welcher Satz steht in der Man-Form?"
+      ],
+      "inspectedFiniteSamples": 1
+    },
+    {
+      "groupId": "anleitung:foundation:GRUNDLAGE:2",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/grundlage.mjs",
+          "line": 13,
+          "symbol": "GRUNDLAGE",
+          "entry": "anleitung[2]"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 3: Was kommt nach Als Erstes?",
+        "Foundation 3: Was kommt nach Als Erstes?"
+      ],
+      "inspectedFiniteSamples": 1
+    },
+    {
+      "groupId": "anleitung:foundation:GRUNDLAGE:3",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/grundlage.mjs",
+          "line": 13,
+          "symbol": "GRUNDLAGE",
+          "entry": "anleitung[3]"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 4: Welches Verb hat eine Vorsilbe?",
+        "Foundation 4: Welches Verb hat eine Vorsilbe?"
+      ],
+      "inspectedFiniteSamples": 1
+    },
+    {
+      "groupId": "anleitung:foundation:GRUNDLAGE:4",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/grundlage.mjs",
+          "line": 13,
+          "symbol": "GRUNDLAGE",
+          "entry": "anleitung[4]"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 5: Wo steht die Vorsilbe an im Satz?",
+        "Foundation 5: Wo steht die Vorsilbe an im Satz?"
+      ],
+      "inspectedFiniteSamples": 1
+    },
+    {
+      "groupId": "anleitung:foundation:GRUNDLAGE:5",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/grundlage.mjs",
+          "line": 13,
+          "symbol": "GRUNDLAGE",
+          "entry": "anleitung[5]"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 6: Was braucht eine Anleitung?",
+        "Foundation 6: Was braucht eine Anleitung?"
+      ],
+      "inspectedFiniteSamples": 1
+    },
+    {
+      "groupId": "anleitung:foundation:GRUNDLAGE:6",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/grundlage.mjs",
+          "line": 13,
+          "symbol": "GRUNDLAGE",
+          "entry": "anleitung[6]"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 7: Welches zusammengesetzte Wort entsteht? Zahn + Bürste",
+        "Foundation 7: Welches zusammengesetzte Wort entsteht? Zahn + Bürste"
+      ],
+      "inspectedFiniteSamples": 1
+    },
+    {
+      "groupId": "anleitung:foundation:GRUNDLAGE:7",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/grundlage.mjs",
+          "line": 13,
+          "symbol": "GRUNDLAGE",
+          "entry": "anleitung[7]"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 8: Beim Zähneputzen: Was macht man zuerst?",
+        "Foundation 8: Beim Zähneputzen: Was macht man zuerst?"
+      ],
+      "inspectedFiniteSamples": 1
+    },
+    {
+      "groupId": "library:foundation:GRUNDLAGE:0",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/grundlage.mjs",
+          "line": 13,
+          "symbol": "GRUNDLAGE",
+          "entry": "library[0]"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 1: Where is the call number on a library book?",
+        "Foundation 1: Where is the call number on a library book?"
+      ],
+      "inspectedFiniteSamples": 1
+    },
+    {
+      "groupId": "library:foundation:GRUNDLAGE:1",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/grundlage.mjs",
+          "line": 13,
+          "symbol": "GRUNDLAGE",
+          "entry": "library[1]"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 2: You want to watch a short video about volcanoes. Which source?",
+        "Foundation 2: You want to watch a short video about volcanoes. Which source?"
+      ],
+      "inspectedFiniteSamples": 1
+    },
+    {
+      "groupId": "library:foundation:GRUNDLAGE:2",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/grundlage.mjs",
+          "line": 13,
+          "symbol": "GRUNDLAGE",
+          "entry": "library[2]"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 3: Which question can you look up in a book?",
+        "Foundation 3: Which question can you look up in a book?"
+      ],
+      "inspectedFiniteSamples": 1
+    },
+    {
+      "groupId": "library:foundation:GRUNDLAGE:3",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/grundlage.mjs",
+          "line": 13,
+          "symbol": "GRUNDLAGE",
+          "entry": "library[3]"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 4: Where do you find checked facts about animals?",
+        "Foundation 4: Where do you find checked facts about animals?"
+      ],
+      "inspectedFiniteSamples": 1
+    },
+    {
+      "groupId": "library:foundation:GRUNDLAGE:4",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/grundlage.mjs",
+          "line": 13,
+          "symbol": "GRUNDLAGE",
+          "entry": "library[4]"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 5: Which website helps kids search the internet safely?",
+        "Foundation 5: Which website helps kids search the internet safely?"
+      ],
+      "inspectedFiniteSamples": 1
+    },
+    {
+      "groupId": "library:foundation:GRUNDLAGE:5",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/grundlage.mjs",
+          "line": 13,
+          "symbol": "GRUNDLAGE",
+          "entry": "library[5]"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 6: You used a fact from a book in your work. What do you write down too?",
+        "Foundation 6: You used a fact from a book in your work. What do you write down too?"
+      ],
+      "inspectedFiniteSamples": 1
+    },
+    {
+      "groupId": "library:foundation:GRUNDLAGE:6",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/grundlage.mjs",
+          "line": 13,
+          "symbol": "GRUNDLAGE",
+          "entry": "library[6]"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 7: Books on a library shelf are in order by…",
+        "Foundation 7: Books on a library shelf are in order by…"
+      ],
+      "inspectedFiniteSamples": 1
+    },
+    {
+      "groupId": "library:foundation:GRUNDLAGE:7",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/grundlage.mjs",
+          "line": 13,
+          "symbol": "GRUNDLAGE",
+          "entry": "library[7]"
+        }
+      ],
+      "sourceGroupName": [
+        "Grundlage 8: What do you do first when you research?",
+        "Foundation 8: What do you do first when you research?"
+      ],
+      "inspectedFiniteSamples": 1
+    },
+    {
+      "groupId": "poetry:foundation:neuland",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/neuland-grundlage.mjs",
+          "line": 3,
+          "symbol": "NEULAND_GRUNDLAGE",
+          "entry": "poetry"
+        }
+      ],
+      "sourceGroupName": [
+        "Neuland-Einstieg: Roald Dahl Poetry",
+        "Discovery entry: Roald Dahl Poetry"
+      ],
+      "inspectedFiniteSamples": 3
+    },
+    {
+      "groupId": "finish:foundation:neuland",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/neuland-grundlage.mjs",
+          "line": 3,
+          "symbol": "NEULAND_GRUNDLAGE",
+          "entry": "finish"
+        }
+      ],
+      "sourceGroupName": [
+        "Neuland-Einstieg: Finish Every Task",
+        "Discovery entry: Finish Every Task"
+      ],
+      "inspectedFiniteSamples": 3
+    },
+    {
+      "groupId": "team:foundation:neuland",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/neuland-grundlage.mjs",
+          "line": 3,
+          "symbol": "NEULAND_GRUNDLAGE",
+          "entry": "team"
+        }
+      ],
+      "sourceGroupName": [
+        "Neuland-Einstieg: Teamwork",
+        "Discovery entry: Teamwork"
+      ],
+      "inspectedFiniteSamples": 3
+    },
+    {
+      "groupId": "school:foundation:neuland",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/neuland-grundlage.mjs",
+          "line": 3,
+          "symbol": "NEULAND_GRUNDLAGE",
+          "entry": "school"
+        }
+      ],
+      "sourceGroupName": [
+        "Neuland-Einstieg: Glows, Grows & School Life",
+        "Discovery entry: Glows, Grows & School Life"
+      ],
+      "inspectedFiniteSamples": 3
+    },
+    {
+      "groupId": "music:foundation:neuland",
+      "decision": "not-linked",
+      "typeIds": [],
+      "rationale": "Führendes Ziel dieser Quellgruppe ist Sprache, Lesen, Zusammenarbeit, Reflexion oder Ereignisplanung; die 129 G3-Arten sind Mathematikziele.",
+      "limits": "Auch Zählen von Großbuchstaben oder Ordnen von Textschritten macht daraus keine identische Mathematikaufgabe.",
+      "sourceRefs": [
+        {
+          "path": "src/module/neuland-grundlage.mjs",
+          "line": 3,
+          "symbol": "NEULAND_GRUNDLAGE",
+          "entry": "music"
+        }
+      ],
+      "sourceGroupName": [
+        "Neuland-Einstieg: Music & Stage Show",
+        "Discovery entry: Music & Stage Show"
+      ],
+      "inspectedFiniteSamples": 3
+    },
+    {
+      "groupId": "times:foundation:neuland",
+      "decision": "linked",
+      "typeIds": [
+        "G3-OPS-GROUP-MULT"
+      ],
+      "rationale": "Gleich große kleine Gruppen verbinden.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "src/module/neuland-grundlage.mjs",
+          "line": 3,
+          "symbol": "NEULAND_GRUNDLAGE",
+          "entry": "times"
+        }
+      ],
+      "sourceGroupName": [
+        "Neuland-Einstieg: Times Tables",
+        "Discovery entry: Times Tables"
+      ],
+      "inspectedFiniteSamples": 3
+    },
+    {
+      "groupId": "fractions:foundation:neuland",
+      "decision": "linked",
+      "typeIds": [
+        "G3-FRAC-READ"
+      ],
+      "rationale": "Einen markierten Teil eines gleich geteilten Ganzen lesen.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "src/module/neuland-grundlage.mjs",
+          "line": 3,
+          "symbol": "NEULAND_GRUNDLAGE",
+          "entry": "fractions"
+        }
+      ],
+      "sourceGroupName": [
+        "Neuland-Einstieg: Fractions",
+        "Discovery entry: Fractions"
+      ],
+      "inspectedFiniteSamples": 3
+    },
+    {
+      "groupId": "area:foundation:neuland",
+      "decision": "linked",
+      "typeIds": [
+        "G3-MEASURE-AREA-TILE"
+      ],
+      "rationale": "Einheitsquadrate in einem Rechteck zählen.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "src/module/neuland-grundlage.mjs",
+          "line": 3,
+          "symbol": "NEULAND_GRUNDLAGE",
+          "entry": "area"
+        }
+      ],
+      "sourceGroupName": [
+        "Neuland-Einstieg: Area & Perimeter",
+        "Discovery entry: Area & Perimeter"
+      ],
+      "inspectedFiniteSamples": 3
+    },
+    {
+      "groupId": "elapsed:foundation:neuland",
+      "decision": "linked",
+      "typeIds": [
+        "G3-TIME-ELAPSED"
+      ],
+      "rationale": "Kurze Dauer zwischen zwei Zeiten bestimmen.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "src/module/neuland-grundlage.mjs",
+          "line": 3,
+          "symbol": "NEULAND_GRUNDLAGE",
+          "entry": "elapsed"
+        }
+      ],
+      "sourceGroupName": [
+        "Neuland-Einstieg: Time Passes",
+        "Discovery entry: Time Passes"
+      ],
+      "inspectedFiniteSamples": 3
+    },
+    {
+      "groupId": "mass:foundation:neuland",
+      "decision": "linked",
+      "typeIds": [
+        "G3-MEASURE-MASS-METRIC"
+      ],
+      "rationale": "Masse mit passender Einheit verbinden.",
+      "limits": "",
+      "sourceRefs": [
+        {
+          "path": "src/module/neuland-grundlage.mjs",
+          "line": 3,
+          "symbol": "NEULAND_GRUNDLAGE",
+          "entry": "mass"
+        }
+      ],
+      "sourceGroupName": [
+        "Neuland-Einstieg: Mass & Capacity",
+        "Discovery entry: Mass & Capacity"
+      ],
+      "inspectedFiniteSamples": 3
+    }
+  ]
+}

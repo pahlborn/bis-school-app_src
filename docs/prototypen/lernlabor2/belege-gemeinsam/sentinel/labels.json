@@ -1,0 +1,67 @@
+{
+  "role": "Sentinel / native Codex",
+  "stage": "Preliminary regression check at first joint rework",
+  "startedAt": "2026-12-18T12:06:07.660Z",
+  "command": "node labels.mjs (from repository root, prefix with script path)",
+  "environment": {
+    "node": "v24.22.1",
+    "browser": "156.0.8078.79",
+    "viewport": {
+      "width": 1280,
+      "height": 900
+    },
+    "hasTouch": false,
+    "offline": true
+  },
+  "before": " M docs/prototypen/lernlabor2/auswahl12-pruefen.mjs\n",
+  "cases": [
+    {
+      "ref": "39d848313688636eb1fae61090194d2d989d4022",
+      "sha256": "3e198d7caec2fdc62e067c252bd66bd2ebba757cc53d80618a4915a7cf114040",
+      "id": "G3-CODE-CONCURRENT",
+      "lang": "en",
+      "variant": 1,
+      "expected": "Eight numbered slots (1 to 4 per strip) with no undefined labels",
+      "errors": [],
+      "requests": [],
+      "labels": [
+        "Place 1: …",
+        "Place 2: …",
+        "Place 3: …",
+        "Place 4: …",
+        "Place 1: …",
+        "Place 2: …",
+        "Place 3: …",
+        "Place 4: …"
+      ],
+      "status": "failed",
+      "screenshot": "first-build-slots.png"
+    },
+    {
+      "ref": "9a6a3e9d89404af56c234875f9d19162784148a9",
+      "sha256": "a416b1312f4f72b726b769d38e06d0643d3b7e5599994063fcfdc18a2b1168f5",
+      "id": "G3-CODE-CONCURRENT",
+      "lang": "en",
+      "variant": 1,
+      "expected": "Eight numbered slots (1 to 4 per strip) with no undefined labels",
+      "errors": [],
+      "requests": [],
+      "labels": [
+        "A: …",
+        "B: …",
+        "C: …",
+        "undefined: …",
+        "A: …",
+        "B: …",
+        "C: …",
+        "undefined: …"
+      ],
+      "status": "failed",
+      "screenshot": "first-build-slots.png"
+    }
+  ],
+  "verdict": "FAIL",
+  "after": " M docs/prototypen/lernlabor2/auswahl12-pruefen.mjs\n",
+  "finishedAt": "2026-12-18T12:06:09.859Z",
+  "exitStatus": 1
+}

@@ -1,0 +1,11 @@
+{
+  "test": "R2B-autoren-bedienung-pruefen.mjs",
+  "scriptSha256": "f6d5d64a61fa52b726da4ec68d7f91a4cf0cda7814f0fa4bf2254d5d8850ca64",
+  "htmlSha256": "a09b5f8270f31c54b2f759d6ff4309bbfe02ba824934cbdadb5c39eb5d18294f",
+  "command": "node R2B-autoren-bedienung-pruefen.mjs",
+  "startUtc": "2026-12-18T12:11:17.053831+00:00",
+  "exitCode": 0,
+  "output": "{\"status\":\"PASS\",\"proofs\":[\"net empty/wrong/right\",\"own code strips and both timing modes\",\"invalid prediction rejected\",\"wrong/right changed prediction\",\"solution/example gate\",\"route-specific prompt and evidence\",\"source clock hint and G3 link preserve response\",\"three narrow views\",\"both English net examples show A–E without a choice prompt\"],\"browser\":\"156.0.8078.79\",\"errors\":[],\"mouseOnly\":true,\"limits\":\"Focused author variant-0 readback; not the independent acceptance. No touch emulation, iPad, child or learning-effect proof.\"}\n",
+  "errors": "",
+  "endUtc": "2026-12-18T12:11:26.094204+00:00"
+}

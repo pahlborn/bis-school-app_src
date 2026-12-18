@@ -1,0 +1,605 @@
+{
+  "envelope": "[BQ-LL-G3:LL2-S3+S4:QA:QA_REPORT:V1]",
+  "agent": "Sentinel / native Codex",
+  "spec": "V2, R2 V1, joint follow-up of 2026-12-18 #3",
+  "target": "95b55c0493711634296b7e4235abbbf6667415a5",
+  "old": "9a6a3e9d89404af56c234875f9d19162784148a9",
+  "base": "39d848313688636eb1fae61090194d2d989d4022",
+  "sha256": "0e38f80aa550c0a15f5bbb3c10fd7b4e6fcdf260c0797c5ba2e8f5ebcaeb26bc",
+  "startedAt": "2026-12-18T12:07:33.275Z",
+  "command": "node /tmp/ll2-gemeinsam-sentinel/qa.mjs from repository root",
+  "environment": {
+    "node": "v24.22.1",
+    "playwright": "1.56.1",
+    "viewport": {
+      "width": 1280,
+      "height": 900
+    },
+    "hasTouch": false,
+    "offline": true,
+    "browser": "156.0.8078.79"
+  },
+  "before": " M docs/prototypen/lernlabor2/r2-teil-b-pruefen.mjs\n",
+  "trackedHead": "b4b276d39ce4fe096d42104c6ce07e9cc2cfba93",
+  "cases": [
+    {
+      "name": "Positions on 39d848313688636eb1fae61090194d2d989d4022",
+      "observed": [
+        "Place 1: …",
+        "Place 2: …",
+        "Place 3: …",
+        "Place 4: …",
+        "Place 1: …",
+        "Place 2: …",
+        "Place 3: …",
+        "Place 4: …"
+      ],
+      "expected": [
+        "Place 1: …",
+        "Place 2: …",
+        "Place 3: …",
+        "Place 4: …",
+        "Place 1: …",
+        "Place 2: …",
+        "Place 3: …",
+        "Place 4: …"
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "Positions on 95b55c0493711634296b7e4235abbbf6667415a5",
+      "observed": [
+        "Place 1: …",
+        "Place 2: …",
+        "Place 3: …",
+        "Place 4: …",
+        "Place 1: …",
+        "Place 2: …",
+        "Place 3: …",
+        "Place 4: …"
+      ],
+      "expected": [
+        "Place 1: …",
+        "Place 2: …",
+        "Place 3: …",
+        "Place 4: …",
+        "Place 1: …",
+        "Place 2: …",
+        "Place 3: …",
+        "Place 4: …"
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "initial together",
+      "observed": "Observed position: A 6, B 5",
+      "expected": "Observed position: A 6, B 5",
+      "status": "passed"
+    },
+    {
+      "name": "initial serial",
+      "observed": "Observed position: A 6, B 5",
+      "expected": "Observed position: A 6, B 5",
+      "status": "passed"
+    },
+    {
+      "name": "first saved mismatch B",
+      "observed": "Observed position: A 6, B 8",
+      "expected": "Observed position: A 6, B 8",
+      "status": "passed"
+    },
+    {
+      "name": "first seen locked",
+      "observed": [
+        0,
+        0,
+        "A: 6",
+        "B: 7"
+      ],
+      "expected": [
+        0,
+        0,
+        "A: 6",
+        "B: 7"
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "New prediction control 1",
+      "observed": "New prediction",
+      "expected": "New prediction",
+      "status": "passed"
+    },
+    {
+      "name": "Same eight cards 1",
+      "observed": [
+        "Place 1: +3 spaces",
+        "Place 2: Wait",
+        "Place 3: +2 spaces",
+        "Place 4: +1 space",
+        "Place 1: +1 space",
+        "Place 2: +2 spaces",
+        "Place 3: +2 spaces",
+        "Place 4: +3 spaces"
+      ],
+      "expected": [
+        "Place 1: +3 spaces",
+        "Place 2: Wait",
+        "Place 3: +2 spaces",
+        "Place 4: +1 space",
+        "Place 1: +1 space",
+        "Place 2: +2 spaces",
+        "Place 3: +2 spaces",
+        "Place 4: +3 spaces"
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "No forecast or run controls 1",
+      "observed": [
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "Historical values 1",
+      "observed": [
+        "Attempt 1",
+        "B · Place 4: Wait → +3 spaces",
+        "My prediction: A 6, B 7",
+        "At the end of the run: A 6, B 8"
+      ],
+      "expected": [
+        "Attempt 1",
+        "B · Place 4: Wait → +3 spaces",
+        "My prediction: A 6, B 7",
+        "At the end of the run: A 6, B 8"
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "retry 1 retained",
+      "observed": [
+        "Attempt 1\n\nB · Place 4: Wait → +3 spaces\n\nMy prediction: A 6, B 7\n\nAt the end of the run: A 6, B 8"
+      ],
+      "expected": [
+        "Attempt 1\n\nB · Place 4: Wait → +3 spaces\n\nMy prediction: A 6, B 7\n\nAt the end of the run: A 6, B 8",
+        "Attempt 2\n\nA · Place 3: +2 spaces → +1 space\n\nMy prediction: A 4, B 8\n\nAt the end of the run: A 5, B 8"
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "retry 1 read only",
+      "observed": 0,
+      "expected": 0,
+      "status": "passed"
+    },
+    {
+      "name": "retry 1 visible 0",
+      "observed": true,
+      "expected": true,
+      "status": "passed"
+    },
+    {
+      "name": "Identical replacement rejected",
+      "observed": [
+        [
+          "Place 1: +3 spaces",
+          "Place 2: Wait",
+          "Place 3: +2 spaces",
+          "Place 4: +1 space",
+          "Place 1: +1 space",
+          "Place 2: +2 spaces",
+          "Place 3: +2 spaces",
+          "Place 4: +3 spaces"
+        ],
+        [],
+        0,
+        0
+      ],
+      "expected": [
+        [
+          "Place 1: +3 spaces",
+          "Place 2: Wait",
+          "Place 3: +2 spaces",
+          "Place 4: +1 space",
+          "Place 1: +1 space",
+          "Place 2: +2 spaces",
+          "Place 3: +2 spaces",
+          "Place 4: +3 spaces"
+        ],
+        [],
+        0,
+        0
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "same card retained",
+      "observed": [
+        "Attempt 1\n\nB · Place 4: Wait → +3 spaces\n\nMy prediction: A 6, B 7\n\nAt the end of the run: A 6, B 8"
+      ],
+      "expected": [
+        "Attempt 1\n\nB · Place 4: Wait → +3 spaces\n\nMy prediction: A 6, B 7\n\nAt the end of the run: A 6, B 8",
+        "Attempt 2\n\nA · Place 3: +2 spaces → +1 space\n\nMy prediction: A 4, B 8\n\nAt the end of the run: A 5, B 8"
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "same card read only",
+      "observed": 0,
+      "expected": 0,
+      "status": "passed"
+    },
+    {
+      "name": "same card visible 0",
+      "observed": true,
+      "expected": true,
+      "status": "passed"
+    },
+    {
+      "name": "Fresh empty pair",
+      "observed": [
+        "",
+        ""
+      ],
+      "expected": [
+        "",
+        ""
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "Empty prediction no run",
+      "observed": 0,
+      "expected": 0,
+      "status": "passed"
+    },
+    {
+      "name": "Out of range no run",
+      "observed": [
+        [
+          "13",
+          "8"
+        ],
+        0
+      ],
+      "expected": [
+        [
+          "13",
+          "8"
+        ],
+        0
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "Unsaved no run",
+      "observed": 0,
+      "expected": 0,
+      "status": "passed"
+    },
+    {
+      "name": "while next editable retained",
+      "observed": [
+        "Attempt 1\n\nB · Place 4: Wait → +3 spaces\n\nMy prediction: A 6, B 7\n\nAt the end of the run: A 6, B 8"
+      ],
+      "expected": [
+        "Attempt 1\n\nB · Place 4: Wait → +3 spaces\n\nMy prediction: A 6, B 7\n\nAt the end of the run: A 6, B 8",
+        "Attempt 2\n\nA · Place 3: +2 spaces → +1 space\n\nMy prediction: A 4, B 8\n\nAt the end of the run: A 5, B 8"
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "while next editable read only",
+      "observed": 0,
+      "expected": 0,
+      "status": "passed"
+    },
+    {
+      "name": "while next editable visible 0",
+      "observed": true,
+      "expected": true,
+      "status": "passed"
+    },
+    {
+      "name": "second saved mismatch A",
+      "observed": "Observed position: A 5, B 8",
+      "expected": "Observed position: A 5, B 8",
+      "status": "passed"
+    },
+    {
+      "name": "second seen locked",
+      "observed": [
+        0,
+        0,
+        "A: 4",
+        "B: 8"
+      ],
+      "expected": [
+        0,
+        0,
+        "A: 4",
+        "B: 8"
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "New prediction control 2",
+      "observed": "New prediction",
+      "expected": "New prediction",
+      "status": "passed"
+    },
+    {
+      "name": "Same eight cards 2",
+      "observed": [
+        "Place 1: +3 spaces",
+        "Place 2: Wait",
+        "Place 3: +1 space",
+        "Place 4: +1 space",
+        "Place 1: +1 space",
+        "Place 2: +2 spaces",
+        "Place 3: +2 spaces",
+        "Place 4: +3 spaces"
+      ],
+      "expected": [
+        "Place 1: +3 spaces",
+        "Place 2: Wait",
+        "Place 3: +1 space",
+        "Place 4: +1 space",
+        "Place 1: +1 space",
+        "Place 2: +2 spaces",
+        "Place 3: +2 spaces",
+        "Place 4: +3 spaces"
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "No forecast or run controls 2",
+      "observed": [
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "Historical values 2",
+      "observed": [
+        "Attempt 2",
+        "A · Place 3: +2 spaces → +1 space",
+        "My prediction: A 4, B 8",
+        "At the end of the run: A 5, B 8"
+      ],
+      "expected": [
+        "Attempt 2",
+        "A · Place 3: +2 spaces → +1 space",
+        "My prediction: A 4, B 8",
+        "At the end of the run: A 5, B 8"
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "retry 2 retained",
+      "observed": [
+        "Attempt 1\n\nB · Place 4: Wait → +3 spaces\n\nMy prediction: A 6, B 7\n\nAt the end of the run: A 6, B 8",
+        "Attempt 2\n\nA · Place 3: +2 spaces → +1 space\n\nMy prediction: A 4, B 8\n\nAt the end of the run: A 5, B 8"
+      ],
+      "expected": [
+        "Attempt 1\n\nB · Place 4: Wait → +3 spaces\n\nMy prediction: A 6, B 7\n\nAt the end of the run: A 6, B 8",
+        "Attempt 2\n\nA · Place 3: +2 spaces → +1 space\n\nMy prediction: A 4, B 8\n\nAt the end of the run: A 5, B 8"
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "retry 2 read only",
+      "observed": 0,
+      "expected": 0,
+      "status": "passed"
+    },
+    {
+      "name": "retry 2 visible 0",
+      "observed": true,
+      "expected": true,
+      "status": "passed"
+    },
+    {
+      "name": "retry 2 visible 1",
+      "observed": true,
+      "expected": true,
+      "status": "passed"
+    },
+    {
+      "name": "Fresh empty pair after second",
+      "observed": [
+        "",
+        ""
+      ],
+      "expected": [
+        "",
+        ""
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "third correct",
+      "observed": "Observed position: A 5, B 6",
+      "expected": "Observed position: A 5, B 6",
+      "status": "passed"
+    },
+    {
+      "name": "third seen locked",
+      "observed": [
+        0,
+        0,
+        "A: 5",
+        "B: 6"
+      ],
+      "expected": [
+        0,
+        0,
+        "A: 5",
+        "B: 6"
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "Correct feedback",
+      "observed": true,
+      "expected": true,
+      "status": "passed"
+    },
+    {
+      "name": "No retry after match",
+      "observed": 0,
+      "expected": 0,
+      "status": "passed"
+    },
+    {
+      "name": "after success retained",
+      "observed": [
+        "Attempt 1\n\nB · Place 4: Wait → +3 spaces\n\nMy prediction: A 6, B 7\n\nAt the end of the run: A 6, B 8",
+        "Attempt 2\n\nA · Place 3: +2 spaces → +1 space\n\nMy prediction: A 4, B 8\n\nAt the end of the run: A 5, B 8"
+      ],
+      "expected": [
+        "Attempt 1\n\nB · Place 4: Wait → +3 spaces\n\nMy prediction: A 6, B 7\n\nAt the end of the run: A 6, B 8",
+        "Attempt 2\n\nA · Place 3: +2 spaces → +1 space\n\nMy prediction: A 4, B 8\n\nAt the end of the run: A 5, B 8"
+      ],
+      "status": "passed"
+    },
+    {
+      "name": "after success read only",
+      "observed": 0,
+      "expected": 0,
+      "status": "passed"
+    },
+    {
+      "name": "after success visible 0",
+      "observed": true,
+      "expected": true,
+      "status": "passed"
+    },
+    {
+      "name": "after success visible 1",
+      "observed": true,
+      "expected": true,
+      "status": "passed"
+    },
+    {
+      "name": "Page/key errors",
+      "observed": [
+        [],
+        []
+      ],
+      "expected": [
+        [],
+        []
+      ],
+      "status": "passed"
+    }
+  ],
+  "labelRegression": [
+    {
+      "ref": "39d848313688636eb1fae61090194d2d989d4022",
+      "sha256": "3e198d7caec2fdc62e067c252bd66bd2ebba757cc53d80618a4915a7cf114040",
+      "labels": [
+        "Place 1: …",
+        "Place 2: …",
+        "Place 3: …",
+        "Place 4: …",
+        "Place 1: …",
+        "Place 2: …",
+        "Place 3: …",
+        "Place 4: …"
+      ],
+      "expected": [
+        "Place 1: …",
+        "Place 2: …",
+        "Place 3: …",
+        "Place 4: …",
+        "Place 1: …",
+        "Place 2: …",
+        "Place 3: …",
+        "Place 4: …"
+      ],
+      "status": "passed"
+    },
+    {
+      "ref": "9a6a3e9d89404af56c234875f9d19162784148a9",
+      "sha256": "a416b1312f4f72b726b769d38e06d0643d3b7e5599994063fcfdc18a2b1168f5",
+      "labels": [
+        "A: …",
+        "B: …",
+        "C: …",
+        "undefined: …",
+        "A: …",
+        "B: …",
+        "C: …",
+        "undefined: …"
+      ],
+      "expected": [
+        "Place 1: …",
+        "Place 2: …",
+        "Place 3: …",
+        "Place 4: …",
+        "Place 1: …",
+        "Place 2: …",
+        "Place 3: …",
+        "Place 4: …"
+      ],
+      "status": "failed"
+    },
+    {
+      "ref": "95b55c0493711634296b7e4235abbbf6667415a5",
+      "sha256": "0e38f80aa550c0a15f5bbb3c10fd7b4e6fcdf260c0797c5ba2e8f5ebcaeb26bc",
+      "labels": [
+        "Place 1: …",
+        "Place 2: …",
+        "Place 3: …",
+        "Place 4: …",
+        "Place 1: …",
+        "Place 2: …",
+        "Place 3: …",
+        "Place 4: …"
+      ],
+      "expected": [
+        "Place 1: …",
+        "Place 2: …",
+        "Place 3: …",
+        "Place 4: …",
+        "Place 1: …",
+        "Place 2: …",
+        "Place 3: …",
+        "Place 4: …"
+      ],
+      "status": "passed"
+    }
+  ],
+  "errors": [],
+  "requests": [],
+  "screenshots": [
+    "regression.png",
+    "three-attempts.png"
+  ],
+  "limits": "EN, CODE-CONCURRENT, variant 2, mouse, offline. No real data, child, iPad, Touch, Claude or live BQ. History in one session, before explicit reset only.",
+  "prior": "labels.mjs first harness invalid because it required exact prefix 1: rather than Place 1:. Raw labels showed undefined on 9a6a3e9. This run checks exact original English labels on all three hashes.",
+  "synthetic": "A = [3,0,2,1], B = [1,2,2,0]. Initially 6,5. B4 becomes 3 -> 6,8. A3 becomes 1 -> 5,8. B2 becomes 0 -> 5,6.",
+  "verdict": "PASS",
+  "next": "Atlas, external Claude review of combined lab. No release approval.",
+  "after": " M docs/prototypen/lernlabor2/r2-teil-b-pruefen.mjs\n",
+  "finishedAt": "2026-12-18T12:07:41.719Z",
+  "durationMs": 8444,
+  "exitStatus": 0
+}

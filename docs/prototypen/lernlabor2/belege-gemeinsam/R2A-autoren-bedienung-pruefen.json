@@ -1,0 +1,11 @@
+{
+  "test": "R2A-autoren-bedienung-pruefen.mjs",
+  "scriptSha256": "343730745ac03cf8f04974d554f55385cde2054fd2180f1293283b47e21139b3",
+  "htmlSha256": "a09b5f8270f31c54b2f759d6ff4309bbfe02ba824934cbdadb5c39eb5d18294f",
+  "command": "node R2A-autoren-bedienung-pruefen.mjs",
+  "startUtc": "2026-12-18T12:11:03.406722+00:00",
+  "exitCode": 0,
+  "output": "{\n  \"status\": \"PASS\",\n  \"browser\": \"156.0.8078.79\",\n  \"graphViews\": 16,\n  \"moneyViews\": 8,\n  \"vennViews\": 4,\n  \"copyCases\": 16,\n  \"narrowViews\": 12,\n  \"pageErrors\": [],\n  \"limits\": \"Focused author mouse/text readback. No touch emulation, iPad, child, complete acceptance or pointer-drag proof.\"\n}\n",
+  "errors": "",
+  "endUtc": "2026-12-18T12:11:18.439000+00:00"
+}
