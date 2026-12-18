@@ -7102,6 +7102,16 @@ function parentKidAccess(id){
   const grant=activeGrantFor(kidRead(acc,'grants',[]),me.id,dayKey());return grant?{id,user:acc.user,acc,owner:false,grant}:null;
 }
 function parentKidContentAvailable(child){return !!(child?.acc&&(child.acc.test||kidHasData(child.acc)));}
+// A parent can set up a first evaluation or manage an existing legacy account
+// before any practice. This does not make the child a recovery alternative.
+function parentKidForView(child){
+  if(parentKidContentAvailable(child))return true;
+  if(!child?.acc||!child.owner)return false;
+  if(!KONTO_UI&&state.pview&&(studentSession()?.user===child.user||store.get(pwKey(child.acc),null)))return true;
+  if(state.pview!=='evaluations')return false;
+  const name=kidRead(child.acc,'name','');
+  return typeof name==='string'&&!!name.trim();
+}
 function parentLinkKid(){if(state.routeKidUnavailable)return null;return state.routeKidId&&parentKidAccess(state.routeKidId)?state.routeKidId:(parentAccess&&accountsOn()?accByRef({user:viewedKid()})?.id:null);}
 // Split once. A literal '?' inside a value must not hide a later kind parameter.
 function parentTarget(hash){
@@ -8332,11 +8342,14 @@ function kidHasData(u){
   if(!ID_STORAGE||!u?.id)return false;
   // Read only this child's current projection. An empty grant, a pending write,
   // credentials or a previously cached projection are not a learning record.
-  const stored=k=>evRaw(kidKey(u,k))!==undefined;
+  const stored=k=>{try{return localStorage.getItem(kidKey(u,k))!==null;}catch{return false;}};
   const logged=EV_LESEN&&stored('events');
   const read=k=>logged||stored(k)?kidRead(u,k,null):null;
   const has=(rows,valid)=>Array.isArray(rows)&&rows.some(valid);
   const known=skill=>typeof skill==='string'&&Object.hasOwn(WORLDS,skill);
+  // A positive legacy star total is an accumulated practice result (ableitung.mjs).
+  const stars=read('total');
+  if(Number.isSafeInteger(stars)&&stars>0)return true;
   if(has(read('attempts'),a=>known(a?.skill)&&parentRecordedDay(a.day)&&typeof a.ok==='boolean'))return true;
   if(Object.entries(read('ev')||{}).some(([skill,rows])=>known(skill)&&has(rows,
       a=>Array.isArray(a)&&parentRecordedDay(a[0])&&(a[2]===0||a[2]===1))))return true;
@@ -8344,7 +8357,7 @@ function kidHasData(u){
   // Invitations initialise the child's kind:lern record with profile_set/name.
   // Keep the first evaluation reachable before the first practice session.
   const name=logged&&read('name');
-  if(typeof name==='string'&&name.trim()&&has(evKindLog('bq2_'+u.id+'__').liste(),
+  if(typeof name==='string'&&name.trim()&&has(mergeLog([evKindLog('bq2_'+u.id+'__').liste()],Date.now()).events,
       e=>e.type==='profile_set'&&e.payload.field==='name'&&e.payload.value===name))return true;
   if(KONTO_UI?!logged:!SCHOOL_DATA[u.id])return false;
   const me=adultUser&&accByRef({user:adultUser.user});
@@ -8361,7 +8374,7 @@ const viewedKid = () => {
   if(!accountsOn()) return null;
   if(!adultUser) return viewUser || (studentSession()||{}).user || null;
   if(state.routeKidUnavailable)return null;
-  if(state.routeKidId){const c=parentKidAccess(state.routeKidId);return parentKidContentAvailable(c)?c.user:null;}
+  if(state.routeKidId){const c=parentKidAccess(state.routeKidId);return parentKidForView(c)?c.user:null;}
   const ch=kidChoices(), cur=(studentSession()||{}).user;
   if(viewUser && ch.includes(viewUser)) return viewUser;
   if(cur && ch.includes(cur)) return cur;
@@ -8515,8 +8528,8 @@ function bindParentPopupDocument(){
 const PARENT_FLAGS={de:'<svg class="bq-flag" viewBox="0 0 30 18" aria-hidden="true"><rect width="30" height="6" fill="#000"/><rect y="6" width="30" height="6" fill="#DD0000"/><rect y="12" width="30" height="6" fill="#FFCE00"/></svg>',en:'<svg class="bq-flag" viewBox="0 0 38 20" aria-hidden="true"><rect width="38" height="20" fill="#fff"/><rect y="0.00" width="38" height="1.54" fill="#B22234"/><rect y="3.08" width="38" height="1.54" fill="#B22234"/><rect y="6.15" width="38" height="1.54" fill="#B22234"/><rect y="9.23" width="38" height="1.54" fill="#B22234"/><rect y="12.31" width="38" height="1.54" fill="#B22234"/><rect y="15.38" width="38" height="1.54" fill="#B22234"/><rect y="18.46" width="38" height="1.54" fill="#B22234"/><rect width="15.2" height="10.77" fill="#3C3B6E"/><circle cx="1.6" cy="1.5" r=".6" fill="#fff"/><circle cx="4.6" cy="1.5" r=".6" fill="#fff"/><circle cx="7.6" cy="1.5" r=".6" fill="#fff"/><circle cx="10.6" cy="1.5" r=".6" fill="#fff"/><circle cx="13.6" cy="1.5" r=".6" fill="#fff"/><circle cx="1.6" cy="4.1" r=".6" fill="#fff"/><circle cx="4.6" cy="4.1" r=".6" fill="#fff"/><circle cx="7.6" cy="4.1" r=".6" fill="#fff"/><circle cx="10.6" cy="4.1" r=".6" fill="#fff"/><circle cx="13.6" cy="4.1" r=".6" fill="#fff"/><circle cx="1.6" cy="6.7" r=".6" fill="#fff"/><circle cx="4.6" cy="6.7" r=".6" fill="#fff"/><circle cx="7.6" cy="6.7" r=".6" fill="#fff"/><circle cx="10.6" cy="6.7" r=".6" fill="#fff"/><circle cx="13.6" cy="6.7" r=".6" fill="#fff"/><circle cx="1.6" cy="9.3" r=".6" fill="#fff"/><circle cx="4.6" cy="9.3" r=".6" fill="#fff"/><circle cx="7.6" cy="9.3" r=".6" fill="#fff"/><circle cx="10.6" cy="9.3" r=".6" fill="#fff"/><circle cx="13.6" cy="9.3" r=".6" fill="#fff"/></svg>'};
 function parentHeaderHTML(){
   const de=PL()==='de',close=accountsOn()?(de?'Abmelden':'Log out'):(de?'Sperren':'Lock');
-  const routeChild=!state.routeKidUnavailable&&state.routeKidId&&parentKidAccess(state.routeKidId),kid=routeChild?.user||viewedKid(),kids=state.routeKidUnavailable||routeChild&&!parentKidContentAvailable(routeChild)?[]:kidChoices();if(routeChild?.user&&!kids.includes(routeChild.user))kids.push(routeChild.user);
-  const missing=routeChild&&!parentKidContentAvailable(routeChild);
+  const routeChild=!state.routeKidUnavailable&&state.routeKidId&&parentKidAccess(state.routeKidId),kid=routeChild?.user||viewedKid(),kids=state.routeKidUnavailable||routeChild&&!parentKidForView(routeChild)?[]:kidChoices();if(routeChild?.user&&!kids.includes(routeChild.user))kids.push(routeChild.user);
+  const missing=routeChild&&!parentKidForView(routeChild);
   const childName=missing?'':kid?(grantKidLabel(kid)||(!isTeacher()&&kid===viewedKid()?fullName():'')||kidRead(accByRef({user:kid}),'name','')||kid):(!accountsOn()?fullName():null),label=childName||(de?'keine Daten Ihrer Kinder auf diesem Gerät':'none of your children’s data on this device');
   const selected=state.routeKidUnavailable||missing?'':kids.length>1?`<button type="button" class="bq-button bq-parent-child bq-parent-trigger" id="pKidTrigger" data-selected-child="${esc(kid||'')}" data-parent-trigger="children" aria-expanded="false" aria-controls="pKidPopup"><span>${esc(label)}</span> <span aria-hidden="true">▾</span></button>`:`<span class="bq-parent-child" id="pKid" data-selected-child="${esc(kid||'')}">${esc(label)}</span>`;
   const childOption=u=>`<button type="button" class="bq-button bq-button--secondary bq-parent-item" data-parent-child="${esc(u)}" aria-pressed="${u===kid}">${isTestUser(u)?'🧪 ':''}${esc(kidChipLabel(u))}</button>`,real=kids.filter(u=>!isTestUser(u)),tests=kids.filter(isTestUser);
