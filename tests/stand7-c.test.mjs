@@ -1,3 +1,4 @@
+import practiceCases from './fixtures/ueh-r02.json' with {type:'json'};
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {join} from 'node:path';
@@ -242,6 +243,49 @@ test('#440 C2 · independent closed disclosures, concise explanation and keyboar
     assert.ok(await card.locator('.pcounts').isVisible());
     await p.keyboard.press('Enter');assert.equal(await guide.evaluate(e=>e.open),false);
     await details.locator('summary').click();assert.equal(await details.evaluate(e=>e.open),false);
+  }
+  assert.deepEqual(errors,[]);
+});
+
+test('#477 K01 · open practice details keep the count and only the help shows the latest two evidenced examples',async t=>{
+  const {card,set,page:p,errors}=await fixture(t,[]);
+  const details=card.locator('.pbasis'),help=card.locator('.phelpq');
+  const review=async code=>{
+    const q=practiceCases.find(x=>x.id===code).q;
+    const id=await p.evaluate(q=>window.__seven.qId(q),q);
+    assert.equal(q.world,'numbers');
+    assert.notEqual(q.answer,0);
+    return {entry:{id,q,box:0,at:day(1)},row:{skill:q.world,day:day(1),attempt:1,ok:false,qid:id,response:q.options[0]}};
+  };
+  const parity=await review('08.1'),place=await review('04.1'),jumps=await review('03.1');
+  const missing={entry:parity.entry},ambiguous=await review('02.1');
+  for(const lang of ['de','en']){
+    await elternMenueAktion(p,'[data-plang="'+lang+'"]');
+    let general;
+    for(const [reviews,answers] of [
+      [[],[]],[[missing],[]],[[ambiguous],[]],[[parity],['89']],[[parity,place],['89','30']],
+      [[parity,place,jumps],['30','55']],[[place,jumps,missing],['30','55']]
+    ]){
+      const due=reviews.map(x=>x.entry),attempts=reviews.flatMap(x=>x.row?[x.row]:[]);
+      const assessment=await set({attempts,due,held:false});
+      assert.equal(assessment.due,due.length);
+      for(const section of ['.pbasis','.phelpq'])await expand(p,'#parent-quest-numbers '+section);
+      assert.ok(await details.evaluate(d=>d.open));
+      assert.ok(await help.evaluate(d=>d.open));
+      const n=due.length;
+      const label=lang==='de'?'Wiederholungen · '+n+' Wiederholung'+(n===1?'':'en')+' offen'
+        :'Reviews · '+n+' review'+(n===1?'':'s')+' open';
+      const count=details.getByText(/^(Wiederholungen|Reviews) · /);
+      assert.deepEqual(await count.allInnerTexts(),n?[label]:[]);
+      assert.equal(await card.locator('.pqmilestone,.pstuck').count(),0);
+      assert.equal(await details.locator('[data-ueh-example],[data-ueh-first],[data-ueh-answer]').count(),0);
+      assert.equal(await card.locator('[data-ueh-example]').count(),answers.length);
+      assert.deepEqual(await help.locator('[data-ueh-first] span').allInnerTexts(),answers);
+      assert.equal(await help.locator('[data-ueh-answer]').count(),answers.length);
+      assert.deepEqual(await help.locator('[data-ueh-status]').allInnerTexts(),[lang==='de'?'In Entwicklung':'In development']);
+      if(!n)general=await help.innerText();
+      if(!answers.length)assert.equal(await help.innerText(),general);
+    }
   }
   assert.deepEqual(errors,[]);
 });
