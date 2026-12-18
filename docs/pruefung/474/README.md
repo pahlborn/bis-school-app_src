@@ -1,3 +1,5 @@
+> **Archiv vom 17.12.** Maßgeblich sind [Nacharbeit R01 und aktuelle Matrix](R01/README.md). Die nachstehenden Berichte, Anzeigen, Bilder und die ältere Matrix beschreiben [fefc1bd](https://github.com/pahlborn/bis-school-app_src/tree/fefc1bd91a9e16e0b349851e5d2b5b6c13454237/docs/pruefung/474). Das Manifest hier prüft die Archivdateien, das neue Manifest in R01 auch die aktuelle App.
+
 # BQ-ÜH-001 · U01 R01 · F01 · K01
 
 17.12.2026 · Atlas-4-WorkerBQ-Übüngshinweise an Atlas1-D zur unabhängigen Abnahme. Ziel unverändert nach [#466](https://github.com/pahlborn/bis-school-app_src/issues/466) · PI 03 R01 › BQ-PI03-E03 › F-018-US03. Eltern sehen an einer belegten Aufgabe, was gefragt war, welche Antwort das Kind zuerst gegeben hat und wie sie die Lösung gemeinsam nachvollziehen können. Die [Entwicklungsfreigabe](https://github.com/pahlborn/bis-school-app_src/issues/466#issuecomment-7804417717) behält den Entwicklungsstatus bei. Die Entscheidung über #479 liegt bei Atlas1-D. Atlas1-BQ führt nach der Abnahme mit #478 zusammen.
