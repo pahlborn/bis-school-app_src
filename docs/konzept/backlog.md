@@ -408,3 +408,20 @@ Die vollständige **aktuelle** Zustandsmatrix wird außerhalb des Repo-Dateibaum
 17.12.2026 · Peter · PI 03 / PI 06 · [V1-Entscheidung R04](../styleguide/stand-8/PI-03-Lerngespraech-R04.md) · [365 Tagesfragen](../inhalte/explain-it-daily-365.json)
 
 Für V2 die Tagesfragen auf fachliche Richtigkeit, missverständliche Voraussetzungen, Altersangemessenheit und Eignung zum gemeinsamen Erkunden durchsehen und überarbeiten. Beispiel Tag 331 trennt die Futterwahl und den Anlass der Milchbildung sprachlich nicht klar. Bewusst wiederkehrende Fragen berücksichtigen. Keine Voraussetzung für V1. In V1 auf beiden Seiten „In Entwicklung“, identische Tagesfrage und passende Begleittexte.
+
+### F-016-V2-01 · Überfachliche Kompetenzen mit der Tagesfrage fördern
+
+18.12.2026 · Peter · BQ-PI03-E05 / BQ-PI06-E03 · V2 · offen
+
+Bei der Überarbeitung der 365 Fragen sollen Kinder auch selbst erkunden, ihre Überlegungen erklären und die Sicht anderer einbeziehen. Die folgenden vier Schwerpunkte über den Fragenbestand verteilen. Pro Frage nur passende Impulse verwenden.
+
+| Schwerpunkt | Beispiel für einen Gesprächsimpuls |
+|---|---|
+| Eigene Schlussfolgerungen ziehen | Was hast du beobachtet? Was schließt du daraus? |
+| Unterschiedliche Perspektiven berücksichtigen | Wie könnte jemand, der das anders erlebt hat, darüber denken? |
+| Caring · Fürsorge und Mitgefühl | Woran könntest du merken, dass jemand Hilfe braucht? Wie könntest du helfen? |
+| Responsibility · Verantwortung | Wen betrifft deine Entscheidung? Was könntest du tun, wenn sie für jemanden einen Nachteil hat? |
+
+**Abnahme für V2** Für jeden Schwerpunkt geeignete Tagesfragen und die zugehörigen Begleittexte im redaktionellen Abgleich nachweisen. Kinder und Eltern sehen dieselbe Tagesfrage. Kinder erhalten einen konkreten Einstieg, Eltern einen passenden offenen Gesprächsimpuls. Für diese Fragen keine richtige Haltung vorgeben und aus fehlenden Schuleinstufungen keinen Förderbedarf ableiten. Keine automatische Bewertung dieser Kompetenzen.
+
+Die Kennzeichnung „In Entwicklung“ bleibt in V1 auf beiden Karten erhalten. [Gestaltungsfreigabe F01](../styleguide/stand-8/PI-03-Lerngespraech-F01.md).
