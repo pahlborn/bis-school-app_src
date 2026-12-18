@@ -289,3 +289,53 @@ test('#477 K01 · open practice details keep the count and only the help shows t
   }
   assert.deepEqual(errors,[]);
 });
+
+test('#477 N01 T01/T02 · place headings and log values fit together at 320px with 150% text',async t=>{
+  const {card,set,page:p,errors}=await fixture(t,[]);
+  const q={...practiceCases.find(x=>x.id==='04.1').q,
+    prompt:'What is the value of the <b>6</b> in <b>4,605</b>?',
+    options:['60','600','6','6,000'],answer:1,coach:{family:'place-value',n:4605,pos:1},
+    explain:'The 6 is in the hundreds place, so it is worth 600.'};
+  const id=await p.evaluate(q=>window.__seven.qId(q),q);
+  const row={skill:'numbers',level:2,attempt:1,ok:false,qid:id,response:'60',day:day(1)};
+  const due=[{id,q,box:0,at:day(1)}];
+  for(const lang of ['de','en']){
+    await p.setViewportSize({width:820,height:960});
+    await elternMenueAktion(p,'[data-plang="'+lang+'"]');
+    await p.setViewportSize({width:320,height:900});
+    for(const known of [true,false]){
+      const attempts=known?[row]:[{...row,attempt:2}];
+      const a=await set({attempts,due,held:false});
+      assert.equal(a.answersKnown,known);
+      for(const section of ['.pbasis','.phelpq'])await expand(p,'#parent-quest-numbers '+section);
+      const measured=await card.evaluate(async c=>{
+        await document.fonts.ready;
+        const nodes=[c,...c.querySelectorAll('*')].filter(e=>!e.closest('svg'));
+        const sizes=nodes.map(e=>parseFloat(getComputedStyle(e).fontSize));
+        nodes.forEach((e,i)=>e.style.setProperty('font-size',sizes[i]*1.5+'px','important'));
+        const label=c.querySelector('[data-practice-count="answered"] th');
+        const range=document.createRange();
+        range.selectNodeContents(label);
+        range.setStart(label.firstChild,label.textContent.indexOf(' ')+1);
+        const here=el=>el.getBoundingClientRect();
+        const center=el=>here(el).left+here(el).width/2;
+        const table=c.querySelector('[data-ueh-place] table');
+        const heads=table?[...table.querySelectorAll('th')]:[];
+        const digits=table?[...table.querySelectorAll('td')]:[];
+        const value=c.querySelector('[data-practice-count="answered"] td');
+        return {word:range.getClientRects().length,value:value.firstChild.textContent.trim(),
+          ordered:here(label).right<=here(value).left+.5,
+          heads:heads.map(h=>h.innerText),digits:digits.map(d=>d.innerText),
+          aligned:heads.every((h,i)=>{
+            const r=document.createRange();r.selectNodeContents(h);
+            return r.getClientRects().length===1&&Math.abs(center(h)-center(digits[i]))<1;
+          }),
+          fits:[label.closest('.qh-sheet'),table?.parentElement].filter(Boolean).every(e=>e.scrollWidth<=e.clientWidth+1)};
+      });
+      assert.deepEqual(measured,{word:1,value:known?'1':lang==='de'?'Keine Angabe':'Unknown',
+        ordered:true,heads:known?[lang==='de'?'1.000':'1,000','100','10','1']:[],
+        digits:known?['4','6','0','5']:[],aligned:true,fits:true});
+    }
+  }
+  assert.deepEqual(errors,[]);
+});

@@ -41,13 +41,15 @@ summary:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-of
 .phelpq [data-ueh-example] [data-ueh-answer],.phelpq [data-ueh-text] p{margin-top:10px}
 .phelpq [data-ueh-visual]{margin:12px 0 10px;padding:12px 0;border-block:1px solid var(--bq-line);max-width:100%;overflow-wrap:anywhere}
 .phelpq [data-ueh-visual] svg{display:block;max-width:100%;height:auto;margin:auto}
-.phelpq [data-ueh-visual] svg[aria-label="Analogue clock"]{width:184px}
+.phelpq [data-ueh-visual] svg[data-ueh-clock]{width:184px}
 @media(max-width:600px){.phelpq [data-ueh-example]{padding:13px}}
 .phelpq [data-ueh-intro]{padding-top:8px}
 .phelpq [data-ueh-intro]>strong{font:500 18px/1.3 Fredoka,system-ui,sans-serif}
 .phelpq [data-ueh-text] strong{color:var(--bq-ink);font-weight:750}
 .phelpq [data-ueh-example] [data-ueh-check]{margin-top:10px}
 @media(max-width:550px){
+.phelpq [data-ueh-place] .dt :is(th,td){padding-inline:6px}
+.phelpq [data-ueh-place] .dt th{white-space:nowrap}
 .phelpq [data-ueh-visual]:has(svg[width="100%"]){margin-inline:-11px;max-width:none}
 .phelpq [data-ueh-visual] svg[aria-label^="Scale from"] text,.phelpq [data-ueh-visual] svg[aria-label="Number line with jumps"] text,.phelpq [data-ueh-visual] svg[aria-label="Metre stick with an arrow"] text{font-size:21px}
 .phelpq [data-ueh-visual] svg[aria-label="Bar graph"] text{font-size:21px}
@@ -796,6 +798,9 @@ body.bq{padding:0;height:auto;min-height:100vh;background:var(--bq-bg)}body.bq-c
   #aboutBody .pcounts td.unknown{max-width:6.5rem}
 }
 @container(max-width:300px){
+  #aboutBody .pcounts [data-practice-count="answered"] th{overflow-wrap:normal}
+  #aboutBody .pcounts .bq-muted+.qh-sheet th[scope=row]{padding-inline:4px 2px}
+  #aboutBody .pcounts .bq-muted+.qh-sheet td.unknown{padding-inline:2px 4px}
   #aboutBody .pcounts .pcount-help th[scope=row]{padding-inline:6px 2px}
   #aboutBody .pcounts .pcount-help td{padding-inline:2px 6px}
 }
@@ -4927,7 +4932,7 @@ const PARENT_COACHING={
   "73.1":["„Erfindest du Musik oder übst du ein Lied?“ Wer komponiert, denkt sich Musik aus, zum Beispiel einen neuen Rhythmus. Zum Einüben eines Liedes wiederholen Sie regelmäßig kurze Abschnitte und fügen sie dann zusammen.", "“Are you making up music or practicing a song?” Composing means inventing music, such as a new rhythm. To learn a song, practice short sections regularly and then put them together."],
   "74.1":["„Was genau sollst du herausfinden?“ Klären Sie zum Beispiel, ob es um die Person geht, die ein Buch geschrieben hat, oder um eine Figur in der Geschichte. Wenn das Buch oder die Projektanleitung vorliegt, suchen Sie gemeinsam die passende Stelle.", "“What exactly does the question ask you to find?” For example, check whether you’re looking for the writer or a character in the story. If you have the book or the project instructions, look for the detail that answers the question together."]
 };
-function parentMathVariant(q){
+function parentMathVariant(q,drawing){
   // Replay no task. Check the stored values against the original mathematical
   // constraints and compare the entire picture with the pure drawing helper.
   if(!q||q.htmlOptions||typeof q.prompt!=='string'||typeof q.visual!=='string')return '';
@@ -4950,6 +4955,12 @@ function parentMathVariant(q){
   const cpart=(total,...xs)=>c?.family==='missing-part'&&c.total===total&&Array.isArray(c.parts)&&
     c.parts.length===xs.length&&xs.every((x,i)=>x===c.parts[i])&&sum(xs)<total;
   const table=n=>tableHTML(PV3,[digits3(n)]);
+  // Keep the hands only for the exact drawing used by the existing checks.
+  const clock=(h,m,size)=>{
+    const svg=clockSVG(h,m,size);
+    if(drawing&&v===svg)drawing.clock={h,m};
+    return svg;
+  };
   // EP02 entries use the bank's own prompt, correct option and picture parameters.
   if(['times','fractions','area','elapsed','mass'].includes(w)&&Number.isInteger(f)){
     const row=NEULAND_GRUNDLAGE[w]?.[f];
@@ -4957,7 +4968,7 @@ function parentMathVariant(q){
     const [,answer,wrong,,,drawing]=row;
     const [,x,y]=drawing||[];
     const pic=w==='times'?arraySVG(x,y):w==='fractions'?fracSVG(x,y):
-      w==='area'?rectSVG(x,y,true):w==='elapsed'?clockSVG(x,y):'';
+      w==='area'?rectSVG(x,y,true):w==='elapsed'?clock(x,y):'';
     const id={times:'24.1',fractions:'27.1',area:'30.1',elapsed:'33.1',mass:answer==='ml'?'35.2':'35.1'}[w];
     return matchChoice(id,answer,[answer,...wrong],pic);
   }
@@ -4969,7 +4980,7 @@ function parentMathVariant(q){
       const show=word?timeWords:time,right=show(h,m);
       const pool=base?[show(h,(m+30)%60),show(h%12+1,m),show((h+5)%12+1,m)]:
         [show(m/5||12,(h%12)*5),show(h,(m+5)%60),show(h,(m+55)%60),show(h%12+1,m),show((h+10)%12+1,m),show(h,(60-m)%60),show(h,(m+30)%60)];
-      return matchChoice(m===45?'01.2':'01.1',right,[right,...pool],clockSVG(h,m,base?190:210),base?3:4);
+      return matchChoice(m===45?'01.2':'01.1',right,[right,...pool],clock(h,m,base?190:210),base?3:4);
     }
     // A routine alone (waking, sleeping, school or bus) does not fix AM/PM.
     const periods=new Map([
@@ -5220,10 +5231,10 @@ function parentMathVariant(q){
     for(const [story,n] of TIME_FACTS)if(p===story+' Type your answer.')return type('34.1',n);
     if(!(a>=1&&a<=12&&b<60&&b%5===0))return '';
     if(a===d&&e>b&&e<60&&p==='How many minutes from <b>'+time(a,b)+'</b> to <b>'+time(d,e)+'</b>? Type your answer.')
-      return type('33.1',e-b,clockSVG(a,b,170));
+      return type('33.1',e-b,clock(a,b,170));
     if(p==='It is <b>'+time(a,b)+'</b>. What time is it <b>'+d+' minutes later</b>?'&&[10,15,20,30,45].includes(d)){
       const h=(a+Math.floor((b+d)/60)-1)%12+1,m=(b+d)%60;
-      return matchChoice('33.2',time(h,m),uniq([time(h,m),time(a,m),time(h,(m+5)%60),time(a%12+1,b),time(a,d)]).slice(0,4),clockSVG(a,b,170));
+      return matchChoice('33.2',time(h,m),uniq([time(h,m),time(a,m),time(h,(m+5)%60),time(a%12+1,b),time(a,d)]).slice(0,4),clock(a,b,170));
     }
   }
   if(w==='mass'){
@@ -5600,6 +5611,23 @@ function parentMathGermanStory(q,id){
   const [,unit,one,two,rest]=row;
   return who+' hat '+whole+' '+unit+'. Davon sind '+a+' '+one+' und '+b+' '+two+'. Die übrigen sind '+rest+'.';
 }
+function parentClockLabel({h,m},de){
+  const long=m/5||12,next=h%12+1,near=m<30?h:next;
+  if(de){
+    const short=m===0?'zeigt auf die '+h:
+      m===5?'steht knapp nach der '+h:
+      m===55?'steht knapp vor der '+next:
+      m===30?`steht genau in der Mitte zwischen der ${h} und der ${next}`:
+      `steht zwischen der ${h} und der ${next}, näher an der ${near}`;
+    return `Analoge Uhr. Der lange Zeiger zeigt auf die ${long}. Der kurze Zeiger ${short}.`;
+  }
+  const short=m===0?'points to '+h:
+    m===5?'is just past '+h:
+    m===55?'is just before '+next:
+    m===30?`is halfway between ${h} and ${next}`:
+    `is between ${h} and ${next}, closer to ${near}`;
+  return `Analog clock. The long hand points to ${long}. The short hand ${short}.`;
+}
 function parentPracticeExample(d,rows,de){
   const q=d.q;
   if(!d.id||q.dueId!=null&&q.dueId!==d.id||isPrivate(q)||q.htmlOptions)return '';
@@ -5629,7 +5657,7 @@ function parentPracticeExample(d,rows,de){
     if(!distinct(right)||right.length!==choices.length||right.every((x,i)=>x===first[i]))return '';
   }else return '';
   if(qId(q)!==d.id)return '';
-  const math=parentMathVariant(q),key=math||parentOtherVariant(q);
+  const drawing={},math=parentMathVariant(q,drawing),key=math||parentOtherVariant(q);
   if(!key||!PARENT_COACHING[key])return '';
   // Only render visuals matched in full against the original drawing or text bank.
   const originalLanguage=q.world==='anleitung'?'de':'en-US';
@@ -5644,6 +5672,12 @@ function parentPracticeExample(d,rows,de){
   const question=`<strong>${esc(copy.slice(0,end))}</strong>${esc(copy.slice(end))}`;
   const story=de&&math?parentMathGermanStory(q,key):'';
   let picture=story?quote(story):q.visual,check='';
+  if(drawing.clock){
+    // Localise the parent's copy only. Never read a hand position from an answer string.
+    const label=parentClockLabel(drawing.clock,de);
+    picture=picture.replace(/aria-label="[^"]*"/,`data-ueh-clock="" lang="${taskLanguage}" aria-label="${esc(label)}"`)
+      .replaceAll('<text ','<text aria-hidden="true" ');
+  }
   // R07.13 transfer questions only where the stored values support them.
   if(key==='01.1'||key==='01.2'){
     check=de?'Kann Ihr Kind zeigen, wo der lange Zeiger fünf Minuten später steht?':'Can your child show where the long hand would point five minutes later?';
@@ -5669,7 +5703,7 @@ function parentPracticeExample(d,rows,de){
     if(!fact||q.explain!==fact+' A variable is the thing you change. Controls stay exactly the same.')return '';
     context=`<br><span lang="en-US">${esc(fact)}</span>`;
   }
-  const visual=picture?`<div data-ueh-visual lang="${story?taskLanguage:originalLanguage}">${picture}</div>`:'';
+  const visual=picture?`<div data-ueh-visual${key==='04.1'&&!q.visual?' data-ueh-place':''} lang="${story?taskLanguage:originalLanguage}">${picture}</div>`:'';
   const transfer=check?`<p data-ueh-check><b>${de?'Woran Sie es erkennen':'What to look for'}</b><br>${check}</p>`:'';
   return `<aside data-ueh-example>
     <div lang="${language}"><h4 data-ueh-task lang="${taskLanguage}">${task}</h4>${slots}${options}</div>
@@ -5721,10 +5755,15 @@ function parentPractice(k,de){
     'Big Quest shows the first answer and the solution for up to two questions. It gives priority to questions most recently marked for review.';
   return `<p data-ueh-intro><strong>${title}</strong><br>${intro}</p>${examples.slice(-2).join('')}`;
 }
+// Use the very same heading on the card and in the routes that point to it.
+function parentHelpTitle(de){
+  const first=playerName();
+  return esc(de?`So können Sie ${first||'Ihrem Kind'} helfen`:`How you can help ${first||'your child'}`);
+}
 function helpHTML(a){
   const k=a.k,h=HELP_Q[k],L=HQ_T[PL()],de=PL()==='de',nm=esc(playerName()||PT[PL()].child),need=a.level==='rs'||a.level==='c';
   if(!WORLDS[k]||isLocked(k)||isArchived(WORLDS[k]))return '';
-  const title=de?`So können Sie ${playerName()?nm:'Ihrem Kind'} helfen`:`How you can help ${nm}`;
+  const title=parentHelpTitle(de);
   const wrap=body=>`<details class="phelpq${need?' need':''}"${h?'':' data-ueh-short'}><summary><span><span>${title}</span> <span data-ueh-status>${de?'In Entwicklung':'In development'}</span></span></summary><div class="phelpq-body">${body}</div></details>`;
   const practice=parentPractice(k,de);
   if(practice)return wrap(practice);
@@ -8235,7 +8274,7 @@ const HELP={
   version:{title:'Big Quest-Version',text:'<p>Zeigt den Stand von Big Quest auf diesem Gerät. Betafassungen tragen sichtbar „(Betaversion)“. Finale Freigaben erscheinen später als „V 1.0.0“. Big Quest aktualisiert sich beim Start und beim Zurückkehren selbst. „Nach neuer Version suchen“ vergleicht mit der veröffentlichten Seite.</p>'},
     sheets:{title:'Übungsblätter',text:'<p>Ihr Kind trägt seine Antworten vom Papier selbst ein: Startseite → „My sheets“. Big Quest prüft wie gewohnt, mit Tipp und zweitem Versuch.</p><p>Hier sehen Sie je Aufgabe „Richtig“, „Mit Hilfe“ oder „Noch nicht“. „Mit Hilfe“ und „Noch nicht“ sind gut so: Big Quest bietet dann leichtere Schritte an und wiederholt die Aufgabe später. Ein Blatt, das nicht eingetragen wird, zählt einfach nicht.</p>'},
   testday:{noGuide:true,title:'Testkonto: +1 Tag',text:'<p><b>+1 Tag</b> stellt die Uhr von Big Quest nur für dieses Testkonto einen Tag vor. So sehen Sie sofort, was sonst erst morgen passiert:</p><ul><li>Fehler kommen als Wiederholung zurück.</li><li>Im Elternbereich bleibt sichtbar, wann geübt wurde.</li></ul><p>Die Daten des Kindes bleiben unberührt. <b>Testdaten löschen</b> setzt das Testkonto ganz zurück (auch den Tag).</p>'},
-  guidance:{title:'So unterstützen Sie Ihr Kind',text:'<p>Ein Vorschlag, wie oft geübt wird, und die wichtigsten Regeln. Konkretes zu jedem Thema steht bei jeder Quest unter „💡 So helfen Sie“.</p>'},
+  guidance:{title:'So unterstützen Sie Ihr Kind',get text(){return `<p>Ein Vorschlag, wie oft geübt wird, und die wichtigsten Regeln. Tipps zum Thema finden Sie in der Quest unter „${parentHelpTitle(true)}“.</p>`; }},
   abgleich:{noGuide:true,title:'Abgleich',text:'<div class="bq-stack" lang="de"><p tabindex="-1" autofocus>„Zuletzt synchronisiert“ zeigt, wann Big Quest die Daten in dieser Sitzung zuletzt erfolgreich abgeglichen hat. Ihr Kind kann zu einer anderen Zeit geübt haben. Änderungen von einem anderen Gerät können später erscheinen.</p><p>Bei „Daten werden synchronisiert …“ läuft der Abgleich noch. Bei „Synchronisierung fehlgeschlagen“ kann der angezeigte Stand älter sein. Die Meldung unter der Kopfzeile nennt den Grund.</p><p>Big Quest gleicht die Daten beim Öffnen, bei der Rückkehr und regelmäßig im Hintergrund ab. Eine laufende Übung bleibt ungestört. Nicht übernommen: Einträge etwa von einem entfernten Gerät finden Sie getrennt unter „Meldungen und Lösungen“.</p></div>'}
 };
 /* Grown-ups help in English: meaning-based, American English (Peter, 31.10.). */
@@ -8251,7 +8290,7 @@ const HELP_EN={
   version:{title:'Big Quest version',text:'<p>Shows the version on this device. Beta releases visibly carry “(Beta version)”. Final releases later appear as “V 1.0.0”. Big Quest updates itself when it starts and when you come back to it. “Check for a new version” compares it with the published page.</p>'},
     sheets:{title:'Practice sheets',text:'<p>Your child types in the answers from the paper: start page → “My sheets”. Big Quest checks them as usual, with a tip and a second try.</p><p>Here you see “Correct”, “With help” or “Not yet” for each task. “With help” and “Not yet” are fine: Big Quest then offers easier steps and brings the task back later. A sheet that isn’t entered simply doesn’t count.</p>'},
   testday:{title:'Test account: +1 day',text:'<p><b>+1 day</b> moves Big Quest’s clock one day ahead, for this test account only. You see right away what would otherwise happen tomorrow:</p><ul><li>Mistakes come back as reviews.</li><li>The grown-ups area still shows when practice took place.</li></ul><p>Your child’s data is not touched. <b>Delete test data</b> resets the test account completely (including the day).</p>'},
-  guidance:{title:'How to support your child',text:'<p>A suggestion for how often to practice, and the key rules. Concrete help for each topic is at every quest under “💡 How you can help”.</p>'},
+  guidance:{title:'How to support your child',get text(){return `<p>A suggestion for how often to practice, and the key rules. In each quest, look under “${parentHelpTitle(false)}” for tips on that topic.</p>`; }},
   abgleich:{title:'Sync',text:'<div class="bq-stack" lang="en-US"><p tabindex="-1" autofocus>“Last synced” shows when Big Quest last synced your data successfully in this session. Your child may have practiced at a different time. Changes from another device may appear later.</p><p>“Syncing data…” means the sync is in progress. If you see “Sync failed,” the information on this device may be out of date. The message below the header explains why.</p><p>Big Quest syncs when you open it, when you return, and regularly in the background. Practice continues uninterrupted. See “Messages and solutions” for entries that were not accepted.</p></div>'}
 };
 const ADULT_H2=[['Evaluations','school'],['Evaluations','school'],['Einschätzung','overview'],['Summary','overview'],['Pisolala','storycap'],['Freiwillige Kalender','calendar'],['Optional calendar','calendar'],['Profil','profile'],['Profile','profile'],['Big Quest-Version','version'],['Big Quest version','version'],['Übungsblätter','sheets'],['Practice sheets','sheets'],['So unterstützen','guidance'],['How to support','guidance']];
@@ -11241,8 +11280,8 @@ function supportGuideHTML(){
   const de=PL()==='de', set=de?'Kalender-Erinnerung (freiwillig)':'Calendar reminder (optional)';
   const cal=isTeacher()?'':` ${de?'Eine Erinnerung im Kalender richten Sie unter':'You can set up a calendar reminder under'} <a class="bq-inline-link" href="#eltern/einstellungen/kalender" data-pgoto="kalender">${esc(set)}</a>${de?' ein':''}.`;
   return de
-    ? `<h3>So unterstützen Sie Ihr Kind</h3><p class="phow psuggest">🗓️ <b>Unser Vorschlag:</b> Lieber oft kurz als selten lang: zum Beispiel 2–3 Runden pro Woche, je etwa 10 Minuten. Verteiltes Üben wirkt besser als viel auf einmal (Beleg: IES Practice Guide, siehe Quellen).${cal}</p><ol class="bq-bullets"><li><b>Erst fragen, dann helfen:</b> „Wie habt ihr das in der Klasse gemacht?“ Dann genau dort helfen, wo Ihr Kind stockt – mit dem Weg der Klasse.</li><li><b>Fragen statt erklären:</b> „Zeig mir deinen ersten Schritt.“ – „Woher weißt du das?“ – „Was fehlt noch?“</li><li><b>Fehler sind normal:</b> ruhig bleiben, Dranbleiben loben statt „schlau sein“. Ein kleiner Tipp, dann selbst weiterprobieren lassen.</li><li><b>Mit Freude:</b> Big Quest ist ein Zusatz zu den Hausaufgaben, keine Pflicht.</li><li><b>Konkretes zu jedem Thema</b> steht bei jeder Quest unter „💡 So helfen Sie“.</li></ol>`
-    : `<h3>How to support your child</h3><p class="phow psuggest">🗓️ <b>Our suggestion:</b> often and short rather than rarely and long – for example 2–3 rounds a week, about 10 minutes each. Spaced practice works better than a lot at once (evidence: IES Practice Guide, see Sources).${cal}</p><ol class="bq-bullets"><li><b>Ask first, then help:</b> “How did you do this in class?” Then help exactly where your child gets stuck – the way the class does it.</li><li><b>Ask instead of explaining:</b> “Show me your first step.” – “How do you know?” – “What is still missing?”</li><li><b>Mistakes are normal:</b> stay calm and praise sticking with it rather than “being smart”. Give a small tip, then let your child try again.</li><li><b>With joy:</b> Big Quest is an extra to homework, not a must.</li><li><b>Concrete help for each topic</b> is at every quest under “💡 How you can help”.</li></ol>`;
+    ? `<h3>So unterstützen Sie Ihr Kind</h3><p class="phow psuggest">🗓️ <b>Unser Vorschlag:</b> Lieber oft kurz als selten lang: zum Beispiel 2–3 Runden pro Woche, je etwa 10 Minuten. Verteiltes Üben wirkt besser als viel auf einmal (Beleg: IES Practice Guide, siehe Quellen).${cal}</p><ol class="bq-bullets"><li><b>Erst fragen, dann helfen:</b> „Wie habt ihr das in der Klasse gemacht?“ Dann genau dort helfen, wo Ihr Kind stockt – mit dem Weg der Klasse.</li><li><b>Fragen statt erklären:</b> „Zeig mir deinen ersten Schritt.“ – „Woher weißt du das?“ – „Was fehlt noch?“</li><li><b>Fehler sind normal:</b> ruhig bleiben, Dranbleiben loben statt „schlau sein“. Ein kleiner Tipp, dann selbst weiterprobieren lassen.</li><li><b>Mit Freude:</b> Big Quest ist ein Zusatz zu den Hausaufgaben, keine Pflicht.</li><li><b>Tipps zum Thema</b> finden Sie in der Quest unter „${parentHelpTitle(de)}“.</li></ol>`
+    : `<h3>How to support your child</h3><p class="phow psuggest">🗓️ <b>Our suggestion:</b> often and short rather than rarely and long – for example 2–3 rounds a week, about 10 minutes each. Spaced practice works better than a lot at once (evidence: IES Practice Guide, see Sources).${cal}</p><ol class="bq-bullets"><li><b>Ask first, then help:</b> “How did you do this in class?” Then help exactly where your child gets stuck – the way the class does it.</li><li><b>Ask instead of explaining:</b> “Show me your first step.” – “How do you know?” – “What is still missing?”</li><li><b>Mistakes are normal:</b> stay calm and praise sticking with it rather than “being smart”. Give a small tip, then let your child try again.</li><li><b>With joy:</b> Big Quest is an extra to homework, not a must.</li><li>In each quest, look under “${parentHelpTitle(de)}” for <b>tips on that topic</b>.</li></ol>`;
 }
 /* School website links: adults only (grown-ups area), neutral labels. The child-facing info pages
    never name or link the school. (The planning list of later topics was removed, Peter 31.10.:

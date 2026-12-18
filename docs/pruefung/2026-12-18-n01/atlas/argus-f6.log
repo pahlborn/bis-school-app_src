@@ -1,0 +1,25 @@
+de references ["So können Sie Ihrem Kind helfen","📖 Das Konzept von Big Quest","🎯 Aufgabensteuerung"] unique 3 titles ["So können Sie Ihrem Kind helfen"] info-links 0
+de legacy de: places found in help/ⓘ: 📖 Das Konzept von Big Quest | 🎯 Aufgabensteuerung
+de stale help The expression evaluated to a falsy value:
+de wrong title Expected values to be strictly deep-equal:
+de no title Expected values to be strictly deep-equal:
+de wrong link The expression evaluated to a falsy value:
+de extra stale link The input was expected to not match the regular expression /💡 (So helfen Sie|How you can help)/. Input:
+de too few de: places found in help/ⓘ: So können Sie Ihrem Kind helfen
+en references ["How you can help your child","📖 The Big Quest concept","🎯 Practice settings"] unique 3 titles ["How you can help your child"] info-links 0
+en legacy en: places found in help/ⓘ: 📖 The Big Quest concept | 🎯 Practice settings
+en stale help The expression evaluated to a falsy value:
+en wrong title Expected values to be strictly deep-equal:
+en no title Expected values to be strictly deep-equal:
+en wrong link The expression evaluated to a falsy value:
+en extra stale link The input was expected to not match the regular expression /💡 (So helfen Sie|How you can help)/. Input:
+en too few en: places found in help/ⓘ: How you can help your child
+✔ T5/T12/T17 final pass over all grown-ups texts (DE/EN); activity summary once; pressed ? readable (7907.663891ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8616.268967

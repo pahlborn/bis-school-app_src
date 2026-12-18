@@ -1,0 +1,36 @@
+2026-12-18T11:26:01.279Z v22.24.0 synthetic
+4cae3f4dc16bec8318fb2c0692afd166d38aabaafb18c8f24fcb945092f3f0c2
+b0a2c7a0936305be42d33213a5f0f3a9b752a595d674334bb7c33acb1302c206
+{
+  bauart: 'live',
+  lang: 'en',
+  main: 40,
+  changes: 2,
+  denied: 4,
+  refs: 10
+}
+{
+  bauart: 'live',
+  lang: 'de',
+  main: 40,
+  changes: 2,
+  denied: 4,
+  refs: 10
+}
+{
+  bauart: 'test',
+  lang: 'en',
+  main: 40,
+  changes: 2,
+  denied: 4,
+  refs: 10
+}
+{
+  bauart: 'test',
+  lang: 'de',
+  main: 40,
+  changes: 2,
+  denied: 4,
+  refs: 10
+}
+PASS 2026-12-18T11:26:06.130Z

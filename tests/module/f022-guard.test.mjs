@@ -9,8 +9,8 @@ import {pin022,beforeF022,withoutF022,invertF022Functions} from '../f022-inverse
 
 const sha=s=>createHash('sha256').update(s).digest('hex');
 test('#477 F-022 · project only this exact source and preserve changes inside and outside the feature',()=>{
-  assert.equal(pin022.baseline,'3b911a6b56adae6a566331e56f6b4e3c76630be4');
-  assert.equal(pin022.beforeSHA256,'4cae3f4dc16bec8318fb2c0692afd166d38aabaafb18c8f24fcb945092f3f0c2');
+  assert.equal(pin022.baseline,'0950d3b49ab1875939fa012a6770863e1f69c7dc');
+  assert.equal(pin022.beforeSHA256,'b0a2c7a0936305be42d33213a5f0f3a9b752a595d674334bb7c33acb1302c206');
   const file='index.html',now=readFileSync(new URL('../../index.html',import.meta.url),'utf8'),before=beforeF022();
   assert.equal(sha(now),pin022.afterSHA256);
   assert.notEqual(pin022.afterSHA256,pin022.beforeSHA256);

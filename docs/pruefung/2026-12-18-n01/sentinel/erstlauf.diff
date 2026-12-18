@@ -1,0 +1,32 @@
+--- v1.mjs
++++ t03.mjs
+@@ -73,7 +73,9 @@
+      const clocks=help.locator('[data-ueh-visual] svg');
+      assert.equal(await clocks.count(),absent?0:pair.length);
+      if(absent){
+-      assert.ok(await help.locator('.phpart.home').isVisible());
++      const fallback=help.locator(w==='elapsed'?'[data-ueh-short] .phelp, .phelpq-body > p.phelp':'.phpart.home').first();
++      assert.ok(await fallback.isVisible());assert.ok((await fallback.innerText()).trim().length>4);
++      assert.doesNotMatch(await help.innerText(),/Analogue clock|Analog clock|Analoge Uhr|Short hand|Long hand|Erste Antwort:|First answer:/i);
+       assert.equal(await help.locator('[data-ueh-first],[data-ueh-answer]').count(),0);
+      }
+      for(const [j,x] of pair.entries()){
+@@ -97,12 +99,17 @@
+        record(result);
+      }
+      if(grid){
++       const {nodes}=await cdp.send('Accessibility.getFullAXTree');
++       const descriptions=nodes.filter(n=>!n.ignored&&/^(Analogue clock|Analog clock\.|Analoge Uhr\.)/i.test(n.name?.value||''));
++       const roles=descriptions.map(x=>x.role.value);
++       assert.equal(descriptions.length,absent?0:pair.length);
++       assert.ok(roles.every(x=>x==='image'));
+        const geometry=await themeMap(card,selector,absent?0:pair.length);
+        const images=[];
+        if(!absent&&pair.some(x=>['R02-01.1-q','R02-33.2-q','neuland-0','foundation-12-0'].includes(x.name))){
+          for(const svg of await clocks.all())images.push(sha(await svg.screenshot({animations:'disabled'})));
+        }
+-       record({lang,group:pair.map(x=>x.name),geometry,images});
++       record({lang,group:pair.map(x=>x.name),geometry,images,roles});
+      }
+     }
+    }

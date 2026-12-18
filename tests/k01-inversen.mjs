@@ -1,14 +1,15 @@
+import {withoutF022,invertF022Functions} from './f022-inversen.mjs';
 // #477 K01 · The #478 and #479 snapshots share #475, not each other.
 // Recognise the combined file only by its full digest. Unrecognised bytes
 // must reach the historical guards unchanged.
-import {withoutF022,invertF022Functions} from './f022-inversen.mjs';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {pinU01,invertU01File,invertU01Functions} from './u01-inversen.mjs';
 import {helpPin,invertParentHelpFile,invertParentHelpFunctions} from './parent-help-inversen.mjs';
 
-export const k01SHA256='4cae3f4dc16bec8318fb2c0692afd166d38aabaafb18c8f24fcb945092f3f0c2';
+import {k01SHA256,withoutN01,invertN01Functions} from './n01-inversen.mjs';
+export {k01SHA256};
 const sha=s=>createHash('sha256').update(s).digest('hex');
 function reviewed(revision,digest){
   const html=execFileSync('git',['show',revision+':index.html'],{
@@ -27,7 +28,7 @@ export function reviewedHelp(){
 }
 
 export function withoutK01Help(file,source){
-  source=withoutF022(file,source);
+  source=withoutN01(file,withoutF022(file,source));
   return file==='index.html'&&sha(source)===k01SHA256?reviewedU01():source;
 }
 
@@ -36,6 +37,5 @@ export function invertK01File(file,source){
 }
 
 export function invertK01Functions(actual){
-  actual=invertF022Functions(actual);
-  return invertU01Functions(invertParentHelpFunctions(actual));
+  return invertU01Functions(invertParentHelpFunctions(invertN01Functions(invertF022Functions(actual))));
 }

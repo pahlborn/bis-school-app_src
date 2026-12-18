@@ -1,0 +1,5 @@
+BQ-PI03 Lernentwicklung verstehen
+BQ-PI03-E03 Fach und Lernverlauf #t01 #t02 #t03 #t05
+BQ-PI07 Orientierung und Hilfe #ziel
+BQ-PI07-E02 Hilfe und Handbuch #t04
+PI search, four views, references, goal status and numeric table in the corrected guide passed.

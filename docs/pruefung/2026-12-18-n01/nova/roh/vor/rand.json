@@ -1,0 +1,25 @@
+{
+  "name": "vor",
+  "sha": "594d8b75a77bbb8c13b5beb51f081e9bdad9e375",
+  "html": "4cae3f4dc16bec8318fb2c0692afd166d38aabaafb18c8f24fcb945092f3f0c2",
+  "synthetic": true,
+  "started": "2026-12-18T11:26:09.391Z",
+  "node": "v22.24.0",
+  "script": "8a2ec59e98b02be912e53336461ce3707da85ee9afe1c62e9b9e95a05078bc5a",
+  "errors": [],
+  "images": {
+    "missing-320-en-dark-150.png": "1ad96fa03e61685fbdf1a09584fd8fa32efc773d037b320e267c69f7adbdb2bc",
+    "missing-320-de-light-150.png": "ed5bdccc4d75655680bbbaccd016ce530e33297ad9d64fea355bc677d6eaea2f",
+    "limit-320-de-light-150.png": "effdcf8085578190ead20a1c0787bdd998acfa0d1a590510eb34ca93db221fb2"
+  },
+  "inputs": {
+    "missing": "63f6510cd942e4df379d9934ad4e3c14f4bbab6719b5d27b99c3c8fd9e48f2ab",
+    "zero": "0140109db6942aff35bc0ffe18ae1e9d662c10c4c8488c1909c4b37c2fefee3e",
+    "one": "f8c67cede486f6b2a7e67fab8e6183fa58288148cedb1ed6f9c085f7c9c48827",
+    "limit": "d574f64cebdcd4b3990eb59af2756b50f8c0369c05fadfcc36924a25f007dc43"
+  },
+  "chromium": "141.0.7390.37",
+  "complete": true,
+  "ended": "2026-12-18T11:26:37.499Z",
+  "count": 192
+}

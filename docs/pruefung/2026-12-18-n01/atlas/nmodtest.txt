@@ -1,0 +1,7 @@
+not ok 1 - \#477 N01 · only the pinned presentation bytes and functions project to K01
+not ok 3 - \#477 N01 T04 · no stale name, account fallback or markup in quest links
+# tests 3
+# pass 1
+# fail 2
+# skipped 0
+# duration_ms 693.640247
