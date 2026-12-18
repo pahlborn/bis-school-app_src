@@ -1,0 +1,61 @@
+{
+  "run": {
+    "stats": {
+      "held": 11,
+      "offline": 10,
+      "external": 0,
+      "errors": []
+    },
+    "eventMatch": true,
+    "env": {
+      "selected": 0,
+      "width": 390,
+      "height": 844,
+      "font": 16,
+      "theme": "light",
+      "language": "de"
+    }
+  },
+  "chain": [
+    [
+      "DIV",
+      "",
+      "bq-parent-head"
+    ],
+    [
+      "ARTICLE",
+      "aboutBody",
+      "about"
+    ],
+    [
+      "SECTION",
+      "about",
+      "screen"
+    ],
+    [
+      "DIV",
+      "app",
+      ""
+    ],
+    [
+      "BODY",
+      "",
+      "bq"
+    ],
+    [
+      "HTML",
+      "",
+      ""
+    ]
+  ],
+  "stand": "bestaetigt",
+  "last": 1797623064506,
+  "attempt": 1797623063893,
+  "error": null,
+  "reported": [],
+  "header": "<p class=\"bq-row bq-muted\" id=\"kSync\" tabindex=\"-1\"><span data-sync-line=\"\">Zuletzt synchronisiert um 19:44 Uhr</span> <button type=\"button\" class=\"info-btn bq-button bq-button--icon bq-button--text\" data-help=\"abgleich\" aria-label=\"Info\">ⓘ</button></p>",
+  "child": 0,
+  "same": true,
+  "seq": 4,
+  "txt": "Big Quest\n\nBe curious. Be brave. Keep growing. 🕯️\n\n☰\nHilfe\nAbmelden\n👪 Elternbereich\nKind\nMia\n▾\n\nexample.adult\n\nZuletzt synchronisiert um 19:44 Uhr\nⓘ\n\n👋 Neu hier? Erste Schritte\n\nTipp: Sichern Sie Mias Lernstand – so bleiben alle Erfolge erhalten. Jetzt sichern\n\n1 · Auf einen Blick · Mia\nAn einem der letzten 7 Tage geübt · zuletzt am 17. Dezember\n🎯\n\nLernziel · Time & Numbers › · Hier geht es darum, die Uhr zu lesen, Zahlen auf dem Zahlenstrahl einzuordnen und den Wert einz"
+}

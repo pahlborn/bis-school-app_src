@@ -1,0 +1,10 @@
+http://localhost/v02#seite-19?v02=1 []
+images 24 {'x': 34, 'y': 13.65625, 'width': 1212, 'height': 2898.75}
+390 16 DE info [305, 506.25, 44, 44, '3px', '2px', 1936, 'Synchronisierungsstatus erklären', 390]
+390 16 DE retry [55, 706.25, 44, 44, '3px', '2px', 1936, 'Erneut prüfen', 390]
+390 16 DE help [111, 706.25, 44, 44, '3px', '2px', 1936, 'Hilfe zur Synchronisierung und zu zurückgewiesenen Einträgen öffnen', 390]
+PASS 390 16 DE
+390 16 US info [305, 328.25, 44, 44, '3px', '2px', 1936, 'Explain sync status', 390]
+390 16 US retry [55, 504.25, 44, 44, '3px', '2px', 1936, 'Check again', 390]
+390 16 US help [111, 504.25, 44, 44, '3px', '2px', 1936, 'Open help for syncing and rejected entries', 390]
+PASS 390 16 US

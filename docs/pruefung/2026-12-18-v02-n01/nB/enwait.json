@@ -1,0 +1,64 @@
+{
+  "run": {
+    "stats": {
+      "held": 13,
+      "offline": 10,
+      "external": 0,
+      "errors": []
+    },
+    "eventMatch": true,
+    "env": {
+      "selected": 0,
+      "width": 390,
+      "height": 844,
+      "font": 16,
+      "theme": "light",
+      "language": "en-US"
+    }
+  },
+  "chain": [
+    [
+      "DIV",
+      "",
+      "bq-parent-head"
+    ],
+    [
+      "ARTICLE",
+      "aboutBody",
+      "about"
+    ],
+    [
+      "SECTION",
+      "about",
+      "screen"
+    ],
+    [
+      "DIV",
+      "app",
+      ""
+    ],
+    [
+      "BODY",
+      "",
+      "bq"
+    ],
+    [
+      "HTML",
+      "",
+      ""
+    ]
+  ],
+  "stand": "laeuft",
+  "last": 1797623064453,
+  "attempt": 1797623065751,
+  "error": null,
+  "reported": [
+    "entschluesseln"
+  ],
+  "header": "<p class=\"bq-row bq-muted\" id=\"kSync\" aria-busy=\"true\"><span data-sync-line=\"\">Syncing data… · 1 current rejection <a class=\"bq-inline-link\" href=\"#eltern/hilfe/BQ-3002\" data-sync-details=\"\">Details and solution ›</a></span> <button type=\"button\" class=\"info-btn bq-button bq-button--icon bq-button--text\" data-help=\"abgleich\" aria-label=\"Info\">ⓘ</button></p>",
+  "banner": "Checking progress again…",
+  "child": 0,
+  "same": true,
+  "seq": 5,
+  "txt": "Big Quest\n\nBe curious. Be brave. Keep growing. 🕯️\n\n☰\nHelp\nLog out\n👪 Grown-ups area\nChild\nMia\n▾\n\nexample.adult\n\nSyncing data… · 1 current rejection Details and solution ›\nⓘ\n\nChecking progress again…\n\n👋 New here? First steps\n\nTip: Back up Mia’s learning progress to keep every achievement. Back up now\n\n1 · At a glance · Mia\nPractice was recorded on at least 1 of the last 7 days. Last recorded practice on December 17.\n🎯\n\nLearning goal · Time & Numbers › · This topic covers re"
+}

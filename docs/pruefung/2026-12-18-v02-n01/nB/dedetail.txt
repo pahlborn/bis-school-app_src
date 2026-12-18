@@ -1,0 +1,19 @@
+Abgleicheinträge nicht übernommen
+Was ist passiert?
+
+Beim zuletzt beobachteten Abgleich wurden Einträge nicht übernommen.
+
+Was bedeutet das für Ihr Kind?
+
+Der übrige Lernstand bleibt erhalten. Ein späterer vollständiger, erfolgreicher Abgleich desselben Bereichs erledigt die dortige Ablehnung.
+
+Was Sie tun können
+
+Prüfen Sie die aktuelle Meldung. Bei Bedarf bitten Sie den Admin um Hilfe. Mit „Ausblenden“ verschwindet die Meldung aus der Kopfzeile. Behoben ist damit nichts; der Eintrag bleibt für den Admin gespeichert.
+
+Ausblenden
+Eintrag 1
+
+18.12.2026, 19:44:25 · Beim zuletzt beobachteten Abgleich zurückgewiesen.
+
+Grund: Der Eintrag konnte nicht entschlüsselt werden.

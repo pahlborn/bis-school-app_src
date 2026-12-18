@@ -1,0 +1,17 @@
+synthetisch, UTC, Lehrer mit aktiver Lernfreigabe Set(3) { 'person:p_T', 'kind:lern:p_A', 'freigabe:G' }
+{ abschluss: true, entries: 0 }
+A [] 0 Zuletzt synchronisiert um 16:42 Uhr
+B [] 0 Daten werden synchronisiert …
+{ abschluss: true, entries: 2 }
+C [ 'kind:lern:p_A' ] 1 Zuletzt synchronisiert um 16:42 Uhr · 1 aktuelle Zurückweisung 
+D [] 0 Zuletzt synchronisiert um 16:42 Uhr
+{ abschluss: false, entries: 1 }
+E [ 'person:p_T' ] 1 Synchronisierung fehlgeschlagen · (Grund) · Zuletzt synchronisiert um 16:42 Uhr · 1 aktuelle Zurückweisung 
+F [] 0 Synchronisierung fehlgeschlagen · (Grund) · Zuletzt synchronisiert um 16:42 Uhr
+resolved false
+{ abschluss: true, entries: 1 }
+G [ 'kind:lern:p_A' ] 1 Zuletzt synchronisiert um 16:42 Uhr · 1 aktuelle Zurückweisung 
+resolved true
+{ abschluss: true, entries: 0 }
+H [] 0 Zuletzt synchronisiert um 16:42 Uhr
+resolved learn false

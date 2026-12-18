@@ -1,0 +1,64 @@
+{
+  "run": {
+    "stats": {
+      "held": 12,
+      "offline": 10,
+      "external": 0,
+      "errors": []
+    },
+    "eventMatch": true,
+    "env": {
+      "selected": 0,
+      "width": 390,
+      "height": 844,
+      "font": 16,
+      "theme": "light",
+      "language": "de"
+    }
+  },
+  "chain": [
+    [
+      "DIV",
+      "",
+      "bq-parent-head"
+    ],
+    [
+      "ARTICLE",
+      "aboutBody",
+      "about"
+    ],
+    [
+      "SECTION",
+      "about",
+      "screen"
+    ],
+    [
+      "DIV",
+      "app",
+      ""
+    ],
+    [
+      "BODY",
+      "",
+      "bq"
+    ],
+    [
+      "HTML",
+      "",
+      ""
+    ]
+  ],
+  "stand": "teilweise",
+  "last": 1797623064506,
+  "attempt": 1797623064862,
+  "error": "unvollstaendig",
+  "reported": [
+    "entschluesseln"
+  ],
+  "header": "<p class=\"bq-row bq-muted\" id=\"kSync\" tabindex=\"-1\"><span data-sync-line=\"\">Synchronisierung fehlgeschlagen · Zuletzt synchronisiert um 19:44 Uhr · 1 aktuelle Zurückweisung <a class=\"bq-inline-link\" href=\"#eltern/hilfe/BQ-3002\" data-sync-details=\"\">Details und Lösung ›</a></span> <button type=\"button\" class=\"info-btn bq-button bq-button--icon bq-button--text\" data-help=\"abgleich\" aria-label=\"Info\">ⓘ</button></p>",
+  "banner": "Ein Teil des Lernstands fehlt noch. Die Anzeige auf diesem Gerät kann älter sein.\nErneut prüfen\nMeldungen und Lösungen ›",
+  "child": 0,
+  "same": true,
+  "seq": 5,
+  "txt": "Big Quest\n\nBe curious. Be brave. Keep growing. 🕯️\n\n☰\nHilfe\nAbmelden\n👪 Elternbereich\nKind\nMia\n▾\n\nexample.adult\n\nSynchronisierung fehlgeschlagen · Zuletzt synchronisiert um 19:44 Uhr · 1 aktuelle Zurückweisung Details und Lösung ›\nⓘ\n\nEin Teil des Lernstands fehlt noch. Die Anzeige auf diesem Gerät kann älter sein.\nErneut prüfen\nMeldungen und Lösungen ›\n\n👋 Neu hier? Erste Schritte\n\nTipp: Sichern Sie Mias Lernstand – so bleiben alle Erfolge erhalten. Jetzt sichern\n\n1 · Auf ein"
+}

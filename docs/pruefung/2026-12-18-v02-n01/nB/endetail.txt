@@ -1,0 +1,19 @@
+Sync entries not accepted
+What happened?
+
+Entries were not accepted during the last observed sync.
+
+What does this mean for your child?
+
+The other learning records stay. A later complete, successful sync of the same area resolves its rejection.
+
+What you can do
+
+Check the current message. Ask the admin for help if needed. With “Hide”, the message disappears from the header. This does not fix anything; the entry remains saved for the admin.
+
+Hide
+Entry 1
+
+12/18/2026, 7:44:25 PM · Rejected during the last observed sync.
+
+Reason: The entry could not be decrypted.

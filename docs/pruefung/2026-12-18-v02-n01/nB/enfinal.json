@@ -1,0 +1,61 @@
+{
+  "run": {
+    "stats": {
+      "held": 13,
+      "offline": 10,
+      "external": 0,
+      "errors": []
+    },
+    "eventMatch": true,
+    "env": {
+      "selected": 0,
+      "width": 390,
+      "height": 844,
+      "font": 16,
+      "theme": "light",
+      "language": "en-US"
+    }
+  },
+  "chain": [
+    [
+      "DIV",
+      "",
+      "bq-parent-head"
+    ],
+    [
+      "ARTICLE",
+      "aboutBody",
+      "about"
+    ],
+    [
+      "SECTION",
+      "about",
+      "screen"
+    ],
+    [
+      "DIV",
+      "app",
+      ""
+    ],
+    [
+      "BODY",
+      "",
+      "bq"
+    ],
+    [
+      "HTML",
+      "",
+      ""
+    ]
+  ],
+  "stand": "bestaetigt",
+  "last": 1797623066164,
+  "attempt": 1797623065751,
+  "error": null,
+  "reported": [],
+  "header": "<p class=\"bq-row bq-muted\" id=\"kSync\" tabindex=\"-1\"><span data-sync-line=\"\">Last synced at 7:44 PM</span> <button type=\"button\" class=\"info-btn bq-button bq-button--icon bq-button--text\" data-help=\"abgleich\" aria-label=\"Info\">ⓘ</button></p>",
+  "child": 0,
+  "same": true,
+  "seq": 6,
+  "txt": "Big Quest\n\nBe curious. Be brave. Keep growing. 🕯️\n\n☰\nHelp\nLog out\n👪 Grown-ups area\nChild\nMia\n▾\n\nexample.adult\n\nLast synced at 7:44 PM\nⓘ\n\n👋 New here? First steps\n\nTip: Back up Mia’s learning progress to keep every achievement. Back up now\n\n1 · At a glance · Mia\nPracticed on 1 of the last 7 days · most recently on December 17\n🎯\n\nLearning goal · Time & Numbers › · This topic covers reading clocks, placing numbers on a number line, and understanding place value.\nSchool assess"
+}

@@ -1,0 +1,8 @@
+http://localhost/v02#seite-19?v02=1 []
+images 24 {'x': 34, 'y': 13.65625, 'width': 1212, 'height': 2898.75}
+390 16 DE info [305, 506.25, 44, 44, '3px', '2px', 1877, 'Synchronisierungsstatus erklären', 390]
+Traceback (most recent call last):
+  File "/workspace/work/checkN.py", line 33, in <module>
+    assert a[6]==1936 and a[1]>=5 and a[1]+a[3]<=839 and a[8]<=w and '\xad' not in a[7]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

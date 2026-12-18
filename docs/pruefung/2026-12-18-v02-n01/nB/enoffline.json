@@ -1,0 +1,62 @@
+{
+  "run": {
+    "stats": {
+      "held": 10,
+      "offline": 10,
+      "external": 0,
+      "errors": []
+    },
+    "eventMatch": true,
+    "env": {
+      "selected": 0,
+      "width": 390,
+      "height": 844,
+      "font": 16,
+      "theme": "light",
+      "language": "en-US"
+    }
+  },
+  "chain": [
+    [
+      "DIV",
+      "",
+      "bq-parent-head"
+    ],
+    [
+      "ARTICLE",
+      "aboutBody",
+      "about"
+    ],
+    [
+      "SECTION",
+      "about",
+      "screen"
+    ],
+    [
+      "DIV",
+      "app",
+      ""
+    ],
+    [
+      "BODY",
+      "",
+      "bq"
+    ],
+    [
+      "HTML",
+      "",
+      ""
+    ]
+  ],
+  "stand": "teilweise",
+  "last": 1797623062826,
+  "attempt": 1797623063277,
+  "error": "offline",
+  "reported": [],
+  "header": "<p class=\"bq-row bq-muted\" id=\"kSync\"><span data-sync-line=\"\">Sync failed · Last synced at 7:44 PM</span> <button type=\"button\" class=\"info-btn bq-button bq-button--icon bq-button--text\" data-help=\"abgleich\" aria-label=\"Info\">ⓘ</button></p>",
+  "banner": "No connection. Check your internet connection. We’ll try again later. This device may show older progress.\nTry again\nMessages and solutions ›",
+  "child": 0,
+  "same": true,
+  "seq": 3,
+  "txt": "Big Quest\n\nBe curious. Be brave. Keep growing. 🕯️\n\n☰\nHelp\nLog out\n👪 Grown-ups area\nChild\nMia\n▾\n\nexample.adult\n\nSync failed · Last synced at 7:44 PM\nⓘ\n\nNo connection. Check your internet connection. We’ll try again later. This device may show older progress.\nTry again\nMessages and solutions ›\n\n👋 New here? First steps\n\nTip: Back up Mia’s learning progress to keep every achievement. Back up now\n\n1 · At a glance · Mia\nPracticed on 1 of the last 7 days · most recently on Decemb"
+}

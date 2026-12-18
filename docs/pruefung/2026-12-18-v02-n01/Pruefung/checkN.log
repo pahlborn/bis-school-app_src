@@ -1,0 +1,26 @@
+http://localhost/v02#seite-19?v02=1 []
+images 24 {'x': 34, 'y': 13.65625, 'width': 1212, 'height': 2898.75}
+390 16 DE info [305, 506.25, 44, 44, '3px', '2px', 1936, 'Synchronisierungsstatus erklären', 390]
+390 16 DE retry [55, 706.25, 44, 44, '3px', '2px', 1936, 'Erneut prüfen', 390]
+390 16 DE help [111, 706.25, 44, 44, '3px', '2px', 1936, 'Hilfe zur Synchronisierung und zu zurückgewiesenen Einträgen öffnen', 390]
+PASS 390 16 DE
+390 16 US info [305, 328.25, 44, 44, '3px', '2px', 1936, 'Explain sync status', 390]
+390 16 US retry [55, 504.25, 44, 44, '3px', '2px', 1936, 'Check again', 390]
+390 16 US help [111, 504.25, 44, 44, '3px', '2px', 1936, 'Open help for syncing and rejected entries', 390]
+PASS 390 16 US
+320 32 DE info [221.40625, 398.46875, 57.59375, 57.59375, '3px', '2px', 1936, 'Synchronisierungsstatus erklären', 320]
+320 32 DE retry [55, 393.265625, 57.59375, 57.59375, '3px', '2px', 1936, 'Erneut prüfen', 320]
+320 32 DE help [124.59375, 393.265625, 57.59375, 57.59375, '3px', '2px', 1936, 'Hilfe zur Synchronisierung und zu zurückgewiesenen Einträgen öffnen', 320]
+PASS 320 32 DE
+320 32 US info [221.40625, 519.265625, 57.59375, 57.59375, '3px', '2px', 1936, 'Explain sync status', 320]
+320 32 US retry [55, 393.0625, 57.59375, 57.59375, '3px', '2px', 1936, 'Check again', 320]
+320 32 US help [124.59375, 393.0625, 57.59375, 57.59375, '3px', '2px', 1936, 'Open help for syncing and rejected entries', 320]
+PASS 320 32 US
+820 24 DE info [567, 510.328125, 44, 44, '3px', '2px', 1936, 'Synchronisierungsstatus erklären', 820]
+820 24 DE retry [223, 770.328125, 44, 44, '3px', '2px', 1936, 'Erneut prüfen', 820]
+820 24 DE help [279, 770.328125, 44, 44, '3px', '2px', 1936, 'Hilfe zur Synchronisierung und zu zurückgewiesenen Einträgen öffnen', 820]
+PASS 820 24 DE
+820 24 US info [567, 110.328125, 44, 44, '3px', '2px', 1936, 'Explain sync status', 820]
+820 24 US retry [223, 334.328125, 44, 44, '3px', '2px', 1936, 'Check again', 820]
+820 24 US help [279, 334.328125, 44, 44, '3px', '2px', 1936, 'Open help for syncing and rejected entries', 820]
+PASS 820 24 US
