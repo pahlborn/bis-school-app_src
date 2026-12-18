@@ -29,6 +29,12 @@ window.d06={
   route(){return parentRoute()},
   link(h){return parentHref(h,'p_alt0')},
   answer(event){localStorage.setItem('bq2_p_missing__events',JSON.stringify([event]));evLogs.clear()},
+  redraw(){kontoNeuZeichnen(1)},
+  legacy(events){
+    localStorage.setItem('bq2_p_missing__name',JSON.stringify('Synthetic'));
+    localStorage.setItem('bq2_p_missing__events',JSON.stringify(events));
+    evLogs.clear();
+  },
   errors:eventErrors
 };return;
 `;
@@ -114,6 +120,31 @@ for(const lang of ['de','en']){
     await p.evaluate(e=>d06.answer(e),answers.p_missing);
     await p.locator('#pRouteRetry').click();
     assert.equal(await p.locator('#pRouteNoContent').count(),0);
+    assert.equal(await p.locator('[data-selected-child="Testp_missing"]').count(),1);
+  });
+  test('D-06 R02 '+lang+' · legacy evaluation URL also closes immediately after removal',async t=>{
+    const p=await page(t,lang,'#eltern/evaluations');
+    await p.locator('[data-eval-action="open"]').click();
+    await p.locator('[name=title]').fill('Synthetic draft');
+    assert.deepEqual((await current(p))[2],['p_alt0','Synthetic draft']);
+    await p.evaluate(()=>{d06.block('p_alt0');d06.redraw()});
+    assert.equal(await p.locator('[name=title]').count(),0);
+    assert.doesNotMatch(await p.locator('#aboutBody').innerText(),/Testp_alt0|Synthetic draft/);
+    assert.match(await p.locator('#pRouteUnavailable').innerText(),/BQ-2007/);
+    assert.deepEqual(await current(p),['#eltern/evaluations?kind=p_alt0','pRouteUnavailable',['p_alt0','Synthetic draft']]);
+  });
+  test('D-06 R02 '+lang+' · distinguish a valid initialization from cached or invalid names',async t=>{
+    const p=await page(t,lang,'#eltern?kind=p_missing',true);
+    const profile=newEvent({type:'profile_set',payload:{field:'name',value:'Synthetic'},author:'p_demo',device:'d_test1',
+      at:'2026-12-17T10:00:00Z'},{rand:n=>new Uint8Array(n).fill(5)});
+    assert.deepEqual(checkEvent(profile),[]);
+    for(const events of [[],[{...profile,v:999}],[{...profile,payload:{field:'emoji',value:'🦊'}}]]){
+      await p.evaluate(events=>d06.legacy(events),events);
+      await p.locator('#pRouteRetry').click();
+      assert.equal(await p.locator('#pRouteNoContent').count(),1);
+    }
+    await p.evaluate(e=>d06.legacy([e]),profile);
+    await p.locator('#pRouteRetry').click();
     assert.equal(await p.locator('[data-selected-child="Testp_missing"]').count(),1);
   });
   test('D-06 A01-04 '+lang+' · 320 × 650 keyboard ring including offset',async t=>{

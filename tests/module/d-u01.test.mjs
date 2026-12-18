@@ -9,10 +9,11 @@ import {elternSeite} from '../app-hilfen.mjs';
 import {actualSync,actualRejection} from '../lieferung6-e1-hilfen.mjs';
 import {confirmed,cardProperties} from '../d-u01-bestaetigung.mjs';
 import {invertDU01Functions,withoutDU01,reviewedN01} from '../d-u01-inversen.mjs';
+import {withoutD06,invertD06Functions} from '../d06-inversen.mjs';
 import pin from '../fixtures/d-u01-allowance.json' with {type:'json'};
 
 test('#456 · D-U01 exact N01 inverse, including negative controls',()=>{
-  const text=readFileSync(new URL('../../index.html',import.meta.url),'utf8');
+  const text=withoutD06('index.html',readFileSync(new URL('../../index.html',import.meta.url),'utf8'));
   const hash=s=>createHash('sha256').update(s).digest('hex');
   assert.equal(hash(text),pin.after);
   assert.equal(hash(withoutDU01('index.html',text)),pin.before);
@@ -23,7 +24,7 @@ test('#456 · D-U01 exact N01 inverse, including negative controls',()=>{
   }
   const {holen}=appSandbox();
   for(const [name,{after,range}] of Object.entries(pin.functions)){
-    const actual=holen(name+'.toString()');
+    const actual=invertD06Functions({[name]:holen(name+'.toString()')})[name];
     assert.equal(hash(actual),after,name);
     assert.equal(invertDU01Functions({[name]:actual})[name],range?reviewedN01().slice(...range):null,name);
     assert.equal(invertDU01Functions({[name]:actual+' '})[name],actual+' ',name);

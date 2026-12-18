@@ -1,6 +1,6 @@
 --- a/docs/styleguide/stand-8/Big-Quest-Styleguide-8-Doku-R07.30.html
 +++ b/docs/styleguide/stand-8/Big-Quest-Styleguide-8-Doku-R07.30.html
-@@ -1061,4 +1061,16 @@
+@@ -1061,4 +1061,17 @@
   x.stories=[];x.tests=[];x.history=[['#459 · Gliederung bestätigt · 8 Initiativen und 30 Epic-Arbeitstitel',git+'issues/459#issuecomment-7763793876']];x.sources=[['#459 R03 · Zuordnung und Prüffälle',r03]];
   for(const n of (x.ref||'').match(/#[0-9]+/g)||[])x.sources.push([n+' · GitHub',git+'issues/'+n.slice(1)]);
 + if(x.id==='BQ-PI07-E01'){
@@ -13,25 +13,26 @@
 +  x.desc+='. D-06 · BQ-2002 bis BQ-2007 <button data-jump="seite-19?meldung=BQ-2004">Hinweise und Meldungen ›</button> <button data-jump="seite-3?bereich=meldungen&amp;meldung=BQ-2004">Meldungen und Lösungen ›</button>';
 +  x.sources.unshift(['#456 · D-06 · Fehler-IDs und Anwenderkatalog',source]);
 +  x.stories.push(['D-06 · Hilfe bei nicht erreichbarer Ansicht',source]);
++  x.sources.push(['#456 · D-06 R02 · Rückkehr vor erneuter Prüfung',git+'issues/456#issuecomment-7850049067']);
 +  x.tests.push(['D06-01 bis D06-05 · Prüfung offen',git+'issues/456#issuecomment-7849350410']);
 + }
   if(x.id==='BQ-PI03')x.sources.unshift(['PI 03 mit beiden Kapitelzielen', 'https://github.com/pahlborn/bis-school-app_src/blob/9ba500b3be092ebcd0468f916b275dd1358c2b6f/docs/styleguide/stand-8/PI-03-Ziel-R01.md']);
   if(['BQ-PI03-E04','BQ-PI03-E05'].includes(x.id)){
-@@ -1472,4 +1484,21 @@
+@@ -1472,4 +1485,21 @@
  const goalsHelp=example30+key30+'<a class="bq-inline-link" href="#handbuch?kapitel=practice-focus">Mehr im Handbuch ›</a>';
  /* 3.1: all additional issue codes from PR #387. */
 +function navigationIssues(){
 + return language==='en'?[
 +  ["BQ-2002", "Link no longer valid", "The link points to an invalid address in Big Quest.", "You can’t open the requested page with this link.", "If you can access the overview in the grown-ups area, open the page from there.", false],
 +  ["BQ-2003", "Access expired or revoked", "Your access expired or the person who shared the learning record with you ended access.", "You can no longer view the learning record through this account.", "Ask that person to share the learning record again. Then check whether you can open it.", false],
-+  ["BQ-2004", "Learning record unavailable on this device", "You have access. This device doesn’t have a local copy of the learning record yet.", "You can’t view the learning record on this device yet.", "Check the sync status in the header if it’s visible. Select “Check again” below the message. If the learning record is still unavailable, ask your admin for help and mention BQ-2004.", false],
++  ["BQ-2004", "Learning record unavailable on this device", "You have access. This device doesn’t have a local copy of the learning record yet.", "You can’t view the learning record on this device yet.", "At the top of the page, select “Back” or “Overview,” whichever you see. Check the sync status in the header if it’s visible. If BQ-2004 still appears, select “Check again” below the message. If the learning record is still unavailable, ask your admin for help and mention BQ-2004.", false],
 +  ["BQ-2005", "Missing family connection", "The family connection required for access is missing.", "You can’t view the learning record with this account.", "Check which account you’re signed in to. If you can open “My family” › “Family members,” check the family connection there. Otherwise, ask the person who manages your family in Big Quest for help.", false],
 +  ["BQ-2006", "Preview no longer available", "The requirements for this preview are no longer met.", "You can no longer view this page in preview mode.", "Select “Back to overview” if the button is available. If you can’t return, ask your admin for help and mention BQ-2006.", false],
 +  ["BQ-2007", "View unavailable", "The reason is still unknown.", "Big Quest can’t open the requested page right now.", "Check again to see if the page opens. If it’s still unavailable, check which account you’re signed in to and give your admin the message code when you ask for help.", false]
 + ]:[
 +  ["BQ-2002", "Link nicht mehr gültig", "Der Link verweist auf eine ungültige Adresse in Big Quest.", "Sie können die gewünschte Seite über diesen Link nicht öffnen.", "Wenn Sie die Elternübersicht erreichen, öffnen Sie die gewünschte Seite von dort aus.", false],
 +  ["BQ-2003", "Freigabe abgelaufen oder entzogen", "Die Freigabe ist abgelaufen oder die Person, die Ihnen Zugriff gegeben hat, hat die Freigabe beendet.", "Der Lernstand ist über diesen Zugang nicht mehr erreichbar.", "Bitten Sie diese Person, den Lernstand erneut freizugeben. Prüfen Sie danach, ob Sie ihn wieder öffnen können.", false],
-+  ["BQ-2004", "Lernstand auf diesem Gerät nicht verfügbar", "Sie haben Zugriff. Der Lernstand liegt auf diesem Gerät noch nicht vor.", "Auf diesem Gerät lässt sich der Lernstand noch nicht anzeigen.", "Prüfen Sie den Abgleichstatus in der Kopfzeile, falls er angezeigt wird. Wählen Sie unter der Meldung „Erneut prüfen“. Fehlt der Lernstand weiterhin, bitten Sie den Admin um Hilfe und nennen Sie BQ-2004.", false],
++  ["BQ-2004", "Lernstand auf diesem Gerät nicht verfügbar", "Sie haben Zugriff. Der Lernstand liegt auf diesem Gerät noch nicht vor.", "Auf diesem Gerät lässt sich der Lernstand noch nicht anzeigen.", "Wählen Sie oben auf der Seite „Zurück“ oder „Übersicht“, je nachdem, was angezeigt wird. Prüfen Sie den Abgleichstatus in der Kopfzeile, falls er angezeigt wird. Wird BQ-2004 weiterhin angezeigt, wählen Sie unter der Meldung „Erneut prüfen“. Fehlt der Lernstand weiterhin, bitten Sie den Admin um Hilfe und nennen Sie BQ-2004.", false],
 +  ["BQ-2005", "Familienzuordnung fehlt", "Für diesen Zugriff fehlt die Zuordnung zur Familie.", "Sie können den Lernstand über dieses Konto nicht aufrufen.", "Prüfen Sie, mit welchem Konto Sie angemeldet sind. Wenn Sie „Meine Familie“ › „Familienmitglieder“ öffnen können, prüfen Sie dort die Zuordnung. Sonst bitten Sie die Person, die Ihre Familie in Big Quest verwaltet, um Hilfe.", false],
 +  ["BQ-2006", "Vorschau nicht mehr verfügbar", "Die Voraussetzungen für diese Vorschau sind nicht mehr erfüllt.", "Sie können die Seite nicht mehr in der Vorschau ansehen.", "Wählen Sie „Zur Elternübersicht“, wenn die Schaltfläche angezeigt wird. Falls Sie nicht zurückkehren können, bitten Sie den Admin um Hilfe und nennen Sie BQ-2006.", false],
 +  ["BQ-2007", "Ansicht nicht verfügbar", "Der Grund ist noch unklar.", "Big Quest kann die gewünschte Seite zurzeit nicht öffnen.", "Prüfen Sie erneut, ob sich die Seite öffnen lässt. Bleibt sie unerreichbar, prüfen Sie, mit welchem Konto Sie angemeldet sind. Bitten Sie den Admin um Hilfe und nennen Sie die Meldungsnummer.", false]
@@ -39,7 +40,7 @@
 +}
  const moreIssues=[
   ['BQ-5001','Keine Sicherung von Big Quest','Die ausgewählte Datei ist keine Sicherung von Big Quest.','Der aktuelle Lernstand Ihres Kindes bleibt erhalten. Es wurde nichts zurückgespielt.','Wählen Sie die JSON-Datei, die Sie mit „Jetzt sichern“ erstellt haben.',true],
-@@ -1480,5 +1509,9 @@
+@@ -1480,5 +1510,9 @@
  ];
  function moreIssuesHTML(ui){
 - return moreIssues.map(([code,title,what,effect,action,mail])=>'<details class="bq-inline-disclosure" data-l4-id="3.1" data-l4-issue="'+code+'"><summary>'+title+'</summary><div class="bq-inline-body"><strong>Was ist passiert?</strong><p>'+what+'</p><strong>Was bedeutet das für Ihr Kind?</strong><p>'+effect+'</p><strong>Was Sie tun können</strong><p>'+action+'</p>'+(mail?ui.exitAction('✉️ Per E-Mail melden','mail')+muted('Die E-Mail enthält Nummer, Version, Gerät, Browser und Datum – keine Daten Ihres Kindes. Sie können den Text vor dem Absenden ändern.'):'')+(code==='BQ-3002'?'<p>Für Ihre aktuell zugänglichen Bereiche sind keine Ablehnungseinträge vorhanden.</p>':'')+'</div></details>').join('');
@@ -50,30 +51,41 @@
 +  return '<details lang="'+(us?'en-US':'de')+'" class="bq-inline-disclosure" data-l4-id="3.1" data-l4-issue="'+code+'"><summary><span>'+code+' · '+title+'</span></summary><div class="bq-inline-body"><strong>'+h[0]+'</strong><p>'+what+'</p><strong>'+h[1]+'</strong><p>'+effect+'</p><strong>'+h[2]+'</strong><p>'+action+'</p>'+(mail?ui.exitAction('✉️ Per E-Mail melden','mail')+muted('Die E-Mail enthält Nummer, Version, Gerät, Browser und Datum – keine Daten Ihres Kindes. Sie können den Text vor dem Absenden ändern.'):'')+(code==='BQ-3002'?'<p>Für Ihre aktuell zugänglichen Bereiche sind keine Ablehnungseinträge vorhanden.</p>':'')+'</div></details>';}).join('');
  }
  
-@@ -1496,5 +1529,5 @@
+@@ -1496,5 +1530,5 @@
   'Diesen Hinweis finden Sie auch auf der Anmeldeseite unter „❓ Help“.']
  ];
 -function trouble(ui){return '<p>Wählen Sie die Meldung aus, die Sie gesehen haben.</p>'+troubleshooting.map(([code,title,what,impact,impactList,todo,comment],i)=>detail(title,'<strong>Was ist passiert?</strong>'+paragraph(ui.esc(what))+'<strong>Was bedeutet das für Ihr Kind?</strong>'+paragraph(ui.esc(impact))+(impactList.length?list(impactList,ui):'')+'<strong>Was Sie tun können</strong>'+list(todo,ui)+actions((i===0?ui.btn('Erneut versuchen','secondary','data-demo-action'):'')+ui.exitAction('✉️ Per E-Mail melden','mail'))+muted(ui.esc(comment)))).join('');}
 +function trouble(ui){return '<p>Wählen Sie die Meldung aus, die Sie gesehen haben.</p>'+troubleshooting.map(([code,title,what,impact,impactList,todo,comment],i)=>detail('<span>'+code+' · '+title+'</span>','<strong>Was ist passiert?</strong>'+paragraph(ui.esc(what))+'<strong>Was bedeutet das?</strong>'+paragraph(ui.esc(impact))+(impactList.length?list(impactList,ui):'')+'<strong>Was Sie tun können</strong>'+list(todo,ui)+actions((i===0?ui.btn('Erneut versuchen','secondary','data-demo-action'):'')+ui.exitAction('✉️ Per E-Mail melden','mail'))+muted(ui.esc(comment)))).join('');}
  const handbook=[
   ['Steuerung','Fokus, Learning goals, Übungsstand','practice-focus'],['Belohnungen','Sterne, Titel, Abzeichen, Wissensbaum','rewards'],['Evaluations','Übernehmen und was Big Quest daraus macht','evaluations'],['Daten und Sicherheit','Abgleich, Sicherung, Freigaben','data']
-@@ -1596,5 +1629,5 @@
+@@ -1502,6 +1536,8 @@
+ function handbookGrid(ui){return '<div class="bq-advice-grid">'+handbook.map(([title,desc,target])=>'<a class="bq-guide-tile" data-l4-id="S01" href="#handbuch?kapitel='+target+'"><strong>'+title+'</strong><span class="bq-muted">'+desc+'</span></a>').join('')+'</div>';}
+ function page3(ui){
++ const msg=new URLSearchParams(location.hash.split('?')[1]).get('meldung');
++ const back=/^BQ-200[2-7]$/.test(msg)?'<div class="bq-flow-nav">'+ui.link(language==='en'?'‹ Back':'‹ Zurück','#seite-19?meldung='+msg)+'</div>':navBack(ui);
+  const item=(title,desc,body,id)=>'<details class="bq-card bq-card-disclosure" id="'+id+'"><summary><div><h2>'+title+'</h2><p class="bq-muted">'+desc+'</p></div></summary><div class="bq-stack">'+body+'</div></details>';
+- return '<div class="bq sg-preview bq-stack" data-bq-page="3">'+ui.parentHead(3)+navBack(ui)+'<h1>Hilfe</h1>'
++ return '<div class="bq sg-preview bq-stack" data-bq-page="3">'+ui.parentHead(3)+back+'<h1>Hilfe</h1>'
+  +item('👋 Erste Schritte','Kompakter Einstieg',stepRows(ui)+moreLink(ui,'Ausführlich im Handbuch ›'),'start')
+  +item('🧭 Explain it to me · In Entwicklung','Gemeinsam entdecken','<p>Die Tagesfrage soll die Neugier Ihres Kindes wecken. Sie und Ihr Kind sehen jeden Tag dieselbe Frage. Ihr Kind kann selbst entscheiden, was es daran spannend findet, eigene Fragen stellen und Vermutungen äußern.</p><p>Manches lässt sich beobachten oder ausprobieren. Bei anderen Fragen hilft es, gemeinsam in einem Buch nachzuschlagen oder jemanden zu fragen. Sie müssen die Antwort nicht kennen. Lassen Sie sich erzählen, was Ihr Kind entdeckt hat und was es noch herausfinden möchte.</p><p>Wenn es etwa um Bücher im Regen geht, können Sie zwei Stücke Altpapier vergleichen. Feuchten Sie eines an und lassen Sie es trocknen. Was hat sich verändert?</p><p>Auch ein kurzes Gespräch oder eine offene Frage ist wertvoll. Das Angebot ist freiwillig. Es gibt keine Bewertung und keine Sterne.</p><a class="bq-inline-link" href="#handbuch?kapitel=entdecken">Im Handbuch öffnen ›</a>','entdecken17')
+@@ -1596,5 +1632,5 @@
  }
  
 -return {page2,page3,page17,catalog23,handle23Click};
 +return {navigationIssues,page2,page3,page17,catalog23,handle23Click};
  })();
  </script>
-@@ -2568,4 +2601,8 @@
+@@ -2568,4 +2604,9 @@
  const entry=(n,label,place,content)=>'<section class="bq-stack" data-l6-entry="'+n+'"><h2 class="bq-step-label"><span>'+n+'</span> '+label+' · '+place+'</h2>'+content+'</section>';
  function page19(ui){
 + function message([code,title,,effect]){
 +  const us=language==='en';
-+  return appNotice('','<strong>'+code+' · '+title+'</strong> <span>'+effect+'</span> <span>'+ui.inlineLink(us?'Messages and solutions ›':'Meldungen und Lösungen ›','#seite-3?bereich=meldungen&meldung='+code)+'</span>','p',' role="status" lang="'+(us?'en-US':'de')+'" data-message="'+code+'"');
++  const retry='<div class="bq-actions">'+ui.btn(us?'Check again':'Erneut prüfen','secondary','data-demo-action')+'</div>';
++  return appNotice('','<strong>'+code+' · '+title+'</strong> <span>'+effect+'</span> <span>'+ui.inlineLink(us?'Messages and solutions ›':'Meldungen und Lösungen ›','#seite-3?bereich=meldungen&meldung='+code)+'</span>','p',' role="status" lang="'+(us?'en-US':'de')+'" data-message="'+code+'"')+retry;
 + }
   const e=[
    entry(1,'Datenumzug nicht abgeschlossen','Übersicht oben · wenn ältere Daten auf diesem Gerät nicht vollständig umgezogen sind',
-@@ -2580,8 +2617,8 @@
+@@ -2580,8 +2621,8 @@
    entry(5,'Lernstand konnte nicht geladen werden','alle Elternseiten, unter der Kopfzeile · wenn das Laden fehlschlägt',
     head(ui,{overview:true,sync:['<span data-progress014></span>']})+window.bqGuide.wait(true)),
 -  entry(6,'Kind in dieser Ansicht nicht verfügbar','statt der Seite · wenn ein Link zu einem Kind führt, auf das kein Zugriff besteht',
@@ -86,13 +98,13 @@
 +   head(ui,{overview:true})+message(window.bqL2_23.navigationIssues().find(([code])=>code==='BQ-2004'))),
    entry(8,'Testdaten','Kopfzeile · wenn ein Testkind ausgewählt ist',
     head(ui,{overview:true,child:'[Testkind]',test:appNotice('warning','🧪 <strong>Hier stehen Testdaten.</strong>'+ui.btn('▶ Als Testkind spielen','primary','data-demo-action')+ui.btn('Zurück zu echten Daten','secondary','data-demo-action'),'div')})),
-@@ -3344,4 +3381,5 @@
+@@ -3344,4 +3385,5 @@
  }
  new MutationObserver(()=>sync()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 +let lastIssue=null;
  function mount(main,query,lang){
   main.querySelectorAll('[data-quest-seven]').forEach(host=>{
-@@ -3374,5 +3412,22 @@
+@@ -3374,5 +3416,22 @@
   const section=new URLSearchParams(query).get('bereich');
   const item=document.getElementById(section);
 - if(item?.matches('[data-bq-page="3"] > details')){item.open=true;requestAnimationFrame(()=>item.scrollIntoView())}
