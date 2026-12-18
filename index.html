@@ -7753,7 +7753,12 @@ function paintParentSheets(body,html){
     const fresh=document.createElement('template');
     fresh.innerHTML=html;
     const nav=fresh.content.querySelector('#pMenuPopup');
-    if(nav&&menu.popup.textContent===nav.textContent){
+    const links=[...menu.popup.children],items=nav&&[...nav.children];
+    if(items&&items.length===links.length&&links.every((a,i)=>a.id===items[i].id&&
+        a.getAttribute('href')===items[i].getAttribute('href'))){
+      // A new name can wrap and move another row under a held pointer. Apply
+      // labels after dismissal, while rendering the updated page immediately.
+      menu.labels=items.map(a=>a.textContent);
       for(let live=menu.popup,next=nav;live!==body;live=live.parentNode,next=next.parentNode){
         while(live.previousSibling)live.previousSibling.remove();
         while(live.nextSibling)live.nextSibling.remove();
@@ -8196,7 +8201,8 @@ async function parentExternalLink(e){
 }
 var activeParentPopup=null, parentPopupBound=false;
 function closeParentPopup(restore=true){
-  if(!activeParentPopup)return;const {trigger,popup}=activeParentPopup;activeParentPopup=null;
+  if(!activeParentPopup)return;const {trigger,popup,labels}=activeParentPopup;activeParentPopup=null;
+  if(labels)labels.forEach((text,i)=>{const a=popup.children[i];if(a&&a.textContent!==text)a.textContent=text;});
   popup.hidden=true;trigger.setAttribute('aria-expanded','false');if(restore&&trigger.isConnected)trigger.focus({preventScroll:true});
 }
 function toggleParentPopup(trigger){
