@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: T17 supporting your child: our suggestion on top, link to the calendar reminder, five rules, no time words
+ok 1 - T17 supporting your child: our suggestion on top, link to the calendar reminder, five rules, no time words
+  ---
+  duration_ms: 3038.479405
+  type: 'test'
+  ...
+# Subtest: a teacher with a grant sees the chapter without the link into ⚙
+ok 2 - a teacher with a grant sees the chapter without the link into ⚙
+  ---
+  duration_ms: 1284.352401
+  type: 'test'
+  ...
+# Subtest: T5/T12/T17 final pass over all grown-ups texts (DE/EN); activity summary once; pressed ? readable
+ok 3 - T5/T12/T17 final pass over all grown-ups texts (DE/EN); activity summary once; pressed ? readable
+  ---
+  duration_ms: 8675.108785
+  type: 'test'
+  ...
+# Subtest: child: ❓ Help opens the child guide; ⓘ at the learning tree explains it and leads to the guide
+ok 4 - child: ❓ Help opens the child guide; ⓘ at the learning tree explains it and leads to the guide
+  ---
+  duration_ms: 1094.358547
+  type: 'test'
+  ...
+# Subtest: child: ⓘ while playing, in the reading studio and at the practice sheet
+ok 5 - child: ⓘ while playing, in the reading studio and at the practice sheet
+  ---
+  duration_ms: 2010.126799
+  type: 'test'
+  ...
+# Subtest: grown-ups area: every section has ⓘ with a German explanation; no guide jump (would log out)
+ok 6 - grown-ups area: every section has ⓘ with a German explanation; no guide jump (would log out)
+  ---
+  duration_ms: 1862.652293
+  type: 'test'
+  ...
+# Subtest: \#477 N01 · only the pinned presentation bytes and functions project to K01
+ok 7 - \#477 N01 · only the pinned presentation bytes and functions project to K01
+  ---
+  duration_ms: 295.074924
+  type: 'test'
+  ...
+# Subtest: \#477 N01 T03 · use verified hands only, including elapsed time and the 12 to 1 boundary
+ok 8 - \#477 N01 T03 · use verified hands only, including elapsed time and the 12 to 1 boundary
+  ---
+  duration_ms: 145.382613
+  type: 'test'
+  ...
+# Subtest: \#477 N01 T04 · no stale name, account fallback or markup in quest links
+ok 9 - \#477 N01 T04 · no stale name, account fallback or markup in quest links
+  ---
+  duration_ms: 121.014259
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10162.739585

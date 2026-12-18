@@ -51,3 +51,13 @@ done
 - [T05](argus/T05.md) umfasst absichtlich ausgelöste Fehler. Gezielte Uhrsteuerung und Gegenläufe verwenden lokale Testkopien oder einen Import-Hook. Die ursprüngliche Prüfdatei und Produktlogik sind unverändert. Keine Behauptung, dass die alte 13/14-Abweichung zweifelsfrei dieselbe Ursache hatte.
 
 **Rücksetzung** · Zum Reproduzieren der Basis einen separaten Arbeitsbaum mit `git worktree add --detach <freies-Verzeichnis> 3b911a6b56adae6a566331e56f6b4e3c76630be4` anlegen. Eine spätere Rücknahme im Entwurf erfolgt bei Bedarf durch Gegencommits in umgekehrter Reihenfolge. Den bereits abgenommenen K01-Verlauf bewahren. Es gab keine Migration und keine Bereitstellung.
+
+## Nachtrag zum ersten CI-Lauf
+
+[GitHub-Gruppe 1 auf 090e2ee3](https://github.com/pahlborn/bis-school-app_src/actions/runs/50286892968/job/155106986740) hat in tests/elternbereich-f6.test.mjs Zeile 92 nur zwei der mindestens drei erforderlichen Verweise erkannt. Der bisherige Suchausdruck erfasste ausschließlich mit Symbol eingeleitete Ziele. Die korrigierte fünfte Regel nennt die tatsächliche Überschrift ohne Glühbirne. Der erste Lauf ist als Fehler erhalten.
+
+[Nacharbeit T04](https://github.com/pahlborn/bis-school-app_src/commit/e9b5dd1b8a0f1ee0d01d6c68ce37afa40abef6d4) · Der Prüfweg sammelt die Überschriften auf den geöffneten Fachseiten und prüft das vollständige Zitat in der Elternhilfe. Der Ausdruck erkennt zusätzlich die beiden Titelanfänge in DE/US. Er verlangt weiterhin mindestens drei gefundene Ziele, jeden bisherigen Symboltyp, den tatsächlichen Hilfetitel und das Fehlen des alten Wortlauts. [Lokale Wiederholung 9/9](atlas/nf6final.log) einschließlich F5, F6, Info und N01. Die 169er-Prüfung lässt sich durch Hinzufügen von `tests/elternbereich-f6.test.mjs` im obigen Aufruf um diesen Test erweitern.
+
+Keine weitere Änderung der Anwendung. Ein isolierter Dateiabgleich mit dem separaten #481 bei adfd8811 auf dessen Basis 282e0082 ergab genau die drei dort eingefügten Zeilen in index.html. Keine dieser Zeilen wurde in #478 übernommen.
+
+**Unabhängige Nachprüfung** · Argus, 18.12.2026 11:41:46–11:42:28 UTC. Bestätigt für T04 mit F6-SHA-256 `ba24eea03b2621fc2fef7c9dd59f0a3583a0cc9b69cc25f4437b734409293684`. [Protokoll der Gegenproben](atlas/argus-f6.log). An denselben Browserdaten ohne Vorname wurden vormals je zwei und jetzt je drei verschiedene Ziele gefunden. Zwölf simulierte Abweichungen wurden abgewiesen, darunter ein veralteter Verweis, falsche oder fehlende Quest-Überschrift und zu wenige Ziele. Die gesammelten Info-Texte enthielten in dieser Probe keinen entsprechenden Titel. Der separate Zusatzdialog ist in der Sentinel-Prüfung belegt.
