@@ -102,12 +102,22 @@ for(const lang of ['de','en']){
     practice('111111');
     assert.equal(get('standOf')('numbers'),'M');
     assert.equal(trace().checks.length,0);
-    assert.match(text(card()),lang==='de'?/5 der nächsten 6 Aufgaben beim ersten Versuch ohne Hilfe/:
-      /5 of the next 6 questions must be answered correctly on the first try without help/);
+    const counter=n=>{
+      const stage=card().split('data-stage="4">')[1].split('</li>')[0];
+      const content=text(stage);
+      assert.equal((stage.match(/class="gjdot yes"/g)||[]).length,n);
+      assert.ok(content.includes(lang==='de'?n+' von 6 bearbeitet':n+' of 6 completed'));
+      assert.ok(content.includes(lang==='de'?'Für die Bestätigung genügen 5 von 6 ohne erfasste Hilfe.':
+        'Confirmation requires 5 out of 6 with no recorded help.'));
+      assert.equal(trace().checks.length,n);
+    };
+    counter(0);
     assert.deepEqual(statuses(marker()),['reached']);
     verifyCard(card(),'reached');
     practice('11111');
+    counter(5);
     verifyCard(card(),'reached');
+    counter(5);
     practice('0');
     assert.equal(trace().checks.filter(r=>r.ok&&r.independent).length,5);
     assert.equal(get('stdRating')('M-N1').st,'C');
@@ -187,6 +197,24 @@ for(const lang of ['de','en']){
     assert.ok(statuses(get('glanceHTML')()).includes('open'));
   });
 
+  test('F-022 D02 '+lang+' · extra practice can resume without resetting confirmation',()=>{
+    const {get,practice,card}=profile(lang);
+    practice('111111111110');
+    verifyCard(card(),'held');
+    const before=JSON.stringify(get('parentGoalProof')('numbers').v);
+    get('parentAccess=true');
+    get('gapAct')('hold','M-N1');
+    assert.ok(get('openGaps')().some(g=>g.s==='M-N1'&&g.held));
+    verifyCard(card(),'held');
+    const extra=lang==='de'?'Zusätzliches Üben · von Ihnen offen gehalten':'Extra practice · kept open by you';
+    assert.ok(text(card()).includes(extra));
+    assert.equal(JSON.stringify(get('parentGoalProof')('numbers').v),before);
+    get('gapAct')('close','M-N1');
+    assert.ok(!get('openGaps')().some(g=>g.s==='M-N1'));
+    verifyCard(card(),'held');
+    assert.ok(!text(card()).includes(extra));
+  });
+
   test('F-022 T07 '+lang+' · parent closure, pause and reopening alone never prove confirmation',()=>{
     const {get,store,card,practice}=profile(lang);
     practice('111000');
@@ -227,7 +255,15 @@ for(const lang of ['de','en']){
     assert.match(text(faq),lang==='de'?/4\.605/:/4,605/);
     assert.match(text(faq),/600/);
     assert.match(text(faq),/Toddle/);
-    assert.match(text(manual),/5 (?:von|of|out of|der nächsten|of the next) 6/);
+    assert.match(text(faq),lang==='de'?/Lernziel \(Learning Goal\).*Ein Beispiel.*bis die Schule sie ändert/s:
+      /An example.*until the school changes it/s);
+    assert.match(faq,/data-parent-manual="practice-focus"/);
+    for(const part of [faq,manual]){
+      const confirmation=text(part).match(lang==='de'?/5 der nächsten 6[^.]+/:/5 of the next 6[^.]+/);
+      assert.ok(confirmation);
+      assert.match(confirmation[0],lang==='de'?/beim ersten Versuch ohne Hilfe/:/first try without help/);
+      assert.doesNotMatch(confirmation[0],/Klassenniveau|grade.level|year.level/i);
+    }
   });
 }
 
@@ -324,7 +360,7 @@ test('F-022 T05/08 · subject, glance, proof keyboard, language, child switch, F
     await activate(p.locator('#pQuickAnswers > summary'));
     await activate(p.locator('[data-faq=goal] > summary'));
     assert.ok(await p.locator('[data-faq=goal] svg[data-goal-status=held]').first().isVisible());
-    await activate(p.locator('#pTopic-control'));
+    await activate(p.locator('[data-faq=goal] #pGoalManual'));
     await p.locator('[data-manual-chapter="practice-focus"]').waitFor();
     const questions=p.locator('[data-learning-goals] > details > summary');
     assert.equal(await questions.count(),7);

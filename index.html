@@ -2878,12 +2878,18 @@ function gapJourneyHTML(s,r,c,quest=null,steps=null){
   const proof=(closed&&source?source+'<br>':'')+(held?T.held(gapIndependentCount(checks)):!closed?T.checking(checks.length,gapIndependentCount(checks))+'<br>'+T.target:'');
   const prior=(v?.groups||[]).map((group,i)=>T.previous(i+1,gapIndependentCount(group),group.some(x=>typeof x.independent!=='boolean'))).join('<br>');
   const block=v?.reached?T.group((v.groups||[]).length+1)+'<br>':'';
-  const done=[true,!!v||!!recent.length,!!v?.reached||(!quest&&!!currentSecure),!!held];
+  const done=[true,!!v||!!recent.length||!!steps?.reached,quest?steps.reached:!!v?.reached||!!currentSecure,!!held];
   const content=[quest?(dated(r.day)?fmtDay(r.day):''):`${esc(PSTAND[PL()][SL[r.st]]||r.st)}<br>Evaluation ${fmtDay(r.day)}`,practice,reach,block+proof+(prior?'<br>'+prior:'')];
   const dots=Array.from({length:6},(_,i)=>{const a=checks[i],mark=!a?'○':typeof a.independent!=='boolean'?'?':a.independent?'✓':'×';return `<span class="gjdot ${a?(a.independent===true?'yes':'no'):''}" aria-label="${i+1}: ${mark}">${mark}</span>`;}).join('');
   const shaky=closed&&(v?.later||[]).some(x=>!x.ok);
   const stages=quest?T.stages.map((label,i)=>done[i]?label:i===2?(PL()==='de'?'M erreichen':'Reach M'):i===3?(PL()==='de'?'Lernziel bestätigen':'Confirm goal'):label):T.stages;
-  if(quest)return `<details class="bq-inline-disclosure" data-part="proof" data-quest-journey="${esc(quest)}"><summary>${steps.title}</summary><div class="bq-inline-body">${steps.summary}${steps.mini}<h3>${T.title} · ${esc(WORLDS[quest]?.name||quest)}</h3><p class="gjstate">${closed?T.closed:T.open}${d.hold[s]?.schoolDay>=r.day?' · '+(PL()==='de'?'von Ihnen offen gehalten':'kept open by you'):''}</p><ol class="bq-step-cards bq-journey-stages" data-journey="${esc(s)}">${stages.map((title,i)=>`<li class="bq-step-card${done[i]?' done':''}" data-stage="${i+1}"><strong>${done[i]?'✓':i+1} ${title}</strong><div><p>${content[i]}</p>${i===3?`<div class="bq-actions" aria-label="${PL()==='de'?'Gehalten-Nachweis':'Held evidence'}">${dots}</div><p class="bq-muted">${T.legend}</p>`:''}</div></li>`).join('')}</ol><p class="bq-muted">${T.sample}</p>${v?.uncertain?`<p class="bq-muted">${T.uncertain}</p>`:''}${shaky?`<div class="bq-notice bq-notice--warning">${T.shaky}</div>`:''}</div></details>`;
+  const extra=d.hold[s]?.schoolDay>=r.day;
+  const practiceDecision=closed&&held?T.closed:closed||extra
+    ?(PL()==='de'?'Zusätzliches Üben':'Extra practice')+' · '+(closed
+      ?(PL()==='de'?'abgeschlossen':'completed')
+      :(PL()==='de'?'von Ihnen offen gehalten':'kept open by you'))
+    :T.open;
+  if(quest)return `<details class="bq-inline-disclosure" data-part="proof" data-quest-journey="${esc(quest)}"><summary>${steps.title}</summary><div class="bq-inline-body">${steps.summary}${steps.mini}<h3>${T.title} · ${esc(WORLDS[quest]?.name||quest)}</h3><p class="gjstate">${practiceDecision}</p><ol class="bq-step-cards bq-journey-stages" data-journey="${esc(s)}">${stages.map((title,i)=>`<li class="bq-step-card${done[i]?' done':''}" data-stage="${i+1}"><strong>${done[i]?'✓':i+1} ${title}</strong><div><p>${content[i]}</p>${i===3?`<div class="bq-actions" aria-label="${PL()==='de'?'Gehalten-Nachweis':'Held evidence'}">${dots}</div><p class="bq-muted">${T.legend}</p>`:''}</div></li>`).join('')}</ol><p class="bq-muted">${T.sample}</p>${v?.uncertain?`<p class="bq-muted">${T.uncertain}</p>`:''}${shaky?`<div class="bq-notice bq-notice--warning">${T.shaky}</div>`:''}</div></details>`;
   return `<section class="pgapjourney" data-journey="${esc(s)}" aria-label="${T.title}"><h5>${T.title}${selected?` · ${esc(WORLDS[selected]?.name||selected)}`:''}</h5><p class="gjstate">${closed?T.closed:T.open}${d.hold[s]?.schoolDay>=r.day?' · '+(PL()==='de'?'von Ihnen offen gehalten':'kept open by you'):''}</p><ol class="gjstations">${T.stages.map((title,i)=>`<li class="${done[i]?'done':''}" data-stage="${i+1}"><b><span class="gjnumber">${done[i]?'✓':i+1}</span> ${title}</b><p>${content[i]}</p>${i===3?`<div class="gjchecks">${dots}</div><p class="small">${T.legend}</p>`:''}</li>`).join('')}</ol><p class="small">${T.sample}</p>${v?.uncertain?`<p class="small">${T.uncertain}</p>`:''}${shaky?`<p class="gjshaky">${T.shaky}</p>`:''}</section>`;
 }
 /* A grant renders the same proven closure without persisting it or moving the
@@ -6088,7 +6094,7 @@ function glanceGoal(g,qs,pending,p){
       (store.get('ev',{})[k]||[]).every(row=>glanceDay(row[0]));
     text=`<strong>${de?'Lernziel':'Learning goal'}</strong> · ${link} · ${esc(GLANCE_TOPICS[k][PL()])}`
       +`<br><small>${de?'Einstufung der Schule':'School assessment'} · ${glanceGrade(SL[g.st])}</small>`;
-    if(valid&&(v?.reached||!p.right)){
+    if(valid&&goalStatus(k,proof)==='reached'){
       const current=standOf(k),level=glanceGrade(SL[current]);
       if(['M','E'].includes(current))text+=de
         ?`<br>In Big Quest hat ${glanceChild()} in diesem Thema die Stufe ${level} erreicht. Die Bestätigung des Lernziels steht noch aus.`
@@ -6096,6 +6102,8 @@ function glanceGoal(g,qs,pending,p){
       else if(v?.reached?.kind==='reached'&&glanceDay(v.reached.day))text+=de
         ?`<br>Am ${glanceDate(v.reached.day)} hat ${glanceChild()} in diesem Thema die Stufe ${glanceGrade('m')} erreicht. Die Bestätigung des Lernziels steht noch aus.`
         :`<br>On ${glanceDate(v.reached.day)}, ${glanceChild()} reached ${glanceGrade('m')} in this topic. The learning goal still needs confirmation.`;
+    }else if(valid&&!p.right&&['M','E'].includes(standOf(k))){
+      text+='<br>'+parentProofText(GAP_TEXT[PL()]).currentSecure;
     }else if(valid&&glanceForecast(p)){
       const n=p.right;
       text+=de
@@ -6274,7 +6282,12 @@ function goalStatus(k,proof=parentGoalProof(k)){
   if(grant&&(!grant.scope.includes('learning')||!grant.scope.includes('school')))return '';
   if(!proof||!GAP_WEAK.includes(proof.r.st)||!gapQuests(proof.s).includes(k))return '';
   if(proof.held)return 'held';
-  return proof.v?.reached?'reached':'open';
+  if(proof.v?.reached)return 'reached';
+  // Older projections can retain scored answers without a journey. A current
+  // grade-level window can show M, but can never prove confirmation.
+  const rows=store.get('ev',{})[k]||[];
+  return glanceDay(proof.r.day)&&rows.length&&rows.every(row=>glanceDay(row[0])&&row[0]>=proof.r.day)
+    &&secureEvidence(rows)?'reached':'open';
 }
 function goalGroup(keys){
   const states=keys.map(k=>goalStatus(k));
@@ -6421,7 +6434,7 @@ function parentQuestProof(k,a,proof){
   const status=goalStatus(k,proof);
   if(!status)return '';
   const de=PL()==='de',{s,r,v,held,closed}=proof,name=esc(playerName());
-  const reached=!!v?.reached,practiced=!!v?.first?.length;
+  const reached=status!=='open',practiced=reached||!!v?.first?.length;
   const done=[true,practiced,reached,held];
   const labels=['Evaluation',de?'Übt':'Practicing',reached?(de?'M erreicht':'Reached M'):(de?'M erreichen':'Reach M'),held?(de?'Gehalten':'Held'):(de?'Bestätigen':'Confirm')];
   const steps=labels.map((t,i)=>`<span class="bq-learning-step bq-learning-step--${done[i]?'done':practiced&&i===done.indexOf(false)?'current':'future'}${done[i]?' done':''}">${t}</span>`).join('');
@@ -6429,7 +6442,8 @@ function parentQuestProof(k,a,proof){
   const title=goalSymbol(status,de,true)+'<span>'+(de?'Lernziel erreichen und bestätigen':'Reaching and confirming the learning goal')+'</span>';
   const content=(de?STANDARD_TEXT:STANDARD_TEXT_EN)[s];
   const description=held?(de?'Erreicht und bestätigt':'Reached and confirmed'):reached
-    ?(de?'Erreicht, noch nicht bestätigt':'Reached, awaiting confirmation'):(de?'Noch nicht erreicht':'Not yet reached');
+    ?(de?'Erreicht, noch nicht bestätigt':'Reached, awaiting confirmation'):!a.schoolBase&&['m','e'].includes(a.level)
+      ?parentProofText(GAP_TEXT[PL()]).currentSecure:(de?'Noch nicht erreicht':'Not yet reached');
   const lead=`<p><strong>${de?'Lernziel':'Learning goal'}</strong> · ${esc(content)}</p><p><strong>${description}</strong></p>`;
   let summary='';
   if(held){
@@ -6438,6 +6452,10 @@ function parentQuestProof(k,a,proof){
       const start=fmtDay(v.reached.day),end=fmtDay(v.held.day);
       summary=`<p>${de?(name?`${name} hat die Stufe M am ${start} erreicht und am ${end} bestätigt.`:`M wurde am ${start} erreicht und am ${end} bestätigt.`)
         :(name?`${name} reached M on ${start} and confirmed it on ${end}.`:`M was reached on ${start} and confirmed on ${end}.`)}</p>`;
+    }
+    if(!summary&&exact(v.held.day)){
+      const day=fmtDay(v.held.day);
+      summary=`<p>${de?'M wurde am '+day+' bestätigt.':'M was confirmed on '+day+'.'}</p>`;
     }
     const all=v.checks.length===6&&v.checks.every(x=>x.ok&&x.independent);
     summary+=`<p>${all?(de?'Alle 6 Folgeaufgaben waren beim ersten Versuch richtig. ':'All 6 follow-up questions were correct on the first try. '):''}${de?'Für die Bestätigung genügen 5 von 6 ohne erfasste Hilfe.':'Confirmation requires 5 out of 6 with no recorded help.'}</p>`;
@@ -6448,7 +6466,10 @@ function parentQuestProof(k,a,proof){
   }
   if(!held&&!closed){
     if(reached){
-      summary+=`<p>${de?'Um die Stufe M zu bestätigen, müssen mindestens 5 der nächsten 6 Aufgaben beim ersten Versuch ohne Hilfe richtig gelöst werden.':'To confirm level M, at least 5 of the next 6 questions must be answered correctly on the first try without help.'}</p>`;
+      if(v?.reached?.kind==='reached'&&glanceDay(v.reached.day)){
+        const day=fmtDay(v.reached.day);
+        summary+=`<p>${de?'M wurde am '+day+' erreicht.':'M was reached on '+day+'.'}</p>`;
+      }
     }else if(!a.old&&!v?.uncertain&&glanceDay(r.day)&&!glanceActivity(new Set([k])).pending){
       const progress=questProgress(k),n=progress.right;
       if(glanceForecast(progress)&&(store.get('ev',{})[k]||[]).every(row=>glanceDay(row[0]))){
@@ -6458,7 +6479,7 @@ function parentQuestProof(k,a,proof){
       }
     }
   }
-  return gapJourneyHTML(s,r,closed,k,{title,summary:lead+summary,mini,held});
+  return gapJourneyHTML(s,r,closed,k,{title,summary:lead+summary,mini,held,reached});
 }
 function parentQuestAssessmentHTML(k,std,sch){
   const de=PL()==='de',grant=viewerGrant();

@@ -72,7 +72,7 @@ test('T19/T17 parents: work on it now, mark as closed, keep practising - with no
   await page.locator('[data-gapact="close"][data-gapstd="M-N2"]').click();
   await page.waitForFunction(() => /Sie haben „Nicht mehr extra üben“ gewählt\./.test(document.querySelector('.pfmode')?.innerText || ''));
   t = await liste(page);
-  assert.match(await goalText(page,'M-N2'),/Learning goal geschlossen/);assert.match(await goalText(page,'M-N2'),/Zahlen vergleichen/);assert.match(await goalText(page,'M-N2'),/Sie haben „Nicht mehr extra üben“ gewählt\./);
+  assert.match(await goalText(page,'M-N2'),/Zusätzliches Üben · abgeschlossen/);assert.match(await goalText(page,'M-N2'),/Zahlen vergleichen/);assert.match(await goalText(page,'M-N2'),/Sie haben „Nicht mehr extra üben“ gewählt\./);
   assert.equal((await lies(page)).closed['M-N2'].by, 'parents');
   // Paket 3 B8: parents can reopen their own closure with the existing hold action.
   assert.equal(await page.locator('[data-gapact="hold"][data-gapstd="M-N2"]').innerText(),'Wieder extra üben');

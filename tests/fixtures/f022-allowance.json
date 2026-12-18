@@ -1,10 +1,10 @@
 {
   "baseline": "0950d3b49ab1875939fa012a6770863e1f69c7dc",
   "beforeSHA256": "b0a2c7a0936305be42d33213a5f0f3a9b752a595d674334bb7c33acb1302c206",
-  "afterSHA256": "b261d3f34a79221438d0c24a4b60b51f39468b730bfd5218355233ac99375eb5",
+  "afterSHA256": "e2a21eaef410b299ffa3d2041e238f7ce2e6baa92afcc32b5235bd28a7271068",
   "functions": {
     "gapJourneyHTML": {
-      "afterSHA256": "341de805378959b1f038d591325b7dc8f89d8e94cbbd57200615750d8cc11656",
+      "afterSHA256": "4d861205fa3a06a8dff15c729691aea2b134aeb41794f6c66ef494790d39c18d",
       "start": 224689,
       "length": 4308
     },
@@ -24,7 +24,7 @@
       "length": 1360
     },
     "glanceGoal": {
-      "afterSHA256": "3c1d4b08e907d0e95e6ec835f240d36d6c07f4852f175b9e314a2b2c118ab6a6",
+      "afterSHA256": "b2e472b8a3bb144e2fcd0ad56caa8abc30c4e66a41942e4717009a7ca521feb8",
       "start": 545414,
       "length": 2711
     },
@@ -44,7 +44,7 @@
       "length": 702
     },
     "parentQuestProof": {
-      "afterSHA256": "4905b6e499e08810d22e5f40e55370f8255b205aa8cb9ea8909e39aa6cf4eb9e",
+      "afterSHA256": "b35d8ccd3393720b105ed8d0f4a22452de953db49de91a5ff072ffa826681c1a",
       "start": 569541,
       "length": 2371
     },
@@ -94,7 +94,7 @@
       "length": 0
     },
     "goalStatus": {
-      "afterSHA256": "8084be6906b356ef1551d6b668e3157807e465deac6ae227d4481818e51906f8",
+      "afterSHA256": "d0e0acf51ebf61dfe0705e51e912087265663f43c8e21b11e12b141dff9420ed",
       "start": 0,
       "length": 0
     },
