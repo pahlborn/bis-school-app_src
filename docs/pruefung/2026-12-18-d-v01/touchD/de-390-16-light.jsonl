@@ -1,0 +1,32 @@
+{"after":["BODY","bq",0,2784.78125,"rgb(27, 35, 51) none 3px","0px",0],"state":{"stand":"teilweise","error":"unvollstaendig","last":1797621467229,"attempt":1797621467281,"reported":["entschluesseln"],"scrollY":0,"links":["#eltern/hilfe/BQ-3002","#eltern/hilfe/BQ-3001"],"sha":"91c9a6a9a4c5ea3173b53259a625ff5ebbe611290d1df4fa99b1ce4721dfa0fc"}}
+{"tab":1,"focus":["pMenu","bq-button bq-button--icon bq-parent-trigger",122.859375,166.859375,"rgb(59, 91, 219) solid 3px","2px",0]}
+{"tab":2,"focus":["BUTTON","bq-button bq-button--secondary bq-parent-flag",122.859375,166.859375,"rgb(59, 91, 219) solid 3px","2px",0]}
+{"tab":3,"focus":["pHelp","bq-button bq-button--secondary",122.859375,166.859375,"rgb(59, 91, 219) solid 3px","2px",0]}
+{"tab":4,"focus":["parentClose","bq-button bq-button--secondary",122.859375,166.859375,"rgb(59, 91, 219) solid 3px","2px",0]}
+{"tab":5,"focus":["pKidTrigger","bq-button bq-parent-child bq-parent-trigger",190.859375,234.859375,"rgb(59, 91, 219) solid 3px","2px",0]}
+{"tab":6,"focus":["A","3002",352.21875,396.21875,"rgb(59, 91, 219) solid 3px","2px",0]}
+{"id":2,"raster":1936,"rect":{"x":33,"y":352.21875,"width":147.609375,"height":44}}
+{"next":["BUTTON","info-btn bq-button bq-button--icon bq-button--text",315.6875,359.6875,"rgb(59, 91, 219) solid 3px","2px",0]}
+{"id":2,"method":"Tab","arrived":["BODY","bq",-2940,1310.25,"rgb(27, 35, 51) none 3px","0px",2940]}
+{"back":["BODY","bq",0,2748.046875,"rgb(27, 35, 51) none 3px","0px",0]}
+{"id":2,"method":"Touch","arrived":["BODY","bq",-2940,1310.25,"rgb(27, 35, 51) none 3px","0px",2940]}
+{"back":["BODY","bq",0,2748.046875,"rgb(27, 35, 51) none 3px","0px",0]}
+{"id":2,"method":"Maus","arrived":["BODY","bq",-2940,1310.25,"rgb(27, 35, 51) none 3px","0px",2940]}
+{"back":["BODY","bq",0,2748.046875,"rgb(27, 35, 51) none 3px","0px",0]}
+{"tab":1,"focus":["pMenu","bq-button bq-button--icon bq-parent-trigger",122.859375,166.859375,"rgb(59, 91, 219) solid 3px","2px",0]}
+{"tab":2,"focus":["BUTTON","bq-button bq-button--secondary bq-parent-flag",122.859375,166.859375,"rgb(59, 91, 219) solid 3px","2px",0]}
+{"tab":3,"focus":["pHelp","bq-button bq-button--secondary",122.859375,166.859375,"rgb(59, 91, 219) solid 3px","2px",0]}
+{"tab":4,"focus":["parentClose","bq-button bq-button--secondary",122.859375,166.859375,"rgb(59, 91, 219) solid 3px","2px",0]}
+{"tab":5,"focus":["pKidTrigger","bq-button bq-parent-child bq-parent-trigger",190.859375,234.859375,"rgb(59, 91, 219) solid 3px","2px",0]}
+{"tab":6,"focus":["A","3002",323.53125,342.53125,"rgb(59, 91, 219) solid 3px","2px",0]}
+{"tab":7,"focus":["BUTTON","info-btn bq-button bq-button--icon bq-button--text",289.6875,333.6875,"rgb(59, 91, 219) solid 3px","2px",0]}
+{"tab":8,"focus":["BUTTON","bq-button btn small bq-button--small bq-button--secondary",444.8125,488.8125,"rgb(59, 91, 219) solid 3px","2px",0]}
+{"tab":9,"focus":["A","3001",496.8125,540.8125,"rgb(59, 91, 219) solid 3px","2px",0]}
+{"id":1,"raster":1936,"rect":{"x":32,"y":496.8125,"width":215.59375,"height":44}}
+{"next":["BUTTON","bq-button btn small bq-button--small bq-button--secondary",576.8125,620.8125,"rgb(59, 91, 219) solid 3px","2px",0]}
+{"id":1,"method":"Tab","arrived":["BODY","bq",-2881,1294.25,"rgb(27, 35, 51) none 3px","0px",2881]}
+{"back":["BODY","bq",0,2746.046875,"rgb(27, 35, 51) none 3px","0px",0]}
+{"id":1,"method":"Touch","arrived":["BODY","bq",-2881,1294.25,"rgb(27, 35, 51) none 3px","0px",2881]}
+{"back":["BODY","bq",-97,2649.046875,"rgb(27, 35, 51) none 3px","0px",97]}
+{"id":1,"method":"Maus","arrived":["BODY","bq",-2881,1294.25,"rgb(27, 35, 51) none 3px","0px",2881]}
+{"back":["BODY","bq",-97,2649.046875,"rgb(27, 35, 51) none 3px","0px",97]}

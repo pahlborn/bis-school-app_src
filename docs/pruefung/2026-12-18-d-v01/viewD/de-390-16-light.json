@@ -1,0 +1,189 @@
+{
+  "lang": "de",
+  "width": 390,
+  "font": 16,
+  "theme": "light",
+  "browser": "156.0.8078.79",
+  "stats": {
+    "held": 1,
+    "offline": 0,
+    "external": 0,
+    "errors": []
+  },
+  "eventMatch": true,
+  "env": {
+    "selected": 0,
+    "width": 390,
+    "height": 844,
+    "font": 16,
+    "theme": "light",
+    "language": "de"
+  },
+  "normal": {
+    "stand": "bestaetigt",
+    "error": null,
+    "last": 1797621384783,
+    "attempt": 1797621384066,
+    "reported": [],
+    "scrollY": 0,
+    "links": [],
+    "sha": "56d25b1a5e0c9c2aa6662bab7ff0209bc09f9d7008fe01948612469b3f1476a5"
+  },
+  "pending": {
+    "stand": "laeuft",
+    "error": null,
+    "last": 1797621384783,
+    "attempt": 1797621384943,
+    "reported": [],
+    "scrollY": 0,
+    "links": [],
+    "sha": "4d468f5f5ce5f54b8cb1723d5c5a5268bc4e6a087e70eda89771f72f8a1c318b"
+  },
+  "after": {
+    "stand": "teilweise",
+    "error": "unvollstaendig",
+    "last": 1797621384783,
+    "attempt": 1797621384943,
+    "reported": [
+      "entschluesseln"
+    ],
+    "scrollY": 0,
+    "links": [
+      "#eltern/hilfe/BQ-3002",
+      "#eltern/hilfe/BQ-3001"
+    ],
+    "sha": "cc34a89cba2cf8679ec3dc591c44658d8ace565e41617bcd1a256b639923358a"
+  },
+  "pairs": [
+    {
+      "id": 1,
+      "state": {
+        "stand": "teilweise",
+        "error": "unvollstaendig",
+        "last": 1797621384783,
+        "attempt": 1797621384943,
+        "reported": [
+          "entschluesseln"
+        ],
+        "scrollY": 0,
+        "links": [
+          "#eltern/hilfe/BQ-3002",
+          "#eltern/hilfe/BQ-3001"
+        ],
+        "sha": "cc34a89cba2cf8679ec3dc591c44658d8ace565e41617bcd1a256b639923358a"
+      },
+      "ist": {
+        "display": "flex",
+        "font": "16px",
+        "weight": "400",
+        "min": "46px",
+        "x": 162.59375,
+        "y": 444.8125,
+        "w": 195.40625,
+        "h": 46,
+        "fragments": [
+          [
+            195.40625,
+            46
+          ]
+        ],
+        "hit44": 1936,
+        "overflow": false,
+        "color": "rgb(163, 44, 50)",
+        "bg": "rgb(255, 252, 241)",
+        "active": false,
+        "ring": "rgb(163, 44, 50) none 3px 0px",
+        "inView": true
+      },
+      "soll": {
+        "display": "flex",
+        "font": "16px",
+        "weight": "700",
+        "min": "44px",
+        "x": 32,
+        "y": 496.8125,
+        "w": 215.59375,
+        "h": 44,
+        "fragments": [
+          [
+            215.59375,
+            44
+          ]
+        ],
+        "hit44": 1936,
+        "overflow": false,
+        "color": "rgb(163, 44, 50)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "active": false,
+        "ring": "rgb(163, 44, 50) none 3px 0px",
+        "inView": true
+      },
+      "same": true
+    },
+    {
+      "id": 2,
+      "state": {
+        "stand": "teilweise",
+        "error": "unvollstaendig",
+        "last": 1797621384783,
+        "attempt": 1797621384943,
+        "reported": [
+          "entschluesseln"
+        ],
+        "scrollY": 0,
+        "links": [
+          "#eltern/hilfe/BQ-3002",
+          "#eltern/hilfe/BQ-3001"
+        ],
+        "sha": "cc34a89cba2cf8679ec3dc591c44658d8ace565e41617bcd1a256b639923358a"
+      },
+      "ist": {
+        "display": "inline",
+        "font": "14px",
+        "weight": "400",
+        "min": "0px",
+        "x": 131.8125,
+        "y": 323.53125,
+        "w": 128.71875,
+        "h": 19,
+        "fragments": [
+          [
+            128.71875,
+            19
+          ]
+        ],
+        "hit44": 880,
+        "overflow": false,
+        "color": "rgb(59, 91, 219)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "active": false,
+        "ring": "rgb(59, 91, 219) none 3px 0px",
+        "inView": true
+      },
+      "soll": {
+        "display": "flex",
+        "font": "14px",
+        "weight": "700",
+        "min": "44px",
+        "x": 33,
+        "y": 352.21875,
+        "w": 147.609375,
+        "h": 44,
+        "fragments": [
+          [
+            147.609375,
+            44
+          ]
+        ],
+        "hit44": 1936,
+        "overflow": false,
+        "color": "rgb(59, 91, 219)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "active": false,
+        "ring": "rgb(59, 91, 219) none 3px 0px",
+        "inView": true
+      },
+      "same": true
+    }
+  ]
+}
