@@ -134,7 +134,8 @@ for(const lang of ['de','en']){
     assert.deepEqual(await current(p),['#eltern/evaluations?kind=p_alt0','pRouteUnavailable',['p_alt0','Synthetic draft']]);
   });
   test('D-06 R02 '+lang+' · distinguish a valid initialization from cached or invalid names',async t=>{
-    const p=await page(t,lang,'#eltern?kind=p_missing',true);
+    const p=await page(t,lang,'#eltern?kind=p_missing');
+    assert.equal(await p.locator('#pRouteNoContent').count(),1);
     const profile=newEvent({type:'profile_set',payload:{field:'name',value:'Synthetic'},author:'p_demo',device:'d_test1',
       at:'2026-12-17T10:00:00Z'},{rand:n=>new Uint8Array(n).fill(5)});
     assert.deepEqual(checkEvent(profile),[]);
