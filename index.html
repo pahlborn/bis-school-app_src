@@ -3247,15 +3247,15 @@ function parentTaskAccess(kid){
     child.user===(viewUser||studentSession()?.user)&&childNs()===(ID_STORAGE?kid:legacyNs(child.acc))&&
     (child.owner||child.acc.test||child.grant?.scope.includes('learning')));
 }
-function unavailableParentTask(){
+function unavailableParentTask(kid=state.routeKidId,preview=false){
+  state.routeKidId=kid;state.routePreviewFailed=preview;
   state.routeKidUnavailable=true;
   renderSheets();
   $('#pRouteUnavailable')?.focus({preventScroll:true});
 }
 function startParentPreview(k,push=true,kid=parentLinkKid()){
   if(!parentAccess||!WORLDS[k])return;
-  if(!parentTaskAccess(kid))return unavailableParentTask();
-  if(isLocked(k))return;
+  if(!parentTaskAccess(kid)||isLocked(k))return unavailableParentTask(kid,true);
   if(parentEntry){
     parentEntry.returnFocus='pPreview-'+k;
     if(push&&kid)parentEntry.previewKid=kid;
@@ -3275,7 +3275,7 @@ function endParentPreview(){
   Object.assign(state,saved);
   parentRestoring=true;
   try{
-    if(!parentTaskAccess(kid))state.routeKidUnavailable=true;
+    if(!parentTaskAccess(kid)){state.routeKidId=kid;state.routeKidUnavailable=true;state.routePreviewFailed=true;}
     renderSheets();
     show('about');
     if(!state.routeKidUnavailable){
@@ -7102,14 +7102,94 @@ function parentKidAccess(id){
   const grant=activeGrantFor(kidRead(acc,'grants',[]),me.id,dayKey());return grant?{id,user:acc.user,acc,owner:false,grant}:null;
 }
 function parentKidContentAvailable(child){return !!(child?.acc&&(child.acc.test||kidHasData(child.acc)));}
-function parentLinkKid(){return state.routeKidId&&parentKidAccess(state.routeKidId)?state.routeKidId:(parentAccess&&accountsOn()?accByRef({user:viewedKid()})?.id:null);}
+function parentLinkKid(){if(state.routeKidUnavailable)return null;return state.routeKidId&&parentKidAccess(state.routeKidId)?state.routeKidId:(parentAccess&&accountsOn()?accByRef({user:viewedKid()})?.id:null);}
 function parentHref(hash,kid){
   if(!/^#eltern(?:\/|\?|$)/.test(hash))return hash;
   if(kid===undefined)kid=parentLinkKid();
   if(!kid)return hash;const [path,query='']=hash.split('?'),params=new URLSearchParams(query);if(!params.has('kind'))params.set('kind',kid);return path+'?'+params;
 }
 function qualifyParentLinks(root){const kid=parentLinkKid();root.querySelectorAll('a[href^="#eltern"]').forEach(a=>a.setAttribute('href',parentHref(a.getAttribute('href'),kid)));}
+// D-06: no inference from the number of choices, a login name or cached content.
+function d06Cause(r){
+  if(r?.invalid)return 'BQ-2002';
+  const id=state.routeKidId,acc=id&&accByRef({id}),me=adultUser&&accByRef({user:adultUser.user});
+  if(id&&me?.id&&!parentKidAccess(id)){
+    if(acc?.role==='student'&&!acc.test){
+      const grants=kidRead(acc,'grants',[]);
+      const validDay=value=>typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&Number.isFinite(Date.parse(value))&&new Date(value).toISOString().slice(0,10)===value;
+      const revoked=value=>typeof value==='string'&&validDay(value.slice(0,10))&&value[10]==='T'&&Date.parse(value)<=Date.now();
+      if(Array.isArray(grants)&&grants.some(g=>g?.grantee===me.id&&typeof g.id==='string'&&/^[a-zA-Z0-9_-]+$/.test(g.id)&&
+        (revoked(g.revokedAt)||(validDay(g.until)&&g.until<dayKey()))))return 'BQ-2003';
+    }
+    if(KONTO_UI&&kontoIch()?.art==='parent'&&parentEntry?.removedChild===id&&parentEntry.removedBy===kontoIch().kennung)return 'BQ-2005';
+  }
+  return state.routePreviewFailed||r?.preview?'BQ-2006':'BQ-2007';
+}
+function d06FirstName(c){
+  if(!c?.acc||c.acc.test||c.acc.id!==c.id||!parentKidAccess(c.id))return '';
+  return String(kidRead(c.acc,'name','')||'').trim().split(/\s+/)[0];
+}
+function d06Choices(){
+  return myKids().filter(a=>!a.test&&a.id&&a.id!==state.routeKidId).map(a=>parentKidAccess(a.id))
+    .filter(c=>c?.acc&&!c.acc.test&&parentKidContentAvailable(c));
+}
+function d06Notice(code,de,child){
+  const info=d06Info(code,de,d06FirstName(child)),choices=d06Choices();
+  const option=(c,i)=>{
+    const name=d06FirstName(c),label=name?(de?'Übersicht für '+name+' öffnen':'Open overview for '+name):(de?'Übersicht '+(i+1)+' öffnen':'Open overview '+(i+1));
+    return `<button type="button" class="bq-button bq-button--secondary" data-d06-child="${esc(c.id)}">${esc(label)}</button>`;
+  };
+  const links=choices.map(option).join('');
+  const list=choices.length>1?`<details class="psec bq-disclosure--flush" data-d06-list><summary>${de?'Andere Lernstände':'Other learning records'}</summary><div class="bq-stack">${links}</div></details>`:links;
+  const origin=code==='BQ-2006'&&parentKidContentAvailable(parentKidAccess(state.routeKidId));
+  return `<div class="bq-stack"><p class="phow" role="status" id="${code==='BQ-2004'?'pRouteNoContent':'pRouteUnavailable'}" tabindex="-1"><strong>${code} · ${esc(info.title)}</strong><br>${esc(info.message)} <span><a id="pRouteHelp" class="bq-inline-link" href="#eltern/hilfe/${code}?rueckweg=1" data-help-go="diagnosis">${de?'Meldungen und Lösungen ›':'Messages and solutions ›'}</a></span></p>
+    <div class="bq-actions"><button type="button" class="bq-button bq-button--secondary" id="pRouteRetry">${de?'Erneut prüfen':'Check again'}</button>
+    ${origin?`<button type="button" class="bq-button bq-button--secondary" data-d06-child="${esc(state.routeKidId)}">${de?'Zur Elternübersicht':'Back to overview'}</button>`:''}</div>${list}</div>`;
+}
+function d06Check(){
+  if(!parentAccess)return;
+  const de=PL()==='de';
+  if(state.routeKidId&&parentRoute()?.kid===null&&!parentRoute()?.invalid){
+    history.replaceState(history.state,'',parentHref(location.hash,state.routeKidId));
+  }
+  applyParentRoute();
+  const msg=$('#pRouteUnavailable,#pRouteNoContent');
+  if(msg){
+    const result=document.createElement('span');
+    result.textContent=de?' Erneut geprüft. Die Ansicht ist weiterhin nicht verfügbar.':' Checked again. The view is still unavailable.';
+    msg.append(result);msg.focus();
+  }else if(!parentPreview){
+    const result=document.createElement('p');result.className='phow';result.tabIndex=-1;result.setAttribute('role','status');
+    result.textContent=de?'Die Ansicht ist wieder verfügbar.':'The view is available again.';
+    $('#aboutBody .bq-parent-head')?.after(result);result.focus();
+  }
+}
+function d06Bind(body,de){
+  const epoch=parentEpoch,valid=b=>parentAccess&&parentEpoch===epoch&&body.contains(b);
+  $('#pRouteRetry')?.addEventListener('click',e=>{if(valid(e.currentTarget))d06Check();});
+  body.querySelector('[data-d06-list]')?.addEventListener('toggle',e=>{
+    if(!valid(e.currentTarget)||!e.currentTarget.open)return;
+    const ids=d06Choices().map(c=>c.id);
+    if(JSON.stringify(ids)!==JSON.stringify([...e.currentTarget.querySelectorAll('button')].map(b=>b.dataset.d06Child))){
+      renderSheets();$('#pRouteUnavailable,#pRouteNoContent')?.focus();
+    }
+  });
+  body.querySelectorAll('[data-d06-child]').forEach(b=>b.addEventListener('click',()=>{
+    if(!valid(b))return;
+    const id=b.dataset.d06Child,allowed=()=>id===state.routeKidId?parentKidContentAvailable(parentKidAccess(id)):d06Choices().some(c=>c.id===id);
+    if(!allowed()){renderSheets();$('#pRouteUnavailable,#pRouteNoContent')?.focus();return;}
+    if(schoolEvaluationDraft&&!confirm(de?'Ungespeicherte Eingaben zur Evaluation verwerfen und die Übersicht öffnen?':'Discard unsaved evaluation changes and open the overview?'))return;
+    if(!valid(b)||!allowed()){if(valid(b))renderSheets();return;}
+    schoolEvaluationCancel();navigateParent(parentHref('#eltern',id));
+    const head=body.querySelector('.bq-parent-title h2');if(head){head.tabIndex=-1;head.focus();}
+  }));
+}
 function resolveParentRouteKid(r){
+  state.routePreviewFailed=false;
+  state.routeIssueHelp=/^BQ-200[2-7]$/.test(r.issue||'')&&(r.recovery||!!(r.kid&&!parentKidAccess(r.kid)));
+  if(state.routeIssueHelp||r.invalid){
+    state.routeKidId=r.kid||null;state.routeKidUnavailable=true;state.psubj=null;state.pview=null;if(KONTO_UI)kontoBlatt=null;return false;
+  }
   state.routeKidUnavailable=false;state.routeKidId=r.kid||null;if(r.kid===null||r.kid===undefined)return true;
   const child=parentKidAccess(r.kid);
   if(!child){state.routeKidUnavailable=true;state.psubj=null;state.pview=null;if(KONTO_UI)kontoBlatt=null;return false;}
@@ -7117,11 +7197,16 @@ function resolveParentRouteKid(r){
 }
 function navigateParent(hash,remember=true){
   if(!parentAccess)return;
-  if(schoolEvaluationDraft&&!/^#eltern\/evaluations(?:\?|$)/.test(hash))schoolEvaluationCancel();
+  if(schoolEvaluationDraft&&!/^#eltern\/(?:evaluations|hilfe\/BQ-200[2-7])(?:\?|$)/.test(hash)){
+    if((state.routeKidUnavailable||$('#pRouteNoContent'))&&!confirm(PL()==='de'?'Ungespeicherte Eingaben zur Evaluation verwerfen?':'Discard unsaved evaluation changes?'))return;
+    schoolEvaluationCancel();
+  }
   if(remember)rememberParent();const previous=parentEntry?.id||null;
   history.pushState({bqReading:null},'',parentHref(hash));startParentEntry(previous);applyParentRoute();
 }
-function parentRoute(){const [path,query='']=(location.hash||'').split('?'),r=parentRouteCore(path),params=new URLSearchParams(query);return r?{...r,kid:params.has('kind')?params.get('kind'):null}:null;}
+function parentRoute(){const [path,query='']=(location.hash||'').split('?'),r=parentRouteCore(path),params=new URLSearchParams(query);if(!r&&!path.startsWith('#eltern/'))return null;
+  const invalid=!r||params.getAll('kind').length>1||params.get('kind')?.trim()==='';
+  return {...r,invalid,recovery:params.get('rueckweg')==='1',kid:invalid?null:params.get('kind')};}
 function parentRouteCore(path){
   const parts=path.split('/');if(parts[0]!=='#eltern')return null;
   if(parts.length===1)return {view:null};
@@ -7165,7 +7250,9 @@ function openReadingTarget(el){
   el.scrollIntoView({block:'start'});const header=$('#aboutBody .phdr');if(header){const covered=el.getBoundingClientRect().top-header.getBoundingClientRect().bottom-12;if(covered<0)window.scrollBy(0,covered);}
 }
 function scrollToRouteSec(r){
-  if(!r||state.routeKidUnavailable)return;
+  if(!r)return;
+  if(state.routeKidUnavailable&&!state.routeIssueHelp){$('#pRouteUnavailable')?.focus();return;}
+  if($('#pRouteNoContent')){$('#pRouteNoContent').focus();return;}
   if(KONTO_UI&&r.view==='settings'){ $('#aboutBody .e8head')?.focus({preventScroll:true});return; }
   if(r.view==='manual'){$('#pManualTitle')?.focus({preventScroll:true});return;}
   if(r.catalog){openReadingTarget($('#pStandardCatalog'));return;}
@@ -7178,23 +7265,35 @@ function scrollToRouteSec(r){
   if(r.issue)d=$(`#aboutBody [data-issue="${r.issue}"]`);
   if(r.detail==='privacy'){d=$('#aboutBody [data-about="privacy"]');if(d){d.hidden=false;state.pAboutOpen=[...new Set([...(state.pAboutOpen||[]),'privacy'])];$('[data-about-toggle="privacy"]')?.setAttribute('aria-expanded','true');}}if(r.detail==='data')d=$('#pDataExport');
   openReadingTarget(d);
-  if(r.quest)d?.querySelector(':scope > summary')?.focus({preventScroll:true});
+  if(r.quest||r.issue)d?.querySelector(':scope > summary')?.focus({preventScroll:true});
 }
 function applyParentRoute(){
-  if(schoolEvaluationDraft&&parentRoute()?.view!=='evaluations')schoolEvaluationCancel();
   const r=parentRoute();if(!r)return false;
   if(history.state?.bqReading!==parentEntry?.id||parentEntry?.hash!==location.hash)rememberParent();
   if(!parentAccess){pendingRoute={...r,hash:location.hash};if(!(accountsOn()&&!adultUser&&adultResume()))openAbout('sheets');return true;}
   // The return target of a preview opened from a legacy topic link keeps
   // its child binding, even when the grant expires during the preview.
   const originEntry=parentReadings.get(history.state?.bqReading);
-  if(!r.preview&&r.kid===null&&originEntry?.hash===location.hash&&originEntry.previewKid)
+  if(!r.invalid&&!r.preview&&r.kid===null&&originEntry?.hash===location.hash&&originEntry.previewKid)
     r.kid=originEntry.previewKid;
   if(!resolveParentRouteKid(r)){
-    parentRestoring=true;if(!parentEntry||parentEntry.hash!==location.hash)startParentEntry();
+    parentRestoring=true;if(originEntry?.hash===location.hash)parentEntry=originEntry;else if(!parentEntry||parentEntry.hash!==location.hash)startParentEntry();
     if(state.screen!=='about'||state.aboutTab!=='sheets')openAbout('sheets');else renderSheets();
-    window.scrollTo(0,0);$('#pRouteUnavailable')?.focus({preventScroll:true});parentRestoring=false;return true;
+    window.scrollTo(0,0);
+    if(state.routeIssueHelp){const item=$('[data-issue="'+r.issue+'"]');openReadingTarget(item);item?.querySelector('summary')?.focus({preventScroll:true});}
+    else $('#pRouteUnavailable')?.focus({preventScroll:true});
+    parentRestoring=false;return true;
   }
+  if(schoolEvaluationDraft&&r.kid&&r.kid!==schoolEvaluationDraft.child&&parentKidContentAvailable(parentKidAccess(r.kid))&&r.view!=='help'){
+    if(!confirm(PL()==='de'?'Ungespeicherte Eingaben zur Evaluation verwerfen und die Ansicht wechseln?':'Discard unsaved evaluation changes and switch views?')){
+      history.replaceState(null,'',parentHref('#eltern/evaluations',schoolEvaluationDraft.child));return applyParentRoute();
+    }
+    if(!parentAccess)return false;
+    if(!parentKidContentAvailable(parentKidAccess(r.kid)))return applyParentRoute();
+    schoolEvaluationCancel();
+  }
+  if(schoolEvaluationDraft&&r.view!=='evaluations'&&!/^BQ-200[2-7]$/.test(r.issue||'')&&!r.preview&&
+     (!r.kid||parentKidContentAvailable(parentKidAccess(r.kid)))&&!$('#pRouteUnavailable,#pRouteNoContent,#pRouteHelp'))schoolEvaluationCancel();
   if(r.preview){
     if(parentPreview)return true;
     const origin=parentReadings.get(history.state?.bqOrigin);parentRestoring=true;
@@ -7211,7 +7310,8 @@ function applyParentRoute(){
   }else{if(saved)saved.reading=null;if(KONTO_UI)kontoBlatt=null;setParentView(r);if(!saved)startParentEntry();}
   resolveParentRouteKid(r);
   if(state.screen!=='about'||state.aboutTab!=='sheets')openAbout('sheets');else renderSheets();
-  if(parentEntry?.reading){
+  if($('#pRouteNoContent'))$('#pRouteNoContent').focus();
+  else if(parentEntry?.reading){
     restoreReading($('#aboutBody'),window,parentEntry.reading);
     if(parentEntry.returnFocus)document.getElementById(parentEntry.returnFocus)?.focus({preventScroll:true});
   }
@@ -7231,6 +7331,13 @@ function closeParentView(){
 }
 function returnToParentOverview(){
   const previous=parentReadings.get(parentEntry?.previous),context=previous?.context;
+  if(state.routeIssueHelp){
+    // A directly opened help link has no safe default person to return to.
+    if(previous){rememberParent();history.back();return;}
+    const target=parentRoute()?.kid;
+    history.replaceState(null,'',target?parentHref('#eltern',target):'#eltern?kind=');
+    startParentEntry();applyParentRoute();return;
+  }
   if(context&&!context.pview&&!context.psubj&&!context.kontoBlatt){rememberParent();history.back();}
   else navigateParent('#eltern');
 }
@@ -7329,7 +7436,7 @@ function syncRejectionsHTML(){
   const explanation=list.length?(de?'Beim zuletzt beobachteten Abgleich wurden Einträge nicht übernommen.':'Entries were not accepted during the last observed sync.'):(de?'Beim zuletzt beobachteten Abgleich liegen für Ihre zugänglichen Bereiche keine ungelesenen Ablehnungen vor.':'There are no unread rejections from the last observed sync for the areas you can access.');
   const effect=de?'Der übrige Lernstand bleibt erhalten. Ein späterer vollständiger, erfolgreicher Abgleich desselben Bereichs erledigt die dortige Ablehnung.':'The other learning records stay. A later complete, successful sync of the same area resolves its rejection.';
   const action=de?'Prüfen Sie die aktuelle Meldung. Bei Bedarf bitten Sie den Admin um Hilfe. Mit „Ausblenden“ verschwindet die Meldung aus der Kopfzeile. Behoben ist damit nichts; der Eintrag bleibt für den Admin gespeichert.':'Check the current message. Ask the admin for help if needed. With “Hide”, the message disappears from the header. This does not fix anything; the entry remains saved for the admin.';
-  const labels=de?['Was ist passiert?','Was bedeutet das für Ihr Kind?','Was Sie tun können']:['What happened?','What does this mean for your child?','What you can do'];
+  const labels=issueHeadings(de);
   const rows=(entries,historical=false)=>entries.map((v,i)=>{
     const original=historical?scopedHistory[i]:null,resolved=original&&syncRejectionResolved(localStorage,original);
     const status=historical?(resolved?(de?'Derselbe Bereich wurde danach vollständig erfolgreich abgeglichen.':'The same area was completely synced successfully afterwards.'):(de?'Gespeicherter Verlauf. Ob noch offen oder bereits behoben, ist unbekannt.':'Saved history. Whether it is still open or already resolved is unknown.')):(de?'Beim zuletzt beobachteten Abgleich zurückgewiesen.':'Rejected during the last observed sync.');
@@ -7338,7 +7445,74 @@ function syncRejectionsHTML(){
   let scopedHistory=[];if(admin)try{const stored=JSON.parse(localStorage.getItem('bq_abgleichVerworfen')||'[]');if(Array.isArray(stored))scopedHistory=stored.filter(v=>v&&typeof v==='object'&&areas.has(v.bereich)).slice().reverse();}catch(e){}
   return `<details class="pissue" data-issue="BQ-3002"><summary>${issueSummary('BQ-3002',de?'Abgleicheinträge nicht übernommen':'Sync entries not accepted')}</summary>${[explanation,effect,action].map((t,i)=>`<h4>${labels[i]}</h4><p>${t}</p>`).join('')}${list.length?`<div class="bq-actions"><button type="button" class="bq-button bq-button--secondary bq-button--small" data-sync-ack>${de?'Ausblenden':'Hide'}</button></div>`:''}${rows(list)}${admin?`<details data-sync-history><summary>${de?'Gespeicherter Verlauf · Admin':'Saved history · Admin'}</summary>${rows(history,true)}</details>`:''}</details>`;
 }
-function issueSummary(code,title){return `<span>${esc(title)}</span>`;}
+function issueSummary(code,title){return `<span>${esc(code)} · ${esc(title)}</span>`;}
+function issueHeadings(de){
+  return de?['Was ist passiert?','Was bedeutet das?','Was Sie tun können']:['What happened?','What does this mean?','What you can do'];
+}
+// PI 07 · D-06 · The caller may pass only a currently authorized first name for this target.
+function d06Info(code,de,name=''){
+  const first=typeof name==='string'?name.trim():'';
+  const record=first?(de?`der Lernstand von ${first}`:`${first}’s learning record`):(de?'der Lernstand':'the learning record');
+  const entry=(title,message,cause,action)=>({title,message,parts:[cause,message,action]});
+  switch(code){
+    case 'BQ-2002':return de?
+      entry('Link nicht mehr gültig','Sie können die gewünschte Seite über diesen Link nicht öffnen.',
+        'Der Link verweist auf eine ungültige Adresse in Big Quest.',
+        'Wenn Sie die Elternübersicht erreichen, öffnen Sie die gewünschte Seite von dort aus.'):
+      entry('Link no longer valid','You can’t open the requested page with this link.',
+        'The link points to an invalid address in Big Quest.',
+        'If you can access the overview in the grown-ups area, open the page from there.');
+    case 'BQ-2003':return de?
+      entry('Freigabe abgelaufen oder entzogen',first&&germanPossessive(first)?`${first}s Daten können nicht geladen werden.`:first?`Die Daten von ${first} können nicht geladen werden.`:'Der Lernstand ist über diesen Zugang nicht mehr erreichbar.',
+        'Die Freigabe ist abgelaufen oder die Person, die Ihnen Zugriff gegeben hat, hat die Freigabe beendet.',
+        'Bitten Sie diese Person, den Lernstand erneut freizugeben. Prüfen Sie danach, ob Sie ihn wieder öffnen können.'):
+      entry('Access expired or revoked',first?`Big Quest can’t load ${first}’s data.`:'You can no longer view the learning record through this account.',
+        'Your access expired or the person who shared the learning record with you ended access.',
+        'Ask that person to share the learning record again. Then check whether you can open it.');
+    case 'BQ-2004':return de?
+      entry('Lernstand auf diesem Gerät nicht verfügbar',`Auf diesem Gerät lässt sich ${record} noch nicht anzeigen.`,
+        'Sie haben Zugriff. Der Lernstand liegt auf diesem Gerät noch nicht vor.',
+        'Prüfen Sie den Abgleichstatus in der Kopfzeile, falls er angezeigt wird. Wählen Sie unter der Meldung „Erneut prüfen“. Fehlt der Lernstand weiterhin, bitten Sie den Admin um Hilfe und nennen Sie BQ-2004.'):
+      entry('Learning record unavailable on this device',`You can’t view ${record} on this device yet.`,
+        'You have access. This device doesn’t have a local copy of the learning record yet.',
+        'Check the sync status in the header if it’s visible. Select “Check again” below the message. If the learning record is still unavailable, ask your admin for help and mention BQ-2004.');
+    case 'BQ-2005':return de?
+      entry('Familienzuordnung fehlt','Sie können den Lernstand über dieses Konto nicht aufrufen.',
+        'Für diesen Zugriff fehlt die Zuordnung zur Familie.',
+        'Prüfen Sie, mit welchem Konto Sie angemeldet sind. Wenn Sie „Meine Familie“ › „Familienmitglieder“ öffnen können, prüfen Sie dort die Zuordnung. Sonst bitten Sie die Person, die Ihre Familie in Big Quest verwaltet, um Hilfe.'):
+      entry('Missing family connection','You can’t view the learning record with this account.',
+        'The family connection required for access is missing.',
+        'Check which account you’re signed in to. If you can open “My family” › “Family members,” check the family connection there. Otherwise, ask the person who manages your family in Big Quest for help.');
+    case 'BQ-2006':return de?
+      entry('Vorschau nicht mehr verfügbar','Sie können die Seite nicht mehr in der Vorschau ansehen.',
+        'Die Voraussetzungen für diese Vorschau sind nicht mehr erfüllt.',
+        'Wählen Sie „Zur Elternübersicht“, wenn die Schaltfläche angezeigt wird. Falls Sie nicht zurückkehren können, bitten Sie den Admin um Hilfe und nennen Sie BQ-2006.'):
+      entry('Preview no longer available','You can no longer view this page in preview mode.',
+        'The requirements for this preview are no longer met.',
+        'Select “Back to overview” if the button is available. If you can’t return, ask your admin for help and mention BQ-2006.');
+    case 'BQ-2007':return de?
+      entry('Ansicht nicht verfügbar','Big Quest kann die gewünschte Seite zurzeit nicht öffnen.',
+        'Der Grund ist noch unklar.',
+        'Prüfen Sie erneut, ob sich die Seite öffnen lässt. Bleibt sie unerreichbar, prüfen Sie, mit welchem Konto Sie angemeldet sind. Bitten Sie den Admin um Hilfe und nennen Sie die Meldungsnummer.'):
+      entry('View unavailable','Big Quest can’t open the requested page right now.',
+        'The reason is still unknown.',
+        'Check again to see if the page opens. If it’s still unavailable, check which account you’re signed in to and give your admin the message code when you ask for help.');
+    default:return null;
+  }
+}
+function d06Issues(de){
+  return ['BQ-2002','BQ-2003','BQ-2004','BQ-2005','BQ-2006','BQ-2007'].map(code=>{
+    const {title,parts}=d06Info(code,de);
+    return issueHTML(de,code,title,parts.map(esc));
+  }).join('');
+}
+function issueHTML(de,code,title,parts,goto){
+  const headings=issueHeadings(de);
+  const sentences=text=>text.replace(/([.!?][”"»]?)\s+(?=[A-ZÄÖÜ])/g,'$1\u0000').split('\u0000').filter(Boolean);
+  const issueList=text=>`<ul>${sentences(text).map(line=>`<li>${line}</li>`).join('')}</ul>`;
+  const issuePart=(code,text,i)=>code==='BQ-1001'&&i===1&&text.includes(':')?`<p>${text.slice(0,text.indexOf(':')+1)}</p>${issueList(text.slice(text.indexOf(':')+1).trim().replace(/, (?=teacher grants|and [“"]Who)/g,',\u0000'))}`:(code==='BQ-1001'||code==='BQ-2001')&&i===2?issueList(text):`<p>${text}</p>`;
+  return `<details class="pissue" data-issue="${code}"><summary>${issueSummary(code,title)}</summary>${parts.map((p,i)=>`<h4>${headings[i]}</h4>${issuePart(code,p,i)}`).join('')}${code==='BQ-1001'?`<p>${goto(canBackup()?'backupFile':'migration',de?(canBackup()?'Zum aktuellen Hinweis unter Sicherung und Daten':'Zum aktuellen Hinweis in der Übersicht'):(canBackup()?'Open the current notice under Backup and data':'Open the current notice on the overview'))}</p>`:''}${BQ_SUPPORT_EMAIL?`<button type="button" class="bq-button btn small" data-support-mail="${code}">${de?'✉️ Per E-Mail melden':'✉️ Report by email'}</button><p class="small">${de?'Die E-Mail enthält Nummer, Version, Gerät, Browser und Datum – keine Profildaten. Sie können den Text vor dem Absenden ändern.':'The email includes the code, version, device, browser, and date, with no profile data. You can edit it before sending.'}</p>`:''}${code==='BQ-2001'?`<p class="small">${de?'Diesen Hinweis finden Sie auch auf der Anmeldeseite unter „❓ Help“.':'This information is also on the login page under “❓ Help.”'}</p>`:''}</details>`;
+}
 const PARENT_MANUAL={
   "entdecken": {
     "en": {
@@ -7618,10 +7792,7 @@ function parentHelpBody(){
     ['password','Forgot your password?',KONTO_UI?`On the login page, choose “Forgot your password?” and use your recovery code to choose a new password. Lost the code, too? See “Lost access” under “Messages and solutions.”${settingChild()?` To change your child’s password, choose ${faqGo('childPassword',`Settings for the selected child › Change ${name}’s password`)}. Your child’s progress stays.`:''}`:'Log in with your start code. If it is no longer available or does not work, the admin can provide a new start code. See “Lost access” under “Messages and solutions.” Your child’s learning record stays.']
   ];
   const colorFAQ=text=>text.replace(de?'Übungsstand in Big Quest':'practice level in Big Quest',m=>`<strong>${m}</strong>`).replace(/(Extending \(E\)|Meeting expectations \(M\)|Consolidating \(C\)|Requires support \(RS\))/g,m=>`<strong class="bq-rating-text--${m.endsWith('(E)')?'e':m.endsWith('(M)')?'m':m.endsWith('(C)')?'c':'rs'}">${m}</strong>`).replace(de?'grau':'gray',m=>`<strong class="bq-muted">${m}</strong>`);
-  const sentences=text=>text.replace(/([.!?][”"»]?)\s+(?=[A-ZÄÖÜ])/g,'$1\u0000').split('\u0000').filter(Boolean);
-  const issueList=text=>`<ul>${sentences(text).map(line=>`<li>${line}</li>`).join('')}</ul>`;
-  const issuePart=(code,text,i)=>code==='BQ-1001'&&i===1&&text.includes(':')?`<p>${text.slice(0,text.indexOf(':')+1)}</p>${issueList(text.slice(text.indexOf(':')+1).trim().replace(/, (?=teacher grants|and [“"]Who)/g,',\u0000'))}`:(code==='BQ-1001'||code==='BQ-2001')&&i===2?issueList(text):`<p>${text}</p>`;
-  const issue=(code,title,parts)=>`<details class="pissue" data-issue="${code}"><summary>${issueSummary(code,title)}</summary>${parts.map((p,i)=>`<h4>${(de?['Was ist passiert?','Was bedeutet das für Ihr Kind?','Was Sie tun können']:['What happened?','What does this mean for your child?','What you can do'])[i]}</h4>${issuePart(code,p,i)}`).join('')}${code==='BQ-1001'?`<p>${goto(canBackup()?'backupFile':'migration',de?(canBackup()?'Zum aktuellen Hinweis unter Sicherung und Daten':'Zum aktuellen Hinweis in der Übersicht'):(canBackup()?'Open the current notice under Backup and data':'Open the current notice on the overview'))}</p>`:''}${BQ_SUPPORT_EMAIL?`<button type="button" class="bq-button btn small" data-support-mail="${code}">${de?'✉️ Per E-Mail melden':'✉️ Report by email'}</button><p class="small">${de?'Die E-Mail enthält Nummer, Version, Gerät, Browser und Datum – keine Daten Ihres Kindes. Sie können den Text vor dem Absenden ändern.':'The email includes the code, version, device, browser, and date, with no child data. You can edit it before sending.'}</p>`:''}${code==='BQ-2001'?`<p class="small">${de?'Diesen Hinweis finden Sie auch auf der Anmeldeseite unter „❓ Help“.':'This information is also on the login page under “❓ Help.”'}</p>`:''}</details>`;
+  const issue=(code,title,parts)=>issueHTML(de,code,title,parts,goto);
   const issues=de?[
     issue('BQ-1001','Datenaktualisierung konnte nicht vollständig durchgeführt werden',[
       'Big Quest ordnet die gespeicherten Daten auf jedem Gerät einmal neu. Dabei wird alles kopiert und Wert für Wert geprüft. Hat das nicht geklappt, macht Big Quest die Änderung vollständig rückgängig und arbeitet mit der bisherigen Ablage weiter.',
@@ -7635,6 +7806,7 @@ function parentHelpBody(){
       `Open Big Quest in only one window and avoid private browsing. Free up storage on the device, for example, by removing photos or apps you no longer need. ${canBackup()?`Back up the learning record: ${faqGo('backupFile','Settings for the selected child › Backup and data › Create or restore a backup')} › “Back up now.”`:'If “Backup and data” is unavailable here, you can ask the admin for help with a backup.'} If the data update notice is there and you have permission, you can choose “Try again” there.`]),
     issue('BQ-2001','Lost access',lostAccessParts(false))
   ];
+  issues.push(d06Issues(de));
   for(const [code,en,deTitle]of [['BQ-5001','Not a Big Quest backup','Keine Sicherung von Big Quest'],['BQ-5002','Backup belongs to a different child','Sicherung gehört zu einem anderen Kind'],['BQ-5003','Backup is damaged or changed','Sicherung ist beschädigt oder verändert']])issues.push(issue(code,de?deTitle:en,de?[code==='BQ-5001'?'Die ausgewählte Datei ist keine Sicherung von Big Quest.':code==='BQ-5002'?'Die Sicherung gehört zu einem anderen Kind als dem hier ausgewählten.':'Big Quest konnte die Prüfsumme oder den Inhalt dieser Datei nicht bestätigen.','Der aktuelle Lernstand Ihres Kindes bleibt erhalten. Es wurde nichts zurückgespielt.',code==='BQ-5001'?'Wählen Sie die JSON-Datei, die Sie mit „Jetzt sichern“ erstellt haben.':code==='BQ-5002'?'Wählen Sie das passende Kind und öffnen Sie die Sicherung dort erneut.':'Wählen Sie eine unveränderte Kopie der Sicherung oder erstellen Sie auf dem Gerät Ihres Kindes eine neue Sicherung.']: [code==='BQ-5001'?'The selected file is not a Big Quest backup.':code==='BQ-5002'?'The backup belongs to a different child from the one selected here.':'Big Quest could not verify this file’s checksum or contents.','Your child’s current learning record stays. Nothing was restored.',code==='BQ-5001'?'Choose the JSON file created with “Back up now.”':code==='BQ-5002'?'Select the matching child and open the backup there again.':'Choose an unchanged copy of the backup, or create a new backup on your child’s device.']));
   return `<details class="phelp-section" id="pFirstSteps" open><summary>${parentHelpHeading(0)}</summary><div class="bq-stack"><ol class="steps pfirststeps bq-step-list">${steps.map(([title,text,target,label],i)=>`<li class="bq-step-row"><span class="bq-step-number" data-bq-ordinal aria-hidden="true">${i+1}</span><div><b>${title.replace(/\s+\((freiwillig|optional)\)$/,'')}</b>${title.match(/\((freiwillig|optional)\)$/)?` <span class="bq-muted">${title.match(/\((freiwillig|optional)\)$/)[0]}</span>`:''}<p>${text}</p></div><a class="bq-button bq-button--text" href="${target==='family'?'#eltern/einstellungen/familie/hinzu':helpGoHash(target)}" ${target==='evaluationNew'?'data-evaluation-new':`data-help-go="${target}"`}>${target==='evaluationNew'&&de?'Evaluations':label} ›</a></li>`).join('')}</ol></div></details>
   ${explainHelpHTML()}
@@ -7661,7 +7833,7 @@ function parentConceptHTML(){
 }
 function helpViewHTML(){
   const de=PL()==='de';
-  return `<div class="bq-flow-nav"><a class="bq-button bq-button--secondary bq-back" href="#eltern" id="pHelpBack">${de?'‹ Übersicht':'‹ Overview'}</a></div><h1 class="psubjtitle">${de?'Hilfe':'Help'}</h1><div class="phelp-view">${isTeacher()?(de?GUIDE_TEACHER_DE:GUIDE_TEACHER_EN)+`<details class="phelp-section" id="pQuickAnswers"><summary><h2><span aria-hidden="true">❓</span> ${de?'Kurz beantwortet':'Quick answers'}</h2></summary><div class="bq-faq"><details class="pfaq" data-faq="support"><summary>${de?'Wie kann ich mein Kind unterstützen?':'How can I support my child?'}</summary><div class="bq-inline-body">${supportGuideHTML()}${parentLearnMore('support')}</div></details></div></details><details class="pissues phelp-section" id="pMessages"><summary><h2>🛠️ ${de?'Meldungen und Lösungen':'Messages and solutions'}</h2></summary>${syncRejectionsHTML()}</details>`:parentHelpBody()}${accountsOn()&&adultUser?.admin?(de?GUIDE_ADMIN_DE:GUIDE_ADMIN_EN):''}</div>`;
+  return `<div class="bq-flow-nav"><a class="bq-button bq-button--secondary bq-back" href="#eltern" id="pHelpBack">${de?'‹ Übersicht':'‹ Overview'}</a></div><h1 class="psubjtitle">${de?'Hilfe':'Help'}</h1><div class="phelp-view">${isTeacher()?(de?GUIDE_TEACHER_DE:GUIDE_TEACHER_EN)+`<details class="phelp-section" id="pQuickAnswers"><summary><h2><span aria-hidden="true">❓</span> ${de?'Kurz beantwortet':'Quick answers'}</h2></summary><div class="bq-faq"><details class="pfaq" data-faq="support"><summary>${de?'Wie kann ich mein Kind unterstützen?':'How can I support my child?'}</summary><div class="bq-inline-body">${supportGuideHTML()}${parentLearnMore('support')}</div></details></div></details><details class="pissues phelp-section" id="pMessages"><summary><h2>🛠️ ${de?'Meldungen und Lösungen':'Messages and solutions'}</h2></summary><div class="bq-stack">${d06Issues(de)}${parentLoadingHelpHTML()}${syncRejectionsHTML()}</div></details>`:parentHelpBody()}${accountsOn()&&adultUser?.admin?(de?GUIDE_ADMIN_DE:GUIDE_ADMIN_EN):''}</div>`;
 }
 
 /* Grown-ups area (Peter, 31.10.): fixed header (language flags, version, log out); overview on top;
@@ -7810,6 +7982,7 @@ function renderSheets(){
   if(!parentAccess){ renderParentGate(); return; }
   if(!parentRestoring)rememberParent();
   aboutChrome();
+  if(state.routeKidId&&!parentKidAccess(state.routeKidId))state.routeKidUnavailable=true;
   if(!state.routeKidUnavailable){syncViewUser();migrateParentBirthday();grantOpened();}
   const previousReading=!parentRestoring&&parentEntry&&parentContextKey(parentEntry.context)===parentContextKey(parentContext())?parentEntry.reading:null;
   const body=$('#aboutBody'), lang=PL(), T=PT[lang], de=lang==='de', teacher=isTeacher(), open=state.popen||(state.popen=[]), kidOk=!accountsOn() || !!viewedKid();
@@ -7818,7 +7991,8 @@ function renderSheets(){
   let html=parentHeaderHTML();
   if(KONTO_UI) html+=kontoCodeHinweisHTML();
   const routeChild=state.routeKidId&&parentKidAccess(state.routeKidId),missingContent=!!(routeChild&&!parentKidContentAvailable(routeChild));
-  if(state.routeKidUnavailable)html+=`<p class="phow" role="status" id="pRouteUnavailable" tabindex="-1">${de?'Dieses Kind ist in dieser Ansicht nicht verfügbar. Wählen Sie ein Kind, auf das Sie Zugriff haben.':'This child is not available in your current view. Choose a child you can access.'}</p>`;
+  if(state.routeIssueHelp)html+=`<div class="bq-flow-nav"><button type="button" class="bq-button bq-button--secondary bq-back" id="pHelpBack">${de?'‹ Zurück':'‹ Back'}</button></div><div class="phelp-view"><details class="phelp-section" open><summary>${de?'Meldungen und Lösungen':'Messages and solutions'}</summary>${d06Issues(de)}</details></div>`;
+  else if(state.routeKidUnavailable)html+=d06Notice(d06Cause(parentRoute()),de);
   else if(KONTO_UI && kontoBlatt) html+=kontoBlattHTML();   // a step of family/devices (task "Einladungen - Oberflaeche")
   else if(state.pview==='settings'&&(!teacher||KONTO_UI&&parentRoute()?.sec==='profil')) html+=settingsViewHTML(secHTML);
   else if(state.pview==='help') html+=helpViewHTML();
@@ -7828,7 +8002,7 @@ function renderSheets(){
   else if(state.pview==='practice')html+=practiceSettingsHTML();
   else if(state.pview==='evaluations')html+=evaluationsViewHTML();
   else {
-    if(missingContent)html+=`<p class="phow" role="status" id="pRouteNoContent">${de?`Der Lernstand von ${esc(grantKidLabel(routeChild.user)||kidChipLabel(routeChild.user))} ist auf diesem Gerät nicht verfügbar.`:`${esc(grantKidLabel(routeChild.user)||kidChipLabel(routeChild.user))}’s learning record is not available on this device.`} <span><a class="bq-inline-link" href="#eltern/hilfe/BQ-3002" data-help-go="diagnosis">${de?'Meldungen und Lösungen ›':'Messages and solutions ›'}</a></span></p>`;
+    if(missingContent)html+=d06Notice('BQ-2004',de,routeChild);
     else html+=state.psubj ? parentSubjectHTML(state.psubj) : parentHomeHTML();
     // the chapters only on the overview, not again inside a subject (Peter, 01.11.)
     const onOverview=!state.psubj || (accountsOn() && !viewedKid());
@@ -7841,6 +8015,7 @@ function renderSheets(){
     if(onOverview) html+=secHTML(secs);
   }
   const keptMenu=paintParentSheets(body,html);
+  d06Bind(body,de);
   refreshDailyQuestion();
   if(state.pview==='help'){
     body.querySelectorAll('[data-help-go]').forEach(a=>{
@@ -8067,7 +8242,7 @@ function parentLock(){
   parentLoading?.cancel();parentLoading=null;parentLoadNotice=null;schoolEvaluationCancel();
   parentPreview=null;
   parentEpoch++;
-  parentAccess=false; viewUser=null; state.pview=null; state.routeKidUnavailable=false; state.routeKidId=null; pviewPushed=false; leaveParentRoute();
+  parentAccess=false; viewUser=null; state.pview=null; state.routeKidUnavailable=false; state.routeIssueHelp=false;state.routePreviewFailed=false;state.routeKidId=null; pviewPushed=false; leaveParentRoute();
   if(accountsOn()) adultUser=null;
   if(state.aboutTab==='sheets') $('#aboutBody').innerHTML='';
 }
@@ -8121,6 +8296,7 @@ function kidChoices(){ return myKids().filter(u=>u.test || kidHasData(u)).sort((
 const viewedKid = () => {
   if(!accountsOn()) return null;
   if(!adultUser) return viewUser || (studentSession()||{}).user || null;
+  if(state.routeKidUnavailable)return null;
   if(state.routeKidId){const c=parentKidAccess(state.routeKidId);return parentKidContentAvailable(c)?c.user:null;}
   const ch=kidChoices(), cur=(studentSession()||{}).user;
   if(viewUser && ch.includes(viewUser)) return viewUser;
@@ -8259,7 +8435,11 @@ function bindParentHeader(body,keptMenu){
   }
   body.querySelectorAll('[data-parent-trigger]').forEach(b=>b.addEventListener('click',()=>toggleParentPopup(b)));
   body.querySelectorAll('[data-parent-child]').forEach(b=>b.addEventListener('click',()=>{
-    const k=b.dataset.parentChild;if(!parentAccess||!kidChoices().includes(k))return;closeParentPopup(false);rememberParent();const session=studentSession();viewUser=(session&&session.user===k)?null:k;state.routeKidUnavailable=false;state.routeKidId=null;state.psubj=null;state.sopen=[];schoolEvaluationCancel();const r=parentRoute(),hash=KONTO_UI&&kontoBlatt?VIEW_HASH.settings:KONTO_UI&&state.pview==='settings'?location.hash.split('?')[0]:state.pview?(VIEW_HASH[state.pview]+(r?.sec?'/'+r.sec:'')):'#eltern';navigateParent(parentHref(hash,accByRef({user:k})?.id),false);$('#pKidTrigger')?.focus({preventScroll:true});
+    const k=b.dataset.parentChild;if(!parentAccess||!kidChoices().includes(k))return;
+    if(schoolEvaluationDraft&&accByRef({user:k})?.id===schoolEvaluationDraft.child&&viewedKid()===k){closeParentPopup(true);return;}
+    if(schoolEvaluationDraft&&!confirm(PL()==='de'?'Ungespeicherte Eingaben zur Evaluation verwerfen und die Ansicht wechseln?':'Discard unsaved evaluation changes and switch views?'))return;
+    if(!parentAccess||!body.contains(b)||!kidChoices().includes(k)||!parentKidAccess(accByRef({user:k})?.id))return;
+    closeParentPopup(false);rememberParent();const session=studentSession();viewUser=(session&&session.user===k)?null:k;state.routeKidUnavailable=false;state.routeKidId=null;state.psubj=null;state.sopen=[];schoolEvaluationCancel();const r=parentRoute(),hash=KONTO_UI&&kontoBlatt?VIEW_HASH.settings:KONTO_UI&&state.pview==='settings'?location.hash.split('?')[0]:state.pview?(VIEW_HASH[state.pview]+(r?.sec?'/'+r.sec:'')):'#eltern';navigateParent(parentHref(hash,accByRef({user:k})?.id),false);$('#pKidTrigger')?.focus({preventScroll:true});
   }));
   bindParentPopupDocument();
 }
@@ -8271,9 +8451,10 @@ function bindParentPopupDocument(){
 const PARENT_FLAGS={de:'<svg class="bq-flag" viewBox="0 0 30 18" aria-hidden="true"><rect width="30" height="6" fill="#000"/><rect y="6" width="30" height="6" fill="#DD0000"/><rect y="12" width="30" height="6" fill="#FFCE00"/></svg>',en:'<svg class="bq-flag" viewBox="0 0 38 20" aria-hidden="true"><rect width="38" height="20" fill="#fff"/><rect y="0.00" width="38" height="1.54" fill="#B22234"/><rect y="3.08" width="38" height="1.54" fill="#B22234"/><rect y="6.15" width="38" height="1.54" fill="#B22234"/><rect y="9.23" width="38" height="1.54" fill="#B22234"/><rect y="12.31" width="38" height="1.54" fill="#B22234"/><rect y="15.38" width="38" height="1.54" fill="#B22234"/><rect y="18.46" width="38" height="1.54" fill="#B22234"/><rect width="15.2" height="10.77" fill="#3C3B6E"/><circle cx="1.6" cy="1.5" r=".6" fill="#fff"/><circle cx="4.6" cy="1.5" r=".6" fill="#fff"/><circle cx="7.6" cy="1.5" r=".6" fill="#fff"/><circle cx="10.6" cy="1.5" r=".6" fill="#fff"/><circle cx="13.6" cy="1.5" r=".6" fill="#fff"/><circle cx="1.6" cy="4.1" r=".6" fill="#fff"/><circle cx="4.6" cy="4.1" r=".6" fill="#fff"/><circle cx="7.6" cy="4.1" r=".6" fill="#fff"/><circle cx="10.6" cy="4.1" r=".6" fill="#fff"/><circle cx="13.6" cy="4.1" r=".6" fill="#fff"/><circle cx="1.6" cy="6.7" r=".6" fill="#fff"/><circle cx="4.6" cy="6.7" r=".6" fill="#fff"/><circle cx="7.6" cy="6.7" r=".6" fill="#fff"/><circle cx="10.6" cy="6.7" r=".6" fill="#fff"/><circle cx="13.6" cy="6.7" r=".6" fill="#fff"/><circle cx="1.6" cy="9.3" r=".6" fill="#fff"/><circle cx="4.6" cy="9.3" r=".6" fill="#fff"/><circle cx="7.6" cy="9.3" r=".6" fill="#fff"/><circle cx="10.6" cy="9.3" r=".6" fill="#fff"/><circle cx="13.6" cy="9.3" r=".6" fill="#fff"/></svg>'};
 function parentHeaderHTML(){
   const de=PL()==='de',close=accountsOn()?(de?'Abmelden':'Log out'):(de?'Sperren':'Lock');
-  const routeChild=state.routeKidId&&parentKidAccess(state.routeKidId),kid=routeChild?.user||viewedKid(),kids=kidChoices();if(routeChild?.user&&!kids.includes(routeChild.user))kids.push(routeChild.user);
-  const childName=kid?(grantKidLabel(kid)||(!isTeacher()&&kid===viewedKid()?fullName():'')||kidRead(accByRef({user:kid}),'name','')||kid):(!accountsOn()?fullName():null),label=childName||(de?'keine Daten Ihrer Kinder auf diesem Gerät':'none of your children’s data on this device');
-  const selected=kids.length>1?`<button type="button" class="bq-button bq-parent-child bq-parent-trigger" id="pKidTrigger" data-selected-child="${esc(kid||'')}" data-parent-trigger="children" aria-expanded="false" aria-controls="pKidPopup"><span>${esc(label)}</span> <span aria-hidden="true">▾</span></button>`:`<span class="bq-parent-child" id="pKid" data-selected-child="${esc(kid||'')}">${esc(label)}</span>`;
+  const routeChild=!state.routeKidUnavailable&&state.routeKidId&&parentKidAccess(state.routeKidId),kid=routeChild?.user||viewedKid(),kids=state.routeKidUnavailable||routeChild&&!parentKidContentAvailable(routeChild)?[]:kidChoices();if(routeChild?.user&&!kids.includes(routeChild.user))kids.push(routeChild.user);
+  const missing=routeChild&&!parentKidContentAvailable(routeChild);
+  const childName=missing?'':kid?(grantKidLabel(kid)||(!isTeacher()&&kid===viewedKid()?fullName():'')||kidRead(accByRef({user:kid}),'name','')||kid):(!accountsOn()?fullName():null),label=childName||(de?'keine Daten Ihrer Kinder auf diesem Gerät':'none of your children’s data on this device');
+  const selected=state.routeKidUnavailable||missing?'':kids.length>1?`<button type="button" class="bq-button bq-parent-child bq-parent-trigger" id="pKidTrigger" data-selected-child="${esc(kid||'')}" data-parent-trigger="children" aria-expanded="false" aria-controls="pKidPopup"><span>${esc(label)}</span> <span aria-hidden="true">▾</span></button>`:`<span class="bq-parent-child" id="pKid" data-selected-child="${esc(kid||'')}">${esc(label)}</span>`;
   const childOption=u=>`<button type="button" class="bq-button bq-button--secondary bq-parent-item" data-parent-child="${esc(u)}" aria-pressed="${u===kid}">${isTestUser(u)?'🧪 ':''}${esc(kidChipLabel(u))}</button>`,real=kids.filter(u=>!isTestUser(u)),tests=kids.filter(isTestUser);
   const children=kids.length>1?`<div class="bq-parent-popup bq-parent-children" id="pKidPopup" hidden role="group" aria-label="${de?'Kind auswählen':'Choose a child'}">${real.map(childOption).join('')}${tests.length?`<div class="bq-stack" role="group" data-parent-test-children aria-label="${de?'Testkinder':'Test children'}"><strong class="bq-muted">${de?'Testkinder':'Test children'}</strong>${tests.map(childOption).join('')}</div>`:''}</div>`:'';
   const other=de?'en':'de',language=`<button type="button" class="bq-button bq-button--secondary bq-parent-flag" data-plang="${other}" aria-label="${de?'English':'Deutsch'}">${PARENT_FLAGS[other]}</button>`;
@@ -9330,7 +9511,7 @@ function kontoNeuZeichnen(geaendert){
   if(state.screen==='about' && state.aboutTab==='sheets' && parentAccess){
     if(activeParentPopup?.popup.id==='pMenuPopup'&&parentDisplayKey!==parentUpdateKey())closeParentPopup(false);
     if(refreshUnavailableRoute())return;
-    if(state.routeKidUnavailable&&parentRoute()?.kid){applyParentRoute();return;}
+    if(state.routeKidUnavailable){if(!state.routeIssueHelp)renderSheets();return;}
     if(kontoBlatt && kontoBlatt.art==='qr') return void kontoQrStatus();
     if(kontoBlatt) return;
     // A background redraw must not replace a validated preview or erase a file
@@ -9719,7 +9900,7 @@ function parentLoadingHelpHTML(){
   return `<details class="pissue" data-issue="BQ-3001"><summary>${issueSummary('BQ-3001',de?'Synchronisierung fehlgeschlagen':'Sync failed')}</summary>
     <h4>${de?'Was ist passiert?':'What happened?'}</h4>
     <p>${de?'Big Quest konnte die Daten nicht vollständig synchronisieren. Die Meldung unter der Kopfzeile nennt den Grund.':'Big Quest couldn’t sync all your data. The message below the header explains why.'}</p>
-    <h4>${de?'Was bedeutet das für Ihr Kind?':'What does this mean for your child?'}</h4>
+    <h4>${issueHeadings(de)[1]}</h4>
     <p>${de?'„Zuletzt synchronisiert“ zeigt den letzten erfolgreichen Abgleich in dieser Sitzung. Der lokale Speicher kann ältere Daten enthalten. Neue Einträge anderer Geräte können später eintreffen.':'“Last synced” shows the last successful sync in this session. Local storage may contain older progress. New entries from other devices may arrive later.'}</p>
     <h4>${de?'Was Sie tun können':'What you can do'}</h4>
     <p>${de?'Wählen Sie „Erneut versuchen“ oder „Erneut prüfen“, sobald die Schaltfläche erscheint. Nennt die Meldung eine Uhrzeit für den nächsten Versuch, startet Big Quest ihn automatisch. Bei fehlendem Zugriff prüfen Sie die Freigabe mit Ihrer Familie. Bei anhaltenden Problemen wenden Sie sich an die Administration.':'Choose “Try again” or “Check again” when the button appears. If the message gives a time for the next attempt, Big Quest will try again automatically. If you have no access, check sharing with your family. If the problem persists, contact your administrator.'}</p>
@@ -10401,6 +10582,10 @@ function kontoBinden(body){
     loeschBusy=true;loeschKnopfAuffrischen();
     kontoSchritt('#kLoeschGo', op=>kontoLoeschenLauf(op,async(z,me)=>{
       await anmKindLoeschen({ablage:localStorage, zugang:z, konto:me, kind:b.kind, now:Date.now(), heute:dayKey(), geraetName:kontoGeraetName()});
+      // Positive removal evidence is restricted to that account's existing history entries.
+      for(const entry of parentReadings.values())if(new URLSearchParams(entry.hash.split('?')[1]).get('kind')===b.kind){
+        entry.removedChild=b.kind;entry.removedBy=me.kennung;
+      }
       kontoLokalWeg(b.kind);
       if(!op.current())return;
       kontoMeldungen.push({art:'ok', text:de?`✓ ${b.name} ist gelöscht.`:`✓ ${b.name} is deleted.`});
