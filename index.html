@@ -5666,7 +5666,8 @@ function parentPracticeExample(d,rows,de){
   if(drawing.clock){
     // Localise the parent's copy only. Never read a hand position from an answer string.
     const label=parentClockLabel(drawing.clock,de);
-    picture=picture.replace(/aria-label="[^"]*"/,`data-ueh-clock="" lang="${taskLanguage}" aria-label="${esc(label)}"`);
+    picture=picture.replace(/aria-label="[^"]*"/,`data-ueh-clock="" lang="${taskLanguage}" aria-label="${esc(label)}"`)
+      .replaceAll('<text ','<text aria-hidden="true" ');
   }
   // R07.13 transfer questions only where the stored values support them.
   if(key==='01.1'||key==='01.2'){
