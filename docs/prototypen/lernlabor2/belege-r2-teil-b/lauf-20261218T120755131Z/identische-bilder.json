@@ -1,0 +1,177 @@
+[
+  {
+    "file": "BQ-COMPLETE_MC-390.png",
+    "sha256": "a5124220b48f8095dc0e25e0d0daecf3e9979bd986e29c32cc965325140920da",
+    "identical": "../lauf-20261218T120925735Z/BQ-COMPLETE_MC-390.png"
+  },
+  {
+    "file": "BQ-original-1-1280.png",
+    "sha256": "cac4d89ed459019afb682d10fa2d047c206ec284349542152a08f5ec0974af4b",
+    "identical": "../lauf-20261218T120925735Z/BQ-original-1-1280.png"
+  },
+  {
+    "file": "BQ-original-10-390.png",
+    "sha256": "a92e4e23cf811465b04a371c7d5af6ff2edb983553e4daccf9e4bbed947f2efe",
+    "identical": "../lauf-20261218T120925735Z/BQ-original-10-390.png"
+  },
+  {
+    "file": "BQ-original-2-390.png",
+    "sha256": "66df6bbf2debf6d9cb2c2bdccfae0e2d994b12543149ecf7a16b70c865b57c6b",
+    "identical": "../lauf-20261218T120925735Z/BQ-original-2-390.png"
+  },
+  {
+    "file": "BQ-original-3-1280.png",
+    "sha256": "69b6bfe8e52866837596d13a9547df25832d398513134fb8a7bef9ca9dc42bf1",
+    "identical": "../lauf-20261218T120925735Z/BQ-original-3-1280.png"
+  },
+  {
+    "file": "BQ-original-4-390.png",
+    "sha256": "7660fe58137a1b0865c5048e7c86ce606e3d9cdcf23d1a85b490a7a8dcb86be9",
+    "identical": "../lauf-20261218T120925735Z/BQ-original-4-390.png"
+  },
+  {
+    "file": "BQ-original-5-1280.png",
+    "sha256": "e2a0e6350380f5b615370b0107886ed44d608f80de8cb5a166f8a3b33d112c07",
+    "identical": "../lauf-20261218T120925735Z/BQ-original-5-1280.png"
+  },
+  {
+    "file": "BQ-original-6-390.png",
+    "sha256": "60cd87ad8475a0b294b5d854fd616fd209a4771f3ebee65d6cb9bfc934e9f907",
+    "identical": "../lauf-20261218T120925735Z/BQ-original-6-390.png"
+  },
+  {
+    "file": "BQ-original-7-1280.png",
+    "sha256": "fc5d28a6fee81954c20098f513aa94cec23bb1923d3f6e441d3d87c9801b90f7",
+    "identical": "../lauf-20261218T120925735Z/BQ-original-7-1280.png"
+  },
+  {
+    "file": "BQ-original-8-390.png",
+    "sha256": "78cdf63b3d8d6eceff94fc1c8e2b4931cd833950003e1b2638ac5e1482abb67c",
+    "identical": "../lauf-20261218T120925735Z/BQ-original-8-390.png"
+  },
+  {
+    "file": "BQ-original-9-1280.png",
+    "sha256": "77be2650d662d4999770a9c1a76459a6eaeea074392ff7c8a2f5fa5171db26bc",
+    "identical": "../lauf-20261218T120925735Z/BQ-original-9-1280.png"
+  },
+  {
+    "file": "CODE-v0-1280-invalid-empty.png",
+    "sha256": "c9b29abbc32e8a61253fc12fb9973f4a8432abf022af959a0dd9076d85a08882",
+    "identical": "../lauf-20261218T120925735Z/CODE-v0-1280-invalid-empty.png"
+  },
+  {
+    "file": "CODE-v0-1280-invalid-forecast.png",
+    "sha256": "fb66e47c10d6b5341bad6bc4aff55fad1a31c0d9b2a6e4f57ccc0aee0c8d2b25",
+    "identical": "../lauf-20261218T120925735Z/CODE-v0-1280-invalid-forecast.png"
+  },
+  {
+    "file": "CODE-v0-390-invalid-empty.png",
+    "sha256": "e82a51fe88fba8cd984f9aa9aed73ed0e215a504131b0128cc274a461a418573",
+    "identical": "../lauf-20261218T120925735Z/CODE-v0-390-invalid-empty.png"
+  },
+  {
+    "file": "CODE-v0-390-invalid-forecast.png",
+    "sha256": "20110c3fff86dbfbd80457e742a0d1478530be1673b4fbc286130c0bea599cf8",
+    "identical": "../lauf-20261218T120925735Z/CODE-v0-390-invalid-forecast.png"
+  },
+  {
+    "file": "CODE-v1-1280-invalid-empty.png",
+    "sha256": "1c19c55bcc09f9ad039a84eb25b323a5a9818078474d506e51c22d40b9c62ff4",
+    "identical": "../lauf-20261218T120925735Z/CODE-v1-1280-invalid-empty.png"
+  },
+  {
+    "file": "CODE-v1-1280-invalid-forecast.png",
+    "sha256": "a76ab30152684493b2446460d56c21ac67f15054509e20b2d8f51543b9c11235",
+    "identical": "../lauf-20261218T120925735Z/CODE-v1-1280-invalid-forecast.png"
+  },
+  {
+    "file": "CODE-v1-390-invalid-empty.png",
+    "sha256": "5022ed72784c6e4ef1d20c0fbd9a8835101bfde1e3f1249016930103c34b4465",
+    "identical": "../lauf-20261218T120925735Z/CODE-v1-390-invalid-empty.png"
+  },
+  {
+    "file": "CODE-v1-390-invalid-forecast.png",
+    "sha256": "ab0222b35db9063193b663ede7384255d7c3f133c656043acf42b3656f6a20e6",
+    "identical": "../lauf-20261218T120925735Z/CODE-v1-390-invalid-forecast.png"
+  },
+  {
+    "file": "NET-v0-1280-invalid-empty.png",
+    "sha256": "70482fd84159a54111c35da78ff81a027abea73fc75769c1e227c46a9d3f2923",
+    "identical": "../lauf-20261218T120925735Z/NET-v0-1280-invalid-empty.png"
+  },
+  {
+    "file": "NET-v0-1280-other-example.png",
+    "sha256": "5540ab8f9b1eed21ec8292ac250d5e9986f4c8ae493527a74926005eaa26d6ad",
+    "identical": "../lauf-20261218T120925735Z/NET-v0-1280-other-example.png"
+  },
+  {
+    "file": "NET-v0-1280-right.png",
+    "sha256": "8f3ab93b2575f97b133127864aa2653712a40dc2336574e9abf8b70b1510a79b",
+    "identical": "../lauf-20261218T120925735Z/NET-v0-1280-right.png"
+  },
+  {
+    "file": "NET-v0-1280-wrong-same-end.png",
+    "sha256": "56f122650fa8404611c3ae7ec24723606dc8581625b2b1445f740decd903f4e9",
+    "identical": "../lauf-20261218T120925735Z/NET-v0-1280-wrong-same-end.png"
+  },
+  {
+    "file": "NET-v0-390-invalid-empty.png",
+    "sha256": "4d8062a95aa4426cfa37461f7a45c8660aa70cba2bea92b650b71b0f87baefd9",
+    "identical": "../lauf-20261218T120925735Z/NET-v0-390-invalid-empty.png"
+  },
+  {
+    "file": "NET-v0-390-other-example.png",
+    "sha256": "501587fc50478c88c98e0ae817f5cbd5e5bc1a00c370ecfb640439ab421254cb",
+    "identical": "../lauf-20261218T120925735Z/NET-v0-390-other-example.png"
+  },
+  {
+    "file": "NET-v0-390-right.png",
+    "sha256": "208d76021798c6660708c88670109fd1bd4b37a3788e4e1aa553905f31d3586c",
+    "identical": "../lauf-20261218T120925735Z/NET-v0-390-right.png"
+  },
+  {
+    "file": "NET-v0-390-wrong-same-end.png",
+    "sha256": "a4455a8aca510396740c65dc7e27041403f6257f3299f2e38aa2e67309ba0439",
+    "identical": "../lauf-20261218T120925735Z/NET-v0-390-wrong-same-end.png"
+  },
+  {
+    "file": "NET-v1-1280-invalid-empty.png",
+    "sha256": "b1f3e291d31b881918a8dd75bea10296b17fa957851ab1e28583e675e38f071d",
+    "identical": "../lauf-20261218T120925735Z/NET-v1-1280-invalid-empty.png"
+  },
+  {
+    "file": "NET-v1-1280-other-example.png",
+    "sha256": "77cf652625ae75fde6c77efb641d0edf0a60d527a26a7943b601c16426b0a1b6",
+    "identical": "../lauf-20261218T120925735Z/NET-v1-1280-other-example.png"
+  },
+  {
+    "file": "NET-v1-1280-right.png",
+    "sha256": "2f97908079d4c61fb9db87a86087e133de62f32c016f836bb7f19eb1f95eafa6",
+    "identical": "../lauf-20261218T120925735Z/NET-v1-1280-right.png"
+  },
+  {
+    "file": "NET-v1-1280-wrong-same-end.png",
+    "sha256": "e5ab9f392eaf3b9819bee46ecf090dd48292566b97c6ff7d0c1239dab0651b77",
+    "identical": "../lauf-20261218T120925735Z/NET-v1-1280-wrong-same-end.png"
+  },
+  {
+    "file": "NET-v1-390-invalid-empty.png",
+    "sha256": "01440148c7d30acb973c2f56009802b48f56e910381b3dbb2277bfc3882a1cf1",
+    "identical": "../lauf-20261218T120925735Z/NET-v1-390-invalid-empty.png"
+  },
+  {
+    "file": "NET-v1-390-other-example.png",
+    "sha256": "d7a8cd3f753b471bba3a43860d6744fb8a330246455cae58dc597f3211eded79",
+    "identical": "../lauf-20261218T120925735Z/NET-v1-390-other-example.png"
+  },
+  {
+    "file": "NET-v1-390-right.png",
+    "sha256": "8e03d66336910e804940d4bae441e8161c6ba0f127694fcca5d70c5fd70b6652",
+    "identical": "../lauf-20261218T120925735Z/NET-v1-390-right.png"
+  },
+  {
+    "file": "NET-v1-390-wrong-same-end.png",
+    "sha256": "b7dbb10a986c8e24b76c80853b799cac4136bf777f419122c5c30942e3b879fe",
+    "identical": "../lauf-20261218T120925735Z/NET-v1-390-wrong-same-end.png"
+  }
+]

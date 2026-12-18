@@ -1,0 +1,40 @@
+{
+  "source": "b05d03b8720467cc4545e272dc95ea3cbc308be3",
+  "startUtc": "2026-12-18T12:12:26.447855+00:00",
+  "node": "v24.22.1",
+  "before": [
+    {
+      "file": "../lernlabor2.html",
+      "bytes": 3720347,
+      "sha256": "a09b5f8270f31c54b2f759d6ff4309bbfe02ba824934cbdadb5c39eb5d18294f"
+    },
+    {
+      "file": "build-manifest.json",
+      "bytes": 5023,
+      "sha256": "c25565547e6d00b5660563e5733188a51cdd1a663574cb2e42e2ef031f7342c4"
+    }
+  ],
+  "command": "node bauen.mjs --require-all",
+  "checks": {
+    "catalogIds": "PASS",
+    "sourceOriginSeparation": "PASS",
+    "protectedDisplayWording": "PASS"
+  },
+  "after": [
+    {
+      "file": "../lernlabor2.html",
+      "bytes": 3720347,
+      "sha256": "a09b5f8270f31c54b2f759d6ff4309bbfe02ba824934cbdadb5c39eb5d18294f"
+    },
+    {
+      "file": "build-manifest.json",
+      "bytes": 5023,
+      "sha256": "c25565547e6d00b5660563e5733188a51cdd1a663574cb2e42e2ef031f7342c4"
+    }
+  ],
+  "endUtc": "2026-12-18T12:12:27.265988+00:00",
+  "initialJointBuild": {
+    "commit": "39d848313688636eb1fae61090194d2d989d4022",
+    "sha256": "3e198d7caec2fdc62e067c252bd66bd2ebba757cc53d80618a4915a7cf114040"
+  }
+}

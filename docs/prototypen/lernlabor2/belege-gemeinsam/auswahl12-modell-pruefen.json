@@ -1,0 +1,11 @@
+{
+  "test": "auswahl12-modell-pruefen.mjs",
+  "scriptSha256": "33d3922b3c213f8fa65c4c15cbe55144868e3165ebed490a544eea1488dc0bf7",
+  "htmlSha256": "a09b5f8270f31c54b2f759d6ff4309bbfe02ba824934cbdadb5c39eb5d18294f",
+  "command": "node auswahl12-modell-pruefen.mjs",
+  "startUtc": "2026-12-18T12:11:57.774469+00:00",
+  "exitCode": 0,
+  "output": "{\n  \"status\": \"PASS\",\n  \"parallelCases\": 24,\n  \"blankCases\": 68,\n  \"focusedChecks\": [\n    \"first wrong equation\",\n    \"child landing retained\",\n    \"invalid jump\",\n    \"undo\",\n    \"valid exchanged place-value material\",\n    \"clock drag model and undo\",\n    \"unordered modes\"\n  ],\n  \"limits\": \"Author model checks only; no pointer/browser/iPad/child proof.\"\n}\n",
+  "errors": "",
+  "endUtc": "2026-12-18T12:11:57.953455+00:00"
+}

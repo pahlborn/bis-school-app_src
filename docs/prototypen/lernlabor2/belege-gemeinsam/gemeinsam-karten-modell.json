@@ -1,0 +1,11 @@
+{
+  "test": "gemeinsam-karten-modell.mjs",
+  "scriptSha256": "8d285f67f76ad237d77f0f97214f7b9a4535ae21fe36dd8ad4931efa13d8c4c3",
+  "htmlSha256": "a09b5f8270f31c54b2f759d6ff4309bbfe02ba824934cbdadb5c39eb5d18294f",
+  "command": "node gemeinsam-karten-modell.mjs",
+  "startUtc": "2026-12-18T12:10:24.912512+00:00",
+  "exitCode": 0,
+  "output": "CODE model/render OK | DE + EN | 3 and 4 cards | wrong A, wrong B, match, reset\n",
+  "errors": "",
+  "endUtc": "2026-12-18T12:10:24.981406+00:00"
+}

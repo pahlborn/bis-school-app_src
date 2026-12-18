@@ -10,7 +10,7 @@
 4. Hilfe, anderes Beispiel und vollständige Lösung ausdrücklich öffnen. Mit **Auf Papier / mit Material** die reale Tätigkeit ansehen und zur Bearbeitung zurückkehren.
 5. Unter **Für Erwachsene** Herkunft, BQ-Bezug, Nachweisgrenzen und den lokalen JSON-Export ansehen. Ein gespeicherter Weg oder ein gesetztes Papierhäkchen beweist keine reale Durchführung oder gleichen Lernstand.
 
-**BQ-Bestand** bezeichnet tatsächliche Beispiele aus dem aktuellen Produktcode. **Oxford/Ontario** bezeichnet eigene Laborbeispiele aus der Quellenmatrix. Eine Laborart kann inhaltlich bereits in BQ vorkommen; Herkunft ist keine pauschale Aussage, was in BQ fehlt.
+**BQ-Bestand** bezeichnet tatsächliche Beispiele aus dem Produktcode auf `main@793b95c`. **Oxford/Ontario** bezeichnet eigene Laborbeispiele aus der Quellenmatrix. Eine Laborart kann inhaltlich bereits in BQ vorkommen; Herkunft ist keine pauschale Aussage, was in BQ fehlt.
 
 | Inhalt | Bedeutung |
 |---|---|
@@ -18,7 +18,18 @@
 |177 technische BQ-Gruppen /708 Beispiele|BQ-Bestand aus sieben Fächern, getrennt nach regulär/Vorschau/Archiv. Das sind keine177 pädagogischen Aufgabenarten.|
 |Drei Studios|Eigene Planung/Tätigkeit mit menschlicher Besprechung, keine Aufnahme-/Uploadintegration.|
 
-## Stand und Nachweise
+## Gemeinsame Fassung vom 18. Dezember 2026
+
+[Labor öffnen](../lernlabor2.html) · [Prüfbericht mit Bildern](../../pruefung/2026-12-18-lernlabor2-gemeinsam.md) · [Prüfläufe](belege-gemeinsam/README.md)
+
+- **Zahlen sortieren** zeigt die Regeln direkt in den zwei Kreisen. Prüfe für jede Karte „gerade“ und „durch 3 teilbar“.
+- **Ein Prismennetz bauen** bietet drei Netze zur Wahl. Buchstaben bezeichnen Flächen, Zahlen die Maße. Über „Zeig mir, wie“ und das andere Beispiel öffnest du ein gelöstes Netz mit anderen Maßen.
+- **Zwei Befehlsstreifen bauen** lässt nach einer falschen Vorhersage die Karten liegen. Wähle „Neue Vorhersage“, ändere eine Karte und halte zwei neue Zahlen fest. Die früheren Versuche bleiben bis zum Zurücksetzen in dieser Aufgabe sichtbar.
+- **BQ-Bestand** zeigt die ursprünglichen Tipptexte. Wo BQ ein Bild ergänzt, steht ein Hinweis darunter. „Andere Bedienwege“ öffnet eine eigene Laboraufgabe mit anderen Daten.
+
+Die gemeinsame HTML-Datei hat 3.720.347 Byte. [Bau und Prüfsumme](belege-gemeinsam/bau.json) stimmen mit dem geprüften Stand überein. Alle älteren Prüfaussagen unten betreffen ihre jeweils genannten Vorgänger.
+
+## Historischer Stand vom 16. Dezember
 
 HTML **3393919 Byte**, SHA256 **b222fbdc25b010699a5f6341a785fa62f4c38c470fc32214396863eccf983d28**; Quellenartefakt ROOT **411533255ea4ae2c1c93da5d4ff53181321e0c7c**. [Ziel V2](../../konzept/lernlabor2-grade3.md), [Lieferbericht](../../pruefung/2026-12-16-lernlabor2-grade3.md), [Quellenmatrix](../../konzept/lernlabor2-grade3-quellenmatrix.md), [Buildmanifest](build-manifest.json).
 

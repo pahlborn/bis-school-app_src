@@ -1,0 +1,11 @@
+{
+  "test": "R2B-autoren-bedienung-pruefen.mjs",
+  "scriptSha256": "1c62668b97a1e13883ff58b31ce9b8a365b5ad17245f1907954873a34a85dcad",
+  "htmlSha256": "a09b5f8270f31c54b2f759d6ff4309bbfe02ba824934cbdadb5c39eb5d18294f",
+  "command": "node R2B-autoren-bedienung-pruefen.mjs",
+  "startUtc": "2026-12-18T12:10:24.985263+00:00",
+  "exitCode": 1,
+  "output": "",
+  "errors": "node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\npage.selectOption: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#example-choice')\u001b[22m\n\u001b[2m    - locator resolved to <select class=\"bq-select\" id=\"example-choice\">…</select>\u001b[22m\n\u001b[2m  - attempting select option action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying select option action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying select option action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    58 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying select option action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at /workspace/work/bq-ll2-gemeinsam/docs/prototypen/lernlabor2/R2B-autoren-bedienung-pruefen.mjs:18:64 {\n  name: 'TimeoutError'\n}\n\nNode.js v24.22.1\n",
+  "endUtc": "2026-12-18T12:11:03.403401+00:00"
+}
