@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: S1 · DE · private 503 help has a usable 44 × 44 target and a keyboard retry
+ok 1 - S1 · DE · private 503 help has a usable 44 × 44 target and a keyboard retry
+  ---
+  duration_ms: 11919.716267
+  type: 'test'
+  ...
+# Subtest: S1 · EN-US · private 503 help has a usable 44 × 44 target and a keyboard retry
+ok 2 - S1 · EN-US · private 503 help has a usable 44 × 44 target and a keyboard retry
+  ---
+  duration_ms: 10383.135349
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 22715.846368

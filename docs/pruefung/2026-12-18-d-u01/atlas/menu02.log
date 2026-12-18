@@ -1,0 +1,228 @@
+{
+  before: {
+    head: '6671d085dcbc5365d8536854e4d916fcfaefab73',
+    status: '',
+    html: 'b0a843a93e22a63f2c605fa1578a4999f082cef3e00859961d8361dcc5e09fb5',
+    branch: 'atlas1-bq/d-u01-elternnavigation'
+  },
+  browser: '141.0.7390.37',
+  utc: 2026-12-18T17:04:13.012Z
+}
+begin [
+  '#eltern', 'bestaetigt',
+  null,      1797613469709,
+  0,         0,
+  'bq',      undefined,
+  0,         7980,
+  true,      false,
+  true,      2
+]
+back [
+  '#eltern',     'teilweise',
+  null,          1797613469709,
+  0,             0,
+  'pKidTrigger', undefined,
+  387,           451,
+  true,          true,
+  false,         2
+]
+tab [
+  '#eltern',
+  'teilweise',
+  null,
+  1797613469709,
+  0,
+  0,
+  'info-btn bq-button bq-button--icon bq-button--text',
+  undefined,
+  616,
+  676,
+  true,
+  true,
+  false,
+  2
+]
+tab [
+  '#eltern',
+  'teilweise',
+  null,
+  1797613469709,
+  0,
+  465,
+  'bq-button btn small bq-button--small bq-button--secondary',
+  undefined,
+  393,
+  451,
+  true,
+  true,
+  false,
+  2
+]
+tab [
+  '#eltern',
+  'teilweise',
+  null,
+  1797613469709,
+  0,
+  465,
+  'bq-button btn small bq-button--primary',
+  undefined,
+  618,
+  681,
+  true,
+  true,
+  false,
+  2
+]
+tab [
+  '#eltern',          'teilweise',
+  null,               1797613469709,
+  0,                  1202,
+  'pGlance-forces-0', 'forces',
+  400,                443,
+  true,               true,
+  false,              2
+]
+held [
+  '#eltern',          'laeuft',
+  null,               1797613469709,
+  0,                  1028,
+  'pGlance-forces-0', 'forces',
+  401,                444,
+  true,               true,
+  false,              2
+]
+error [
+  '#eltern',          'teilweise',
+  'offline',          1797613469709,
+  0,                  1331,
+  'pGlance-forces-0', 'forces',
+  795,                838,
+  true,               true,
+  false,              3
+]
+backtab [
+  '#eltern',
+  'teilweise',
+  'offline',
+  1797613469709,
+  0,
+  1331,
+  'bq-button btn small bq-button--primary',
+  undefined,
+  277,
+  339,
+  true,
+  true,
+  false,
+  3
+]
+backtab [
+  '#eltern',
+  'teilweise',
+  'offline',
+  1797613469709,
+  0,
+  1331,
+  'bq-button btn small bq-button--small bq-button--secondary',
+  undefined,
+  51,
+  110,
+  true,
+  true,
+  false,
+  3
+]
+backtab [
+  '#eltern',
+  'teilweise',
+  'offline',
+  1797613469709,
+  0,
+  828,
+  'bq-inline-link bq-button bq-button--text',
+  undefined,
+  372,
+  472,
+  true,
+  true,
+  false,
+  3
+]
+backtab [
+  '#eltern',
+  'teilweise',
+  'offline',
+  1797613469709,
+  0,
+  828,
+  'bq-button btn small bq-button--small bq-button--secondary',
+  undefined,
+  303,
+  364,
+  true,
+  true,
+  false,
+  3
+]
+retry [
+  '#eltern', 'laeuft',
+  null,      1797613469709,
+  0,         640,
+  'SPAN',    undefined,
+  6,         105,
+  true,      true,
+  false,     3
+]
+end [
+  '#eltern', 'bestaetigt',
+  null,      1797613472264,
+  0,         510,
+  'kSync',   undefined,
+  6,         136,
+  true,      false,
+  true,      4
+]
+{
+  stats: { held: 11, offline: 10, external: 0, errors: [] },
+  eventMatch: true,
+  env: {
+    selected: 0,
+    width: 390,
+    height: 844,
+    font: 32,
+    theme: 'light',
+    language: 'de'
+  }
+}
+begin [
+  '#eltern', 'bestaetigt',
+  null,      1797613488868,
+  0,         0,
+  'bq',      undefined,
+  0,         2619,
+  true,      false,
+  true,      2
+]
+locator.click: Timeout 7500ms exceeded.
+{
+  stats: { held: 0, offline: 0, external: 0, errors: [] },
+  eventMatch: true,
+  env: {
+    selected: 0,
+    width: 390,
+    height: 1100,
+    font: 16,
+    theme: 'light',
+    language: 'de'
+  }
+}
+{
+  after: {
+    head: '6671d085dcbc5365d8536854e4d916fcfaefab73',
+    status: '',
+    html: 'b0a843a93e22a63f2c605fa1578a4999f082cef3e00859961d8361dcc5e09fb5',
+    branch: 'atlas1-bq/d-u01-elternnavigation'
+  },
+  utc: 2026-12-18T17:04:57.196Z
+}

@@ -1,0 +1,69 @@
+chapter end2.mjs fixture4.mjs 0 2026-12-18T17:22:11.928Z 2026-12-18T17:22:45.798Z 4 {'passed': 4}
+content end.mjs fixture4.mjs 0 2026-12-18T17:21:50.884Z 2026-12-18T17:22:10.071Z 4 {'passed': 4}
+context end.mjs fixture4.mjs 0 2026-12-18T17:21:28.152Z 2026-12-18T17:21:49.839Z 3 {'passed': 3}
+focus end.mjs fixture4.mjs 0 2026-12-18T17:14:09.062Z 2026-12-18T17:21:26.731Z 72 {'passed': 72}
+focus-extra end.mjs fixture4.mjs 1 2026-12-18T17:18:07.955Z 2026-12-18T17:19:06.516Z 9 {'passed': 8, 'failed': 1}
+menu end.mjs fixture4.mjs 0 2026-12-18T17:14:19.262Z 2026-12-18T17:18:05.891Z 36 {'passed': 36}
+menu-pairs end.mjs fixture4.mjs 0 2026-12-18T17:19:08.146Z 2026-12-18T17:21:39.814Z 24 {'passed': 24}
+qa end.mjs fixture4.mjs 0 2026-12-18T17:21:41.690Z 2026-12-18T17:22:21.859Z 8 {'passed': 8}
+rejection end.mjs fixture4.mjs 0 2026-12-18T17:22:22.903Z 2026-12-18T17:22:57.380Z 4 {'passed': 4}
+timer end2.mjs fixture4.mjs 0 2026-12-18T17:22:47.666Z 2026-12-18T17:23:27.562Z 1 {'passed': 1}
+retry held 36 Kontur 36 ganz außerhalb 0 Auswahl {'pGlance-forces-0': 36}
+success held 36 Kontur 36 ganz außerhalb 0 Auswahl {'pGlance-forces-0': 36}
+retry error 36 Kontur 36 ganz außerhalb 0 Auswahl {'pGlance-forces-0': 36}
+retry reverse4 36 Kontur 36 ganz außerhalb 0 Auswahl {'retry': 36}
+retry retry 36 Kontur 36 ganz außerhalb 0 Auswahl {'work': 36}
+retry confirmed 36 Kontur 36 ganz außerhalb 0 Auswahl {'kSync': 36}
+success confirmed 36 Kontur 36 ganz außerhalb 0 Auswahl {'pGlance-forces-0': 36}
+retry next 36 Kontur 30 ganz außerhalb 0 Auswahl {'abgleich': 36}
+success next 36 Kontur 34 ganz außerhalb 0 Auswahl {'pGlance-combos-0': 36}
+Positionswechsel content de-390-16-light-during-mouse-steady [(33, 290.859375, 44), (33, 292.859375, 44)] 0
+Positionswechsel content de-390-16-light-during-mouse-delta [(33, 290.859375, 44), (33, 292.859375, 44)] 0
+content 4 Auswahlen 4 Klicks 4
+context de-390-16-light-during-mouse-child passed [('confirmed0', 'BODY', False, 0, 'bestaetigt', 2), ('grants', 'H1', False, 0, 'bestaetigt', 3), ('held', 'H1', False, 0, 'laeuft', 3), ('opened', 'kMeinProfil', False, 0, 'laeuft', 3), ('started', 'pSettings', False, 0, 'laeuft', 3), ('changed', 'pKidTrigger', True, 0, 'laeuft', 3), ('arrived', 'pKidTrigger', True, 0, 'bestaetigt', 4), ('precommit', 'pKidTrigger', True, 0, 'bestaetigt', 4), ('done', 'pKidTrigger', True, 0, 'bestaetigt', 4)]
+context de-390-16-light-during-mouse-role passed [('confirmed0', 'BODY', False, 0, 'bestaetigt', 2), ('grants', 'H1', False, 0, 'bestaetigt', 3), ('held', 'H1', False, 0, 'laeuft', 3), ('opened', 'kMeinProfil', False, 0, 'laeuft', 3), ('started', 'pSettings', False, 0, 'laeuft', 3), ('changed', 'BODY', False, 0, 'lokal', 3), ('arrived', 'BODY', False, 0, 'lokal', 3), ('precommit', 'BODY', False, 0, 'lokal', 3), ('done', 'BODY', False, 0, 'lokal', 3), ('student', 'greetSkip', False, 0, 'teilweise', 4)]
+context de-390-16-light-during-keyboard-rights passed [('confirmed0', 'BODY', False, 0, 'bestaetigt', 2), ('grants', 'H1', False, 0, 'bestaetigt', 3), ('held', 'H1', False, 0, 'laeuft', 3), ('opened', 'pSettings', True, 0, 'laeuft', 3), ('started', 'pSettings', True, 0, 'laeuft', 3), ('arrived', 'BODY', False, 0, 'bestaetigt', 4), ('precommit', 'BODY', False, 0, 'bestaetigt', 4), ('done', 'BODY', False, 0, 'bestaetigt', 4)]
+focus-extra de-390-32-light-limit passed [('confirmed0', 'BODY', False, 0, 'bestaetigt', 2), ('held', 'pGlance-forces-0', True, 1202, 'laeuft', 2), ('error', 'pGlance-forces-0', True, 1202, 'teilweise', 3), ('auto-held', 'pGlance-forces-0', True, 1202, 'laeuft', 3), ('confirmed', 'pGlance-forces-0', True, 1202, 'bestaetigt', 4), ('next', 'pGlance-combos-0', True, 1202, 'bestaetigt', 4)]
+focus-extra de-390-32-light-removed-topic failed [('confirmed0', 'BODY', False, 0, 'bestaetigt', 2), ('held', 'pGlance-combos-0', True, 1202, 'laeuft', 2), ('confirmed', 'H2', True, 1012, 'bestaetigt', 3), ('next', 'pGlance-words-0', True, 1012, 'bestaetigt', 3)]
+focus-extra de-390-32-light-automatic passed [('confirmed0', 'BODY', False, 0, 'bestaetigt', 2), ('held', 'pGlance-forces-0', True, 1202, 'laeuft', 2), ('error', 'pGlance-forces-0', True, 1331, 'teilweise', 3), ('auto-held', 'pGlance-forces-0', True, 1331, 'laeuft', 3), ('confirmed', 'pGlance-forces-0', True, 1331, 'bestaetigt', 4), ('next', 'pGlance-combos-0', True, 1331, 'bestaetigt', 4)]
+focus-extra de-390-32-light-navigate passed [('confirmed0', 'BODY', False, 0, 'bestaetigt', 2), ('held', 'pGlance-forces-0', True, 1202, 'laeuft', 2), ('user-nav', 'SUMMARY', True, 633, 'laeuft', 2), ('confirmed', 'SUMMARY', True, 633, 'bestaetigt', 3), ('next', 'SUMMARY', True, 633, 'bestaetigt', 3)]
+focus-extra de-390-32-light-scroll passed [('confirmed0', 'BODY', False, 0, 'bestaetigt', 2), ('held', 'pGlance-forces-0', True, 1202, 'laeuft', 2), ('user-scroll', 'pGlance-forces-0', False, 2152, 'laeuft', 2), ('confirmed', 'pGlance-forces-0', False, 2115, 'bestaetigt', 3), ('next', 'pGlance-combos-0', True, 1318, 'bestaetigt', 3)]
+focus-extra de-390-32-light-child passed [('confirmed0', 'BODY', False, 0, 'bestaetigt', 2), ('held', 'pGlance-forces-0', True, 1202, 'laeuft', 2), ('user-child', 'pKidTrigger', False, 0, 'laeuft', 2), ('confirmed', 'pKidTrigger', False, 0, 'bestaetigt', 3), ('next', 'abgleich', True, 0, 'bestaetigt', 3)]
+focus-extra de-390-32-light-delta passed [('confirmed0', 'BODY', False, 0, 'bestaetigt', 2), ('held', 'pGlance-forces-0', True, 1202, 'laeuft', 2), ('confirmed', 'pGlance-forces-0', True, 1202, 'bestaetigt', 3), ('next', 'pGlance-numbers-0', True, 1676, 'bestaetigt', 3)]
+focus-extra de-390-32-light-role passed [('confirmed0', 'BODY', False, 0, 'bestaetigt', 2), ('held', 'pGlance-forces-0', True, 1202, 'laeuft', 2), ('new-access', 'BODY', False, 0, 'lokal', 2), ('student', 'greetSkip', False, 0, 'teilweise', 3)]
+focus-extra de-390-32-light-rights passed [('confirmed0', 'BODY', False, 0, 'bestaetigt', 2), ('held', 'pGlance-forces-0', True, 1202, 'laeuft', 2), ('new-access', 'BODY', False, 269, 'bestaetigt', 3)]
+menu 36 Auswahlen 36 Klicks 36
+Positionswechsel menu-pairs de-390-16-light-during-mouse-delta [(33, 201, 44), (33, 203, 44)] 0
+Positionswechsel menu-pairs de-390-16-light-during-mouse-steady [(33, 201, 44), (33, 203, 44)] 0
+Positionswechsel menu-pairs de-390-16-light-before-mouse-delta [(33, 201, 44), (33, 203, 44)] 0
+Positionswechsel menu-pairs de-390-16-light-before-mouse-steady [(33, 201, 44), (33, 203, 44)] 0
+Positionswechsel menu-pairs de-390-16-light-after-mouse-delta [(33, 201, 44), (33, 203, 44)] 0
+Positionswechsel menu-pairs de-390-16-light-after-mouse-steady [(33, 201, 44), (33, 203, 44)] 0
+menu-pairs 24 Auswahlen 18 Klicks 18
+qa de-390-16-light-reject passed [('confirmed0', 'BODY', False, 0, 'bestaetigt', 2), ('grants', 'H1', False, 0, 'bestaetigt', 3), ('held', 'H1', False, 0, 'laeuft', 3), ('error', 'H1', False, 0, 'teilweise', 4), ('retry', 'work', False, 0, 'laeuft', 4), ('done', 'kSync', False, 0, 'bestaetigt', 5)]
+qa de-390-16-light-offline passed [('confirmed0', 'BODY', False, 0, 'bestaetigt', 2), ('grants', 'H1', False, 0, 'bestaetigt', 3), ('held', 'H1', False, 0, 'laeuft', 3), ('error', 'H1', False, 0, 'teilweise', 4), ('retry', 'work', False, 0, 'laeuft', 4), ('done', 'kSync', False, 0, 'bestaetigt', 5)]
+qa de-390-16-light-help1 passed [('confirmed0', 'BODY', False, 0, 'bestaetigt', 2), ('grants', 'H1', False, 0, 'bestaetigt', 3), ('held', 'H1', False, 0, 'laeuft', 3), ('error', 'H1', False, 0, 'teilweise', 4), ('help', 'BODY', False, 2831, 'teilweise', 4)]
+qa de-390-16-light-help2 passed [('confirmed0', 'BODY', False, 0, 'bestaetigt', 2), ('grants', 'H1', False, 0, 'bestaetigt', 3), ('held', 'H1', False, 0, 'laeuft', 3), ('error', 'H1', False, 0, 'teilweise', 4), ('help', 'BODY', False, 2888, 'teilweise', 4)]
+qa en-390-16-light-reject passed [('confirmed0', 'BODY', False, 0, 'bestaetigt', 2), ('grants', 'H1', False, 0, 'bestaetigt', 3), ('held', 'H1', False, 0, 'laeuft', 3), ('error', 'H1', False, 0, 'teilweise', 4), ('retry', 'work', False, 0, 'laeuft', 4), ('done', 'kSync', False, 0, 'bestaetigt', 5)]
+qa en-390-16-light-offline passed [('confirmed0', 'BODY', False, 0, 'bestaetigt', 2), ('grants', 'H1', False, 0, 'bestaetigt', 3), ('held', 'H1', False, 0, 'laeuft', 3), ('error', 'H1', False, 0, 'teilweise', 4), ('retry', 'work', False, 0, 'laeuft', 4), ('done', 'kSync', False, 0, 'bestaetigt', 5)]
+qa en-390-16-light-help1 passed [('confirmed0', 'BODY', False, 0, 'bestaetigt', 2), ('grants', 'H1', False, 0, 'bestaetigt', 3), ('held', 'H1', False, 0, 'laeuft', 3), ('error', 'H1', False, 0, 'teilweise', 4), ('help', 'BODY', False, 2644, 'teilweise', 4)]
+qa en-390-16-light-help2 passed [('confirmed0', 'BODY', False, 0, 'bestaetigt', 2), ('grants', 'H1', False, 0, 'bestaetigt', 3), ('held', 'H1', False, 0, 'laeuft', 3), ('error', 'H1', False, 0, 'teilweise', 4), ('help', 'BODY', False, 2701, 'teilweise', 4)]
+rejection de-390-16-light-kept passed [('confirmed0', 'BODY', False, 0, 'bestaetigt', 2), ('grants', 'H1', False, 0, 'bestaetigt', 3), ('held', 'H1', False, 0, 'laeuft', 3), ('error', 'H1', False, 0, 'teilweise', 4), ('retry', 'work', False, 0, 'laeuft', 4), ('done', 'kSync', False, 0, 'bestaetigt', 5)]
+rejection de-390-16-light-removed passed [('confirmed0', 'BODY', False, 0, 'bestaetigt', 2), ('grants', 'H1', False, 0, 'bestaetigt', 3), ('held', 'H1', False, 0, 'laeuft', 3), ('error', 'H1', False, 0, 'teilweise', 4), ('retry', 'work', False, 0, 'laeuft', 4), ('done', 'retry', False, 0, 'teilweise', 5)]
+rejection en-390-16-light-kept passed [('confirmed0', 'BODY', False, 0, 'bestaetigt', 2), ('grants', 'H1', False, 0, 'bestaetigt', 3), ('held', 'H1', False, 0, 'laeuft', 3), ('error', 'H1', False, 0, 'teilweise', 4), ('retry', 'work', False, 0, 'laeuft', 4), ('done', 'kSync', False, 0, 'bestaetigt', 5)]
+rejection en-390-16-light-removed passed [('confirmed0', 'BODY', False, 0, 'bestaetigt', 2), ('grants', 'H1', False, 0, 'bestaetigt', 3), ('held', 'H1', False, 0, 'laeuft', 3), ('error', 'H1', False, 0, 'teilweise', 4), ('retry', 'work', False, 0, 'laeuft', 4), ('done', 'retry', False, 0, 'teilweise', 5)]
+chapter de-390-32-light-removed-topic passed 670 ms bis Sperre 1 · Auf einen Blick · Mia H2 pGlance-words-0
+chapter de-1280-32-dark-removed-topic passed 664 ms bis Sperre 1 · Auf einen Blick · Mia H2 pGlance-words-0
+chapter en-390-32-light-removed-topic passed 904 ms bis Sperre 1 · At a glance · Mia H2 pGlance-words-0
+chapter en-1280-32-dark-removed-topic passed 1271 ms bis Sperre 1 · At a glance · Mia H2 pGlance-words-0
+Weiteres Tab nach erfolgter Bestätigung de-1280-32-light-retry abgleich -0.05 59.69
+Weiteres Tab nach erfolgter Bestätigung de-1280-32-dark-retry abgleich -0.05 59.69
+Weiteres Tab nach erfolgter Bestätigung en-390-24-light-retry abgleich -0.22 47.56
+Weiteres Tab nach erfolgter Bestätigung en-390-24-dark-retry abgleich -0.22 47.56
+Weiteres Tab nach erfolgter Bestätigung en-820-32-light-success pGlance-combos-0 1137.44 1180.44
+Weiteres Tab nach erfolgter Bestätigung en-820-32-dark-success pGlance-combos-0 1137.44 1180.44
+Weiteres Tab nach erfolgter Bestätigung en-1280-32-light-retry abgleich -0.05 59.69
+Weiteres Tab nach erfolgter Bestätigung en-1280-32-dark-retry abgleich -0.05 59.69
+timer de-390-32-light-delta passed 29666 ms bis Sperre None pGlance-forces-0 pGlance-numbers-0
+Erstprobe focus-extra de-390-32-light-removed-topic failed Zusatzkriterium Themenlink gesondert bewerten, siehe Bericht und chapter
+Gesamt 165 {'passed': 164, 'failed': 1}

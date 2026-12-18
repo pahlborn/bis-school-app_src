@@ -1,0 +1,44 @@
+TAP version 13
+# before {
+#   now: 1797614478326,
+#   state: 'bestaetigt',
+#   busy: false,
+#   expected: '18.12.2026 17:19',
+#   dom: 'seit 18.12.2026 17:19 · zuletzt 18.12.2026 17:19'
+# }
+# held {
+#   now: 1797614478326,
+#   state: 'laeuft',
+#   busy: true,
+#   expected: '18.12.2026 17:19',
+#   dom: 'seit 18.12.2026 17:19 · zuletzt 18.12.2026 17:19'
+# }
+# confirmed {
+#   now: 1797614478326,
+#   state: 'bestaetigt',
+#   busy: false,
+#   expected: '18.12.2026 17:21',
+#   dom: 'seit 18.12.2026 17:19 · zuletzt 18.12.2026 17:19'
+# }
+# rebuilt {
+#   now: 1797614478326,
+#   state: 'bestaetigt',
+#   busy: false,
+#   expected: '18.12.2026 17:21',
+#   dom: 'seit 18.12.2026 17:19 · zuletzt 18.12.2026 17:21'
+# }
+# Subtest: QA-T02 deliberately compare different device revisions
+ok 1 - QA-T02 deliberately compare different device revisions
+  ---
+  duration_ms: 14680.10861
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 15384.351996

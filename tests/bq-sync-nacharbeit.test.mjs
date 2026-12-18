@@ -194,7 +194,14 @@ for(const lang of ['de','en'])test('S1 · '+(lang==='de'?'DE':'EN-US')+' · priv
   block=false;
   await p.keyboard.press('Enter');
   await notice.waitFor({state:'detached'});
-  await p.waitForFunction(()=>document.activeElement?.id==='pMenu'&&!!document.querySelector('#parentConfirmed')?.innerText.trim());
+  await p.waitForFunction(()=>!!document.querySelector('#parentConfirmed')?.innerText.trim());
+  // D-01-T02 replaces the previous return to the menu after a successful retry.
+  const goal=await p.evaluate(()=>{
+    const e=document.activeElement,r=e.getBoundingClientRect(),s=getComputedStyle(e);
+    const frame=parseFloat(s.outlineWidth)+parseFloat(s.outlineOffset);
+    return {id:e.id,keyboard:e.matches(':focus-visible'),visible:frame>0&&r.top>=frame&&r.bottom+frame<=innerHeight};
+  });
+  assert.deepEqual(goal,{id:'kSync',keyboard:true,visible:true});
   assert.ok(restored>0);
   assert.deepEqual(errors,[]);
 });
