@@ -7662,10 +7662,11 @@ let parentDisplayKey=null,parentUpdating=false;
 function parentUpdateKey(){
   if(!KONTO_UI||!parentAccess||state.aboutTab!=='sheets')return null;
   const k=kontoIch(),id=state.routeKidId||parentLinkKid(),access=id&&parentKidAccess(id);
-  if(!k||!adultUser||state.routeKidUnavailable||id&&!access||kontoNeuAnmelden())return null;
+  if(!k||!adultUser)return null;
   const g=access?.grant;
   return JSON.stringify([parentEpoch,k.kennung,k.art,adultUser.user,adultUser.admin,isTeacher(),PL(),
-    location.hash,parentContextKey(parentContext()),id,access?.owner,g?.id,g?.scope,g?.until,!!settingChild(),canBackup()]);
+    location.hash,parentContextKey(parentContext()),state.routeKidUnavailable,kontoNeuAnmelden(),
+    id,!!access,access?.owner,g?.id,g?.scope,g?.until,!!settingChild(),canBackup()]);
 }
 function parentPosition(body,el){
   const attributes=[...el.attributes].filter(a=>a.name==='href'||a.name==='id'||a.name.startsWith('data-')&&!a.name.startsWith('data-bq-'));
