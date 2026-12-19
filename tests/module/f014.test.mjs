@@ -10,10 +10,10 @@ import {retainedActualSync as sync} from '../lieferung6-e1-hilfen.mjs';
 
 const labels={
   de:{last:'Zuletzt synchronisiert',running:'Daten werden synchronisiert …',failed:'Synchronisierung fehlgeschlagen',
-    offline:'Keine Verbindung.',retry:'Erneut versuchen',timeout:'Die Synchronisierung hat zu lange gedauert.',
+    neutral:'Abgleich',incompleteHelp:'Kann Big Quest einen Abgleich nicht abschließen',offline:'Keine Verbindung.',retry:'Erneut versuchen',timeout:'Die Synchronisierung hat zu lange gedauert.',
     example:'Zuletzt synchronisiert um 14:25 Uhr',session:'in dieser Sitzung',practice:'geübt'},
   en:{last:'Last synced',running:'Syncing data…',failed:'Sync failed',
-    offline:'No connection.',retry:'Try again',timeout:'The sync took too long.',
+    neutral:'Sync',incompleteHelp:'If Big Quest cannot complete a sync',offline:'No connection.',retry:'Try again',timeout:'The sync took too long.',
     example:'Last synced at 2:25 PM',session:'in this session',practice:'practiced'}
 };
 const state=p=>p.evaluate(()=>window.__f014());
@@ -28,7 +28,7 @@ async function setup(t,lang){
   const source=(await readFile(new URL('../../index.html',import.meta.url),'utf8'))
     .replace(/\}\)\(\);\s*<\/script>/,()=>`
       window.__f014=()=>({last:kontoStatus.letzter,attempt:kontoStatus.versuch,wait:kontoStatus.wartenBis,
-        error:kontoStatus.fehler,busy:!!kontoLauf,next:kontoStatus.timerAt});
+        error:kontoStatus.fehler,busy:!!kontoLauf,next:kontoStatus.timerAt,failedStart:kontoStatus.fehlversuch?.started});
     })();</script>`);
   const f=await styledFixture(t,{source,contextOptions:{viewport:{width:390,height:844},timezoneId:'UTC',hasTouch:true}});
   await elternMenueAktion(f.page,'[data-plang="'+lang+'"]');
@@ -87,7 +87,7 @@ test('F-014-Z01/S01 · DE/US · confirmed times, passive status, Info and handbo
     await p.locator('#pTopic-data').tap();
     const manual=await p.locator('[data-manual-chapter="data"]').innerText();
     for(const text of [help,manual]){
-      for(const value of [copy.last,copy.session,copy.running,copy.failed])assert.ok(text.includes(value),value);
+      for(const value of [copy.last,copy.session,copy.running,copy.incompleteHelp])assert.ok(text.includes(value),value);
       assert.doesNotMatch(text,/Zuletzt geprüft|Last checked|14:25|2:25 PM/);
     }
     await p.locator('#pManualBack').click();
@@ -111,9 +111,9 @@ for(const [lang,copy] of Object.entries(labels))test('F-014-Z02/S02 · '+lang+' 
   await p.reload({waitUntil:'domcontentloaded'});
   await retry.waitFor();
   assert.equal((await state(p)).last,0);
-  assert.equal(await line(p),copy.failed);
+  assert.equal(await line(p),copy.neutral);
   assert.ok((await notice.innerText()).includes(copy.offline));
-  assert.equal(await retry.innerText(),copy.retry);
+  assert.equal(await retry.getAttribute('aria-label'),copy.retry);
   await notice.locator('[data-parent-load-help]').click();
   const help=await p.locator('[data-issue="BQ-3001"][open]').innerText();
   for(const key of ['failed','last','session','retry'])assert.ok(help.includes(copy[key]),copy[key]);
@@ -135,7 +135,7 @@ for(const [lang,copy] of Object.entries(labels))test('F-014-Z02/S02 · '+lang+' 
   assert.equal(await line(p),copy.running);
   await p.clock.fastForward(1);
   await retry.waitFor();
-  assert.equal(await line(p),copy.failed);
+  assert.equal(await line(p),copy.neutral);
   assert.ok((await notice.innerText()).includes(copy.timeout));
   assert.equal((await state(p)).last,0);
   assert.equal(await retry.evaluate(e=>e===document.activeElement),true);
@@ -183,7 +183,9 @@ test('F-014-Z03/S03 · background interval, rate limit, failed automatic retry a
   assert.equal(limit.wait,+at+90000);
   assert.equal(limit.next,limit.wait);
   assert.equal(limit.last,old.last);
-  assert.equal(await line(p),copy.failed+' · '+copy.example);
+  assert.equal(await line(p),'Zuletzt synchronisiert um 14:25:00 Uhr');
+  assert.equal(limit.failedStart,+at+30000);
+  assert.match(await notice.innerText(),/Die um 14:25:30 Uhr gestartete Datensynchronisierung/);
   assert.match(await notice.innerText(),/Wir versuchen es ab 14:26 erneut\./);
   assert.equal(await p.locator('[data-parent-load-retry]').count(),0);
   mode='offline';
@@ -194,7 +196,9 @@ test('F-014-Z03/S03 · background interval, rate limit, failed automatic retry a
   await waitForError('offline');
   assert.equal((await state(p)).last,old.last);
   assert.ok((await notice.innerText()).includes(copy.offline));
-  assert.equal(await line(p),copy.failed+' · '+copy.example);
+  assert.equal(await line(p),copy.example);
+  assert.equal((await state(p)).failedStart,+at+90000);
+  assert.match(await notice.innerText(),/Die um 14:26 Uhr gestartete Datensynchronisierung/);
   mode='recover';
   await p.clock.fastForward(30000);
   assert.equal((await state(p)).busy,true);
@@ -207,6 +211,7 @@ test('F-014-Z03/S03 · background interval, rate limit, failed automatic retry a
   assert.equal(success.last,+at+120000);
   assert.equal(success.next,+at+150000);
   assert.equal(success.error,null);
+  assert.equal(success.failedStart,undefined);
   assert.equal(await line(p),'Zuletzt synchronisiert um 14:27 Uhr');
   assert.equal(await notice.count(),0);
   assert.deepEqual(errors,[]);

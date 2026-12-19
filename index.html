@@ -636,6 +636,17 @@ ol.steps:not(.bq-step-list):not(.bq-step-cards){padding-left:1.3em;display:flex;
 @media (prefers-reduced-motion:reduce){[data-bq-spin]::before{display:none}}
 #kSync{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
 #kSync>.info-btn{margin-inline-end:0}
+#aboutBody .phdr > [data-parent-load-notice]{display:grid;gap:8px;line-height:1.5}
+#aboutBody .phdr .bq-sync-message{display:grid;gap:8px;padding:12px 14px;border:0;border-radius:var(--bq-radius);font-size:1rem}
+#aboutBody .phdr .bq-sync-count{font-weight:700}
+#aboutBody .phdr .bq-sync-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#aboutBody .phdr .bq-sync-icon{position:relative;flex:none;width:max(44px,1.8rem);height:max(44px,1.8rem);margin:0;padding:5px;color:var(--bq-ink);font-size:1rem;line-height:1}
+#aboutBody .phdr .bq-sync-icon::before{content:'';position:absolute;inset:-1px;border-radius:0}
+#aboutBody .phdr .bq-sync-icon svg{width:max(24px,1rem);height:max(24px,1rem);flex:none}
+#aboutBody .phdr [data-sync-reason]{margin:0}
+#aboutBody .phdr .bq-sync-icon,#aboutBody .phdr [data-sync-help-panel] :is(button,h3){scroll-margin-block:14px}
+#aboutBody .phdr [data-sync-help-panel]{display:grid;justify-items:start;gap:12px;padding:12px;min-width:0}
+#aboutBody [data-issue="BQ-2004"] :is(summary,button,a[href]){scroll-margin-block:8px}
 /* Extras only. Keep the existing inline metrics and symbol. The transparent
    target clears the following text and stays still during the pressed state. */
 #aboutBody .bq-setting-toggle .info-btn[data-help="storycap"]{position:relative;pointer-events:none}
@@ -848,8 +859,6 @@ body.bq{padding:0;height:auto;min-height:100vh;background:var(--bq-bg)}body.bq-c
 
 .bq .psw:disabled{color:var(--bq-disabled-ink)}
 .bq .bq-inline-link{min-height:0;min-width:0;width:auto;height:auto;display:inline;margin:0;padding:0;font:inherit;vertical-align:baseline}
-/* The sync help action stands alone, outside the notice text. */
-.bq [data-parent-load-notice] a[data-parent-load-help]{display:inline-flex;align-items:center;min-height:46px;min-width:44px}
 @media(max-width:520px){.phdr .phdr-act{margin-left:0}}
 /* The guide has no child subject board: preserve its existing placement, using shared cards/tokens. */
 .subjects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.bq .subject{display:flex;flex-direction:column;align-items:flex-start;text-align:start}
@@ -1247,7 +1256,7 @@ if(!(kontoNeuLink && kontoNeuLink.start)) kontoNeuWeg();
 /* task "Abgleich in der App" (KONTO_UI only): the state of the sync on this device, in memory - letzter: end of the last
    confirmed sync in this account context; versuch: start of the last attempt; wartenBis: the
    storage's hourly limit (wait instead of asking again); neu: own entries since the last sync; timer: the next planned one */
-const kontoStatus={stand:"lokal", lokal:null, profil:null, letzter:0, versuch:0, fehler:null, wartenBis:0, neu:false, bereit:false, timer:null, timerAt:0, veraltet:[], frisch:null};
+const kontoStatus={stand:"lokal", lokal:null, profil:null, letzter:0, syncKonto:null, fehlversuch:null, versuch:0, fehler:null, wartenBis:0, neu:false, bereit:false, timer:null, timerAt:0, veraltet:[], frisch:null};
 const $ = s => document.querySelector(s);
 /* SG-CR-007. Presentation timers only. The caller owns the work, the result
    and the right to publish it. No status timer initiates a storage request. */
@@ -2881,6 +2890,13 @@ function parentProofText(base){
     legend:'✓ '+correct+(de?' · × Kriterium nicht erfüllt · ? früherer Beleg fehlt':' · × criterion not met · ? earlier evidence missing')
   };
 }
+function parentQuestPracticeEntries(quest,schoolDay){
+  return (store.get('attempts',[])||[]).filter(row=>row.skill===quest&&typeof row.ok==='boolean'&&
+    glanceDay(row.day)&&row.day>=schoolDay&&parentFirstAnswer(row)).slice(-6);
+}
+function parentQuestPracticed(v,reached,recent){
+  return !!(reached||v?.first?.length||v?.recent?.length||v?.checks?.length||recent.length);
+}
 function gapJourneyHTML(s,r,c,quest=null,steps=null){
   const T=quest?parentProofText(GAP_TEXT[PL()]):GAP_TEXT[PL()],d=gapData(),trace=d.journey?.[s],same=trace?.schoolDay===r.day;
   const eligible=same?trace:c&&!quest?trace:null,v=quest?(eligible?.quests?.[quest]?{k:quest,...eligible.quests[quest]}:null):gapJourneyBest(eligible),schoolClosed=['M','E'].includes(r.st),closed=schoolClosed||!!(c&&c.schoolDay>=r.day);
@@ -2899,15 +2915,16 @@ function gapJourneyHTML(s,r,c,quest=null,steps=null){
     :gapIsHeld(v)?'':sibling?T.currentSecure:T.oldClosed;
   const count=a=>T.right(a.filter(x=>x.ok).length,a.length);
   const selected=quest||v?.k||gapQuests(s)[0],currentSecure=selected&&['M','E'].includes(standOf(selected));
-  const recent=(store.get('attempts',[])||[]).filter(a=>a.skill===selected&&a.day>=r.day&&a.attempt===1&&!a.hintShown&&!a.exampleShown&&!a.solutionShown).slice(-6);
-  const practice=v?`${v.complete?T.before:T.missing+'<br>'+T.observed}<br><b>${count(v.first)}</b><br>${T.now}: <b>${count(v.recent)}</b>`:recent.length?`${T.missing}<br>${T.now}: <b>${count(recent)}</b>`:T.noPractice;
+  const recent=quest?parentQuestPracticeEntries(quest,r.day):
+    (store.get('attempts',[])||[]).filter(a=>a.skill===selected&&a.day>=r.day&&parentFirstAnswer(a)).slice(-6);
+  const practice=v&&(!quest||v.first.length||v.recent.length||!recent.length)?`${v.complete?T.before:T.missing+'<br>'+T.observed}<br><b>${count(v.first)}</b><br>${T.now}: <b>${count(v.recent)}</b>`:recent.length?`${T.missing}<br>${T.now}: <b>${count(recent)}</b>`:T.noPractice;
   const dated=day=>parentRecordedDay(day)&&day<=dayKey();
   const reach=v?.reached?v.reached.kind==='observed'||quest&&!dated(v.reached.day)?T.legacy:(quest?'':T.reached+' ')+fmtDay(v.reached.day):currentSecure?T.currentSecure:T.notReached;
   const checks=v?.checks||[],held=quest?steps.held:gapIsHeld(v)&&!v.uncertain;
   const proof=(closed&&source?source+'<br>':'')+(held?T.held(gapIndependentCount(checks)):!closed?T.checking(checks.length,gapIndependentCount(checks))+'<br>'+T.target:'');
   const prior=(v?.groups||[]).map((group,i)=>T.previous(i+1,gapIndependentCount(group),group.some(x=>typeof x.independent!=='boolean'))).join('<br>');
   const block=v?.reached?T.group((v.groups||[]).length+1)+'<br>':'';
-  const done=[true,!!v||!!recent.length||!!steps?.reached,quest?steps.reached:!!v?.reached||!!currentSecure,!!held];
+  const done=[true,quest?parentQuestPracticed(v,steps.reached,recent):!!v||!!recent.length,quest?steps.reached:!!v?.reached||!!currentSecure,!!held];
   const content=[quest?(dated(r.day)?fmtDay(r.day):''):`${esc(PSTAND[PL()][SL[r.st]]||r.st)}<br>Evaluation ${fmtDay(r.day)}`,practice,reach,block+proof+(prior?'<br>'+prior:'')];
   const dots=Array.from({length:6},(_,i)=>{const a=checks[i],mark=!a?'○':typeof a.independent!=='boolean'?'?':a.independent?'✓':'×';return `<span class="gjdot ${a?(a.independent===true?'yes':'no'):''}" aria-label="${i+1}: ${mark}">${mark}</span>`;}).join('');
   const shaky=closed&&(v?.later||[]).some(x=>!x.ok);
@@ -6594,7 +6611,7 @@ function parentQuestProof(k,a,proof){
     });
   }
   const de=PL()==='de',{s,r,v,held,closed}=proof,name=esc(playerName());
-  const reached=status!=='open',practiced=reached||!!v?.first?.length;
+  const reached=status!=='open',practiced=parentQuestPracticed(v,reached,parentQuestPracticeEntries(k,r.day));
   const done=[true,practiced,reached,held];
   const labels=['Evaluation',de?'Übt':'Practicing',reached?(de?'M erreicht':'Reached M'):(de?'M erreichen':'Reach M'),held?(de?'Gehalten':'Held'):(de?'Bestätigen':'Confirm')];
   const steps=labels.map((t,i)=>`<span class="bq-learning-step bq-learning-step--${done[i]?'done':practiced&&i===done.indexOf(false)?'current':'future'}${done[i]?' done':''}">${t}</span>`).join('');
@@ -6673,6 +6690,7 @@ function parentPauseMoon(held){
     ${held?'<path d="M18 5h4 M20 3v4"/>':''}<path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>`;
 }
 let parentUnlockUndo=null;
+function parentQuestUnlockScope(){return [parentEpoch,childNs(),adultUser?.user||null].join('|');}
 function parentSubjectHTML(key){
   if(accountsOn()&&!viewedKid())return parentHomeHTML();
   const grant=viewerGrant(),back=`<div class="bq-flow-nav"><a class="bq-button bq-button--secondary bq-back" href="#eltern" id="pBack">${PL()==='de'?'‹ Übersicht':'‹ Overview'}</a></div>`;
@@ -6695,7 +6713,8 @@ function parentSubjectHTML(key){
         <div class="pq3 bq-detail-footer"><div class="bq-actions"><button type="button" class="bq-button bq-button--text" id="pPreview-${k}" data-ppreview="${k}">👀 ${de?'Aufgaben ansehen':'View tasks'}</button>${teacher?'':`<button type="button" class="bq-button bq-button--text" id="pWorksheet-${k}" data-psheetq="${k}" title="${HQ_T[PL()].sheet}">📄 ${de?'Übungsblatt':'Practice sheet'}</button>`}</div></div></div></details>`;}).join('');
   const locked=s.items.filter(k=>WORLDS[k]&&!isArchived(WORLDS[k])&&isLocked(k));
   const coming=`<details class="pcard ppreview bq-card bq-card-disclosure" open><summary><h2>🔭 Coming up</h2><span class="bq-muted"> · ${locked.length} ${de?'Quest':'quest'}${locked.length===1?'':'s'} ${de?'noch nicht freigegeben':'not available yet'}</span></summary><div class="bq-stack"><p class="small">${de?`So sieht ${nm} diese Quests: gesperrt, in derselben Reihenfolge. Mit „Freigeben“ übt Big Quest sie mit, auch wenn sie in der Schule noch nicht drankamen.`:'These quests follow the same order as for your child. Turn on a quest to include it in practice, even if it has not come up at school yet.'}</p>${locked.map(k=>`<div class="bq-locked-row" data-coming-quest="${k}"><span class="bq-lock-symbol" aria-hidden="true">🔒</span><div class="bq-locked-copy"><b>${esc(WORLDS[k].name)}</b><div class="small">${esc(qInfo(k,0))}</div>${topicRequestHTML(k,de,teacher)}</div>${teacher?`<span class="small">${T.pvOff}</span>`:`<button type="button" class="bq-button btn small" data-punlock="${k}" aria-pressed="false">${de?'Freigeben':'Turn on'}</button>`}</div>`).join('')}<div class="bq-actions"><button type="button" class="bq-button bq-button--text pquest-link" data-all-unlocks>${de?'Alle Fächer: Evaluations & Aufgabensteuerung › Quests freigeben ›':'All subjects: Evaluations & practice settings › Turn on quests ›'}</button></div></div></details>`;
-  const undo=parentUnlockUndo&&s.items.includes(parentUnlockUndo)?`<p class="bq-notice bq-notice--success punlock-confirm">✓ ${esc(WORLDS[parentUnlockUndo].name)} ${de?`ist freigegeben und steht jetzt bei den offenen Quests von ${nm}.`:'is available and now appears with the open quests.'} <button type="button" class="bq-button btn small" data-punlock-undo="${parentUnlockUndo}">${de?'Rückgängig':'Undo'}</button></p>`:'';
+  const opened=parentUnlockUndo?.scope===parentQuestUnlockScope()&&!teacher?parentUnlockUndo.quest:null;
+  const undo=opened&&s.items.includes(opened)&&!isLocked(opened)?`<p class="bq-notice bq-notice--success punlock-confirm">✓ ${esc(WORLDS[opened].name)} ${de?`ist freigegeben und steht jetzt bei den offenen Quests von ${nm}.`:'is available and now appears with the open quests.'} <button type="button" class="bq-button btn small" data-punlock-undo="${opened}">${de?'Rückgängig':'Undo'}</button></p>`:'';
   return back+`<h1 class="psubjtitle">${esc(s.name)}${['learner','events'].includes(key)?'':' · '+parentCountsText(s)}</h1>${cards?`<div class="pquests bq-card"><h2>${de?'Themen':'Topics'}</h2>${cards}</div>`:''}${coming}${undo}<div class="bq-card pfmode"><div class="bq-row"><span><strong>${de?'Fokus':'Focus'} · ${man?T.fMan:T.fAuto}</strong> <span class="bq-muted">· ${de?'gilt für alle Fächer':'applies to all subjects'}</span> · </span><a class="bq-button bq-button--text" href="#eltern/steuerung" data-practice-go>${de?'Anpassen unter Evaluations & Aufgabensteuerung ›':'Adjust in Evaluations & Practice Settings ›'}</a></span></div></div>${legendHTML(true)}<p class="small psubject-disclaimer">${de?'Learning goals stammen aus den Evaluations der Lehrkraft. Diese Einschätzung sehen Sie und, mit Ihrer Freigabe, eine Lehrkraft.':'Learning goals come from the teacher’s evaluations. You can see this summary – and, with your permission, a teacher.'}</p>`;
 }
 
@@ -7424,8 +7443,21 @@ function d06Check(){
     $('#aboutBody .bq-parent-head')?.after(result);result.focus();
   }
 }
+let d06Press=null;
+function d06Allowed(id){
+  return id===state.routeKidId?parentKidContentAvailable(parentKidAccess(id)):
+    d06Choices().some(c=>c.id===id);
+}
+function d06KeepPress(){
+  const press=d06Press;
+  if(!press?.current()||!press.buttons.every(b=>d06Allowed(b.dataset.d06Child)))return false;
+  if(!state.routeKidUnavailable&&parentKidContentAvailable(parentKidAccess(state.routeKidId)))return false;
+  press.redraw=true;
+  return true;
+}
 function d06Bind(body,de){
-  const epoch=parentEpoch,valid=b=>parentAccess&&parentEpoch===epoch&&body.contains(b);
+  const epoch=parentEpoch,owner=kontoIch()?.kennung,entry=parentEntry;
+  const valid=b=>parentAccess&&parentEpoch===epoch&&owner===kontoIch()?.kennung&&body.contains(b);
   $('#pRouteRetry')?.addEventListener('click',e=>{if(valid(e.currentTarget))d06Check();});
   body.querySelector('[data-d06-list]')?.addEventListener('toggle',e=>{
     if(!valid(e.currentTarget)||!e.currentTarget.open)return;
@@ -7434,15 +7466,37 @@ function d06Bind(body,de){
       renderSheets();$('#pRouteUnavailable,#pRouteNoContent')?.focus();
     }
   });
-  body.querySelectorAll('[data-d06-child]').forEach(b=>b.addEventListener('click',()=>{
-    if(!valid(b))return;
-    const id=b.dataset.d06Child,allowed=()=>id===state.routeKidId?parentKidContentAvailable(parentKidAccess(id)):d06Choices().some(c=>c.id===id);
-    if(!allowed()){renderSheets();$('#pRouteUnavailable,#pRouteNoContent')?.focus();return;}
-    if(schoolEvaluationDraft&&!confirm(de?'Ungespeicherte Eingaben zur Evaluation verwerfen und die Übersicht öffnen?':'Discard unsaved evaluation changes and open the overview?'))return;
-    if(!valid(b)||!allowed()){if(valid(b))renderSheets();return;}
-    schoolEvaluationCancel();navigateParent(parentHref('#eltern',id));
-    const head=body.querySelector('.bq-parent-title h2');if(head){head.tabIndex=-1;head.focus();}
-  }));
+  const buttons=[...body.querySelectorAll('[data-d06-child]')];
+  buttons.forEach(b=>{
+    const id=b.dataset.d06Child;
+    b.addEventListener('pointerdown',event=>{
+      if(event.button!==0||!event.isPrimary||!valid(b)||!d06Allowed(id))return;
+      d06Press?.finish();
+      const pointer=event.pointerId,hash=location.hash,controller=new AbortController();
+      const current=()=>valid(b)&&entry===parentEntry&&hash===location.hash;
+      const press={buttons,current,redraw:false,finish:()=>{
+        controller.abort();
+        if(d06Press!==press)return;
+        d06Press=null;
+        if(press.redraw&&current())renderSheets();
+      }};
+      d06Press=press;
+      const options={capture:true,signal:controller.signal};
+      // Allow the native click to finish before redrawing. Pointer cancellation
+      // or release elsewhere only releases the deferred presentation update.
+      window.addEventListener('pointerup',e=>{if(e.pointerId===pointer)setTimeout(press.finish,0);},options);
+      window.addEventListener('pointercancel',e=>{if(e.pointerId===pointer)press.finish();},options);
+      window.addEventListener('blur',press.finish,{signal:controller.signal});
+    });
+    b.addEventListener('click',()=>{
+      if(!valid(b))return;
+      if(!d06Allowed(id)){renderSheets();$('#pRouteUnavailable,#pRouteNoContent')?.focus();return;}
+      if(schoolEvaluationDraft&&!confirm(de?'Ungespeicherte Eingaben zur Evaluation verwerfen und die Übersicht öffnen?':'Discard unsaved evaluation changes and open the overview?'))return;
+      if(!valid(b)||!d06Allowed(id)){if(valid(b))renderSheets();return;}
+      schoolEvaluationCancel();navigateParent(parentHref('#eltern',id));
+      const head=body.querySelector('.bq-parent-title h2');if(head){head.tabIndex=-1;head.focus();}
+    });
+  });
 }
 function resolveParentRouteKid(r){
   state.routePreviewFailed=false;
@@ -7609,7 +7663,12 @@ function applyParentRoute(retry=false){
   if($('#pRouteNoContent'))$('#pRouteNoContent').focus();
   else if(parentEntry?.reading){
     restoreReading($('#aboutBody'),window,parentEntry.reading);
-    if(parentEntry.returnFocus)document.getElementById(parentEntry.returnFocus)?.focus({preventScroll:true});
+    const id=parentEntry.returnFocus;
+    if(id){
+      const target=document.getElementById(id)||(/^pSyncHelp(?:300[12])?$/.test(id)?$('#pSyncHelp')||$('#kSync'):null);
+      target?.focus({preventScroll:true});
+      if(target?.closest('.phdr')&&/^pSyncHelp/.test(id))showParentTarget(target);
+    }
   }
   else{window.scrollTo(0,0);scrollToRouteSec(r);}
   if(document.activeElement===document.body){
@@ -7627,6 +7686,9 @@ function closeParentView(){
 }
 function returnToParentOverview(){
   const previous=parentReadings.get(parentEntry?.previous),context=previous?.context;
+  if(/^BQ-300[12]$/.test(parentRoute()?.issue||'')&&/^pSyncHelp(?:300[12])?$/.test(previous?.returnFocus||'')){
+    rememberParent();history.back();return;
+  }
   if(state.routeIssueHelp){
     // A directly opened help link has no safe default person to return to.
     if(previous){rememberParent();history.back();return;}
@@ -7731,7 +7793,8 @@ function syncRejectionsHTML(){
   const history=admin?syncRejectionDetails(localStorage,areas):[];
   const explanation=list.length?(de?'Beim zuletzt beobachteten Abgleich wurden Einträge nicht übernommen.':'Entries were not accepted during the last observed sync.'):(de?'Beim zuletzt beobachteten Abgleich liegen für Ihre zugänglichen Bereiche keine ungelesenen Ablehnungen vor.':'There are no unread rejections from the last observed sync for the areas you can access.');
   const effect=de?'Der übrige Lernstand bleibt erhalten. Ein späterer vollständiger, erfolgreicher Abgleich desselben Bereichs erledigt die dortige Ablehnung.':'The other learning records stay. A later complete, successful sync of the same area resolves its rejection.';
-  const action=de?'Prüfen Sie die aktuelle Meldung. Bei Bedarf bitten Sie den Admin um Hilfe. Mit „Ausblenden“ verschwindet die Meldung aus der Kopfzeile. Behoben ist damit nichts; der Eintrag bleibt für den Admin gespeichert.':'Check the current message. Ask the admin for help if needed. With “Hide”, the message disappears from the header. This does not fix anything; the entry remains saved for the admin.';
+  const action=list.length?(de?'Prüfen Sie die aktuelle Meldung. Bei Bedarf bitten Sie den Admin um Hilfe. Mit „Ausblenden“ verschwindet der Hinweis auf die zurückgewiesenen Einträge. Die Einträge bleiben für den Admin gespeichert.':'Check the current message. Ask the admin for help if needed. “Hide” removes the notice about rejected entries. The entries remain saved for the admin.'):
+    (de?'Wenn erneut eine Meldung erscheint, können Sie hier die Einträge prüfen. Bei Bedarf bitten Sie den Admin um Hilfe.':'If another message appears, you can review its entries here. Ask your admin for help if needed.');
   const labels=issueHeadings(de);
   const rows=(entries,historical=false)=>entries.map((v,i)=>{
     const original=historical?scopedHistory[i]:null,resolved=original&&syncRejectionResolved(localStorage,original);
@@ -7799,6 +7862,9 @@ function d06Info(code,de,name=''){
 function d06Issues(de){
   return ['BQ-2002','BQ-2003','BQ-2004','BQ-2005','BQ-2006','BQ-2007'].map(code=>{
     const {title,parts}=d06Info(code,de);
+    if(code==='BQ-2004'&&!state.routeIssueHelp)parts[2]=de?
+      'Prüfen Sie, falls angezeigt, den Synchronisierungsstatus in der Kopfzeile. Öffnen Sie die gewünschte Seite erneut. Wenn dort „Erneut prüfen“ angezeigt wird, können Sie diese Schaltfläche wählen. Ist der Lernstand weiterhin nicht verfügbar, bitten Sie den Admin um Hilfe und nennen Sie BQ-2004.':
+      'If shown, check the sync status in the header. Open the page again. If you see “Check again” there, you can select it. If the learning record is still unavailable, ask your admin for help and mention BQ-2004.';
     return issueHTML(de,code,title,parts.map(esc));
   }).join('');
 }
@@ -7938,9 +8004,9 @@ const PARENT_MANUAL={
     "de": {
       "title": "Daten und Sicherheit",
       "paragraphs": [
-        "„Zuletzt synchronisiert“ zeigt, wann Big Quest die Daten in dieser Sitzung zuletzt erfolgreich abgeglichen hat. Bei „Daten werden synchronisiert …“ läuft der Abgleich noch. Bei „Synchronisierung fehlgeschlagen“ kann der angezeigte Stand älter sein. Die Meldung unter der Kopfzeile nennt den Grund und zeigt, was Sie tun können.",
+        "„Zuletzt synchronisiert“ zeigt, wann Big Quest die Daten in dieser Sitzung zuletzt erfolgreich abgeglichen hat. Bei „Daten werden synchronisiert …“ läuft der Abgleich noch. Kann Big Quest einen Abgleich nicht abschließen, steht der Beginn dieses Versuchs in der Meldung unter der Kopfzeile, sofern die Zeit bekannt ist. Die angezeigten Daten sind möglicherweise nicht aktuell. Dort erfahren Sie auch, was Sie tun können.",
         "Unter „Mein Profil“ › „Persönliche Angaben“ sehen Sie Ihren Benutzernamen und können Ihren Anzeigenamen ändern. Wenn Sie das Feld leer lassen, zeigt Big Quest Ihren Benutzernamen an.",
-        "Eltern können ihr Passwort unter „Mein Profil“ › „Zugang und Sicherheit“ ändern. Bewahren Sie den neuen Wiederherstellungscode sicher auf. Melden Sie sich auf Ihren anderen Geräten mit dem neuen Passwort an. Unter „Geräte“ sehen Sie Ihre Verbindungen und können ein weiteres Gerät verbinden, wenn diese Option verfügbar ist.",
+        "Eltern können ihr Passwort unter „Mein Profil“ › „Zugang und Sicherheit“ ändern. Bewahren Sie den neuen Wiederherstellungscode sicher auf. Melden Sie sich auf Ihren anderen Geräten mit dem neuen Passwort an. Unter „Geräte“ sehen Sie die Geräteverbindungen und ihre letzte erfasste Aktivität. Verbindungen werden beim nächsten Abgleich entfernt. Öffnen Sie bei einem verlorenen, verkauften oder unbekannten Kindergerät die Einstellungen für dieses Kind und lassen Sie mit einem neuen Startcode ein neues Passwort wählen. Wenn „Weiteres Gerät verbinden“ angezeigt wird, können Sie dort ein Gerät verbinden.",
         "Unter „Meine Familie“ können Eltern ein Kind hinzufügen, einen zweiten Elternteil einladen und offene Einladungen ansehen. Wählen Sie unter „Familienmitglieder“ ein Kind aus, um die Einstellungen für dieses Kind zu öffnen.",
         "Öffnen Sie die Einstellungen für das ausgewählte Kind. Wählen Sie „Sicherung und Daten“ › „Sicherung erstellen oder wiederherstellen“ › „Jetzt sichern“. Bewahren Sie die Datei sicher auf. Prüfen Sie vor dem Zurückspielen das ausgewählte Profil und das Datum der Sicherung.",
         "Unter „Sicherung und Daten“ können Eltern auch die Daten des ausgewählten Kindes exportieren. Den Export können Sie lesen. Zum Zurückspielen des Lernstands benötigen Sie eine Sicherungsdatei.",
@@ -7951,9 +8017,9 @@ const PARENT_MANUAL={
     "en": {
       "title": "Data and security",
       "paragraphs": [
-        "“Last synced” shows when Big Quest last synced your data successfully in this session. “Syncing data…” means the sync is in progress. If you see “Sync failed,” the information on this device may be out of date. The message below the header explains why and what you can do.",
+        "“Last synced” shows when Big Quest last synced your data successfully in this session. “Syncing data…” means the sync is in progress. If Big Quest cannot complete a sync, the message below the header shows when that attempt started, if the time is available. The information shown may be out of date. The message also tells you what you can do.",
         "In “My profile,” choose “Personal details” to see your user name and edit your display name. Leave the field blank to show your user name.",
-        "Parents can change their password under “My profile” › “Access and security.” Save the new recovery code and log in again on your other devices with the new password. Under “Devices,” you can review your connections and connect another device if that option is available.",
+        "Parents can change their password under “My profile” › “Access and security.” Save the new recovery code and log in again on your other devices with the new password. Under “Devices,” you can review device connections and their last recorded activity. Connections are removed at the next sync. If a child’s device is lost, has been sold, or is unfamiliar to you, open that child’s settings and use a new start code to set a new password. You can connect another device if you see “Connect another device.”",
         "In “My family,” parents can add a child, invite a second parent, and review open invitations. Choose a child under “Family members” to open that child’s settings.",
         "To back up your child’s progress, open the selected child’s settings. Choose “Backup and data” › “Create or restore a backup” › “Back up now.” Keep the file in a safe place. Before restoring it, check the selected profile and the date of the backup.",
         "Parents can also export the selected child’s data under “Backup and data.” You can read the export. To restore progress, use a backup file.",
@@ -8383,22 +8449,33 @@ function renderSheets(){
     if(parentEntry)parentEntry.returnFocus=b.id;
     navigateParent(b.getAttribute('href'));
   }));
-  body.querySelectorAll('[data-punlock],[data-punlock-undo]').forEach(b=>b.addEventListener('click',()=>{if(!parentAccess||isTeacher())return;const undo=!!b.dataset.punlockUndo,k=b.dataset.punlock||b.dataset.punlockUndo;setQuestAvailable(k,undo?false:true);parentUnlockUndo=undo?null:k;renderHome();renderSheets();}));
+  const unlockScope=parentQuestUnlockScope();
+  body.querySelectorAll('[data-punlock],[data-punlock-undo]').forEach(b=>b.addEventListener('click',()=>{
+    if(!parentAccess||isTeacher()||!b.isConnected||unlockScope!==parentQuestUnlockScope())return;
+    const undo=!!b.dataset.punlockUndo,k=b.dataset.punlock||b.dataset.punlockUndo;
+    if(undo&&(parentUnlockUndo?.quest!==k||parentUnlockUndo.scope!==unlockScope||isLocked(k)))return;
+    if(!setQuestAvailable(k,!undo))return;
+    parentUnlockUndo=undo?null:{quest:k,scope:unlockScope};
+    renderHome();renderSheets();
+  }));
   body.querySelectorAll('[data-all-unlocks],[data-practice-go]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();if(b.matches('#pEvaluations > [data-eval-list-frame] > [data-practice-go]')){const previous=parentReadings.get(parentEntry?.previous);if(previous?.context.pview==='practice'){rememberParent();history.back();}else{rememberParent();const origin=parentEntry?.previous||null;history.replaceState(null,'',parentHref('#eltern/steuerung'));startParentEntry(origin);applyParentRoute();}}else navigateParent('#eltern/steuerung');if(b.hasAttribute('data-all-unlocks'))openReadingTarget($('#pAllUnlocks'));}));
   body.querySelectorAll('[data-gapact]').forEach(b=>b.addEventListener('click',()=>{ if(!gapCanAct()) return; gapAct(b.dataset.gapact, b.dataset.gapstd); renderHome(); renderSheets(); }));
   body.querySelectorAll('[data-fmode]').forEach(b=>b.addEventListener('click',async()=>{ if(!parentAccess||isTeacher()) return; if(await setFocusMode(b.dataset.fmode)){renderHome();renderSheets();} }));
-  body.querySelectorAll('[data-psheetq]').forEach(b=>b.addEventListener('click',()=>{
-    if(!parentAccess||isTeacher())return;
-    if(!parentTaskAccess(taskKid))return unavailableParentTask();
-    const entry=parentEntry;
-    printSheet([b.dataset.psheetq]);
-    renderSheets();
-    // Rendering the new sheet notice replaces the button the dialog remembers.
-    $('#sheetDlg').addEventListener('close',()=>{
-      if(entry===parentEntry&&parentTaskAccess(taskKid))
-        document.getElementById(b.id)?.focus({preventScroll:true});
-    },{once:true});
-  }));
+  body.querySelectorAll('[data-psheetq]').forEach(b=>{
+    b.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.repeat)e.preventDefault();});
+    b.addEventListener('click',()=>{
+      if(!parentAccess||isTeacher())return;
+      if(!parentTaskAccess(taskKid))return unavailableParentTask();
+      const entry=parentEntry;
+      printSheet([b.dataset.psheetq]);
+      renderSheets();
+      // Rendering the new sheet notice replaces the button the dialog remembers.
+      $('#sheetDlg').addEventListener('close',()=>{
+        if(entry===parentEntry&&parentTaskAccess(taskKid))
+          document.getElementById(b.id)?.focus({preventScroll:true});
+      },{once:true});
+    });
+  });
   body.querySelectorAll('[data-discard]').forEach(b=>{
     const id=b.dataset.discard,binding=sheetBinding(selectedSheet(store.get('sheets',[]),id));
     b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(stillSelected(id,binding))discardSheet(id);});
@@ -8541,7 +8618,13 @@ function bindPracticeSettings(body){
   body.querySelectorAll('[data-quest-available]').forEach(c=>c.addEventListener('click',()=>{setQuestAvailable(c.dataset.questAvailable,c.getAttribute('aria-checked')!=='true');renderHome();renderSheets();}));
   body.querySelectorAll('[data-focus-quest]').forEach(c=>c.addEventListener('change',async()=>{if(!parentAccess||isTeacher()||isLocked(c.dataset.focusQuest))return;if(!await setFocusMode('manual')){if(c.isConnected&&!focusQuestionCancel)renderSheets();return;}const k=c.dataset.focusQuest,old=store.get('focusManual',[]),nu=c.checked?uniq(old.concat([k])):old.filter(x=>x!==k);store.set('focusManual',nu);listEvents('focusManual',old,nu).forEach(p=>eventHook('list_set',p));renderHome();renderSheets();}));
   body.querySelectorAll('[data-quest-bulk]').forEach(c=>{c.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const [key,group]=c.dataset.questBulk.split(':'),s=practiceData().find(s=>s.key===key);for(const i of s.items.filter(i=>!group||i.group===group))setQuestAvailable(i.id,c.getAttribute('aria-checked')!=='true');renderHome();renderSheets();});});
-  body.querySelectorAll('[data-request-resolve]').forEach(b=>b.addEventListener('click',()=>{resolveTopicRequest(b.dataset.requestResolve,b.hasAttribute('data-request-enable'));renderHome();renderSheets();}));
+  const unlockScope=parentQuestUnlockScope();
+  body.querySelectorAll('[data-request-resolve]').forEach(b=>b.addEventListener('click',()=>{
+    if(!b.isConnected||unlockScope!==parentQuestUnlockScope())return;
+    const k=b.dataset.requestResolve,enable=b.hasAttribute('data-request-enable'),locked=isLocked(k);
+    if(resolveTopicRequest(k,enable)&&enable&&locked&&state.psubj)parentUnlockUndo={quest:k,scope:unlockScope};
+    renderHome();renderSheets();
+  }));
 }
 
 /* ---------- about ---------- */
@@ -8780,6 +8863,11 @@ function bindParentHeader(body,keptMenu){
 }
 function bindParentPopupDocument(){
   if(parentPopupBound)return;parentPopupBound=true;document.addEventListener('click',parentExternalLink,true);document.addEventListener('auxclick',parentExternalLink,true);
+  document.addEventListener('focusin',event=>{
+    const target=event.target;
+    if(!target.closest('#aboutBody [data-issue="BQ-2004"]'))return;
+    requestAnimationFrame(()=>{if(document.activeElement===target&&target.matches(':focus-visible'))showParentTarget(target);});
+  });
   document.addEventListener('click',e=>{if(activeParentPopup&&!activeParentPopup.popup.contains(e.target)&&!activeParentPopup.trigger.contains(e.target))closeParentPopup();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(activeParentPopup){e.preventDefault();closeParentPopup();}else if(activeParentExit){e.preventDefault();closeParentExit(false);}}});
 }
@@ -8798,7 +8886,7 @@ function parentHeaderHTML(){
   const brand=overview?`<div class="bq-parent-head-child"><div class="bq-child-brand"><h1><span class="bq-child-brand-title">Big Quest</span></h1><p class="bq-child-motto">Be curious. Be brave. Keep growing. <span aria-hidden="true">🕯️</span></p></div></div>`:'';
   let h=`<div class="bq-parent-head">${brand}<header class="phdr bq-card bq-parent-header"><div class="bq-parent-bar"><button type="button" class="bq-button bq-button--icon bq-parent-trigger" id="pMenu" data-parent-trigger="menu" aria-label="${de?'Menü':'Menu'}" aria-expanded="false" aria-controls="pMenuPopup">☰</button>${language}<a class="bq-button bq-button--secondary" id="pHelp" href="${esc(parentHref(VIEW_HASH.help))}"${state.pview==='help'?' aria-current="page"':''}>${de?'Hilfe':'Help'}</a><span class="bq-parent-spacer"></span><button type="button" class="bq-button bq-button--secondary" id="parentClose">${close}</button></div>${menu}<div class="bq-parent-title"><h2>👪 ${de?'Elternbereich':'Grown-ups area'}</h2><span class="bq-parent-spacer"></span><span class="bq-parent-kid">${childName?`<span class="bq-muted">${de?'Kind':'Child'}</span>`:''}${selected}</span></div>${children}${KONTO_UI&&kontoIch()?`<p class="bq-muted" id="kOwnName">${esc(kontoEigenerName()||kontoIch().anmeldename)}${kontoEigenerName()?` (${esc(kontoIch().anmeldename)})`:''}</p>`:''}`;
   if(accountsOn()&&kid&&isTestUser(kid))h+=`<div class="phdr-test bq-notice bq-notice--warning">🧪 <b>${de?'Hier stehen Testdaten.':'You are looking at test data.'}</b><button type="button" class="bq-button bq-button--primary" id="pPlayTest">▶ ${de?'Als Testkind spielen':'Play as test child'}</button>${store.get('sessionPrev',null)?`<button type="button" class="bq-button bq-button--secondary" id="pRealData">${de?'Zurück zu echten Daten':'Back to real data'}</button>`:''}</div>`;
-  if(KONTO_UI&&adultUser)h+=`<p class="bq-row bq-muted" id="kSync"><span data-sync-line>${kontoZeileHTML()}</span> <button type="button" class="info-btn" data-help="abgleich" aria-label="Info">ⓘ</button></p>`;
+  if(KONTO_UI&&adultUser)h+=`<p class="bq-row bq-muted" id="kSync" tabindex="-1"><span data-sync-line>${kontoZeileHTML()}</span> <button type="button" class="info-btn" data-help="abgleich" aria-label="${de?'Informationen zur Synchronisierung':'Information about sync'}">ⓘ</button></p>`;
   if(isTeacher()&&viewerGrant())h+=`<p class="phow" data-teacher-banner>${de?'Lehrkraft-Ansicht · nur lesend · Freigabe bis':'Teacher view · read-only · access until'} ${fmtDay(viewerGrant().until).slice(0,5)}</p>`;
   return h+'</header></div>';
 }
@@ -8885,13 +8973,13 @@ const HELP={
   focus:{title:'Fokus-Themen',text:`<p>Aus diesen Themen stellt „${PARENT_PRACTICE_NAME}“ die 8 Aufgaben zusammen; auch die Übungsblätter nutzen sie. Auf der Startseite tragen sie das Zeichen „Focus“.</p><p>Big Quest wählt sie selbst: die Areas of Development der Lehrkraft, Quests, bei denen Übung hilft, und das aktive Learning goal. Unter „Aufgabensteuerung“ können Sie auf „Manuell“ umstellen und selbst wählen.</p>`},
   school:{title:'Evaluations',text:'<p>Eine Zeile je bewerteter Aufgabe. Filtern Sie nach Fach, Zeitraum oder nur Requires support (RS) und Consolidating (C); sortieren Sie nach Datum, Fach oder Einstufung. „Details“ zeigt immer gleich gegliedert: Standards, Bewertungsraster (Lehrkraft und Selbsteinschätzung Ihres Kindes), Strengths und Areas of Development.</p><p>„Stand der Daten“ ist der Tag, an dem die Bewertungen von der Lernplattform übernommen wurden.</p><p>Die Einstufungen stammen aus den bewerteten Aufgaben auf der Lernplattform der Schule. Am Anfang richtet Big Quest die Schwierigkeit der Aufgaben danach aus. Ab 6 eigenen Antworten zählt die eigene Übung.</p><p>Der Elternbereich zeigt denselben Quest-Stand einschließlich des schulischen Ausgangspunkts bei zu wenigen eigenen Antworten. Übernehmen Sie neue Evaluations selbst mit „Evaluation übernehmen“ und bestätigen Sie die Vorschau.</p>'},
   calendar:{title:'Kalender-Erinnerung',text:'<p>Freiwillig: erzeugt eine Kalenderdatei mit einer wiederkehrenden, freundlichen Einladung zum Üben. Big Quest selbst schickt keine Nachrichten.</p>'},
-  storycap:{title:'Pisolala-Geschichten',text:'<p>Hier legen Sie fest, wie spannend eine Geschichte höchstens sein darf. Das Kind wählt selbst bis zu dieser Grenze. Jede Stufe bleibt freundlich.</p>'},
+  storycap:{title:'Pisolala-Geschichten',text:'<p>Hier legen Sie fest, wie spannend die Geschichten höchstens sein dürfen. Innerhalb dieser Grenze lässt sich die Spannung selbst wählen. Jede Stufe bleibt freundlich.</p>'},
   profile:{title:'Profilangaben',text:'<p>Vorname, Nachname, Geburtstag (Tag und Monat) und Emoji. Das Kind trägt sie unter „My profile“ ein, Sie können Name und Geburtstag hier ergänzen oder ändern. Name und Geburtstag (Tag und Monat) sieht eine Lehrkraft nur mit Ihrer Freigabe – so kann die Lehrkraft Kinder mit gleichem Vornamen unterscheiden. {profileStorage} Jedes Profilfeld lässt sich einzeln leeren.</p>'},
   version:{title:'Big Quest-Version',text:'<p>Zeigt den Stand von Big Quest auf diesem Gerät. Betafassungen tragen sichtbar „(Betaversion)“. Finale Freigaben erscheinen später als „V 1.0.0“. Big Quest aktualisiert sich beim Start und beim Zurückkehren selbst. „Nach neuer Version suchen“ vergleicht mit der veröffentlichten Seite.</p>'},
     sheets:{title:'Übungsblätter',text:'<p>Ihr Kind trägt seine Antworten vom Papier selbst ein: Startseite → „My sheets“. Hat das Blatt einen Code, vergleichen Sie ihn mit dem Code in der Liste. Big Quest prüft wie gewohnt, mit Tipp und zweitem Versuch.</p><p>Hier sehen Sie je Aufgabe „Richtig“, „Mit Hilfe“ oder „Noch nicht“. „Mit Hilfe“ und „Noch nicht“ sind gut so: Big Quest bietet dann leichtere Schritte an und wiederholt die Aufgabe später. Ein Blatt, das nicht eingetragen wird, zählt einfach nicht.</p>'},
   testday:{noGuide:true,title:'Testkonto: +1 Tag',text:'<p><b>+1 Tag</b> stellt die Uhr von Big Quest nur für dieses Testkonto einen Tag vor. So sehen Sie sofort, was sonst erst morgen passiert:</p><ul><li>Fehler kommen als Wiederholung zurück.</li><li>Im Elternbereich bleibt sichtbar, wann geübt wurde.</li></ul><p>Die Daten des Kindes bleiben unberührt. <b>Testdaten löschen</b> setzt das Testkonto ganz zurück (auch den Tag).</p>'},
   guidance:{title:'So unterstützen Sie Ihr Kind',get text(){return `<p>Ein Vorschlag, wie oft geübt wird, und die wichtigsten Regeln. Tipps zum Thema finden Sie in der Quest unter „${parentHelpTitle(true)}“.</p>`; }},
-  abgleich:{noGuide:true,title:'Abgleich',text:'<div class="bq-stack" lang="de"><p tabindex="-1" autofocus>„Zuletzt synchronisiert“ zeigt, wann Big Quest die Daten in dieser Sitzung zuletzt erfolgreich abgeglichen hat. Ihr Kind kann zu einer anderen Zeit geübt haben. Änderungen von einem anderen Gerät können später erscheinen.</p><p>Bei „Daten werden synchronisiert …“ läuft der Abgleich noch. Bei „Synchronisierung fehlgeschlagen“ kann der angezeigte Stand älter sein. Die Meldung unter der Kopfzeile nennt den Grund.</p><p>Big Quest gleicht die Daten beim Öffnen, bei der Rückkehr und regelmäßig im Hintergrund ab. Eine laufende Übung bleibt ungestört. Nicht übernommen: Einträge etwa von einem entfernten Gerät finden Sie getrennt unter „Meldungen und Lösungen“.</p></div>'}
+  abgleich:{noGuide:true,title:'Abgleich',text:'<div class="bq-stack" lang="de"><p tabindex="-1" autofocus>„Zuletzt synchronisiert“ zeigt, wann Big Quest die Daten in dieser Sitzung zuletzt erfolgreich abgeglichen hat. Ihr Kind kann zu einer anderen Zeit geübt haben. Änderungen von einem anderen Gerät können später erscheinen.</p><p>Bei „Daten werden synchronisiert …“ läuft der Abgleich noch. Kann Big Quest einen Abgleich nicht abschließen, nennt die Meldung unter der Kopfzeile den Beginn dieses Versuchs, sofern die Zeit bekannt ist. Die angezeigten Daten sind möglicherweise nicht aktuell.</p><p>Big Quest gleicht die Daten beim Öffnen, bei der Rückkehr und regelmäßig im Hintergrund ab. Eine laufende Übung bleibt ungestört. Nicht übernommen: Einträge etwa von einem entfernten Gerät finden Sie getrennt unter „Meldungen und Lösungen“.</p></div>'}
 };
 /* Grown-ups help in English: meaning-based, American English (Peter, 31.10.). */
 const HELP_EN={
@@ -8901,16 +8989,29 @@ const HELP_EN={
   focus:{title:'Focus topics',text:`<p>“${PARENT_PRACTICE_NAME}” builds its 8 tasks from these topics; practice sheets use them too. On the start page they carry the “Focus” sign.</p><p>Big Quest picks them by itself: the teacher’s Areas of Development, quests where practice helps, and the active learning goal. Under “Practice settings” you can switch to “Manual” and choose yourself.</p>`},
   school:{title:'Evaluations',text:'<p>One row per evaluated assignment. Filter by subject, period or only Requires support (RS) and Consolidating (C); sort by date, subject or rating. “Details” always has the same outline: standards, rubric (the teacher’s and your child’s own rating), Strengths and Areas of Development.</p><p>“Data as of” is the day the evaluations were taken from the learning platform.</p><p>The assessments come from the evaluated assignments on the school’s learning platform. At first, Big Quest sets the difficulty of the tasks by them. From 6 own answers, your child’s own practice counts.</p><p>The grown-ups area shows the same quest status, including the school starting point when there are too few own answers. Add new evaluations yourself with “Bring in an evaluation” and confirm the preview.</p>'},
   calendar:{title:'Calendar reminder',text:'<p>Optional: creates a calendar file with a recurring, friendly invitation to practice. Big Quest itself never sends messages.</p>'},
-  storycap:{title:'Pisolala stories',text:'<p>Set how exciting a story may be at most. Your child chooses up to this limit. Every level stays kind.</p>'},
+  storycap:{title:'Pisolala stories',text:'<p>Set the maximum excitement level for the stories here. Within that limit, the excitement level can be chosen freely. Every level stays kind.</p>'},
   profile:{title:'Profile details',text:'<p>First name, last name, birthday (day and month) and emoji. Your child enters them under “My profile”; you can add or change the name and birthday here. A teacher sees the name and birthday (day and month) only with your grant – so the teacher can tell children with the same first name apart. {profileStorage} Each profile field can be cleared separately.</p>'},
   version:{title:'Big Quest version',text:'<p>Shows the version on this device. Beta releases visibly carry “(Beta version)”. Final releases later appear as “V 1.0.0”. Big Quest updates itself when it starts and when you come back to it. “Check for a new version” compares it with the published page.</p>'},
     sheets:{title:'Practice sheets',text:'<p>Your child types in the answers from the paper: start page → “My sheets”. If the sheet has a code, check that it matches the one in the list. Big Quest checks the answers as usual, with a tip and a second try.</p><p>Here you see “Correct”, “With help” or “Not yet” for each task. “With help” and “Not yet” are fine: Big Quest then offers easier steps and brings the task back later. A sheet that isn’t entered simply doesn’t count.</p>'},
   testday:{title:'Test account: +1 day',text:'<p><b>+1 day</b> moves Big Quest’s clock one day ahead, for this test account only. You see right away what would otherwise happen tomorrow:</p><ul><li>Mistakes come back as reviews.</li><li>The grown-ups area still shows when practice took place.</li></ul><p>Your child’s data is not touched. <b>Delete test data</b> resets the test account completely (including the day).</p>'},
   guidance:{title:'How to support your child',get text(){return `<p>A suggestion for how often to practice, and the key rules. In each quest, look under “${parentHelpTitle(false)}” for tips on that topic.</p>`; }},
-  abgleich:{title:'Sync',text:'<div class="bq-stack" lang="en-US"><p tabindex="-1" autofocus>“Last synced” shows when Big Quest last synced your data successfully in this session. Your child may have practiced at a different time. Changes from another device may appear later.</p><p>“Syncing data…” means the sync is in progress. If you see “Sync failed,” the information on this device may be out of date. The message below the header explains why.</p><p>Big Quest syncs when you open it, when you return, and regularly in the background. Practice continues uninterrupted. See “Messages and solutions” for entries that were not accepted.</p></div>'}
+  abgleich:{title:'Sync',text:'<div class="bq-stack" lang="en-US"><p tabindex="-1" autofocus>“Last synced” shows when Big Quest last synced your data successfully in this session. Your child may have practiced at a different time. Changes from another device may appear later.</p><p>“Syncing data…” means the sync is in progress. If Big Quest cannot complete a sync, the message below the header shows when that attempt started, if the time is available. The information shown may be out of date.</p><p>Big Quest syncs when you open it, when you return, and regularly in the background. Practice continues uninterrupted. See “Messages and solutions” for entries that were not accepted.</p></div>'}
 };
 const ADULT_H2=[['Evaluations','school'],['Evaluations','school'],['Einschätzung','overview'],['Summary','overview'],['Pisolala','storycap'],['Freiwillige Kalender','calendar'],['Optional calendar','calendar'],['Profil','profile'],['Profile','profile'],['Big Quest-Version','version'],['Big Quest version','version'],['Übungsblätter','sheets'],['Practice sheets','sheets'],['So unterstützen','guidance'],['How to support','guidance']];
 function addAdultInfo(root){ root.querySelectorAll('h1,h2:not([data-bq-card-title])').forEach(h=>{ const m=ADULT_H2.find(([t])=>h.textContent.trim().startsWith(t)); if(m && !h.querySelector('.info-btn')) h.insertAdjacentHTML('beforeend',` <button type="button" class="info-btn" data-help="${m[1]}" aria-label="Info">ⓘ</button>`); }); }
+function nameAdultInfo(root){
+  const de=PL()==='de',labels=de?{
+    storycap:'Informationen zu Pisolala-Geschichten',abgleich:'Informationen zur Synchronisierung',
+    version:'Informationen zur Big Quest-Version',sheets:'Informationen zu Übungsblättern'
+  }:{
+    storycap:'Information about Pisolala stories',abgleich:'Information about sync',
+    version:'Information about the Big Quest version',sheets:'Information about practice sheets'
+  };
+  root.querySelectorAll('.info-btn[data-help][aria-label="Info"]').forEach(button=>{
+    const key=button.dataset.help,title=labels[key]||(de?HELP[key]?.title:HELP_EN[key]?.title||HELP[key]?.title);
+    if(title)button.setAttribute('aria-label',title);
+  });
+}
 function openHelp(key){
   const base=HELP[key]; if(!base) return;
   // Grown-ups help follows the grown-ups' language (also on the test child's screen).
@@ -9617,7 +9718,7 @@ function kontoKontextEnde(){
   for(const op of kontoAuftraege.values())delete op.resume;
   if(kontoOperation){kontoOperation.revoked=true;kontoOperation.abort();}
   kontoBericht=null;
-  Object.assign(kontoStatus,{stand:'lokal',lokal:null,profil:null,letzter:0,fehler:null,veraltet:[]});
+  Object.assign(kontoStatus,{stand:'lokal',lokal:null,profil:null,letzter:0,syncKonto:null,fehlversuch:null,fehler:null,veraltet:[]});
 }
 // One writer. A wakeup is not new work. Only a change during the read
 // requires another pass, plus explicitly requested admission/key transitions.
@@ -9629,7 +9730,7 @@ function kontoAbgleich({signal,frisch=false,abbrechen=false}={}){
   if(signal?.aborted)return Promise.reject(parentLoadAbortError());
   if(!KONTO_UI)return Promise.resolve(null);
   if((parentAccess&&!kontoIch()) || !kontoZugang()){
-    kontoStatus.stand='teilweise';kontoStatus.fehler='zugang';
+    kontoStatus.stand='teilweise';kontoStatus.fehler='zugang';kontoStatus.fehlversuch=null;
     if(!signal)parentLoading?.settle(false);
     kontoZeileAuffrischen();
     return Promise.resolve(null);
@@ -9642,6 +9743,7 @@ function kontoAbgleich({signal,frisch=false,abbrechen=false}={}){
     return kontoLauf;
   }
   kontoStatus.stand='laeuft';
+  kontoStatus.fehlversuch=null;
   const operation=createParentLoadOperation({signal,timeout:null}),base=kontoZugang();
   operation.closed=false;operation.finishing=false;operation.foreground=!!signal;
   operation.ablage={getItem:key=>{if(operation.closed)throw parentLoadAbortError();return localStorage.getItem(key);},setItem:(key,value)=>{
@@ -9654,7 +9756,7 @@ function kontoAbgleich({signal,frisch=false,abbrechen=false}={}){
   // Background passes have no foreground loading callback. Update only the visible status.
   if(!signal && parentAccess && state.screen==='about' && state.aboutTab==='sheets'){
     kontoKopfAuffrischen();
-    if(parentLoadNotice?.state==='error')parentLoadingAuffrischen();
+    if(parentLoadNotice?.state==='error'||$('[data-parent-load-notice]'))parentLoadingAuffrischen();
   }
   return p;
 }
@@ -9673,7 +9775,7 @@ function kontoFehlerklasse(result){
   return ['limit','zugang','frist','dienst','offline'].find(c=>causes.includes(c)) || (errors.length?'unvollstaendig':null);
 }
 async function kontoAbgleichLauf(operation){
-  let r=null,complete=false,fehler=null,abschluss=null;
+  let r=null,complete=false,fehler=null,abschluss=null,started=0;
   const actor=kontoIch()?.kennung;
   const observation=beginSyncRejectionObservation(operation.ablage);
   try{
@@ -9683,10 +9785,14 @@ async function kontoAbgleichLauf(operation){
     if(!z || !ids.length) break;
     if(Date.now()<kontoStatus.wartenBis) break;
     const offen=kontoStatus.neu; kontoStatus.neu=false; kontoStatus.versuch=Date.now();
-    fehler=null;let warten=0;
+    fehler=null;started=0;let warten=0;
     try{
       const vorher=kontoEinladungen(), runde=kontoInRunde();
-      r=await operation.wait(()=>anmAbgleich({ablage:operation.ablage, zugang:z, konten:ids.map(kontoKonto), now:Date.now(), heute:dayKey(), geraetName:kontoGeraetName(), inDieApp:!runde}));operation.check();
+      r=await operation.wait(()=>{
+        const konten=ids.map(kontoKonto),heute=dayKey(),geraetName=kontoGeraetName();
+        started=Date.now();
+        return anmAbgleich({ablage:operation.ablage,zugang:z,konten,now:started,heute,geraetName,inDieApp:!runde});
+      });operation.check();
       fehler=kontoFehlerklasse(r);
       if(fehler==='limit') warten=r.limit;
       if(r.bericht){kontoStatus.veraltet=(r.bericht.veraltet||[]).slice();}   // keys renewed on another device
@@ -9737,18 +9843,12 @@ async function kontoAbgleichLauf(operation){
         kontoProfilErledigt('same',draft.value);
       }
       const saved=confirmed&&!kontoStatus.profil;
-      if(saved)kontoStatus.letzter=Date.now();
+      if(saved){kontoStatus.letzter=Date.now();kontoStatus.syncKonto=actor;}
+      kontoStatus.fehlversuch=!confirmed&&actor&&started?{actor,started}:null;
       kontoStatus.stand=saved?'bestaetigt':'teilweise';
       kontoStatus.fehler=fehler || (!confirmed?'unvollstaendig':null);
       if(r)kontoBericht=r;
-      if(!operation.foreground){
-        const previous=parentLoadNotice;
-        parentLoading?.settle(confirmed);
-        if(previous && previous===parentLoadNotice && previous.state==='error' && state.screen==='about'){
-          const notice=$('[data-parent-load-notice]');
-          if(!notice || !notice.textContent.includes(parentSyncReason(PL()==='de')))parentLoadingAuffrischen();
-        }
-      }
+      if(!operation.foreground)parentLoading?.settle(confirmed);
       kontoZeileAuffrischen();
     }
   }
@@ -9846,6 +9946,7 @@ function kontoNeuZeichnen(geaendert){
   if(state.screen==='about' && state.aboutTab==='sheets' && parentAccess){
     if(activeParentPopup?.popup.id==='pMenuPopup'&&parentDisplayKey!==parentUpdateKey())closeParentPopup(false);
     if(refreshUnavailableRoute())return;
+    if(d06KeepPress())return;
     if(state.routeKidUnavailable){if(!state.routeIssueHelp)renderSheets();return;}
     if(kontoBlatt && kontoBlatt.art==='qr') return void kontoQrStatus();
     if(kontoBlatt) return;
@@ -9880,37 +9981,50 @@ function kontoNeuAnmelden(){
   if(k.art!=='child' && kontoStatus.veraltet.includes(k.kennung)) return 'erneuert';
   return null;
 }
+function parentSyncRunning(){return kontoStatus.stand==='laeuft'||parentLoadNotice?.state==='loading';}
+function parentSyncError(){return !parentSyncRunning()&&!!(parentLoadNotice?.state==='error'||kontoStatus.fehler);}
+function parentSyncTimes(){
+  const actor=kontoIch()?.kennung,{letzter,syncKonto,fehlversuch}=kontoStatus;
+  const valid=ms=>Number.isFinite(ms)&&ms>0&&ms<=Date.now();
+  const last=actor&&syncKonto===actor&&valid(letzter)?new Date(letzter):null;
+  const failed=parentSyncError()&&actor&&fehlversuch?.actor===actor&&valid(fehlversuch.started)&&
+    (!last||fehlversuch.started>letzter)?new Date(fehlversuch.started):null;
+  const acrossDays=!!(last&&failed&&last.toDateString()!==failed.toDateString());
+  const seconds=!!(last&&failed&&!acrossDays&&
+    last.getHours()===failed.getHours()&&last.getMinutes()===failed.getMinutes());
+  return {last,failed,seconds,acrossDays};
+}
+function parentSyncTime(date,de,seconds,acrossDays){
+  const locale=de?'de-DE':'en-US';
+  const time=date.toLocaleTimeString(locale,{hour:de?'2-digit':'numeric',minute:'2-digit',...(seconds?{second:'2-digit'}:{})});
+  if(!acrossDays&&date.toDateString()===new Date().toDateString())return de?'um '+time+' Uhr':'at '+time;
+  const day=date.toLocaleDateString(locale,de?{day:'2-digit',month:'2-digit',year:'numeric'}:{day:'numeric',month:'short',year:'numeric'});
+  return de?'am '+day+' um '+time+' Uhr':'on '+day+' at '+time;
+}
 function kontoLetzterSync(de){
-  const ms=kontoStatus.letzter;
-  if(!Number.isFinite(ms)||ms<=0||kontoStatus.profil)return '';
-  const d=new Date(ms),h=d.getHours();
-  return de?'Zuletzt synchronisiert um '+kontoUhrzeit(ms)+' Uhr':
-    'Last synced at '+(h%12||12)+':'+pad(d.getMinutes())+(h<12?' AM':' PM');
+  const {last,seconds,acrossDays}=parentSyncTimes();
+  return last?(de?'Zuletzt synchronisiert ':'Last synced ')+parentSyncTime(last,de,seconds,acrossDays):'';
 }
 function kontoZeileHTML(){
   const de=PL()==='de', s=kontoStatus, teile=[];
   const neu=kontoNeuAnmelden();
-  const running=s.stand==='laeuft'||parentLoadNotice?.state==='loading';
-  const failed=neu||s.fehler||parentLoadNotice?.state==='error';
+  const running=parentSyncRunning(), failed=parentSyncError();
+  const last=kontoLetzterSync(de);
   if(running)teile.push(de?'Daten werden synchronisiert …':'Syncing data…');
-  else if(failed)teile.push(de?'Synchronisierung fehlgeschlagen':'Sync failed');
+  else if(failed||neu)teile.push(last||(de?'Abgleich':'Sync'));
   if(neu) teile.push(`<b>⚠️ ${neu==='entfernt'?(de?'Dieses Gerät wurde entfernt.':'This device was removed.'):(de?'Ihr Zugang wurde auf einem anderen Gerät neu abgesichert.':'Your access was secured again on another device.')} ${de?'Bitte melden Sie sich hier neu an.':'Please log in again here.'}</b> <button type="button" class="bq-button btn small primary" id="kNeuAnmelden">${de?'Neu anmelden':'Log in again'}</button>`);
   for(const h of kontoKindPendingHinweise()){
     if(h.status==='error') teile.push(`⚠️ ${esc(h.name)}: ${h.selbst?(de?'Aufnahme fehlgeschlagen.':'Admission failed.'):(de?'Aufnahme fehlgeschlagen. Bitte Elternteil fragen.':'Admission failed. Please ask the parent.')} ${h.selbst?`<button type="button" class="bq-button btn small" data-kgoto="familie">${de?'Familie öffnen':'Open family'}</button>`:''}`);
     else teile.push(`⏳ ${esc(h.name)}: ${h.selbst?(de?'Aufnahme noch offen.':'Admission still open.'):(de?'Ein Elternteil muss die Aufnahme fertigstellen.':'A parent needs to finish the admission.')} ${h.selbst?`<button type="button" class="bq-button btn small" data-kgoto="familie">${de?'Familie öffnen':'Open family'}</button>`:''}`);
   }
   if(!running&&s.fehler==='zugang'&&!neu)teile.push(`<button type="button" class="bq-button btn small" id="kTokenNeu">${de?'Gerät neu verbinden':'Connect again'}</button>`);
-  if(!running&&!parentLoadNotice&&s.fehler)teile.push(parentSyncReason(de));
   if(s.profil?.lost)teile.push(de?'Änderung am Anzeigenamen nicht übernommen.':'Display name change not applied.');
   else if(s.profil)teile.push(de?'Änderung am Anzeigenamen nicht gespeichert.':'Display name change not saved.');
   else if(!running){
     if(s.neu&&!failed)teile.push(de?'Auf diesem Gerät gespeichert. Wir versuchen es später erneut.':'Saved on this device. We’ll try again later.');
-    const last=kontoLetzterSync(de);
-    if(last)teile.push(last);
-    else if(!failed&&!s.neu)teile.push(de?'Noch nicht synchronisiert':'Not synced yet');
+    if(!last&&!failed&&!neu&&!s.neu)teile.push(de?'Noch nicht synchronisiert':'Not synced yet');
   }
-  const v=scopedRejectionCount(true);
-  if(v) teile.push(`${de?`${v} aktuelle ${v===1?'Zurückweisung':'Zurückweisungen'}`:`${v} current ${v===1?'rejection':'rejections'}`} <a class="bq-inline-link" href="#eltern/hilfe/BQ-3002" data-sync-details>${de?'Details und Lösung ›':'Details and solution ›'}</a>`);
+  if(!running&&last&&!failed&&!neu)teile.push(last);
   return teile.join(' · ');
 }
 const kontoUhrzeit = ms => { const d=new Date(ms); return pad(d.getHours())+':'+pad(d.getMinutes()); };
@@ -9926,6 +10040,7 @@ function kontoZeileAuffrischenInhalt(){
   kontoProfilAuffrischen();
   const body=$('#aboutBody');
   kontoKopfAuffrischen();
+  parentLoadingAuffrischen();
   const issue=body.querySelector('[data-issue="BQ-3002"]');if(issue){const reading=readingState(body,window);issue.outerHTML=syncRejectionsHTML();bindSyncRejectionAck(body.querySelector('[data-issue="BQ-3002"]'));restoreReading(body,window,reading);}
   refreshPendingGlance();
   const labels=body.querySelectorAll('[data-eval-sync]');
@@ -9937,8 +10052,8 @@ function kontoZeileAuffrischenInhalt(){
   }
 }
 function kontoZeileBinden(z){
+  if(!z)return;
   qualifyParentLinks(z);
-  z.querySelector('[data-sync-details]')?.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button)return;e.preventDefault();navigateParent('#eltern/hilfe/BQ-3002');});
   const a=z.querySelector('#kNeuAnmelden'); if(a) a.addEventListener('click',()=>{ if(!parentAccess||!confirmEvaluationLeave())return; parentAbmelden(); showLogin('adult'); });
   const t=z.querySelector('#kTokenNeu'); if(t) t.addEventListener('click',()=>{ if(parentAccess) kontoBlattZeigen({art:'token'}); });
   z.querySelectorAll('[data-kgoto]').forEach(b=>b.addEventListener('click',()=>{
@@ -10128,6 +10243,7 @@ function kontoElternStart(user,weiter){
     sync:async({signal})=>{
       kontoStatus.stand='laeuft';
       kontoStatus.lokal=null;
+      kontoStatus.fehlversuch=null;
       if(Date.now()>=kontoStatus.wartenBis && kontoStatus.fehler){
         kontoStatus.fehler=null;
         kontoZeileAuffrischen();
@@ -10173,7 +10289,7 @@ function kontoElternStart(user,weiter){
       if(confirmation){
         const german=PL()==='de';
         confirmation.lang=german?'de':'en-US';
-        confirmation.textContent=value.state==='ready'&&parentLoadNotice?kontoLetzterSync(german):'';
+        confirmation.textContent=value.state==='ready'&&parentLoadNotice&&!kontoStatus.profil?kontoLetzterSync(german):'';
       }
       const redraw=parentLoadNotice!==null||value.state!=='ready';
       parentLoadNotice=value.state==='ready'?null:value;
@@ -10198,43 +10314,107 @@ function parentSyncReason(de){
   }
 }
 function parentLoadingAuffrischen(){return parentUpdate(parentLoadingAuffrischenInhalt);}
+const parentLoadPaint=new WeakMap();
 function parentLoadingAuffrischenInhalt(){
   if(!parentAccess||state.aboutTab!=='sheets')return;
-  const body=$('#aboutBody'),reading=readingState(body,window),old=body.querySelector('[data-parent-load-notice]'),html=parentLoadingHTML();
-  if(!old&&!html)return;
+  const body=$('#aboutBody'),reading=readingState(body,window),old=body.querySelector('[data-parent-load-notice]');
+  const html=parentLoadingHTML(),scope=html&&parentSyncNoticeScope(),painted=old&&parentLoadPaint.get(old);
+  if(!old&&!html||painted?.html===html&&painted?.scope===scope)return;
   // In a foreground retry the status line can finish before the load notice clears.
   if(old&&!html)refreshPendingGlance();
   bqActivity.finish(old?.querySelector('[data-parent-work]'));
   if(old){if(html)old.outerHTML=html;else old.remove();}
-  else if(html){const header=body.querySelector('.bq-parent-head');if(header)header.insertAdjacentHTML('afterend',html);else body.insertAdjacentHTML('afterbegin',html);}
-  const retry=body.querySelector('[data-parent-load-retry]'),work=body.querySelector('[data-parent-work]');
-  const help=body.querySelector('[data-parent-load-help]');
-  retry?.addEventListener('click',()=>{
-    if(retry.isConnected&&parentLoadNotice?.state==='error')parentLoading?.start();
-  });
-  help?.addEventListener('click',event=>{event.preventDefault();navigateParent('#eltern/hilfe/BQ-3001');});
+  else if(html)body.querySelector('#kSync')?.insertAdjacentHTML('afterend',html);
+  const notice=body.querySelector('[data-parent-load-notice]');
+  if(notice){parentLoadPaint.set(notice,{html,scope});bindParentSyncNotice(notice);}
+  const work=notice?.querySelector('[data-parent-work]');
   if(work)bqActivity.start('retry',work,{deadline:false,busy:body.querySelector('#kSync'),
     next:PL()==='de'?'Sie können diese Seite weiter nutzen.':'You can keep using this page.'});
   else body.querySelector('#kSync')?.removeAttribute('aria-busy');
   bqPresent(body);restoreReading(body,window,reading);
 }
+function parentSyncMayRetry(){
+  return parentSyncError()&&kontoStatus.wartenBis<=Date.now()&&!kontoNeuAnmelden()&&!!parentLoading;
+}
+function parentSyncNoticeScope(){
+  return parentAccess&&kontoIch()?parentUpdateKey():null;
+}
+function bindParentSyncNotice(notice){
+  const scope=parentSyncNoticeScope(),hash=location.hash;
+  const current=()=>notice.isConnected&&parentEntry&&hash===location.hash&&scope&&scope===parentSyncNoticeScope();
+  const focus=selector=>{
+    const target=$(selector);
+    if(target){target.focus({preventScroll:true});showParentTarget(target);}
+  };
+  function closeChoice(){
+    if(!current())return;
+    delete parentEntry.syncHelpScope;
+    parentLoadingAuffrischen();
+    focus('#pSyncHelp');
+  }
+  function openArticle(code,source){
+    if(!current()||(code==='BQ-3001'?!parentSyncError():!scopedRejectionCount()))return;
+    parentEntry.returnFocus=source.id;
+    navigateParent('#eltern/hilfe/'+code);
+  }
+  notice.querySelector('[data-parent-load-retry]')?.addEventListener('click',()=>{
+    if(current()&&parentSyncMayRetry())parentLoading.start();
+  });
+  notice.querySelector('#pSyncHelp')?.addEventListener('click',event=>{
+    if(!current())return;
+    const error=parentSyncError(),rejected=scopedRejectionCount()>0;
+    if(error&&rejected){
+      if(parentEntry.syncHelpScope===scope){closeChoice();return;}
+      parentEntry.syncHelpScope=scope;
+      parentLoadingAuffrischen();
+      focus('#pSyncHelpTitle');
+    }else if(error||rejected)openArticle(error?'BQ-3001':'BQ-3002',event.currentTarget);
+  });
+  notice.querySelectorAll('[data-sync-help-code]').forEach(button=>button.addEventListener('click',()=>openArticle(button.dataset.syncHelpCode,button)));
+  notice.querySelector('[data-sync-help-back]')?.addEventListener('click',closeChoice);
+  notice.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&scope&&parentEntry?.syncHelpScope===scope){event.preventDefault();event.stopPropagation();closeChoice();}
+  });
+}
 function parentLoadingHTML(){
-  if(!parentAccess||!parentLoadNotice)return '';
-  const de=PL()==='de',error=parentLoadNotice.state==='error',limited=kontoStatus.wartenBis>Date.now();
-  if(error&&kontoStatus.stand==='laeuft')return '';
+  if(!parentAccess||!KONTO_UI)return '';
+  const de=PL()==='de',error=parentSyncError(),loading=parentLoadNotice?.state==='loading',rejected=scopedRejectionCount();
+  if(!error&&!rejected&&!loading)return '';
   const partial=kontoStatus.fehler==='unvollstaendig';
   const action=partial?(de?'Erneut prüfen':'Check again'):(de?'Erneut versuchen':'Try again');
-  const message=error?parentSyncReason(de)+' '+(de?'Die Anzeige auf diesem Gerät kann älter sein.':'This device may show older progress.'):'';
-  return `<div class="phow bq-notice${error?' bq-notice--error':''}" data-parent-load-notice${error?' data-sync-error="BQ-3001"':''}>
-    <span role="status" aria-atomic="true" aria-live="polite" aria-label="${de?'Abgleich':'Sync'}"${error?'':' data-parent-work'}>${esc(message)}</span>
-    ${!error||limited||kontoNeuAnmelden()?'':`<button type="button" class="bq-button btn small" data-parent-load-retry>${action}</button>`}
-    ${error?`<a class="bq-inline-link" href="#eltern/hilfe/BQ-3001" data-parent-load-help>${de?'Meldungen und Lösungen':'Messages and solutions'} ›</a>`:''}</div>`;
+  const {failed,seconds,acrossDays}=parentSyncTimes();
+  const time=failed?parentSyncTime(failed,de,seconds,acrossDays):'';
+  const message=!error?'':de?(time?`Die ${time} gestartete Datensynchronisierung konnte nicht abgeschlossen werden. Die angezeigten Daten sind möglicherweise nicht aktuell.`:
+    'Die Datensynchronisierung konnte nicht abgeschlossen werden. Die angezeigten Daten sind möglicherweise nicht aktuell.'):
+    (time?`The sync started ${time} could not be completed. The information shown may not be up to date.`:
+      'The sync could not be completed. The information shown may not be up to date.');
+  const rejection=rejected?(de?(rejected===1?'1 Eintrag wurde zurückgewiesen.':`${rejected} Einträge wurden zurückgewiesen.`):
+    (rejected===1?'1 entry was rejected.':`${rejected} entries were rejected.`)):'';
+  const reason=error&&(!partial||!rejected||kontoStatus.wartenBis>Date.now()||kontoNeuAnmelden())?parentSyncReason(de):'';
+  const status=error||loading?`<span role="status" aria-atomic="true" aria-live="polite" aria-label="${de?'Abgleich':'Sync'}"${loading?' data-parent-work':''}>${esc(message)}</span>`:'';
+  const both=error&&rejected>0,scope=parentSyncNoticeScope();
+  if(parentEntry?.syncHelpScope&&(!both||parentEntry.syncHelpScope!==scope))delete parentEntry.syncHelpScope;
+  const choosing=both&&scope&&scope===parentEntry?.syncHelpScope;
+  const help=both?(de?'Hilfe zur Synchronisierung und zu zurückgewiesenen Einträgen öffnen':'Open help for syncing and rejected entries'):
+    error?(de?'Hilfe zur Synchronisierung öffnen':'Open sync help'):(de?'Details zu zurückgewiesenen Einträgen öffnen':'Open rejected entry details');
+  const icon=paths=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+  const button=(attrs,label,shape)=>`<button type="button" class="bq-button bq-button--secondary bq-button--icon bq-sync-icon" ${attrs} aria-label="${label}" title="${label}">${shape}</button>`;
+  const retry=parentSyncMayRetry()?button('data-parent-load-retry',action,icon('<path d="M20 5v6h-6M20 11a8 8 0 1 0-1.6 6"/>')):'';
+  const helpAttrs=`id="pSyncHelp" ${error?'data-parent-load-help':'data-sync-details'}${both?` aria-expanded="${!!choosing}" aria-controls="pSyncHelpOptions"`:''}`;
+  const helpButton=button(helpAttrs,help,icon('<circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14M12 17h.01"/>'));
+  const chooser=both?`<section class="bq-card" id="pSyncHelpOptions" data-sync-help-panel aria-labelledby="pSyncHelpTitle"${choosing?'':' hidden'}>
+    <h3 id="pSyncHelpTitle" tabindex="-1">${de?'Wobei brauchen Sie Hilfe?':'What do you need help with?'}</h3>
+    <button type="button" class="bq-button bq-button--secondary" id="pSyncHelp3001" data-sync-help-code="BQ-3001">${de?'Synchronisierung fehlgeschlagen':'Sync failed'}</button>
+    <button type="button" class="bq-button bq-button--secondary" id="pSyncHelp3002" data-sync-help-code="BQ-3002">${de?'Abgleicheinträge nicht übernommen':'Sync entries not accepted'} (${rejected})</button>
+    <button type="button" class="bq-button bq-button--secondary" data-sync-help-back>${de?'Zurück':'Back'}</button></section>`:'';
+  return `<div${loading&&!error&&!rejected?' class="phow bq-notice"':''} data-parent-load-notice${error?' data-sync-error="BQ-3001"':''}>${error||rejected?
+    `<div class="bq-notice bq-sync-message ${error?'bq-notice--error':'bq-soft-card'}">${status}${reason?`<p data-sync-reason>${esc(reason)}</p>`:''}${rejected?`<strong class="bq-sync-count">${rejection}</strong>`:''}<div class="bq-sync-actions">${retry}${helpButton}</div></div>${chooser}`:status}</div>`;
 }
 function parentLoadingHelpHTML(){
   const de=PL()==='de';
   return `<details class="pissue" data-issue="BQ-3001"><summary>${issueSummary('BQ-3001',de?'Synchronisierung fehlgeschlagen':'Sync failed')}</summary>
     <h4>${de?'Was ist passiert?':'What happened?'}</h4>
-    <p>${de?'Big Quest konnte die Daten nicht vollständig synchronisieren. Die Meldung unter der Kopfzeile nennt den Grund.':'Big Quest couldn’t sync all your data. The message below the header explains why.'}</p>
+    <p>${de?'Big Quest konnte die Daten nicht vollständig synchronisieren. Die Meldung unter der Kopfzeile nennt den Grund und, sofern bekannt, den Beginn dieses Versuchs.':'Big Quest couldn’t sync all your data. The message below the header explains why and shows when that attempt started if the time is available.'}</p>
     <h4>${issueHeadings(de)[1]}</h4>
     <p>${de?'„Zuletzt synchronisiert“ zeigt den letzten erfolgreichen Abgleich in dieser Sitzung. Der lokale Speicher kann ältere Daten enthalten. Neue Einträge anderer Geräte können später eintreffen.':'“Last synced” shows the last successful sync in this session. Local storage may contain older progress. New entries from other devices may arrive later.'}</p>
     <h4>${de?'Was Sie tun können':'What you can do'}</h4>
@@ -10356,8 +10536,8 @@ function kontoGeraeteHTML(){
     return settingsCard(`<h2>${esc(title)}</h2>`+(devices.length?devices.map(d=>item(pid,d)).join(''):`<p>${de?'Die Liste erscheint nach dem ersten Abgleich.':'Devices appear after the first sync.'}</p>`),'data-device-group');
   };
   const connect=anmZugangscode(KONTO_SPEICHER,localStorage)?settingsRow('verbinden',de?'Weiteres Gerät verbinden':'Connect another device',{note:deviceDevelopmentNote(true),action:'id="kVerbindenQr"'}):'';
-  const info=de?'Entfernen Sie eine Verbindung, wenn Sie das Gerät nicht mehr nutzen.':'Remove a connection when you no longer use the device.';
-  const separate=de?'Ein gemeinsam genutztes Gerät kann bei mehreren Personen erscheinen. Unterschiedliche Browser und die App können auf demselben Gerät getrennt aufgeführt sein. Die Aktivität kann auch die Aufnahme des Geräts sein.':'A shared device may appear under several accounts. Different browsers and the app can appear separately on the same device. Activity can include adding the device.';
+  const info=de?'Hier sehen Sie die Geräteverbindungen der angezeigten Konten. Entfernen Sie eine Verbindung, wenn ein Gerät verloren gegangen ist, verkauft wurde oder Ihnen unbekannt ist.':'Here you can see device connections for the accounts shown. Remove a connection if a device is lost, has been sold, or is unfamiliar to you.';
+  const separate=de?'Ein gemeinsam genutztes Gerät kann bei mehreren Personen erscheinen. Unterschiedliche Browser und die App können auf demselben Gerät getrennt aufgeführt sein. Die letzte erfasste Aktivität kann auch die Aufnahme des Geräts sein. Sie zeigt nicht, ob es gerade verwendet wird.':'A shared device may appear under several accounts. Different browsers and the app can appear separately on the same device. The last recorded activity can be when the device was added. It does not show whether the device is in use now.';
   let html=settingsCard(`<p>${info}</p><p class="bq-muted">${separate}</p>${note?`<small>${note}</small>`:''}${connect}`)+group(k.kennung,de?'Meine Geräte':'My devices');
   if(k.art==='parent'){
     const children=kontoVerb(k).kinder.filter(c=>c.name);
@@ -10373,7 +10553,7 @@ function kontoGeraeteHTML(){
 function deviceRemovalNotice(child){
   const de=PL()==='de';
   const shared=de?'Wer dieselbe Gerätekennung im betroffenen Bereich nutzt, muss sich möglicherweise ebenfalls neu anmelden. Bereits gespeicherte Daten werden auf dem Gerät nicht aus der Ferne gelöscht.':'Other people who use the same device ID in this area may also need to sign in again. Data already stored on the device is not erased remotely.';
-  const secure=de?'Der Lernstand bleibt erhalten. Das Gerät kann weiterhin neue Daten lesen, bis das Kind mit einem neuen Startcode ein neues Passwort gewählt hat und der Abgleich abgeschlossen ist. Ändern Sie bei Verlust des Geräts auch das Passwort des Kindes.':'Learning progress is kept. The device may still read new data until the child uses a new start code to set a new password and the sync completes. If the device is lost, change the child’s password too.';
+  const secure=de?'Der Lernstand bleibt erhalten. Das entfernte Gerät kann weiterhin neue Daten lesen, bis mit einem neuen Startcode ein neues Passwort gewählt wurde und der Abgleich abgeschlossen ist. Wählen Sie bei einem verlorenen, verkauften oder unbekannten Gerät einen neuen Startcode und lassen Sie damit ein neues Passwort festlegen.':'Learning progress is kept. The removed device may still read new data until a new password has been set using a new start code and the sync has completed. If the device is lost, sold, or unfamiliar, choose a new start code and use it to set a new password.';
   return `<p>${shared}</p>${child?`<p>${secure}</p>`:''}`;
 }
 /* ---------- panels (kontoBlatt) ---------- */
@@ -11353,7 +11533,7 @@ function schoolEvaluationEffects(d,de,{actions=false,page9=false}={}){
 // Page9 is a display state on the existing Evaluation route. Back delegates
 // to the original Cancel action; no new draft, route or persistence rule.
 function schoolEvaluationFrameHTML(target,de){
-  return `<div class="bq-stack" data-eval-page-frame><div class="bq-flow-nav"><a class="bq-button bq-button--secondary" href="${parentHref('#eltern/evaluations')}" data-eval-back>${de?'‹ Evaluations':'‹ Evaluations'}</a></div><h1>${de?'Evaluation übernehmen':'Bring in an evaluation'}</h1><p class="bq-muted" data-eval-breadcrumb>${esc(target.name)} · ${de?'Evaluations & Aufgabensteuerung':'Evaluations & Practice Settings'} › Evaluations <button type="button" class="info-btn" data-help="school" aria-label="Info">ⓘ</button></p></div>`;
+  return `<div class="bq-stack" data-eval-page-frame><div class="bq-flow-nav"><a class="bq-button bq-button--secondary" href="${parentHref('#eltern/evaluations')}" data-eval-back>${de?'‹ Evaluations':'‹ Evaluations'}</a></div><h1>${de?'Evaluation übernehmen':'Bring in an evaluation'}</h1><p class="bq-muted" data-eval-breadcrumb>${esc(target.name)} · ${de?'Evaluations & Aufgabensteuerung':'Evaluations & Practice Settings'} › Evaluations <button type="button" class="info-btn" data-help="school" aria-label="Evaluations">ⓘ</button></p></div>`;
 }
 function schoolEvaluationFrame(body){
   const page=body.querySelector('#pEvaluations'),box=page?.querySelector('#pSchoolEvaluation');if(!box)return;
@@ -11865,6 +12045,7 @@ function bindParentSettings(){
   const de=PL()==='de';
   document.querySelectorAll('[data-extra]').forEach(b=>b.addEventListener('click',()=>{if(!parentAccess||isTeacher())return;const extras={...store.get('extras',{}),[b.dataset.extra]:!extraOn(b.dataset.extra)};store.set('extras',extras);eventHook('setting_set',{setting:'extras',value:extras});renderHome();renderSheets();}));
   bindStoryCap(); bindProfileAdmin(); bindMySchoolAdmin(); bindVersionAdmin(); addAdultInfo($('#aboutBody'));
+  nameAdultInfo($('#aboutBody'));
   // "Log out" ends it (Peter, 31.10./06.11.): no timer; only on a child's device does putting the app away end the
   // grown-ups area, while the grown-up stays signed in on the device.
   ['#parentClose','#parentClose2'].forEach(sel=>{ const pc=$(sel); if(pc) pc.addEventListener('click',()=>{if(confirmEvaluationLeave())parentAbmelden();}); });

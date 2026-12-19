@@ -53,13 +53,17 @@ for(const de of [true,false])test('A1 · '+(de?'DE':'EN-US')+' · a storage fail
   const input=p.locator('#kDisplayName'),button=p.locator('#kMeinProfilForm [type="submit"]');
   const status=p.locator('#kDisplayStatus'),header=p.locator('#kSync');
   const name=await p.locator('#kOwnName').textContent();
+  const previousStatus=await header.locator('[data-sync-line]').innerText();
+  assert.match(previousStatus,de?/^Zuletzt synchronisiert um /:/^Last synced at /);
   const last=await p.evaluate(()=>{correction.block('profile');return correction.status().letzter;});
+  assert.ok(last>0);
   await input.fill('Synthetic change');
   await button.click();
   const observe=async()=>({
     error: (de?/nicht speichern/:/couldn.t save/).test(await status.textContent()),
     warning:(de?/Anzeigenamen nicht gespeichert/:/Display name change not saved/).test(await header.textContent()),
-    noSuccess:!/(Auf diesem Gerät gespeichert|Saved on this device|Zuletzt geprüft|Last checked|Zuletzt synchronisiert|Last synced)/.test(await header.textContent()),
+    noSuccess:!/(Auf diesem Gerät gespeichert|Saved on this device|Zuletzt geprüft|Last checked)/.test(await header.textContent()),
+    previousSuccess:(await header.locator('[data-sync-line]').innerText()).split(' · ').filter(part=>/^(Zuletzt synchronisiert|Last synced) /.test(part)).join('')===previousStatus,
     unchanged:(await p.locator('#kOwnName').textContent())===name,
     value:(await input.inputValue())==='Synthetic change',
     time:(await p.evaluate(()=>correction.status().letzter))===last,
@@ -70,13 +74,11 @@ for(const de of [true,false])test('A1 · '+(de?'DE':'EN-US')+' · a storage fail
   const after=await observe();
   assert.equal(await p.evaluate(()=>correction.status().fehler),null,'complete transport');
   assert.equal(await p.locator('#parentConfirmed').textContent(),'');
-  if(de){
-    // Even a full foreground recovery must distinguish transport from the draft.
-    await p.evaluate(()=>__step2.loading().start());
-    assert.equal(await p.evaluate(()=>__step2.loading().state.state),'ready');
-    assert.equal(await p.locator('#parentConfirmed').textContent(),'');
-    assert.deepEqual(await observe(),after);
-  }
+  // Even a full foreground recovery must distinguish transport from the draft.
+  await p.evaluate(()=>__step2.loading().start());
+  assert.equal(await p.evaluate(()=>__step2.loading().state.state),'ready');
+  assert.equal(await p.locator('#parentConfirmed').textContent(),'');
+  assert.deepEqual(await observe(),after);
   await button.click();
   const stored=await p.evaluate(()=>correction.sample());
   const info=await p.evaluate(()=>correction.verify());
@@ -93,7 +95,7 @@ for(const de of [true,false])test('A1 · '+(de?'DE':'EN-US')+' · a storage fail
   },info);
   const result={first,after,stored,persisted,recovered:renewed>last&&saved===(de?'Gespeichert.':'Saved.'),reload:await input.inputValue()==='Synthetic change'};
   t.diagnostic(JSON.stringify(result));
-  const failed={error:true,warning:true,noSuccess:true,unchanged:true,value:true,time:true,attempts:1,count:0,same:true};
+  const failed={error:true,warning:true,noSuccess:true,previousSuccess:true,unchanged:true,value:true,time:true,attempts:1,count:0,same:true};
   assert.deepEqual(result,{first:failed,after:failed,stored:{attempts:1,count:1,same:true},persisted:[1,1],recovered:true,reload:true});
   assert.deepEqual(errors,[]);
 });
@@ -169,7 +171,8 @@ for(const lang of ['de','en'])test('S1 · '+(lang==='de'?'DE':'EN-US')+' · priv
   const notice=p.locator('[data-parent-load-notice]'),help=p.locator('[data-parent-load-help]'),retry=p.locator('[data-parent-load-retry]');
   await retry.waitFor();
   assert.ok(denied>0);
-  assert.equal(await help.innerText(),lang==='de'?'Meldungen und Lösungen ›':'Messages and solutions ›');
+  assert.equal(await help.getAttribute('aria-label'),lang==='de'?'Hilfe zur Synchronisierung öffnen':'Open sync help');
+  assert.equal(await help.locator('svg[aria-hidden=true]').count(),1);
   await retry.focus();
   await p.keyboard.press('Tab');
   for(const width of [390,820])for(const font of [16,24]){
@@ -183,8 +186,9 @@ for(const lang of ['de','en'])test('S1 · '+(lang==='de'?'DE':'EN-US')+' · priv
       const hit=(x,y)=>link.contains(document.elementFromPoint(cx+x,cy+y));
       let hits=0;
       for(let y=-21.5;y<=21.5;y++)for(let x=-21.5;x<=21.5;x++)if(hit(x,y))hits++;
+      const icon=link.querySelector('svg').getBoundingClientRect();
       return {font:parseFloat(getComputedStyle(link).fontSize),focused:link.matches(':focus-visible'),
-        fits:[link,box,document.documentElement].every(e=>e.scrollWidth<=e.clientWidth),
+        fits:icon.left>=r.left&&icon.right<=r.right&&icon.top>=r.top&&icon.bottom<=r.bottom&&[box,document.documentElement].every(e=>e.scrollWidth<=e.clientWidth),
         size:r.width>=44&&r.height>=44,hits,corners:[-21.99,21.99].every(x=>[-21.99,21.99].every(y=>hit(x,y)))};
     });
     assert.deepEqual(m,{font,focused:true,fits:true,size:true,hits:44*44,corners:true},width+'px / '+font+'px');

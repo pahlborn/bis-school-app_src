@@ -78,36 +78,50 @@ test('#456 · MENÜ-T01/02 QA-T03/04 · one held selection and actual replacemen
   }finally{gate.resolve();await p.unroute(pattern,hold);await old.dispose();}
 });
 
-test('#456 · QA-T04/05 D-01-T02 · error links are actions on the rejection path',async t=>{
+test('#456 · QA-T04/05 D-01-T02 · combined sync notice opens both authorized help articles',async t=>{
   const f=await styledFixture(t),p=f.page;
   await elternSeite(p,'grants');
   await confirmed(p);
-  const links=p.locator('[data-sync-details],[data-parent-load-help]');
-  assert.equal(await links.count(),0);
+  const notice=p.locator('.phdr [data-sync-error="BQ-3001"]'),help=p.locator('#pSyncHelp');
+  assert.equal(await help.count(),0);
   const {report}=await actualRejection(f,{format:true});
   assert.equal(report.bericht.verworfen.length,1);
   assert.equal((await p.evaluate(()=>window.__step2.syncRevision())).state,'teilweise');
-  assert.equal(await p.locator('[data-sync-error="BQ-3001"] [data-parent-load-retry]:enabled').count(),1);
-  assert.deepEqual(await links.evaluateAll(nodes=>nodes.map(a=>[a.getAttribute('href').split('?')[0],
-    a.getBoundingClientRect().height>0,!!a.innerText.trim()])),
-    [['#eltern/hilfe/BQ-3002',true,true],['#eltern/hilfe/BQ-3001',true,true]]);
-  const errorFrame=await inspectPresentation(p);
-  const findings=failures(errorFrame);
-  t.diagnostic('Error frame '+JSON.stringify(findings));
-  // The pending BQ-3001/2 presentation decision belongs to Atlas0-BQ.
-  // Keep the observed mismatch explicit and reject any unrelated deviation.
-  const {inline,...rest}=findings;
-  assert.deepEqual(rest,{targets:[],text:[],closed:[],overflow:false,canvas:false});
-  assert.deepEqual(errorFrame.inline.filter(row=>row.syncAction).map(row=>row.syncAction),['BQ-3002','BQ-3001']);
-  for(const row of inline)assert.ok(['BQ-3001','BQ-3002'].includes(row.syncAction),row.id);
-  await p.locator('[data-parent-load-help]').click();
-  await p.locator('[data-issue="BQ-3001"][open]').waitFor();
-  await p.locator('[data-sync-details]').click();
+  assert.equal(await notice.locator('.bq-sync-count').innerText(),'1 Eintrag wurde zurückgewiesen.');
+  assert.equal(await notice.locator('[data-parent-load-retry]:enabled').count(),1);
+  assert.equal(await notice.locator('.bq-sync-actions > button:has(svg[aria-hidden=true])').count(),2);
+  assert.equal(await notice.locator('a').count(),0,'the notice presents one help action');
+  assert.equal(await help.getAttribute('aria-label'),'Hilfe zur Synchronisierung und zu zurückgewiesenen Einträgen öffnen');
+  const frame=await inspectPresentation(p);
+  assert.deepEqual(failures(frame),{targets:[],inline:[],text:[],closed:[],overflow:false,canvas:false});
+  const choice=p.locator('[data-sync-help-panel]');
+  await help.focus();await p.keyboard.press('Enter');
+  assert.ok(await choice.isVisible());
+  assert.equal(await p.locator('#pSyncHelpTitle:focus').count(),1);
+  await p.keyboard.press('Escape');
+  assert.equal(await choice.isVisible(),false);
+  assert.equal(await p.locator('#pSyncHelp:focus').count(),1);
+  await help.click();
+  for(const code of ['BQ-3001','BQ-3002']){
+    const option=choice.locator('[data-sync-help-code="'+code+'"]');
+    const trigger=await option.getAttribute('id');
+    await option.click();
+    const issue=p.locator('[data-issue="'+code+'"][open]');
+    await issue.waitFor();
+    assert.equal(await issue.locator('summary:focus').count(),1);
+    if(code==='BQ-3002')assert.match(await issue.locator('[data-sync-current]').innerText(),/Format/);
+    await p.locator('#pHelpBack').click();
+    await p.locator('#'+trigger+':focus').waitFor();
+    assert.ok(await choice.isVisible());
+  }
+  await choice.locator('[data-sync-help-code="BQ-3002"]').click();
   const issue=p.locator('[data-issue="BQ-3002"][open]');
-  await issue.waitFor();
   await issue.locator('[data-sync-ack]').click();
   assert.equal(await issue.locator('summary:focus').count(),1);
+  assert.equal(await choice.isVisible(),false);
+  assert.equal(await p.locator('.bq-sync-count').count(),0);
   await confirmed(p);
   assert.equal(await issue.locator('summary:focus').count(),1);
-  assert.equal(await links.count(),0);
+  assert.equal(await help.count(),0);
+  assert.deepEqual(f.errors,[]);
 });

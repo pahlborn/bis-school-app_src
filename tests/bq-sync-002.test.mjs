@@ -5,12 +5,12 @@ import assert from 'node:assert/strict';
 import {setTimeout as wait} from 'node:timers/promises';
 import {appServer,browserStarten,elternMenueAktion} from './app-hilfen.mjs';
 import {modern} from './paket3-schritt2-hilfen.mjs';
+import {retainedActualSync} from './lieferung6-e1-hilfen.mjs';
 
 function instrument(html){
   return html.replace(/\}\)\(\);\s*<\/script>/,()=>`
     window.presentation={
       activity:bqActivity, restore:backupActivity, status:kontoStatus, reason:parentSyncReason,
-      notice:()=>{parentAccess=true;parentLoadNotice={state:'error'};return parentLoadingHTML();},
       stopMic:recStop, mic:recToggle, studio:()=>state.screen='studio',
       async deletion(){
         const previous=kontoLauf, gate=Promise.withResolvers(), epoch=parentEpoch;
@@ -191,18 +191,32 @@ test('SG-CR-007 · file progress has a byte denominator, resets on progress and 
 });
 
 test('SG-CR-007 · DE/EN-US distinguish reasons and rate limit hides the retry control',async t=>{
-  const page=await browserFixture(t);
-  const result=await page.evaluate(()=>{
-    const p=presentation,s=p.status;
+  const {page,storage,errors}=await modern(t,{raw:true,decorate:instrument});
+  const rows=await page.evaluate(()=>{
+    const p=presentation,s=p.status,old={fehler:s.fehler,wartenBis:s.wartenBis};
     const pair=()=>[p.reason(true),p.reason(false)].join(' ');
-    const rows=['frist','dienst','zugang','offline','unvollstaendig'].map(x=>{s.fehler=x;return pair();});
-    s.wartenBis=Date.now()+60000;rows.push(pair());
-    const html=p.notice(),summary=document.createElement('div');summary.innerHTML=html;
-    return {rows,action:!!summary.querySelector('button'),code:summary.firstElementChild.dataset.syncError,visible:summary.textContent};
+    try{
+      const rows=['frist','dienst','zugang','offline','unvollstaendig'].map(reason=>{s.fehler=reason;return pair();});
+      s.wartenBis=Date.now()+60000;rows.push(pair());return rows;
+    }finally{Object.assign(s,old);}
   });
-  for(const [i,re] of [/zu lange.*too long/,/Dienst.*service/,/Zugriff.*Access/,/Keine Verbindung.*No connection/,/fehlt noch.*still missing/,/ab \d\d:\d\d.*after \d\d:\d\d/].entries())assert.match(result.rows[i],re);
-  assert.equal(result.action,false);
-  assert.equal(result.code,'BQ-3001');assert.doesNotMatch(result.visible,/BQ-\d{4}/);
+  for(const [i,re] of [/zu lange.*too long/,/Dienst.*service/,/Zugriff.*Access/,/Keine Verbindung.*No connection/,/fehlt noch.*still missing/,/ab \d\d:\d\d.*after \d\d:\d\d/].entries())assert.match(rows[i],re);
+  await retainedActualSync(page);
+  let requests=0;
+  await page.route(storage.basis+'/**',route=>{
+    requests++;
+    return route.fulfill({status:429,json:{},headers:{'Access-Control-Allow-Origin':'*','Access-Control-Expose-Headers':'Retry-After','Retry-After':'60'}});
+  });
+  await retainedActualSync(page);
+  const notice=page.locator('.phdr [data-sync-error="BQ-3001"]');
+  await notice.waitFor();
+  assert.ok(requests>0);
+  assert.equal(await page.evaluate(()=>presentation.status.fehler),'limit');
+  assert.equal(await notice.locator('[data-parent-load-retry]').count(),0);
+  assert.ok(await notice.locator('[data-parent-load-help]').isVisible());
+  assert.match(await notice.locator('[data-sync-reason]').innerText(),/ab \d\d:\d\d erneut|after \d\d:\d\d/);
+  assert.doesNotMatch(await notice.innerText(),/BQ-\d{4}/);
+  assert.deepEqual(errors,[]);
 });
 
 test('SG-CR-007 · canceled microphone request releases late stream and leaves recorder usable',async t=>{
@@ -277,7 +291,7 @@ for(const de of [true,false])test('SG-CR-007 · '+(de?'DE default':'EN-US')+' ·
    return {timeline:window.sentinelLog,hero:q('#login .hero h1')?.innerText?.slice(0,32),heroLang:q('#login .hero h1')?.closest('[lang]')?.lang,
     exitLang:q('#parentLoadExit')?.closest('[lang]')?.lang,confirmed:q('#parentConfirmed')?.innerText,langConfirmed:q('#parentConfirmed')?.lang,parentPref:window.__step2?.read('parentLang',null),activeLanguage:document.querySelector('[data-plang]')?.dataset.plang==='en'?'de':'en',focus:focus===document.body?'body':focus.id||[...focus.attributes].find(a=>a.name.startsWith('data-parent-'))?.name||focus.tagName,
     headerTxt:header?.innerText.slice(0,40),headerLive:header?.closest('[role=status],[aria-live]')?.getAttribute('role'),
-    notice:notice?.innerText.slice(0,122), live:region.map(e=>({area:e.id||e.getAttribute('aria-label'),explicitLang:e.lang,lang:e.closest('[lang]')?.lang,busyParent:!!e.closest('[aria-busy=true]'),text:e.innerText.slice(0,108)})),
+    noticeStatus:notice?.querySelector('[role=status]')?.innerText,noticeReason:notice?.querySelector('[data-sync-reason]')?.innerText, live:region.map(e=>({area:e.id||e.getAttribute('aria-label'),explicitLang:e.lang,lang:e.closest('[lang]')?.lang,busyParent:!!e.closest('[aria-busy=true]'),text:e.innerText.slice(0,108)})),
     noticeLang:notice?.closest('[lang]')?.lang,
     spinner:[...document.querySelectorAll('[data-bq-spin]')].filter(visible).map(e=>getComputedStyle(e,'::before').display),
     clipped:document.documentElement.scrollWidth>innerWidth,errorCode:/BQ-300[12]/.test(document.body.innerText),
@@ -315,7 +329,8 @@ for(const de of [true,false])test('SG-CR-007 · '+(de?'DE default':'EN-US')+' ·
  if(de)assert.equal(messages[0].parentPref,null);
  assert.equal(messages[0].hero,de?'Willkommen bei Big Quest':'Welcome to Big Quest');
  assert.ok(messages[0].live[0].text.includes(de?'Wir prüfen':'Checking'));
- assert.ok(messages[1].notice.includes(de?'Ein Teil des Lernstands fehlt noch':'Some progress is still missing'));
+  assert.equal(messages[1].noticeReason,de?'Ein Teil des Lernstands fehlt noch.':'Some progress is still missing.');
+  assert.match(messages[1].noticeStatus,de?/konnte nicht abgeschlossen werden/:/could not be completed/);
  assert.ok(final.headerTxt.includes(final.timeline.pulses[0].text));
  assert.equal(messages[3].focus,'data-parent-work');
  assert.equal(messages[4].focus,'data-parent-load-retry');

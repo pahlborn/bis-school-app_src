@@ -1,5 +1,6 @@
 // #477 I02 · Project the exact additive integration to a reviewed branch.
 import assert from 'node:assert/strict';
+import {withoutU03,invertU03Functions} from './u03-inversen.mjs';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {beforeF022,invertF022Functions,pin022} from './f022-inversen.mjs';
@@ -18,6 +19,7 @@ const branches={
 const cache=new Map();
 
 export function projectI02(file,source,branch){
+  source=withoutU03(file,source);
   if(file!=='index.html'||sha(source)!==i02SHA256)return source;
   assert.ok(Object.hasOwn(branches,branch),`Unknown I02 branch: ${branch}`);
   if(!cache.has(branch)){
@@ -43,6 +45,7 @@ const combinedFunctions={
 };
 
 export function invertI02Functions(actual){
+  actual=invertU03Functions(actual);
   const result={...actual};
   for(const [name,[digest,range]] of Object.entries(combinedFunctions)){
     if(typeof actual[name]==='string'&&sha(actual[name])===digest)
