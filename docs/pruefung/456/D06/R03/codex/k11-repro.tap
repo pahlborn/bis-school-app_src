@@ -1,0 +1,50 @@
+TAP version 13
+# Subtest: Speicherstellen: jede Stelle im Code steht im Verzeichnis (K11)
+not ok 1 - Speicherstellen: jede Stelle im Code steht im Verzeichnis (K11)
+  ---
+  duration_ms: 817.222279
+  type: 'test'
+  location: '/workspace/work/d06r03/work/tests/stufe1-p1.test.mjs:86:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+
+      [
+        'k',
+        'key',
+        'langKey(',
+    +   'pwKey(child.acc',
+        'pwKey(u'
+      ]
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'k'
+    1: 'key'
+    2: 'langKey('
+    3: 'pwKey(u'
+  actual:
+    0: 'k'
+    1: 'key'
+    2: 'langKey('
+    3: 'pwKey(child.acc'
+    4: 'pwKey(u'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/work/d06r03/work/tests/stufe1-p1.test.mjs:97:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1513.934034

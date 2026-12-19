@@ -1,0 +1,15 @@
+{"version":"141.0.7390.37","app":"a555cea465220eb0dd64adb93c274d827c9b95ad4998f05e61550b3b92f5c7fc","guide":"3f4fe0dea7ea97d6b61c6e48eea09b2e39e335ac9b420b87ea313e4a0d8b3f4b"}
+de [ 'BQ-2002', 'BQ-2003', 'BQ-2004', 'BQ-2005', 'BQ-2006', 'BQ-2007' ]
+{"lang":"de","code":"BQ-2002","title":"BQ-2002 · Link nicht mehr gültig","help":true,"return":true,"retry":true}
+{"lang":"de","code":"BQ-2003","title":"BQ-2003 · Freigabe abgelaufen oder entzogen","help":true,"return":true,"retry":true}
+{"lang":"de","code":"BQ-2004","title":"BQ-2004 · Lernstand auf diesem Gerät nicht verfügbar","help":true,"return":true,"retry":true}
+{"lang":"de","code":"BQ-2005","title":"BQ-2005 · Familienzuordnung fehlt","help":true,"return":true,"retry":true}
+{"lang":"de","code":"BQ-2006","title":"BQ-2006 · Vorschau nicht mehr verfügbar","help":true,"return":true,"retry":true}
+{"lang":"de","code":"BQ-2007","title":"BQ-2007 · Ansicht nicht verfügbar","help":true,"return":true,"retry":true}
+en [ 'BQ-2002', 'BQ-2003', 'BQ-2004', 'BQ-2005', 'BQ-2006', 'BQ-2007' ]
+{"lang":"en","code":"BQ-2002","title":"BQ-2002 · Link no longer valid","help":true,"return":true,"retry":true}
+{"lang":"en","code":"BQ-2003","title":"BQ-2003 · Access expired or revoked","help":true,"return":true,"retry":true}
+{"lang":"en","code":"BQ-2004","title":"BQ-2004 · Learning record unavailable on this device","help":true,"return":true,"retry":true}
+{"lang":"en","code":"BQ-2005","title":"BQ-2005 · Missing family connection","help":true,"return":true,"retry":true}
+{"lang":"en","code":"BQ-2006","title":"BQ-2006 · Preview no longer available","help":true,"return":true,"retry":true}
+{"lang":"en","code":"BQ-2007","title":"BQ-2007 · View unavailable","help":true,"return":true,"retry":true}

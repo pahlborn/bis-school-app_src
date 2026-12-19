@@ -1,0 +1,26 @@
+vor ../../sentinel/abgabe/menu/runs.json.gz 2f2b1090bc9103fddc670d649247d1ce0b31f5c8222ca8e50ef395368873c279
+menue/vor-started.png 469d27554d0f617abd83130d6a5e6c0cfd9e1b76a4784c544ee019de43e316f1
+menue/vor-arrived.png 43550985f09856b135faa4ca1dbfb29b33db3270010209f8d62933e2548d2d58
+Ziel_vorher {'pSettings': 36}
+Ziel_nachher {'BODY': 36}
+Knoten_gleich {False: 36}
+Kontur_gleich {False: 36}
+Position_gleich {False: 36}
+Sichtbar {False: 6, True: 30}
+Treffer {True: 36}
+Route_nach_Enter {'#eltern/einstellungen/freigaben': 36}
+Kontur_nach_Enter {False: 36}
+Sichtbar_nach_Enter {False: 6, True: 30}
+s02 ../../sentinel/abgabe/S02/menu/runs.json.gz 6f44e812fbc0d59d65e84c53faf061e6224f6be6bad8005732b7cbab641fd129
+menue/s02-started.png 469d27554d0f617abd83130d6a5e6c0cfd9e1b76a4784c544ee019de43e316f1
+menue/s02-arrived.png 59c34faee7e0ba78f467d41c0cb63b5ac9549ada5294f57888e1e8a0b54b3fdd
+Ziel_vorher {'pSettings': 36}
+Ziel_nachher {'pSettings': 36}
+Knoten_gleich {True: 36}
+Kontur_gleich {True: 36}
+Position_gleich {True: 36}
+Sichtbar {True: 36}
+Treffer {True: 36}
+Route_nach_Enter {'#eltern/einstellungen': 36}
+Kontur_nach_Enter {True: 36}
+Sichtbar_nach_Enter {True: 36}

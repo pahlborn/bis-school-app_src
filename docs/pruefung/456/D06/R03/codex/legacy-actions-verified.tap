@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: legacy owner opens the first practice route, while BQ-2004 alternatives require a learning record
+ok 1 - legacy owner opens the first practice route, while BQ-2004 alternatives require a learning record
+  ---
+  duration_ms: 11816.131466
+  type: 'test'
+  ...
+# Subtest: legacy teacher with current learning grant can browse local first practice, while revocation closes the route
+ok 2 - legacy teacher with current learning grant can browse local first practice, while revocation closes the route
+  ---
+  duration_ms: 13207.867995
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 28445.425548

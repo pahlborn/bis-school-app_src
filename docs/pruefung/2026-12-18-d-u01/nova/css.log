@@ -1,0 +1,10 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.addStyleTag: Provide an object with a `url`, `path` or `content` property
+    at /workspace/work/du01/nova/abgabe/css.mjs:34:22 {
+  name: 'Error'
+}
+
+Node.js v22.24.0

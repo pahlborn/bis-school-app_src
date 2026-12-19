@@ -1,0 +1,24 @@
+Die Befehle wurden im Ordner /workspace/work/du01/sentinel ausgeführt. Die mitgelieferten Skripte wurden bytegleich in S02 abgelegt.
+Es liefen höchstens zwei lokale Prüfreihen gleichzeitig. In Reihenfolge des Starts der jeweiligen Spur
+
+export APP=/workspace/work/du01/probe HEAD_QA=06bacfa5d22eb7e77a00e426e02053af611d12d8 HTML_QA=19358a4717ea38a6b76e00b5a8c0f323fb474e369a4f3782edbc34d534214d25
+export PATH=/workspace/work/tools/node_modules/.bin:$PATH PLAYWRIGHT_BROWSERS_PATH=/workspace/work/browsers NODE_USE_ENV_PROXY=0 npm_config_cache=/workspace/work/npm-cache BQ_SEED=45601 TZ=UTC
+
+Spur 1
+python3 /workspace/work/r433/reap.py node --import ./sparse.mjs end.mjs abgabe/S02/focus focus matrix >abgabe/S02/focus.log 2>&1
+bash pruefen.sh abgabe/S02 context content
+bash nachprobe.sh abgabe/S02
+
+Spur 2
+python3 /workspace/work/r433/reap.py node --import ./sparse.mjs end.mjs abgabe/S02/menu menu matrix >abgabe/S02/menu.log 2>&1
+bash pruefen.sh abgabe/S02 focus-extra menu-pairs qa rejection
+
+Auswertung
+python3 abgabe/S02/auswertung.py > abgabe/S02/Auswertung.txt
+
+Eine Wiederholung startet im Verzeichnis der Skripte in einem eigenen neuen Zielordner.
+bash pruefen.sh /pfad/zur/neuen/reproduktion
+bash nachprobe.sh /pfad/zur/neuen/reproduktion
+Die Erstauswertung von focus-extra prüft als Zusatzbedingung einen Themenlink als Nachfolger und meldet dafür 1 bei einer Kapitelüberschrift. Die gesonderte Folge chapter prüft die tatsächliche Überschrift und den unmittelbar nächsten Tab. Beide Prüffassungen bleiben getrennt.
+
+Die benutzte Python-Hilfe zur Prozessaufsicht ist als reap.py mitgeliefert. Die Befehle setzen eine lokale Linux-Umgebung mit Node 22.24.0, Playwright 1.56.1, Chromium 141, Git, Python 3 und den oben angegebenen Pfaden voraus. Der vollständige Git-Bestand einschließlich docs zum gegebenen Commit muss vorliegen. Die Anmeldungen und Speicher werden in jedem Lauf neu erzeugt. Niemand benötigt reale Konten.

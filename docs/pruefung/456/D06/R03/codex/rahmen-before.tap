@@ -1,0 +1,60 @@
+TAP version 13
+# Subtest: die App enthaelt jedes Live-Modul genau einmal und ohne import/export
+ok 1 - die App enthaelt jedes Live-Modul genau einmal und ohne import/export
+  ---
+  duration_ms: 643.913994
+  type: 'test'
+  ...
+# Subtest: echte App: Testbau setzt sich ohne Namenskonflikt zusammen; Live-Bau enthaelt keine Stufe-2-Module (US11.1)
+not ok 2 - echte App: Testbau setzt sich ohne Namenskonflikt zusammen; Live-Bau enthaelt keine Stufe-2-Module (US11.1)
+  ---
+  duration_ms: 252.121464
+  type: 'test'
+  location: '/workspace/work/d06r03/work/tests/module/rahmen.test.mjs:36:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    live: mergeLog
+
+    true !== false
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/work/d06r03/work/tests/module/rahmen.test.mjs:44:108)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: Testbau-Module fehlen im Live-Bau
+ok 3 - Testbau-Module fehlen im Live-Bau
+  ---
+  duration_ms: 1.115577
+  type: 'test'
+  ...
+# Subtest: Importe zwischen Modulen fallen weg; CRLF bleibt CRLF; Buffer bleibt Buffer
+ok 4 - Importe zwischen Modulen fallen weg; CRLF bleibt CRLF; Buffer bleibt Buffer
+  ---
+  duration_ms: 0.598325
+  type: 'test'
+  ...
+# Subtest: Regelverstoesse brechen ab
+ok 5 - Regelverstoesse brechen ab
+  ---
+  duration_ms: 3.314021
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 4
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 960.066914

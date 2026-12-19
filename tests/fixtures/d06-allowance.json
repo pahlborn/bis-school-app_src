@@ -1,0 +1,278 @@
+{
+  "baseline": "f12f53c5f8c950f94196edbdff2444e2b3e5b872",
+  "before": "9b621a943a497f25955a966be5b02a09a619d15a415689a025b7f0e15f44a6e5",
+  "after": "a555cea465220eb0dd64adb93c274d827c9b95ad4998f05e61550b3b92f5c7fc",
+  "functions": {
+    "unavailableParentTask": {
+      "after": "f9c12eed4964023d6210746d20e362ed9f37d29acca4d7ce10e2fc78c8bea4a1",
+      "range": [
+        259304,
+        259447
+      ]
+    },
+    "startParentPreview": {
+      "after": "10d632287717ffb62e5e62f126a82c03a242f9aa5690e89c64c56338d1a490ea",
+      "range": [
+        259448,
+        260528
+      ]
+    },
+    "endParentPreview": {
+      "after": "02e74ce75169ed6015139bff7bacc580ae68c1edaf1b26054cec9156ec9a1931",
+      "range": [
+        260529,
+        261507
+      ]
+    },
+    "parentKidForView": {
+      "after": "a0757e7dc8dce1fc0e451421d6c37cf1d66fedfb7c06a54b39f61ccd32eb9c8c",
+      "range": null
+    },
+    "parentLinkKid": {
+      "after": "1cdd357d82257c8f3ad8abe1bf2a9ad59e657008eb2423a45177313de710c3b1",
+      "range": [
+        649636,
+        649805
+      ]
+    },
+    "parentTarget": {
+      "after": "7c67998ff2dcdd4470dc44ab941ad14b8453a3d78ea6663743734e5e017bd5a8",
+      "range": null
+    },
+    "parentHref": {
+      "after": "e6c1f927349d002ddd5a858f6bf8faf3b7b8b34f89b7051a3e8959c6f2c50e4f",
+      "range": [
+        649806,
+        650096
+      ]
+    },
+    "d06Cause": {
+      "after": "b2084c6a73bb0950c1a9eebe3b1b6b9d1af7b16be7a70bcd9de9925cad61e1a7",
+      "range": null
+    },
+    "d06FirstName": {
+      "after": "12f6408c1f20a943ec90394412ca0053a1b738935d60e4b5f8959eb55284d4f5",
+      "range": null
+    },
+    "d06Choices": {
+      "after": "f94de465acf733c2207ba3d91566f55fbc376534818de36ce7e7f1c7ce518d21",
+      "range": null
+    },
+    "d06Notice": {
+      "after": "cf262aaf8d7c948f643692dacc1874c47c7ae3e8152da9594d873364166fe1ff",
+      "range": null
+    },
+    "d06Check": {
+      "after": "2178862fe872978f157bcb8715cd3ba0c33c26ff463b663066eb50f115f1ddcd",
+      "range": null
+    },
+    "d06Bind": {
+      "after": "8c5be84ba731a13eed39166c5eaa5dab00c9e07d7f5ba0be861ae2d529b7cfc4",
+      "range": null
+    },
+    "resolveParentRouteKid": {
+      "after": "26d3e571d561a112e4677914dc88b0285743e80421dfbf5fae63ab93702409be",
+      "range": [
+        650277,
+        650725
+      ]
+    },
+    "hasEvaluationInput": {
+      "after": "5f0d4510edfcef8ae3d7dded1aa2b495301cc1abd2bbdda7ba2d4a4ae872e20b",
+      "range": null
+    },
+    "confirmEvaluationLeave": {
+      "after": "6258aef1439b882fc897828c4c0559dcae3195bc334920813a7619a7aa05b4b1",
+      "range": null
+    },
+    "resumeEvaluationDraft": {
+      "after": "138111d6c76d72e3f3fb7a93b661d2c283ecb891bd5e449c6120a4b5d1b24399",
+      "range": null
+    },
+    "leavesEvaluation": {
+      "after": "0c37065351a75abee1405cae729663f084de171d1096b852737ff72526f6026b",
+      "range": null
+    },
+    "navigateParent": {
+      "after": "e132cb4cd9efee353024201e56a894dd1e0a983733db1e2f5f966f228ae98e65",
+      "range": [
+        650726,
+        651071
+      ]
+    },
+    "parentRoute": {
+      "after": "8633bedc56a80bdfb4d6c487b8bdc933cad9e64c6d484d6391916e981e2a0b79",
+      "range": [
+        651072,
+        651275
+      ]
+    },
+    "focusParentIssue": {
+      "after": "271755acb261f08149cd0ba6d8fb4e16a6b2ba91d7567796daaabfdd7ea9ef51",
+      "range": null
+    },
+    "scrollToRouteSec": {
+      "after": "8dd8e60673301d26a0e920cae15e75abd7e170fb7c2dc8317be851580b16c1cc",
+      "range": [
+        655483,
+        656793
+      ]
+    },
+    "applyParentRoute": {
+      "after": "8c37d9c41adcb9c8c106872ce8a441ac1c9e18e5965da6a4d96d195db28d8079",
+      "range": [
+        656794,
+        659711
+      ]
+    },
+    "returnToParentOverview": {
+      "after": "0eb5e4570f35e72f39b1ba550e2f6d9c6928ea0e2b0c87aaa4e768b3c2f26a6e",
+      "range": [
+        660159,
+        660416
+      ]
+    },
+    "syncRejectionsHTML": {
+      "after": "d2cc5905528abbba660c4567d3b0b632c65e7f8bef59ef3b22f7528b32ffc93a",
+      "range": [
+        666824,
+        670647
+      ]
+    },
+    "issueSummary": {
+      "after": "64c8a27e833253df90de80db96516f954b086f58c07d570e0991fb4636b21959",
+      "range": [
+        670648,
+        670719
+      ]
+    },
+    "issueHeadings": {
+      "after": "091c870f302f9c57d34aa2a52bb119a8bc8e0763238aa4ba47b48bb517a6b228",
+      "range": null
+    },
+    "d06Info": {
+      "after": "e359d745593674257e0fa6529f29a17d4a6c40d899d42345a8c40b76f86f9e23",
+      "range": null
+    },
+    "d06Issues": {
+      "after": "77f0ad4114738a59d4d496efe787d1930cf2aa2a69cd0da3a0abeddb001ba51b",
+      "range": null
+    },
+    "issueHTML": {
+      "after": "3334053e4d7cdb70dbef796979004d3c60ca395eb76ce788dc311dd8230910fb",
+      "range": null
+    },
+    "parentHelpBody": {
+      "after": "37f8726211852699651466dd6122f70a3673e8d27dcc24b8672e6d414ef189f2",
+      "range": [
+        688594,
+        710048
+      ]
+    },
+    "helpViewHTML": {
+      "after": "c12070be0b269dbff9796bcad115312a94aad19291afb9f4163e1a1c13b40d74",
+      "range": [
+        711439,
+        712461
+      ]
+    },
+    "refreshUnavailableRoute": {
+      "after": "3f902df686faa2e29753fd3d1348486b2ff62f2b78a168a3ef31f51349caf1a1",
+      "range": [
+        713724,
+        714036
+      ]
+    },
+    "renderSheets": {
+      "after": "6c351bedb19a71030a529234ced5470e339fa99408fbfec32b88aee1587b6f3b",
+      "range": [
+        719838,
+        735014
+      ]
+    },
+    "parentLock": {
+      "after": "2c2e1423bc8a59d9df3b91e5090e2c4ce252aa518f6f4ab132857a65e28d36b5",
+      "range": [
+        762688,
+        763314
+      ]
+    },
+    "kidHasData": {
+      "after": "cd7cfdbd9063dd5b387c3792b1b663364e6e0d733b48f00230b7efa5dc2e782b",
+      "range": [
+        765222,
+        765524
+      ]
+    },
+    "kidChoices": {
+      "after": "829ab93d34f6d023a77255f6ea33f7da86b5be83acfa4f72420312be394ce6db",
+      "range": [
+        765762,
+        765892
+      ]
+    },
+    "bindParentHeader": {
+      "after": "7c23b068f96f262e89fe5c426c34f6ac68eaee5892e8d441511f07b7fc179fd4",
+      "range": [
+        777788,
+        779266
+      ]
+    },
+    "parentHeaderHTML": {
+      "after": "a235f4aefc0551c21559e552a8e93b5d7bcb521b0d3cc82d25756de2f6f19f38",
+      "range": [
+        781575,
+        786961
+      ]
+    },
+    "kontoNeuZeichnen": {
+      "after": "7779ca73740bd7a282d3e0c15cbb57f5ffd5760d8d99ed0a653c294080daacb3",
+      "range": [
+        883777,
+        885094
+      ]
+    },
+    "kontoZeileBinden": {
+      "after": "aeece8ef8fbde675c901889ff99edfe68fc28fce8001494304ac0b0bc5a72182",
+      "range": [
+        890407,
+        891123
+      ]
+    },
+    "parentLoadingHelpHTML": {
+      "after": "6bfdfa51a4f32eec64328368798d12523c5abab7675060bf994f1fb02ad27992",
+      "range": [
+        906075,
+        907826
+      ]
+    },
+    "kontoBinden": {
+      "after": "07ec5aa4d48751a61213ae1b9b59963710e375cd94da3de7e68bf3a0f4bac417",
+      "range": [
+        965863,
+        981743
+      ]
+    },
+    "bindSchoolEvaluation": {
+      "after": "02bd2b465995758eccbb8dacbe58a8505ba7f77ca1c1fca500bc62cce7ef3072",
+      "range": [
+        1049767,
+        1065368
+      ]
+    },
+    "bindParentSettings": {
+      "after": "4cb247355a3b0906c922f7d834dab603267d90dcf1840096b0c9cd7d798da824",
+      "range": [
+        1077226,
+        1079271
+      ]
+    },
+    "viewedKid": {
+      "after": "10f97c2be3a260bc0eb7d25ff97d5009e45d3b4d06b2e13b32584e58a865b168",
+      "range": [
+        766101,
+        766510
+      ]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+A01-Auftrag https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7775729020
+A01-Phase0 https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7775824230
+A01-Empfang https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7775887824
+A01-Menu https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7776082268
+A01-Fokus https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7776192890
+A01-QA https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7776219756
+A01-Pisolala https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7776262972
+A01-Bericht https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7776337036
+F01-1 https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7839877286
+F01-2 https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7839996677
+F01-3 https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7840049566
+F01-4 https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7840198680
+F01-5 https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7840277761
+D-U01 https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7840405798
