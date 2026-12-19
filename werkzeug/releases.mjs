@@ -11,14 +11,23 @@ export const RELEASE_NOTES = {
   current: {
     epics: [],
     stories: [
+      {en: "In the test version, parents can preview and confirm a school evaluation before bringing it into Big Quest.", de: "In der Testfassung können Eltern eine Evaluation vor der Übernahme in Big Quest in der Vorschau prüfen und bestätigen."}
+    ],
+    bugfixes: [
+      {en: "The sync notice shows when Big Quest is still loading. If something is rejected, the warning and help show what you can do next.", de: "Die Abgleichmeldung zeigt, wenn Big Quest noch lädt. Bei einer Zurückweisung erklären der Warnhinweis und die Hilfe, was Sie als Nächstes tun können."}
+    ]
+  },
+  history: [{
+    version: "V 0.166.12 (Betaversion)",
+    epics: [],
+    stories: [
       {en: "In “At a glance,” you can see when your child last practiced and what has changed since your last visit. Select a topic to see the details in the subject view.", de: "Unter „Auf einen Blick“ sehen Sie, wann Ihr Kind zuletzt geübt hat und was sich seit Ihrem letzten Besuch verändert hat. Wählen Sie ein Thema, um die Einzelheiten in der Fachansicht zu sehen."},
       {en: "The card separates the school assessment from your child’s progress in Big Quest. It shows what your child needs for the next title and offers an idea for practicing at home when one is available.", de: "Die Karte zeigt die Einstufung der Schule getrennt vom Übungsstand in Big Quest. Sie sehen, was für den nächsten Titel noch nötig ist. Wenn es zum Thema eine passende Anregung gibt, finden Sie diese am Ende der Karte."}
     ],
     bugfixes: [
       {en: "“At a glance” now shows up to two of the most recently practiced topics rated Meeting expectations (M) or Extending (E). A single correct answer in a topic below those levels no longer replaces a secure topic.", de: "„Auf einen Blick“ zeigt jetzt bis zu zwei der zuletzt geübten Themen auf den Stufen Meeting expectations (M) oder Extending (E). Eine einzelne richtige Antwort in einem Thema unterhalb dieser Stufen verdrängt kein sicheres Thema mehr."}
     ]
-  },
-  history: [{
+  }, {
     version: "V 0.166.11 (Betaversion)",
     epics: [],
     stories: [],
