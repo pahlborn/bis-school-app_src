@@ -39,7 +39,17 @@ test('L6 actual Info consumers and warning descendants keep canonical light/dark
   await infoSubject(p);await p.locator('[data-ppreview="round"]').click();await p.locator('#parentPreviewNote').waitFor();await assertNotice(p,'#parentPreviewNote','info',theme);await p.locator('#quitBtn').click();
   await elternSeite(p,'grants');assert.equal(await p.locator('[data-focused-setting="grants"] > p').first().evaluate(e=>!e.classList.contains('bq-notice')&&!e.classList.contains('phow')),true,'Guide10 overview explanation is plain prose');await elternSeite(p,'support');assertInfoPaint(await noticePaint(p),theme);
   await elternMenueAktion(p,'#pPractice');const badges=p.locator('.bq-badge--focus-neutral');assert.ok(await badges.count()>0,'actual neutral info badges');const rows=await noticePaint(p);assert.ok(assertInfoPaint(rows,theme).some(x=>x.classes.includes('bq-badge--focus-neutral')));
-  await elternSeite(p,'home');await p.evaluate(()=>window.__l6NoticeFixture.loading('loading'));const loading=p.locator('[data-parent-load-notice]');await loading.waitFor();assert.deepEqual(await loading.evaluate(e=>{const s=getComputedStyle(e);return[s.color,s.backgroundColor]}),expected[theme].info);await p.evaluate(()=>window.__l6NoticeFixture.loading('error'));assert.deepEqual(await p.locator('[data-parent-load-notice]').evaluate(e=>{const s=getComputedStyle(e);return[s.color,s.backgroundColor]}),theme==='light'?['rgb(163, 44, 50)','rgb(253, 232, 232)']:['rgb(255, 200, 204)','rgb(75, 37, 43)'],'actual error retains semantic paint');await p.evaluate(()=>window.__l6NoticeFixture.loading(null));
+  await elternSeite(p,'home');
+  const paint=locator=>locator.evaluate(element=>{const style=getComputedStyle(element);return [style.color,style.backgroundColor];});
+  await p.evaluate(()=>window.__l6NoticeFixture.loading('loading'));
+  const loading=p.locator('[data-parent-load-notice]').filter({has:p.locator('[data-parent-work]')});
+  await loading.waitFor();
+  assert.deepEqual(await paint(loading),expected[theme].info,'visible loading notice keeps Info paint');
+  await p.evaluate(()=>window.__l6NoticeFixture.loading('error'));
+  const error=p.locator('[data-parent-load-notice][data-sync-error="BQ-3001"] > .bq-sync-message.bq-notice--error');
+  await error.waitFor();
+  assert.deepEqual(await paint(error),theme==='light'?['rgb(163, 44, 50)','rgb(253, 232, 232)']:['rgb(255, 200, 204)','rgb(75, 37, 43)'],'visible failed sync notice retains error paint');
+  await p.evaluate(()=>window.__l6NoticeFixture.loading(null));
  }
  await p.emulateMedia({colorScheme:'light'});await p.waitForFunction(()=>document.documentElement.dataset.theme==='light');await elternSeite(p,'home');
  await elternSeite(p,'support');const original=await noticePaint(p);assertInfoPaint(original,'light');const fault=await p.addStyleTag({content:'.phow{color:var(--bq-ink)!important}'});const actualFault=await noticePaint(p);assert.throws(()=>assertInfoPaint(actualFault,'light'),assert.AssertionError);await fault.evaluate(e=>e.remove());assertInfoPaint(await noticePaint(p),'light');

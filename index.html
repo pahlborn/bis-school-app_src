@@ -10407,7 +10407,7 @@ function parentLoadingHTML(){
     <button type="button" class="bq-button bq-button--secondary" id="pSyncHelp3001" data-sync-help-code="BQ-3001">${de?'Synchronisierung fehlgeschlagen':'Sync failed'}</button>
     <button type="button" class="bq-button bq-button--secondary" id="pSyncHelp3002" data-sync-help-code="BQ-3002">${de?'Abgleicheinträge nicht übernommen':'Sync entries not accepted'} (${rejected})</button>
     <button type="button" class="bq-button bq-button--secondary" data-sync-help-back>${de?'Zurück':'Back'}</button></section>`:'';
-  return `<div data-parent-load-notice${error?' data-sync-error="BQ-3001"':''}>${error||rejected?
+  return `<div${loading&&!error&&!rejected?' class="phow bq-notice"':''} data-parent-load-notice${error?' data-sync-error="BQ-3001"':''}>${error||rejected?
     `<div class="bq-notice bq-sync-message ${error?'bq-notice--error':'bq-soft-card'}">${status}${reason?`<p data-sync-reason>${esc(reason)}</p>`:''}${rejected?`<strong class="bq-sync-count">${rejection}</strong>`:''}<div class="bq-sync-actions">${retry}${helpButton}</div></div>${chooser}`:status}</div>`;
 }
 function parentLoadingHelpHTML(){

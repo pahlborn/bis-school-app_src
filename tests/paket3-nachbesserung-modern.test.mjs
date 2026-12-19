@@ -43,17 +43,50 @@ test('modern profile: semantic reading, two destinations, preview return and una
 });
 test('modern sync rejection runs through the actual reader to BQ-3002; a later sync keeps honest history',async t=>{
  const{page,errors,storage,otherLink}=await modern(t);const access=githubSpeicher({repo:REPO,token:TOKEN,basis:storage.basis}).geraet('d_SyntheticRejected');const parent=await page.evaluate(()=>window.__fixModern.kontoIch().kennung);
- assert.equal(await page.locator('[data-sync-details]').count(),0);
- const area='person:'+parent;await access.put(area,'d_SyntheticRejected',{nr:1,inhalt:{v:1,kv:1,eintraege:[{id:'e_bad',iv:'AAAA',ct:'AAAA'}]}});
- // Reuse the E1 test bridge so Chromium retains the real sync promise until it settles.
+ const count=page.locator('.phdr [data-parent-load-notice] .bq-sync-count');
+ assert.equal(await count.count(),0);
+ // Reuse the E1 bridge so Chromium retains the real sync promise until it settles.
  await page.evaluate(()=>{window.__step2={kontoAbgleich:window.__fixModern.kontoAbgleich};});
- await retainedActualSync(page);await page.waitForSelector('[data-sync-details]');
- const rejection=await page.evaluate(()=>JSON.parse(localStorage.getItem('bq_abgleichVerworfen')));assert.ok(rejection.some(x=>x.grund==='entschluesseln'&&x.bereich===area&&x.am));
- await page.locator('[data-sync-details]').click();await page.waitForSelector('[data-issue="BQ-3002"][open]');const issue=page.locator('[data-issue="BQ-3002"]');assert.match(await issue.innerText(),/could not be decrypted|nicht entschlüsselt/);assert.match(await issue.innerText(),/last observed|zuletzt beobachteten/);assert.equal(await issue.locator('dd,[data-sync-history]').count(),0,'technical history is absent from parent DOM');assert.equal(await issue.locator('button').count(),1);assert.equal(await issue.locator('[data-sync-ack]').count(),1,'L6 only adds the authorized reading receipt');
- const shown=await issue.textContent();assert.ok(!shown.includes(TOKEN));assert.ok(!shown.includes('Synthetic Child'));assert.ok(!shown.includes('AAAA'));
+ await retainedActualSync(page);
+ const area='person:'+parent;await access.put(area,'d_SyntheticRejected',{nr:1,inhalt:{v:1,kv:1,eintraege:[{id:'e_bad',iv:'AAAA',ct:'AAAA'}]}});
+ await retainedActualSync(page);
+ const observed=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('bq_abgleichBeobachtung')));
+ const report=await observed();
+ const rejection=await page.evaluate(()=>JSON.parse(localStorage.getItem('bq_abgleichVerworfen')));
+ const [entry]=report.aktuell;
+ assert.equal(report.aktuell.length,1);
+ assert.equal(entry.grund,'entschluesseln');
+ assert.equal(entry.bereich,area);
+ assert.ok(Number.isFinite(Date.parse(entry.am)));
+ assert.ok(rejection.some(x=>x.grund===entry.grund&&x.bereich===entry.bereich&&x.am===entry.am));
+ const warning=page.locator('.phdr > #kSync + [data-parent-load-notice][data-sync-error="BQ-3001"]');
+ await warning.locator('.bq-sync-message.bq-notice--error').waitFor();
+ const de=await page.locator('.phdr [data-plang="en"]').count()===1;
+ assert.equal(await count.innerText(),de?'1 Eintrag wurde zurückgewiesen.':'1 entry was rejected.');
+ await warning.locator('#pSyncHelp').click();
+ await warning.locator('[data-sync-help-panel] [data-sync-help-code="BQ-3002"]').click();
+ const issue=page.locator('[data-issue="BQ-3002"][open]');
+ await issue.waitFor();
+ const presentation=await issue.evaluate(article=>({shown:article.innerText,rows:article.querySelectorAll('[data-sync-current]').length,
+  history:article.querySelectorAll('dd,[data-sync-history]').length,buttons:article.querySelectorAll('button').length,
+  receipts:[...article.querySelectorAll('button[data-sync-ack]')].map(button=>({visible:button.checkVisibility(),text:button.innerText})),
+  sequence:JSON.parse(localStorage.getItem('bq_abgleichBeobachtung')).folge}));
+ assert.equal(presentation.sequence,report.folge,'article and warning refer to the same observation');
+ assert.equal(presentation.rows,1);
+ assert.match(presentation.shown,/could not be decrypted|nicht entschlüsselt/);
+ assert.match(presentation.shown,/last observed|zuletzt beobachteten/);
+ assert.equal(presentation.history,0,'technical history is absent from parent DOM');
+ assert.equal(presentation.buttons,1);
+ assert.deepEqual(presentation.receipts,[{visible:true,text:de?'Ausblenden':'Hide'}],'L6 only adds the authorized reading receipt');
+ assert.ok(!presentation.shown.includes(TOKEN));assert.ok(!presentation.shown.includes('Synthetic Child'));assert.ok(!presentation.shown.includes('AAAA'));
  await retainedActualSync(page);assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('bq_abgleichVerworfen'))),rejection);
- assert.equal(await page.locator('[data-sync-details],[data-sync-current]').count(),0,'actual later clean same-area report resolves alert');await page.reload();await page.waitForSelector('#pMenu');await page.evaluate(()=>location.hash='#eltern/hilfe/BQ-3002');await page.waitForSelector('[data-issue="BQ-3002"][open]');assert.equal(await page.locator('[data-sync-current],[data-sync-history]').count(),0,'parent does not receive retained Admin history');
- await elternMenueAktion(page,'#parentClose');await page.goto(otherLink);await register(page);await page.locator('#recGo').click();await page.locator('#welcomeGo').click();await page.waitForSelector('#pMenu');assert.equal(await page.locator('[data-sync-details]').count(),0,'other actual parent has no access to the first parent’s diagnostic');
+ const clean=await observed();
+ assert.ok(clean.bereiche[area].erledigt>report.folge,'a newer complete successful sync resolved the same area');
+ assert.equal(await count.count(),0);
+ assert.equal(await issue.locator('[data-sync-current]').count(),0);
+ assert.equal(await issue.locator('[data-sync-ack]').count(),0);
+ await page.reload();await page.waitForSelector('#pMenu');await page.evaluate(()=>location.hash='#eltern/hilfe/BQ-3002');await page.waitForSelector('[data-issue="BQ-3002"][open]');assert.equal(await page.locator('[data-sync-current],[data-sync-history]').count(),0,'parent does not receive retained Admin history');
+ await elternMenueAktion(page,'#parentClose');await page.goto(otherLink);await register(page);await page.locator('#recGo').click();await page.locator('#welcomeGo').click();await page.waitForSelector('#pMenu');assert.equal(await count.count(),0,'other actual parent has no access to the first parent’s diagnostic');
  await page.evaluate(()=>location.hash='#eltern/hilfe/BQ-3002');await page.waitForSelector('[data-issue="BQ-3002"][open]');assert.equal(await page.locator('.pdiag').count(),0,'direct route rechecks the current actor');assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('bq_abgleichVerworfen'))),rejection,'account switch does not erase the existing record');assert.deepEqual(errors,[]);
 });
 
@@ -75,8 +108,22 @@ test('modern membership permits saved rejection diagnosis before child content i
  const saved=[{bereich:'kind:lern:'+id,grund:'unterschrift',am:'2026-12-01T10:00:00.000Z'},{bereich:'kind:lern:p_00000000000000000000000000',grund:'entschluesseln',am:'2026-12-01T09:00:00.000Z'}];
  await page.evaluate(({id,saved})=>{for(const key of Object.keys(localStorage))if(key.startsWith('bq2_'+id+'__'))localStorage.removeItem(key);window.__fixModern.observe(saved);window.__fixModern.renderSheets();},{id,saved});
  assert.ok(await page.evaluate(id=>window.__fixModern.verb().kinder.some(c=>c.id===id),id),'real family membership still exists');assert.equal(await page.evaluate(id=>Object.keys(localStorage).filter(k=>k.startsWith('bq2_'+id+'__')).length,id),0);
- assert.equal(await page.locator('#pRouteUnavailable').count(),0,'cache absence is not a permission denial');assert.equal(new URLSearchParams((await page.locator('[data-sync-details]').getAttribute('href')).split('?')[1]).get('kind'),id,'diagnostic href retains the permitted child');
- assert.match(await page.locator('#kSync').innerText(),/1 current rejection|1 aktuelle Zurückweisung/);await page.locator('[data-sync-details]').click();await page.waitForSelector('[data-issue="BQ-3002"][open]');assert.equal(await page.locator('.pdiag').count(),1);assert.match(await page.locator('.pdiag').innerText(),/signature|Signatur/);assert.doesNotMatch(await page.locator('.pdiag').innerText(),/decrypted|entschlüsselt/);assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('bq_abgleichVerworfen')).map(({am,beobachtung,...r})=>r)),saved.map(({am,...r})=>r),'no rejection history is erased; actual observation owns its time');assert.deepEqual(f.errors,[]);
+ assert.equal(await page.locator('#pRouteUnavailable').count(),0,'cache absence is not a permission denial');
+ const notice=page.locator('.phdr > #kSync + [data-parent-load-notice]');
+ const de=await page.locator('.phdr [data-plang="en"]').count()===1;
+ assert.equal(await notice.locator('.bq-sync-count').innerText(),de?'1 Eintrag wurde zurückgewiesen.':'1 entry was rejected.');
+ await notice.locator('#pSyncHelp[data-sync-details]').click();
+ const issue=page.locator('[data-issue="BQ-3002"][open]');
+ await issue.waitFor();
+ const route=new URL(page.url()).hash;
+ assert.equal(route.split('?')[0],'#eltern/hilfe/BQ-3002');
+ assert.equal(new URLSearchParams(route.split('?')[1]).get('kind'),id,'the real diagnostic action retains the permitted child');
+ assert.equal(await page.locator('#pRouteUnavailable').count(),0);
+ const current=issue.locator('.pdiag[data-sync-current]');
+ assert.equal(await current.count(),1);
+ assert.match(await current.innerText(),/signature|Signatur/);
+ assert.doesNotMatch(await issue.innerText(),/decrypted|entschlüsselt|p_00000000000000000000000000/);
+ assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('bq_abgleichVerworfen')).map(({am,beobachtung,...r})=>r)),saved.map(({am,...r})=>r),'no rejection history is erased; actual observation owns its time');assert.deepEqual(f.errors,[]);
 });
 
 

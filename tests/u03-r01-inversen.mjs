@@ -7,6 +7,9 @@ const sha=source=>createHash('sha256').update(source).digest('hex');
 const base='8a83165d65d2b1b3935a3d399d0dcebde6d255e2';
 const before='ef02c475ebdbc66ae443bbfb848c9ff409afca75eb8312b04fb4aa849426df18';
 const after='0f40cd1885cb5453f6daba1ceb748828171e773b7d2378e28331a55d6b2646eb';
+const r02Source='6fcff8f81e00123713faf98df41f49365c24a53f97d05c1090a28c19de2e62ef';
+const r02Loading='7747a1b5bd0ef96d17e90ba6554ff3d449b607ae304c27fc938bcdfd7654ceaa';
+const r02InfoClass="${loading&&!error&&!rejected?' class=\"phow bq-notice\"':''}";
 const functions={
   parentSubjectHTML:'9a40845fddb6976eca4a44ab33cb6cc5023d565a6534b93e9483fb39d5675337',
   applyParentRoute:'c4d7655edba4b7437d31f486a0ed5bc85467c0b1f8e0a166bd2fb25dbbef5f16',
@@ -31,14 +34,25 @@ function reviewedU03(){
   }
   return baseline;
 }
+function removeR02InfoClass(source,previous){
+  const parts=source.split(r02InfoClass);
+  assert.equal(parts.length,2,'BQ-BUG-010 exact class expression');
+  const restored=parts.join('');
+  assert.equal(sha(restored),previous,'BQ-BUG-010 restores every R01 byte');
+  return restored;
+}
 export function withoutR01(file,source){
-  return file==='index.html'&&sha(source)===after?reviewedU03():source;
+  if(file!=='index.html')return source;
+  if(sha(source)===r02Source)source=removeR02InfoClass(source,after);
+  return sha(source)===after?reviewedU03():source;
 }
 export function invertR01Functions(actual){
   const result={...actual};
   for(const [name,digest] of Object.entries(functions)){
-    const fn=actual[name];
-    if(typeof fn!=='string'||sha(fn)!==digest)continue;
+    let fn=actual[name];
+    if(typeof fn!=='string')continue;
+    if(name==='parentLoadingHTML'&&sha(fn)===r02Loading)fn=removeR02InfoClass(fn,digest);
+    if(sha(fn)!==digest)continue;
     const declaration=new RegExp('^(?:async )?function '+name+'[(].*?^}', 'ms');
     result[name]=reviewedU03().match(declaration)[0];
   }
