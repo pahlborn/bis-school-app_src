@@ -113,7 +113,7 @@ for(const [lang,copy] of Object.entries(labels))test('F-014-Z02/S02 · '+lang+' 
   assert.equal((await state(p)).last,0);
   assert.equal(await line(p),copy.neutral);
   assert.ok((await notice.innerText()).includes(copy.offline));
-  assert.equal(await retry.innerText(),copy.retry);
+  assert.equal(await retry.getAttribute('aria-label'),copy.retry);
   await notice.locator('[data-parent-load-help]').click();
   const help=await p.locator('[data-issue="BQ-3001"][open]').innerText();
   for(const key of ['failed','last','session','retry'])assert.ok(help.includes(copy[key]),copy[key]);

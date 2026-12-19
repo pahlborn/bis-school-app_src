@@ -636,6 +636,16 @@ ol.steps:not(.bq-step-list):not(.bq-step-cards){padding-left:1.3em;display:flex;
 @media (prefers-reduced-motion:reduce){[data-bq-spin]::before{display:none}}
 #kSync{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
 #kSync>.info-btn{margin-inline-end:0}
+#aboutBody .phdr > [data-parent-load-notice]{display:grid;gap:8px;line-height:1.5}
+#aboutBody .phdr .bq-sync-message{display:grid;gap:8px;padding:12px 14px;border:0;border-radius:var(--bq-radius);font-size:1rem}
+#aboutBody .phdr .bq-sync-count{font-weight:700}
+#aboutBody .phdr .bq-sync-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#aboutBody .phdr .bq-sync-icon{position:relative;flex:none;width:max(44px,1.8rem);height:max(44px,1.8rem);margin:0;padding:5px;color:var(--bq-ink);font-size:1rem;line-height:1}
+#aboutBody .phdr .bq-sync-icon::before{content:'';position:absolute;inset:-1px;border-radius:0}
+#aboutBody .phdr .bq-sync-icon svg{width:max(24px,1rem);height:max(24px,1rem);flex:none}
+#aboutBody .phdr [data-sync-reason]{margin:0}
+#aboutBody .phdr .bq-sync-icon,#aboutBody .phdr [data-sync-help-panel] :is(button,h3){scroll-margin-block:14px}
+#aboutBody .phdr [data-sync-help-panel]{display:grid;justify-items:start;gap:12px;padding:12px;min-width:0}
 #aboutBody [data-issue="BQ-2004"] :is(summary,button,a[href]){scroll-margin-block:8px}
 /* Extras only. Keep the existing inline metrics and symbol. The transparent
    target clears the following text and stays still during the pressed state. */
@@ -849,8 +859,6 @@ body.bq{padding:0;height:auto;min-height:100vh;background:var(--bq-bg)}body.bq-c
 
 .bq .psw:disabled{color:var(--bq-disabled-ink)}
 .bq .bq-inline-link{min-height:0;min-width:0;width:auto;height:auto;display:inline;margin:0;padding:0;font:inherit;vertical-align:baseline}
-/* The sync help action stands alone, outside the notice text. */
-.bq [data-parent-load-notice] a[data-parent-load-help]{display:inline-flex;align-items:center;min-height:46px;min-width:44px}
 @media(max-width:520px){.phdr .phdr-act{margin-left:0}}
 /* The guide has no child subject board: preserve its existing placement, using shared cards/tokens. */
 .subjects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.bq .subject{display:flex;flex-direction:column;align-items:flex-start;text-align:start}
@@ -6682,6 +6690,7 @@ function parentPauseMoon(held){
     ${held?'<path d="M18 5h4 M20 3v4"/>':''}<path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>`;
 }
 let parentUnlockUndo=null;
+function parentQuestUnlockScope(){return [parentEpoch,childNs(),adultUser?.user||null].join('|');}
 function parentSubjectHTML(key){
   if(accountsOn()&&!viewedKid())return parentHomeHTML();
   const grant=viewerGrant(),back=`<div class="bq-flow-nav"><a class="bq-button bq-button--secondary bq-back" href="#eltern" id="pBack">${PL()==='de'?'‹ Übersicht':'‹ Overview'}</a></div>`;
@@ -6704,7 +6713,8 @@ function parentSubjectHTML(key){
         <div class="pq3 bq-detail-footer"><div class="bq-actions"><button type="button" class="bq-button bq-button--text" id="pPreview-${k}" data-ppreview="${k}">👀 ${de?'Aufgaben ansehen':'View tasks'}</button>${teacher?'':`<button type="button" class="bq-button bq-button--text" id="pWorksheet-${k}" data-psheetq="${k}" title="${HQ_T[PL()].sheet}">📄 ${de?'Übungsblatt':'Practice sheet'}</button>`}</div></div></div></details>`;}).join('');
   const locked=s.items.filter(k=>WORLDS[k]&&!isArchived(WORLDS[k])&&isLocked(k));
   const coming=`<details class="pcard ppreview bq-card bq-card-disclosure" open><summary><h2>🔭 Coming up</h2><span class="bq-muted"> · ${locked.length} ${de?'Quest':'quest'}${locked.length===1?'':'s'} ${de?'noch nicht freigegeben':'not available yet'}</span></summary><div class="bq-stack"><p class="small">${de?`So sieht ${nm} diese Quests: gesperrt, in derselben Reihenfolge. Mit „Freigeben“ übt Big Quest sie mit, auch wenn sie in der Schule noch nicht drankamen.`:'These quests follow the same order as for your child. Turn on a quest to include it in practice, even if it has not come up at school yet.'}</p>${locked.map(k=>`<div class="bq-locked-row" data-coming-quest="${k}"><span class="bq-lock-symbol" aria-hidden="true">🔒</span><div class="bq-locked-copy"><b>${esc(WORLDS[k].name)}</b><div class="small">${esc(qInfo(k,0))}</div>${topicRequestHTML(k,de,teacher)}</div>${teacher?`<span class="small">${T.pvOff}</span>`:`<button type="button" class="bq-button btn small" data-punlock="${k}" aria-pressed="false">${de?'Freigeben':'Turn on'}</button>`}</div>`).join('')}<div class="bq-actions"><button type="button" class="bq-button bq-button--text pquest-link" data-all-unlocks>${de?'Alle Fächer: Evaluations & Aufgabensteuerung › Quests freigeben ›':'All subjects: Evaluations & practice settings › Turn on quests ›'}</button></div></div></details>`;
-  const undo=parentUnlockUndo&&s.items.includes(parentUnlockUndo)?`<p class="bq-notice bq-notice--success punlock-confirm">✓ ${esc(WORLDS[parentUnlockUndo].name)} ${de?`ist freigegeben und steht jetzt bei den offenen Quests von ${nm}.`:'is available and now appears with the open quests.'} <button type="button" class="bq-button btn small" data-punlock-undo="${parentUnlockUndo}">${de?'Rückgängig':'Undo'}</button></p>`:'';
+  const opened=parentUnlockUndo?.scope===parentQuestUnlockScope()&&!teacher?parentUnlockUndo.quest:null;
+  const undo=opened&&s.items.includes(opened)&&!isLocked(opened)?`<p class="bq-notice bq-notice--success punlock-confirm">✓ ${esc(WORLDS[opened].name)} ${de?`ist freigegeben und steht jetzt bei den offenen Quests von ${nm}.`:'is available and now appears with the open quests.'} <button type="button" class="bq-button btn small" data-punlock-undo="${opened}">${de?'Rückgängig':'Undo'}</button></p>`:'';
   return back+`<h1 class="psubjtitle">${esc(s.name)}${['learner','events'].includes(key)?'':' · '+parentCountsText(s)}</h1>${cards?`<div class="pquests bq-card"><h2>${de?'Themen':'Topics'}</h2>${cards}</div>`:''}${coming}${undo}<div class="bq-card pfmode"><div class="bq-row"><span><strong>${de?'Fokus':'Focus'} · ${man?T.fMan:T.fAuto}</strong> <span class="bq-muted">· ${de?'gilt für alle Fächer':'applies to all subjects'}</span> · </span><a class="bq-button bq-button--text" href="#eltern/steuerung" data-practice-go>${de?'Anpassen unter Evaluations & Aufgabensteuerung ›':'Adjust in Evaluations & Practice Settings ›'}</a></span></div></div>${legendHTML(true)}<p class="small psubject-disclaimer">${de?'Learning goals stammen aus den Evaluations der Lehrkraft. Diese Einschätzung sehen Sie und, mit Ihrer Freigabe, eine Lehrkraft.':'Learning goals come from the teacher’s evaluations. You can see this summary – and, with your permission, a teacher.'}</p>`;
 }
 
@@ -7653,7 +7663,12 @@ function applyParentRoute(retry=false){
   if($('#pRouteNoContent'))$('#pRouteNoContent').focus();
   else if(parentEntry?.reading){
     restoreReading($('#aboutBody'),window,parentEntry.reading);
-    if(parentEntry.returnFocus)document.getElementById(parentEntry.returnFocus)?.focus({preventScroll:true});
+    const id=parentEntry.returnFocus;
+    if(id){
+      const target=document.getElementById(id)||(/^pSyncHelp(?:300[12])?$/.test(id)?$('#pSyncHelp')||$('#kSync'):null);
+      target?.focus({preventScroll:true});
+      if(target?.closest('.phdr')&&/^pSyncHelp/.test(id))showParentTarget(target);
+    }
   }
   else{window.scrollTo(0,0);scrollToRouteSec(r);}
   if(document.activeElement===document.body){
@@ -7671,6 +7686,9 @@ function closeParentView(){
 }
 function returnToParentOverview(){
   const previous=parentReadings.get(parentEntry?.previous),context=previous?.context;
+  if(/^BQ-300[12]$/.test(parentRoute()?.issue||'')&&/^pSyncHelp(?:300[12])?$/.test(previous?.returnFocus||'')){
+    rememberParent();history.back();return;
+  }
   if(state.routeIssueHelp){
     // A directly opened help link has no safe default person to return to.
     if(previous){rememberParent();history.back();return;}
@@ -8431,7 +8449,15 @@ function renderSheets(){
     if(parentEntry)parentEntry.returnFocus=b.id;
     navigateParent(b.getAttribute('href'));
   }));
-  body.querySelectorAll('[data-punlock],[data-punlock-undo]').forEach(b=>b.addEventListener('click',()=>{if(!parentAccess||isTeacher())return;const undo=!!b.dataset.punlockUndo,k=b.dataset.punlock||b.dataset.punlockUndo;setQuestAvailable(k,undo?false:true);parentUnlockUndo=undo?null:k;renderHome();renderSheets();}));
+  const unlockScope=parentQuestUnlockScope();
+  body.querySelectorAll('[data-punlock],[data-punlock-undo]').forEach(b=>b.addEventListener('click',()=>{
+    if(!parentAccess||isTeacher()||!b.isConnected||unlockScope!==parentQuestUnlockScope())return;
+    const undo=!!b.dataset.punlockUndo,k=b.dataset.punlock||b.dataset.punlockUndo;
+    if(undo&&(parentUnlockUndo?.quest!==k||parentUnlockUndo.scope!==unlockScope||isLocked(k)))return;
+    if(!setQuestAvailable(k,!undo))return;
+    parentUnlockUndo=undo?null:{quest:k,scope:unlockScope};
+    renderHome();renderSheets();
+  }));
   body.querySelectorAll('[data-all-unlocks],[data-practice-go]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();if(b.matches('#pEvaluations > [data-eval-list-frame] > [data-practice-go]')){const previous=parentReadings.get(parentEntry?.previous);if(previous?.context.pview==='practice'){rememberParent();history.back();}else{rememberParent();const origin=parentEntry?.previous||null;history.replaceState(null,'',parentHref('#eltern/steuerung'));startParentEntry(origin);applyParentRoute();}}else navigateParent('#eltern/steuerung');if(b.hasAttribute('data-all-unlocks'))openReadingTarget($('#pAllUnlocks'));}));
   body.querySelectorAll('[data-gapact]').forEach(b=>b.addEventListener('click',()=>{ if(!gapCanAct()) return; gapAct(b.dataset.gapact, b.dataset.gapstd); renderHome(); renderSheets(); }));
   body.querySelectorAll('[data-fmode]').forEach(b=>b.addEventListener('click',async()=>{ if(!parentAccess||isTeacher()) return; if(await setFocusMode(b.dataset.fmode)){renderHome();renderSheets();} }));
@@ -8592,7 +8618,13 @@ function bindPracticeSettings(body){
   body.querySelectorAll('[data-quest-available]').forEach(c=>c.addEventListener('click',()=>{setQuestAvailable(c.dataset.questAvailable,c.getAttribute('aria-checked')!=='true');renderHome();renderSheets();}));
   body.querySelectorAll('[data-focus-quest]').forEach(c=>c.addEventListener('change',async()=>{if(!parentAccess||isTeacher()||isLocked(c.dataset.focusQuest))return;if(!await setFocusMode('manual')){if(c.isConnected&&!focusQuestionCancel)renderSheets();return;}const k=c.dataset.focusQuest,old=store.get('focusManual',[]),nu=c.checked?uniq(old.concat([k])):old.filter(x=>x!==k);store.set('focusManual',nu);listEvents('focusManual',old,nu).forEach(p=>eventHook('list_set',p));renderHome();renderSheets();}));
   body.querySelectorAll('[data-quest-bulk]').forEach(c=>{c.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const [key,group]=c.dataset.questBulk.split(':'),s=practiceData().find(s=>s.key===key);for(const i of s.items.filter(i=>!group||i.group===group))setQuestAvailable(i.id,c.getAttribute('aria-checked')!=='true');renderHome();renderSheets();});});
-  body.querySelectorAll('[data-request-resolve]').forEach(b=>b.addEventListener('click',()=>{resolveTopicRequest(b.dataset.requestResolve,b.hasAttribute('data-request-enable'));renderHome();renderSheets();}));
+  const unlockScope=parentQuestUnlockScope();
+  body.querySelectorAll('[data-request-resolve]').forEach(b=>b.addEventListener('click',()=>{
+    if(!b.isConnected||unlockScope!==parentQuestUnlockScope())return;
+    const k=b.dataset.requestResolve,enable=b.hasAttribute('data-request-enable'),locked=isLocked(k);
+    if(resolveTopicRequest(k,enable)&&enable&&locked&&state.psubj)parentUnlockUndo={quest:k,scope:unlockScope};
+    renderHome();renderSheets();
+  }));
 }
 
 /* ---------- about ---------- */
@@ -8854,7 +8886,7 @@ function parentHeaderHTML(){
   const brand=overview?`<div class="bq-parent-head-child"><div class="bq-child-brand"><h1><span class="bq-child-brand-title">Big Quest</span></h1><p class="bq-child-motto">Be curious. Be brave. Keep growing. <span aria-hidden="true">🕯️</span></p></div></div>`:'';
   let h=`<div class="bq-parent-head">${brand}<header class="phdr bq-card bq-parent-header"><div class="bq-parent-bar"><button type="button" class="bq-button bq-button--icon bq-parent-trigger" id="pMenu" data-parent-trigger="menu" aria-label="${de?'Menü':'Menu'}" aria-expanded="false" aria-controls="pMenuPopup">☰</button>${language}<a class="bq-button bq-button--secondary" id="pHelp" href="${esc(parentHref(VIEW_HASH.help))}"${state.pview==='help'?' aria-current="page"':''}>${de?'Hilfe':'Help'}</a><span class="bq-parent-spacer"></span><button type="button" class="bq-button bq-button--secondary" id="parentClose">${close}</button></div>${menu}<div class="bq-parent-title"><h2>👪 ${de?'Elternbereich':'Grown-ups area'}</h2><span class="bq-parent-spacer"></span><span class="bq-parent-kid">${childName?`<span class="bq-muted">${de?'Kind':'Child'}</span>`:''}${selected}</span></div>${children}${KONTO_UI&&kontoIch()?`<p class="bq-muted" id="kOwnName">${esc(kontoEigenerName()||kontoIch().anmeldename)}${kontoEigenerName()?` (${esc(kontoIch().anmeldename)})`:''}</p>`:''}`;
   if(accountsOn()&&kid&&isTestUser(kid))h+=`<div class="phdr-test bq-notice bq-notice--warning">🧪 <b>${de?'Hier stehen Testdaten.':'You are looking at test data.'}</b><button type="button" class="bq-button bq-button--primary" id="pPlayTest">▶ ${de?'Als Testkind spielen':'Play as test child'}</button>${store.get('sessionPrev',null)?`<button type="button" class="bq-button bq-button--secondary" id="pRealData">${de?'Zurück zu echten Daten':'Back to real data'}</button>`:''}</div>`;
-  if(KONTO_UI&&adultUser)h+=`<p class="bq-row bq-muted" id="kSync"><span data-sync-line>${kontoZeileHTML()}</span> <button type="button" class="info-btn" data-help="abgleich" aria-label="Info">ⓘ</button></p>`;
+  if(KONTO_UI&&adultUser)h+=`<p class="bq-row bq-muted" id="kSync" tabindex="-1"><span data-sync-line>${kontoZeileHTML()}</span> <button type="button" class="info-btn" data-help="abgleich" aria-label="${de?'Informationen zur Synchronisierung':'Information about sync'}">ⓘ</button></p>`;
   if(isTeacher()&&viewerGrant())h+=`<p class="phow" data-teacher-banner>${de?'Lehrkraft-Ansicht · nur lesend · Freigabe bis':'Teacher view · read-only · access until'} ${fmtDay(viewerGrant().until).slice(0,5)}</p>`;
   return h+'</header></div>';
 }
@@ -9724,7 +9756,7 @@ function kontoAbgleich({signal,frisch=false,abbrechen=false}={}){
   // Background passes have no foreground loading callback. Update only the visible status.
   if(!signal && parentAccess && state.screen==='about' && state.aboutTab==='sheets'){
     kontoKopfAuffrischen();
-    if(parentLoadNotice?.state==='error'||$('[data-sync-error]'))parentLoadingAuffrischen();
+    if(parentLoadNotice?.state==='error'||$('[data-parent-load-notice]'))parentLoadingAuffrischen();
   }
   return p;
 }
@@ -9990,11 +10022,9 @@ function kontoZeileHTML(){
   else if(s.profil)teile.push(de?'Änderung am Anzeigenamen nicht gespeichert.':'Display name change not saved.');
   else if(!running){
     if(s.neu&&!failed)teile.push(de?'Auf diesem Gerät gespeichert. Wir versuchen es später erneut.':'Saved on this device. We’ll try again later.');
-    if(last&&!failed&&!neu)teile.push(last);
-    else if(!last&&!failed&&!neu&&!s.neu)teile.push(de?'Noch nicht synchronisiert':'Not synced yet');
+    if(!last&&!failed&&!neu&&!s.neu)teile.push(de?'Noch nicht synchronisiert':'Not synced yet');
   }
-  const v=!failed&&scopedRejectionCount();
-  if(v) teile.push(`${de?`${v} aktuelle ${v===1?'Zurückweisung':'Zurückweisungen'}`:`${v} current ${v===1?'rejection':'rejections'}`} <a class="bq-inline-link" href="#eltern/hilfe/BQ-3002" data-sync-details>${de?'Details und Lösung ›':'Details and solution ›'}</a>`);
+  if(!running&&last&&!failed&&!neu)teile.push(last);
   return teile.join(' · ');
 }
 const kontoUhrzeit = ms => { const d=new Date(ms); return pad(d.getHours())+':'+pad(d.getMinutes()); };
@@ -10024,7 +10054,6 @@ function kontoZeileAuffrischenInhalt(){
 function kontoZeileBinden(z){
   if(!z)return;
   qualifyParentLinks(z);
-  z.querySelector('[data-sync-details]')?.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button)return;e.preventDefault();navigateParent('#eltern/hilfe/BQ-3002');});
   const a=z.querySelector('#kNeuAnmelden'); if(a) a.addEventListener('click',()=>{ if(!parentAccess||!confirmEvaluationLeave())return; parentAbmelden(); showLogin('adult'); });
   const t=z.querySelector('#kTokenNeu'); if(t) t.addEventListener('click',()=>{ if(parentAccess) kontoBlattZeigen({art:'token'}); });
   z.querySelectorAll('[data-kgoto]').forEach(b=>b.addEventListener('click',()=>{
@@ -10260,7 +10289,7 @@ function kontoElternStart(user,weiter){
       if(confirmation){
         const german=PL()==='de';
         confirmation.lang=german?'de':'en-US';
-        confirmation.textContent=value.state==='ready'&&parentLoadNotice?kontoLetzterSync(german):'';
+        confirmation.textContent=value.state==='ready'&&parentLoadNotice&&!kontoStatus.profil?kontoLetzterSync(german):'';
       }
       const redraw=parentLoadNotice!==null||value.state!=='ready';
       parentLoadNotice=value.state==='ready'?null:value;
@@ -10288,31 +10317,69 @@ function parentLoadingAuffrischen(){return parentUpdate(parentLoadingAuffrischen
 const parentLoadPaint=new WeakMap();
 function parentLoadingAuffrischenInhalt(){
   if(!parentAccess||state.aboutTab!=='sheets')return;
-  const body=$('#aboutBody'),reading=readingState(body,window),old=body.querySelector('[data-parent-load-notice]'),html=parentLoadingHTML();
-  if(!old&&!html||old?.hasAttribute('data-sync-error')&&parentLoadPaint.get(old)===html)return;
+  const body=$('#aboutBody'),reading=readingState(body,window),old=body.querySelector('[data-parent-load-notice]');
+  const html=parentLoadingHTML(),scope=html&&parentSyncNoticeScope(),painted=old&&parentLoadPaint.get(old);
+  if(!old&&!html||painted?.html===html&&painted?.scope===scope)return;
   // In a foreground retry the status line can finish before the load notice clears.
   if(old&&!html)refreshPendingGlance();
   bqActivity.finish(old?.querySelector('[data-parent-work]'));
   if(old){if(html)old.outerHTML=html;else old.remove();}
-  else if(html){const header=body.querySelector('.bq-parent-head');if(header)header.insertAdjacentHTML('afterend',html);else body.insertAdjacentHTML('afterbegin',html);}
-  const retry=body.querySelector('[data-parent-load-retry]'),work=body.querySelector('[data-parent-work]');
-  const help=body.querySelector('[data-parent-load-help]');
-  retry?.addEventListener('click',()=>{
-    if(retry.isConnected&&parentSyncError())parentLoading?.start();
-  });
-  help?.addEventListener('click',event=>{event.preventDefault();navigateParent('#eltern/hilfe/BQ-3001');});
+  else if(html)body.querySelector('#kSync')?.insertAdjacentHTML('afterend',html);
   const notice=body.querySelector('[data-parent-load-notice]');
-  if(notice)parentLoadPaint.set(notice,html);
-  kontoZeileBinden(notice);
+  if(notice){parentLoadPaint.set(notice,{html,scope});bindParentSyncNotice(notice);}
+  const work=notice?.querySelector('[data-parent-work]');
   if(work)bqActivity.start('retry',work,{deadline:false,busy:body.querySelector('#kSync'),
     next:PL()==='de'?'Sie können diese Seite weiter nutzen.':'You can keep using this page.'});
   else body.querySelector('#kSync')?.removeAttribute('aria-busy');
   bqPresent(body);restoreReading(body,window,reading);
 }
+function parentSyncMayRetry(){
+  return parentSyncError()&&kontoStatus.wartenBis<=Date.now()&&!kontoNeuAnmelden()&&!!parentLoading;
+}
+function parentSyncNoticeScope(){
+  return parentAccess&&kontoIch()?parentUpdateKey():null;
+}
+function bindParentSyncNotice(notice){
+  const scope=parentSyncNoticeScope(),hash=location.hash;
+  const current=()=>notice.isConnected&&parentEntry&&hash===location.hash&&scope&&scope===parentSyncNoticeScope();
+  const focus=selector=>{
+    const target=$(selector);
+    if(target){target.focus({preventScroll:true});showParentTarget(target);}
+  };
+  function closeChoice(){
+    if(!current())return;
+    delete parentEntry.syncHelpScope;
+    parentLoadingAuffrischen();
+    focus('#pSyncHelp');
+  }
+  function openArticle(code,source){
+    if(!current()||(code==='BQ-3001'?!parentSyncError():!scopedRejectionCount()))return;
+    parentEntry.returnFocus=source.id;
+    navigateParent('#eltern/hilfe/'+code);
+  }
+  notice.querySelector('[data-parent-load-retry]')?.addEventListener('click',()=>{
+    if(current()&&parentSyncMayRetry())parentLoading.start();
+  });
+  notice.querySelector('#pSyncHelp')?.addEventListener('click',event=>{
+    if(!current())return;
+    const error=parentSyncError(),rejected=scopedRejectionCount()>0;
+    if(error&&rejected){
+      if(parentEntry.syncHelpScope===scope){closeChoice();return;}
+      parentEntry.syncHelpScope=scope;
+      parentLoadingAuffrischen();
+      focus('#pSyncHelpTitle');
+    }else if(error||rejected)openArticle(error?'BQ-3001':'BQ-3002',event.currentTarget);
+  });
+  notice.querySelectorAll('[data-sync-help-code]').forEach(button=>button.addEventListener('click',()=>openArticle(button.dataset.syncHelpCode,button)));
+  notice.querySelector('[data-sync-help-back]')?.addEventListener('click',closeChoice);
+  notice.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&scope&&parentEntry?.syncHelpScope===scope){event.preventDefault();event.stopPropagation();closeChoice();}
+  });
+}
 function parentLoadingHTML(){
   if(!parentAccess||!KONTO_UI)return '';
-  const de=PL()==='de',error=parentSyncError(),limited=kontoStatus.wartenBis>Date.now();
-  if(!error&&parentLoadNotice?.state!=='loading')return '';
+  const de=PL()==='de',error=parentSyncError(),loading=parentLoadNotice?.state==='loading',rejected=scopedRejectionCount();
+  if(!error&&!rejected&&!loading)return '';
   const partial=kontoStatus.fehler==='unvollstaendig';
   const action=partial?(de?'Erneut prüfen':'Check again'):(de?'Erneut versuchen':'Try again');
   const {failed,seconds,acrossDays}=parentSyncTimes();
@@ -10321,15 +10388,27 @@ function parentLoadingHTML(){
     'Die Datensynchronisierung konnte nicht abgeschlossen werden. Die angezeigten Daten sind möglicherweise nicht aktuell.'):
     (time?`The sync started ${time} could not be completed. The information shown may not be up to date.`:
       'The sync could not be completed. The information shown may not be up to date.');
-  const rejected=error?scopedRejectionCount():0;
   const rejection=rejected?(de?(rejected===1?'1 Eintrag wurde zurückgewiesen.':`${rejected} Einträge wurden zurückgewiesen.`):
     (rejected===1?'1 entry was rejected.':`${rejected} entries were rejected.`)):'';
-  return `<div class="phow bq-notice${error?' bq-notice--error':''}" data-parent-load-notice${error?' data-sync-error="BQ-3001"':''}>
-    <span role="status" aria-atomic="true" aria-live="polite" aria-label="${de?'Abgleich':'Sync'}"${error?'':' data-parent-work'}>${esc(message)}</span>
-    ${error?`<p>${esc(parentSyncReason(de))}</p>`:''}
-    ${rejected?`<p>${rejection} <a class="bq-inline-link" href="#eltern/hilfe/BQ-3002" data-sync-details>${de?'Details und Lösung ›':'Details and solution ›'}</a></p>`:''}
-    ${!error||limited||kontoNeuAnmelden()||!parentLoading?'':`<button type="button" class="bq-button btn small" data-parent-load-retry>${action}</button>`}
-    ${error?`<a class="bq-inline-link" href="#eltern/hilfe/BQ-3001" data-parent-load-help>${de?'Meldungen und Lösungen':'Messages and solutions'} ›</a>`:''}</div>`;
+  const reason=error&&(!partial||!rejected||kontoStatus.wartenBis>Date.now()||kontoNeuAnmelden())?parentSyncReason(de):'';
+  const status=error||loading?`<span role="status" aria-atomic="true" aria-live="polite" aria-label="${de?'Abgleich':'Sync'}"${loading?' data-parent-work':''}>${esc(message)}</span>`:'';
+  const both=error&&rejected>0,scope=parentSyncNoticeScope();
+  if(parentEntry?.syncHelpScope&&(!both||parentEntry.syncHelpScope!==scope))delete parentEntry.syncHelpScope;
+  const choosing=both&&scope&&scope===parentEntry?.syncHelpScope;
+  const help=both?(de?'Hilfe zur Synchronisierung und zu zurückgewiesenen Einträgen öffnen':'Open help for syncing and rejected entries'):
+    error?(de?'Hilfe zur Synchronisierung öffnen':'Open sync help'):(de?'Details zu zurückgewiesenen Einträgen öffnen':'Open rejected entry details');
+  const icon=paths=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+  const button=(attrs,label,shape)=>`<button type="button" class="bq-button bq-button--secondary bq-button--icon bq-sync-icon" ${attrs} aria-label="${label}" title="${label}">${shape}</button>`;
+  const retry=parentSyncMayRetry()?button('data-parent-load-retry',action,icon('<path d="M20 5v6h-6M20 11a8 8 0 1 0-1.6 6"/>')):'';
+  const helpAttrs=`id="pSyncHelp" ${error?'data-parent-load-help':'data-sync-details'}${both?` aria-expanded="${!!choosing}" aria-controls="pSyncHelpOptions"`:''}`;
+  const helpButton=button(helpAttrs,help,icon('<circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14M12 17h.01"/>'));
+  const chooser=both?`<section class="bq-card" id="pSyncHelpOptions" data-sync-help-panel aria-labelledby="pSyncHelpTitle"${choosing?'':' hidden'}>
+    <h3 id="pSyncHelpTitle" tabindex="-1">${de?'Wobei brauchen Sie Hilfe?':'What do you need help with?'}</h3>
+    <button type="button" class="bq-button bq-button--secondary" id="pSyncHelp3001" data-sync-help-code="BQ-3001">${de?'Synchronisierung fehlgeschlagen':'Sync failed'}</button>
+    <button type="button" class="bq-button bq-button--secondary" id="pSyncHelp3002" data-sync-help-code="BQ-3002">${de?'Abgleicheinträge nicht übernommen':'Sync entries not accepted'} (${rejected})</button>
+    <button type="button" class="bq-button bq-button--secondary" data-sync-help-back>${de?'Zurück':'Back'}</button></section>`:'';
+  return `<div data-parent-load-notice${error?' data-sync-error="BQ-3001"':''}>${error||rejected?
+    `<div class="bq-notice bq-sync-message ${error?'bq-notice--error':'bq-soft-card'}">${status}${reason?`<p data-sync-reason>${esc(reason)}</p>`:''}${rejected?`<strong class="bq-sync-count">${rejection}</strong>`:''}<div class="bq-sync-actions">${retry}${helpButton}</div></div>${chooser}`:status}</div>`;
 }
 function parentLoadingHelpHTML(){
   const de=PL()==='de';

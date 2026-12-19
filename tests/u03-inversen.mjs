@@ -1,5 +1,6 @@
 // #495 U03 · Only exact revisions can enter the historical comparisons.
 import assert from 'node:assert/strict';
+import {withoutR01,invertR01Functions} from './u03-r01-inversen.mjs';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 
@@ -37,9 +38,11 @@ function reviewedI02(){
   return baseline;
 }
 export function withoutU03(file,source){
+  source=withoutR01(file,source);
   return file==='index.html'&&sha(source)===after?reviewedI02():source;
 }
 export function invertU03Functions(actual){
+  actual=invertR01Functions(actual);
   const result={...actual};
   for(const [name,digest] of Object.entries(functions)){
     const fn=actual[name];

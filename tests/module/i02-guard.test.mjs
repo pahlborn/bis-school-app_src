@@ -37,7 +37,7 @@ test('#477 I02 · replay each approved delta exactly and reject foreign bytes',t
   assert.ok(withoutU03(file,actual)===merged,'every I02 index byte equals the ordered replay');
   assert.ok(withoutI02(file,actual)===original,'every #478 byte restored');
 
-  for(const point of ['data-goal-status','function activeSheet(','function parentTaskAccess(','function standOf(','function parentQuestPracticed(','function d06KeepPress(','function parentSyncTimes(']){
+  for(const point of ['data-goal-status','function activeSheet(','function parentTaskAccess(','function standOf(','function parentQuestPracticed(','function d06KeepPress(','function parentSyncTimes(','function parentSyncMayRetry(','function bindParentSyncNotice(','function parentQuestUnlockScope(']){
     const changed=actual.replace(point,()=>point+' ');
     assert.ok(changed!==actual,point);
     for(const [id] of branches)assert.ok(projectI02(file,changed,id)===changed,`#${id} ${point}`);
