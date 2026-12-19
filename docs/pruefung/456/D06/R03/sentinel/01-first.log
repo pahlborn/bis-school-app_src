@@ -1,0 +1,46 @@
+✖ T3 routes: #eltern/einstellungen/<section> opens ⚙ with that section; browser back and "← back" lead to the overview; ? opens the guide (32357.826075ms)
+✖ U01 Z01–09 · 390 · DE/US, 0/1/2, selection, names, keyboard and actions (33457.106234ms)
+✖ U01 Z08 · 19 open topics, 5 locked, archive excluded, 24 after opt-in (32190.124486ms)
+✔ real parent file restore converts legacy once, preserves a higher earned title, exports checkpoint and blocks new-star promotion after reload (3059.318341ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 1
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 102603.925797
+
+✖ failing tests:
+
+test at tests/elternbereich-b1.test.mjs:102:1
+✖ T3 routes: #eltern/einstellungen/<section> opens ⚙ with that section; browser back and "← back" lead to the overview; ? opens the guide (32357.826075ms)
+  page.waitForSelector: Timeout 30000ms exceeded.
+  Call log:
+    - waiting for locator('#pBack') to be visible
+
+      at TestContext.<anonymous> (/workspace/work/d06r02/app/tests/elternbereich-b1.test.mjs:127:74) {
+    name: 'TimeoutError'
+  }
+
+test at tests/module/ueh-browser.test.mjs:103:31
+✖ U01 Z01–09 · 390 · DE/US, 0/1/2, selection, names, keyboard and actions (33457.106234ms)
+  locator.focus: Timeout 30000ms exceeded.
+  Call log:
+    - waiting for locator('[data-psubj=maths]')
+
+      at activate (/workspace/work/d06r02/app/tests/module/ueh-browser.test.mjs:63:44)
+      at TestContext.<anonymous> (/workspace/work/d06r02/app/tests/module/ueh-browser.test.mjs:117:13) {
+    name: 'TimeoutError'
+  }
+
+test at tests/module/ueh-browser.test.mjs:187:1
+✖ U01 Z08 · 19 open topics, 5 locked, archive excluded, 24 after opt-in (32190.124486ms)
+  locator.focus: Timeout 30000ms exceeded.
+  Call log:
+    - waiting for locator('[data-psubj="maths"]')
+
+      at activate (/workspace/work/d06r02/app/tests/module/ueh-browser.test.mjs:63:44)
+      at TestContext.<anonymous> (/workspace/work/d06r02/app/tests/module/ueh-browser.test.mjs:197:13) {
+    name: 'TimeoutError'
+  }

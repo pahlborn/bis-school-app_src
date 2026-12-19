@@ -1,0 +1,135 @@
+TAP version 13
+# Route diagnostic {
+#   hash: '\#eltern/fach/maths?kind=p_0A2RS9GAT4G5VH0A3EF6V2Z2BS',
+#   status: 'BQ-2004 · Lernstand auf diesem Gerät nicht verfügbarAuf diesem Gerät lässt sich der Lernstand noch nicht anzeigen. Meldungen und Lösungen ›',
+#   pBack: false,
+#   learningItems: 0
+# }
+# Subtest: T3 routes: \#eltern/einstellungen/<section> opens ⚙ with that section; browser back and "← back" lead to the overview; ? opens the guide
+not ok 1 - T3 routes: \#eltern/einstellungen/<section> opens ⚙ with that section; browser back and "← back" lead to the overview; ? opens the guide
+  ---
+  duration_ms: 4218.791222
+  type: 'test'
+  location: '/tmp/d06r03-codex-probe-elternbereich-b1.test.mjs:102:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.waitForSelector: Timeout 1500ms exceeded.
+    Call log:
+      - waiting for locator('#pBack') to be visible
+
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    TestContext.<anonymous> (/tmp/d06r03-codex-probe-elternbereich-b1.test.mjs:127:74)
+  ...
+# Route diagnostic {
+#   hash: '\#eltern/fach/maths?kind=p_7SP0MQ0T0ESSW1GDST3TCS1JHJ',
+#   status: 'BQ-2004 · Lernstand auf diesem Gerät nicht verfügbarAuf diesem Gerät lässt sich der Lernstand noch nicht anzeigen. Meldungen und Lösungen ›',
+#   pBack: false,
+#   learningItems: 0
+# }
+# Subtest: T13 teacher: with "learning" only no school data anywhere; with "school data" block, dot and history
+not ok 2 - T13 teacher: with "learning" only no school data anywhere; with "school data" block, dot and history
+  ---
+  duration_ms: 3612.812902
+  type: 'test'
+  location: '/tmp/d06r03-codex-probe-elternbereich-c1.test.mjs:63:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.waitForSelector: Timeout 1500ms exceeded.
+    Call log:
+      - waiting for locator('#pBack') to be visible
+
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    fach (/tmp/d06r03-codex-probe-elternbereich-c1.test.mjs:42:175)
+    async TestContext.<anonymous> (/tmp/d06r03-codex-probe-elternbereich-c1.test.mjs:73:3)
+  ...
+# node:fs:560
+#   return binding.open(
+#                  ^
+# Error: ENOENT: no such file or directory, open '/docs/inhalte/explain-it-daily-365.json'
+#     at Object.openSync (node:fs:560:18)
+#     at readFileSync (node:fs:444:35)
+#     at file:///tmp/d06r03-codex-probe-f016.test.mjs:12:28
+#     at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+#     at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+#     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+#   errno: -2,
+#   code: 'ENOENT',
+#   syscall: 'open',
+#   path: '/docs/inhalte/explain-it-daily-365.json'
+# }
+# Node.js v22.24.0
+# Subtest: /tmp/d06r03-codex-probe-f016.test.mjs
+not ok 3 - /tmp/d06r03-codex-probe-f016.test.mjs
+  ---
+  duration_ms: 449.467113
+  type: 'test'
+  location: '/tmp/d06r03-codex-probe-f016.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: E4 mit der echten App: Kind uebt offline auf zwei Geraeten, Eltern aendern offline den Fokus -> nach dem Abgleich derselbe Stand auf allen, nichts verloren, nichts doppelt
+not ok 4 - E4 mit der echten App: Kind uebt offline auf zwei Geraeten, Eltern aendern offline den Fokus -> nach dem Abgleich derselbe Stand auf allen, nichts verloren, nichts doppelt
+  ---
+  duration_ms: 1226.532353
+  type: 'test'
+  location: '/tmp/d06r03-codex-probe-zwei-geraete.test.mjs:107:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Peter sieht Kathies Daten
+    + actual - expected
+
+    + '__none__'
+    - 'kathie'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'kathie'
+  actual: '__none__'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/d06r03-codex-probe-zwei-geraete.test.mjs:115:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Peters Laptop: BQ_SEED=669144001
+# Kathies iPad: BQ_SEED=669144431
+# Familien-Laptop (Kathie): BQ_SEED=669144725
+# {"profile":[["tree_record",null],["rank_seen",null],["tree_record",null],["rank_seen",null]],"attempts":0,"selected":"__none__","settings":false}
+# Subtest: E6 mit der echten App: ohne Freigabe liest die Lehrkraft nichts, mit Freigabe alles, nach dem Ende (widerrufen oder abgelaufen) nichts Neues
+not ok 5 - E6 mit der echten App: ohne Freigabe liest die Lehrkraft nichts, mit Freigabe alles, nach dem Ende (widerrufen oder abgelaufen) nichts Neues
+  ---
+  duration_ms: 1560.334681
+  type: 'test'
+  location: '/tmp/d06r03-codex-probe-zwei-geraete.test.mjs:187:1'
+  failureType: 'testCodeFailure'
+  error: 'Freigabe erteilt: '
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    freigeben (file:///tmp/d06r03-codex-probe-zwei-geraete.test.mjs:172:10)
+    TestContext.<anonymous> (file:///tmp/d06r03-codex-probe-zwei-geraete.test.mjs:202:14)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Peters Laptop: BQ_SEED=669145164
+# Kathies iPad: BQ_SEED=669145551
+# Geraet der Lehrkraft: BQ_SEED=669145918
+# {"parentLog":[["tree_record",null],["rank_seen",null]],"childLog":[["tree_record",null],["rank_seen",null],["badge",null],["answer",null],["reward_seen",null],["answer",null],["answer",null],["answer",null],["answer",null],["badge",null],["answer",null],["badge",null],["answer",null],["answer",null],["badge",null],["round_reward",null],["badge",null],["answer",null],["reward_seen",null],["answer",null],["answer",null],["answer",null],["answer",null],["answer",null],["answer",null],["reward_seen",null],["tree_record",null],["answer",null],["round_reward",null]],"selected":"__none__","settings":false}
+1..5
+# tests 5
+# suites 0
+# pass 0
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12703.243621

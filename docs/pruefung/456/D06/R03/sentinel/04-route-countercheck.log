@@ -1,0 +1,6 @@
+{"practice":false,"phase":"overview-before","path":"#eltern","rightChild":false,"active":"","notice":null,"back":false,"target":true,"targetIsAnchor":false,"numbers":false,"attempts":0}
+{"practice":false,"phase":"subject-after-tap","path":"#eltern/fach/maths","rightChild":true,"active":"pRouteNoContent","notice":"BQ-2004","back":false,"target":false,"targetIsAnchor":false,"numbers":false,"attempts":0}
+{"practice":false,"phase":"overview-after-child-selection","path":"#eltern","rightChild":true,"active":"pRouteNoContent","notice":"BQ-2004","back":false,"target":false,"targetIsAnchor":false,"numbers":false,"attempts":0}
+{"practice":true,"phase":"overview-before","path":"#eltern","rightChild":false,"active":"","notice":null,"back":false,"target":true,"targetIsAnchor":false,"numbers":false,"attempts":1}
+{"practice":true,"phase":"subject-after-tap","path":"#eltern/fach/maths","rightChild":true,"active":"","notice":null,"back":true,"target":false,"targetIsAnchor":false,"numbers":true,"attempts":1}
+{"practice":true,"phase":"overview-after-child-selection","path":"#eltern","rightChild":true,"active":"pKidTrigger","notice":null,"back":false,"target":true,"targetIsAnchor":false,"numbers":false,"attempts":1}

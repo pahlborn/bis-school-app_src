@@ -5,12 +5,12 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {appSandbox} from '../app-sandbox.mjs';
 import {moduleEinsetzen} from '../../werkzeug/module.mjs';
-import {withoutD06,invertD06Functions,reviewedDU01} from '../d06-inversen.mjs';
+import {withoutD06,invertD06Functions,reviewedDU01,withoutD06R03,invertD06R03Functions} from '../d06-inversen.mjs';
 import {withoutDU01,reviewedN01} from '../d-u01-inversen.mjs';
 import pin from '../fixtures/d06-allowance.json' with {type:'json'};
 
 test('#456 · D-06 exact D-U01 inverse and single-mutation controls',()=>{
-  const text=readFileSync(new URL('../../index.html',import.meta.url),'utf8');
+  const text=withoutD06R03('index.html',readFileSync(new URL('../../index.html',import.meta.url),'utf8'));
   const hash=s=>createHash('sha256').update(s).digest('hex');
   assert.equal(pin.baseline,'f12f53c5f8c950f94196edbdff2444e2b3e5b872');
   assert.equal(hash(text),pin.after);
@@ -21,7 +21,7 @@ test('#456 · D-06 exact D-U01 inverse and single-mutation controls',()=>{
   const prior=appSandbox({anpassen:()=>moduleEinsetzen(old)});
   const current=appSandbox();
   for(const [name,{after,range}] of Object.entries(pin.functions)){
-    const actual=current.holen(name+'.toString()');
+    const actual=invertD06R03Functions({[name]:current.holen(name+'.toString()')})[name];
     assert.equal(hash(actual),after,name);
     const original=prior.holen('typeof '+name+'==="function"?'+name+'.toString():null');
     assert.equal(range?old.slice(...range):null,original,name);
