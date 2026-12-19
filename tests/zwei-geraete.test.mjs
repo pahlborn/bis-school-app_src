@@ -53,17 +53,6 @@ const mapAblage = (m) => ({ getItem: (k) => (m.has(k) ? m.get(k) : null), setIte
 async function geraet(t, welt, fam, { name, wer, kinder = [], verzeichnis = fam.verzeichnis, app = true, startName = null }) {
   const p = fam.P[wer], d = newDeviceId(), vor = new Map([['bq2_evDevice', JSON.stringify(d)]]);
   vor.set(p.role === 'child' ? 'bq2_session' : 'bq2_adultSession', JSON.stringify({ user: p.user, id: p.id }));
-  if (startName) {
-    assert.equal(p.role, 'child');
-    assert.ok(kinder.includes(wer));
-    // The test bootstrap bypasses invitation redemption. Include the same
-    // initial learning-area record so no practice is needed to select the child.
-    const event = newEvent({
-      type: 'profile_set', payload: { field: 'name', value: startName },
-      author: p.id, device: d, at: new Date().toISOString(),
-    });
-    vor.set(fam.kind(wer).pre + 'events', JSON.stringify([event]));
-  }
   const zugang = welt.geraet(d);
   const G = { name, d, p, zugang, kinder: kinder.map((k) => fam.kind(k)), S: null };
   G.opts = (extra = {}) => ({ zugang, personen: { [p.id]: { role: p.role, keys: p.keys, pub: p.pub } }, kinder: G.kinder, verzeichnis, now: Date.now(), heute: tag(), ...extra });
@@ -77,6 +66,17 @@ async function geraet(t, welt, fam, { name, wer, kinder = [], verzeichnis = fam.
     return r;
   };
   await G.abgleichen();                                                          // einrichten (EP9: Anmeldung mit Schluesseln)
+  if (startName) {
+    assert.equal(p.role, 'child');
+    assert.ok(kinder.includes(wer));
+    // The test bootstrap bypasses invitation redemption. Include the same
+    // initial record after device registration so it can be accepted by sync.
+    const event = newEvent({
+      type: 'profile_set', payload: { field: 'name', value: startName },
+      author: p.id, device: d, at: new Date().toISOString(),
+    });
+    vor.set(fam.kind(wer).pre + 'events', JSON.stringify([event]));
+  }
   if (app) {
     G.S = appSandbox({ bauart: 'test', seite: true, anpassen: fam.anpassen, speicher: Object.fromEntries(vor) });
     t.diagnostic(name + ': BQ_SEED=' + G.S.seed);
