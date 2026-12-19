@@ -1,0 +1,11 @@
+--- merge-first.mjs
++++ merge.mjs
+@@ -29,7 +29,7 @@
+    step('solve');
+    await page.clock.setFixedTime(new Date(clock+(one?150:250)));
+    await el('#mySheets [data-mysheet]').click();
+-   assert.deepEqual(await el('#qAnswers .opt').allInnerTexts(),q.options);
++   assert.deepEqual(await el('#qAnswers .opt').allInnerTexts(),q.options.map((v,i)=>'ABCD'[i]+'\n'+v));
+    await el('#helpBtn').click();await el('#answerBtn').click();
+    assert.ok((await el('#feedback .worked').innerText()).includes(correct));
+    const snapshot=await read(),attempt=snapshot.attempts.at(-1);

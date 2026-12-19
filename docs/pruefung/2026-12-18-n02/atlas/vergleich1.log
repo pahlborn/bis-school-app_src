@@ -1,0 +1,23 @@
+TAP version 13
+#   Ereignisse: {"tree_record":4,"rank_seen":1,"badge":6,"answer":66,"reward_seen":2,"review":15,"round_reward":6,"sheet_created":2,"sheet_result":6,"sheet_discarded":1,"discovery_bonus":3} | Wiederholungen: hoechstens 8 wartend, hoechste Stufe 2 | attempts 72
+# Subtest: Testbau = Live-Bau (3b-2a): derselbe Verlauf; was der Live-Bau speichert, liest der Testbau aus den Ereignissen - und derive rechnet es nach
+ok 1 - Testbau = Live-Bau (3b-2a): derselbe Verlauf; was der Live-Bau speichert, liest der Testbau aus den Ereignissen - und derive rechnet es nach
+  ---
+  duration_ms: 9146.793877
+  type: 'test'
+  ...
+# Subtest: Live-Bau (3b-1): dieselben Klicks schreiben keine Ereignisse und keine Geraete-Kennung; Stand wie gewohnt
+ok 2 - Live-Bau (3b-1): dieselben Klicks schreiben keine Ereignisse und keine Geraete-Kennung; Stand wie gewohnt
+  ---
+  duration_ms: 1700.722679
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11318.54636

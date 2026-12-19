@@ -34,7 +34,9 @@ export async function inspectPresentation(page){return page.evaluate(()=>{
  for(const e of document.querySelectorAll('button,a[href],input:not([type="hidden"]),select,textarea,summary,[contenteditable]:not([contenteditable="false"])')){
   if(!visible(e)||e.closest('svg,[aria-hidden="true"]')||e.matches('option'))continue;
   const r=e.getBoundingClientRect(),s=getComputedStyle(e);
-  if(e.matches('a.bq-inline-link')){const context=e.closest('p,li'),copy=context?.cloneNode(true);copy?.querySelectorAll('a,button').forEach(n=>n.remove());inline.push({id:label(e),valid:!!copy&&/[\p{L}\p{N}]/u.test(copy.textContent)&&s.display==='inline'&&parseFloat(s.paddingTop)===0&&parseFloat(s.paddingBottom)===0&&parseFloat(s.minHeight)===0,display:s.display,height:r.height,minHeight:s.minHeight});}
+  if(e.matches('a.bq-inline-link')){const context=e.closest('p,li'),copy=context?.cloneNode(true);copy?.querySelectorAll('a,button').forEach(n=>n.remove());inline.push({id:label(e),
+    syncAction:e.hasAttribute('data-parent-load-help')?'BQ-3001':e.hasAttribute('data-sync-details')?'BQ-3002':null,
+    valid:!!copy&&/[\p{L}\p{N}]/u.test(copy.textContent)&&s.display==='inline'&&parseFloat(s.paddingTop)===0&&parseFloat(s.paddingBottom)===0&&parseFloat(s.minHeight)===0,display:s.display,height:r.height,minHeight:s.minHeight});}
   else targets.push({id:label(e),width:r.width,height:r.height,valid:r.width>=43.99&&r.height>=43.99});
  }
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
@@ -72,10 +74,15 @@ export async function surfaces(f,visit){
  await p.locator('#pRestoreFile').setInputFiles({name:'synthetic-backup.json',mimeType:'application/json',buffer:Buffer.from(file)});await p.waitForSelector('#pRestoreGo');await visit(11,'backup-preview',p);
  await elternMenueAktion(p,'#pPractice');await expand(p,'#pAllUnlocks');await expand(p,'#pAllUnlocks .ppractice-subject >> nth=0');await expand(p,'#pAllUnlocks .ppractice-group >> nth=0');await expand(p,'#pManualFocus');await visit(14,'practice-expanded',p);
  let confirmationText;if(await p.locator('.pfmode [data-practice-panel]').count()){await p.locator('.pfmode [data-fmode="manual"]').click();await p.locator('[data-focus-question]').waitFor();confirmationText=await p.locator('[data-focus-question]').innerText();await p.locator('[data-focus-confirm]').click();}else{const pending=p.waitForEvent('dialog'),click=p.locator('.pfmode [data-fmode="manual"]').click(),dialog=await pending;confirmationText=dialog.message();await dialog.accept();await click;}await p.waitForFunction(()=>document.querySelector('[data-fmode="manual"]').getAttribute('aria-pressed')==='true');await visit(14,'practice-manual',p,{confirmationText});
+ const {confirmed,sameChildRevision}=await import('./d-u01-bestaetigung.mjs');
+ const revision=await sameChildRevision(p,k);
  await visit(13,'child-home',k);
- await k.evaluate(()=>{window.__step2.eventHook('badge',{day:new Date().toISOString().slice(0,10),badge:'riskTaker'});});await k.reload();await k.waitForSelector('#home:not([hidden])');await visit(12,'child-badges',k);
+ await k.evaluate(()=>{window.__step2.eventHook('badge',{day:new Date().toISOString().slice(0,10),badge:'riskTaker'});});await confirmed(k);await k.reload();await k.waitForSelector('#home:not([hidden])');
+ await confirmed(k);
+ await visit(12,'child-badges',k);
  await k.locator('.subject').first().click();await visit(15,'child-coming-up',k);
- await k.locator('[data-school-topic="times"]').click();await k.waitForSelector('dialog[open]');await visit(15,'child-confirmation',k);
+ await k.locator('[data-school-topic="times"]').click();await k.waitForSelector('dialog[open]');assert.deepEqual(await sameChildRevision(p,k),revision,'same manual selection at the confirmation dialog');
+ await visit(15,'child-confirmation',k);
  await k.locator('dialog[open] button').click();await visit(15,'child-requested',k);
 }
 

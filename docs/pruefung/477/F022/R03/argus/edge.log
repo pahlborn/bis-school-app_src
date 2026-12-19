@@ -1,0 +1,22 @@
+synthetic tie 1 2 [ 'sheet_created', 'ok', 'help', 'school_import' ] 0 [
+  {
+    day: '2026-12-17',
+    skill: 'numbers',
+    level: 2,
+    attempt: 1,
+    ok: true,
+    help: true,
+    sheet: '2026-12-17-mxrt1nk0:0'
+  }
+]
+synthetic tie 2 1 [ 'sheet_created', 'help', 'ok', 'school_import' ] 1 [
+  {
+    day: '2026-12-18',
+    skill: 'numbers',
+    level: 2,
+    attempt: 1,
+    ok: true,
+    help: false,
+    sheet: '2026-12-17-mxrt1nk0:0'
+  }
+]

@@ -1,0 +1,837 @@
+{
+  "source": "bab4dd58e0b95371cc9b6c62252e0dc566e3abb7",
+  "input": "84ed10ceea5298e10aa3d704bbf97ec29488ba109be759a1d094bdf0abe00a12",
+  "patch": "ef90bca028a8b0ca9217e482281583a0a7bc70de28e754eda6c9cf31f7000151",
+  "script": "57b3e08e6de259797b732b4c155d2e693e03bb60147d8aa9ad4d79e86b6fa5b9",
+  "started": "2026-12-18T12:11:05.548Z",
+  "errors": [],
+  "images": {
+    "BQ-PI05-E02.png": "bd172eecef42177ecb4a484c64f56269a283fc6a2fb396ca6ec205095f8ba637",
+    "BQ-PI08-E01.png": "57dc9b19857094f386cd0c59c90af14f36e54acc57f814ba35472c7e5bd475e4"
+  },
+  "checks": [
+    {
+      "phase": "alt",
+      "width": 1280,
+      "id": "BQ-PI05",
+      "over": 0
+    },
+    {
+      "phase": "alt",
+      "width": 1280,
+      "id": "BQ-PI05-E02",
+      "over": 0
+    },
+    {
+      "phase": "alt",
+      "width": 1280,
+      "id": "BQ-PI08",
+      "over": 0
+    },
+    {
+      "phase": "alt",
+      "width": 1280,
+      "id": "BQ-PI08-E01",
+      "over": 0
+    },
+    {
+      "phase": "alt",
+      "width": 1280,
+      "id": "BQ-PI03-E03",
+      "over": 0
+    },
+    {
+      "phase": "alt",
+      "width": 1280,
+      "id": "BQ-PI03",
+      "over": 0
+    },
+    {
+      "phase": "alt",
+      "width": 1280,
+      "id": "BQ-PI04-E03",
+      "over": 0
+    },
+    {
+      "phase": "alt",
+      "width": 820,
+      "id": "BQ-PI05",
+      "over": 0
+    },
+    {
+      "phase": "alt",
+      "width": 820,
+      "id": "BQ-PI05-E02",
+      "over": 0
+    },
+    {
+      "phase": "alt",
+      "width": 820,
+      "id": "BQ-PI08",
+      "over": 0
+    },
+    {
+      "phase": "alt",
+      "width": 820,
+      "id": "BQ-PI08-E01",
+      "over": 0
+    },
+    {
+      "phase": "alt",
+      "width": 820,
+      "id": "BQ-PI03-E03",
+      "over": 0
+    },
+    {
+      "phase": "alt",
+      "width": 820,
+      "id": "BQ-PI03",
+      "over": 0
+    },
+    {
+      "phase": "alt",
+      "width": 820,
+      "id": "BQ-PI04-E03",
+      "over": 0
+    },
+    {
+      "phase": "alt",
+      "width": 390,
+      "id": "BQ-PI05",
+      "over": 0
+    },
+    {
+      "phase": "alt",
+      "width": 390,
+      "id": "BQ-PI05-E02",
+      "over": 0
+    },
+    {
+      "phase": "alt",
+      "width": 390,
+      "id": "BQ-PI08",
+      "over": 0
+    },
+    {
+      "phase": "alt",
+      "width": 390,
+      "id": "BQ-PI08-E01",
+      "over": 0
+    },
+    {
+      "phase": "alt",
+      "width": 390,
+      "id": "BQ-PI03-E03",
+      "over": 0
+    },
+    {
+      "phase": "alt",
+      "width": 390,
+      "id": "BQ-PI03",
+      "over": 0
+    },
+    {
+      "phase": "alt",
+      "width": 390,
+      "id": "BQ-PI04-E03",
+      "over": 0
+    },
+    {
+      "phase": "alt",
+      "width": 320,
+      "id": "BQ-PI05",
+      "over": 0
+    },
+    {
+      "phase": "alt",
+      "width": 320,
+      "id": "BQ-PI05-E02",
+      "over": 0
+    },
+    {
+      "phase": "alt",
+      "width": 320,
+      "id": "BQ-PI08",
+      "over": 0
+    },
+    {
+      "phase": "alt",
+      "width": 320,
+      "id": "BQ-PI08-E01",
+      "over": 0
+    },
+    {
+      "phase": "alt",
+      "width": 320,
+      "id": "BQ-PI03-E03",
+      "over": 0
+    },
+    {
+      "phase": "alt",
+      "width": 320,
+      "id": "BQ-PI03",
+      "over": 0
+    },
+    {
+      "phase": "alt",
+      "width": 320,
+      "id": "BQ-PI04-E03",
+      "over": 0
+    },
+    {
+      "phase": "neu",
+      "width": 1280,
+      "id": "BQ-PI05",
+      "over": 0
+    },
+    {
+      "phase": "neu",
+      "width": 1280,
+      "id": "BQ-PI05-E02",
+      "over": 0
+    },
+    {
+      "phase": "neu",
+      "width": 1280,
+      "id": "BQ-PI08",
+      "over": 0
+    },
+    {
+      "phase": "neu",
+      "width": 1280,
+      "id": "BQ-PI08-E01",
+      "over": 0
+    },
+    {
+      "phase": "neu",
+      "width": 1280,
+      "id": "BQ-PI03-E03",
+      "over": 0
+    },
+    {
+      "phase": "neu",
+      "width": 1280,
+      "id": "BQ-PI03",
+      "over": 0
+    },
+    {
+      "phase": "neu",
+      "width": 1280,
+      "id": "BQ-PI04-E03",
+      "over": 0
+    },
+    {
+      "phase": "neu",
+      "width": 820,
+      "id": "BQ-PI05",
+      "over": 0
+    },
+    {
+      "phase": "neu",
+      "width": 820,
+      "id": "BQ-PI05-E02",
+      "over": 0
+    },
+    {
+      "phase": "neu",
+      "width": 820,
+      "id": "BQ-PI08",
+      "over": 0
+    },
+    {
+      "phase": "neu",
+      "width": 820,
+      "id": "BQ-PI08-E01",
+      "over": 0
+    },
+    {
+      "phase": "neu",
+      "width": 820,
+      "id": "BQ-PI03-E03",
+      "over": 0
+    },
+    {
+      "phase": "neu",
+      "width": 820,
+      "id": "BQ-PI03",
+      "over": 0
+    },
+    {
+      "phase": "neu",
+      "width": 820,
+      "id": "BQ-PI04-E03",
+      "over": 0
+    },
+    {
+      "phase": "neu",
+      "width": 390,
+      "id": "BQ-PI05",
+      "over": 0
+    },
+    {
+      "phase": "neu",
+      "width": 390,
+      "id": "BQ-PI05-E02",
+      "over": 0
+    },
+    {
+      "phase": "neu",
+      "width": 390,
+      "id": "BQ-PI08",
+      "over": 0
+    },
+    {
+      "phase": "neu",
+      "width": 390,
+      "id": "BQ-PI08-E01",
+      "over": 0
+    },
+    {
+      "phase": "neu",
+      "width": 390,
+      "id": "BQ-PI03-E03",
+      "over": 0
+    },
+    {
+      "phase": "neu",
+      "width": 390,
+      "id": "BQ-PI03",
+      "over": 0
+    },
+    {
+      "phase": "neu",
+      "width": 390,
+      "id": "BQ-PI04-E03",
+      "over": 0
+    },
+    {
+      "phase": "neu",
+      "width": 320,
+      "id": "BQ-PI05",
+      "over": 0
+    },
+    {
+      "phase": "neu",
+      "width": 320,
+      "id": "BQ-PI05-E02",
+      "over": 0
+    },
+    {
+      "phase": "neu",
+      "width": 320,
+      "id": "BQ-PI08",
+      "over": 0
+    },
+    {
+      "phase": "neu",
+      "width": 320,
+      "id": "BQ-PI08-E01",
+      "over": 0
+    },
+    {
+      "phase": "neu",
+      "width": 320,
+      "id": "BQ-PI03-E03",
+      "over": 0
+    },
+    {
+      "phase": "neu",
+      "width": 320,
+      "id": "BQ-PI03",
+      "over": 0
+    },
+    {
+      "phase": "neu",
+      "width": 320,
+      "id": "BQ-PI04-E03",
+      "over": 0
+    }
+  ],
+  "preview": "da8d3822ba4aee239c1dd30db20c72a5d3f8f904d358dc43ee1278191d3c5796",
+  "reversed": "84ed10ceea5298e10aa3d704bbf97ec29488ba109be759a1d094bdf0abe00a12",
+  "chromium": "141.0.7390.37",
+  "complete": true,
+  "originals": {
+    "BQ-PI05": {
+      "id": "BQ-PI05",
+      "title": "Üben und Lernen",
+      "status": [
+        "Ziel vor Änderung dokumentieren"
+      ],
+      "approved": [
+        false
+      ],
+      "goals": [],
+      "refs": [],
+      "views": [
+        "13",
+        "2",
+        "quest"
+      ],
+      "heading": [
+        "Ziel der Initiative",
+        "Epics dieser Initiative",
+        "Zur Gestaltung"
+      ],
+      "textHash": "6fbd533f84984fc0ff6567dc21f24e0f320d86ac0750773fe2e2951604acaa66"
+    },
+    "BQ-PI05-E02": {
+      "id": "BQ-PI05-E02",
+      "title": "Arbeitsblätter",
+      "status": [
+        "Ziel vor Änderung dokumentieren"
+      ],
+      "approved": [
+        false
+      ],
+      "goals": [],
+      "refs": [],
+      "views": [
+        "2"
+      ],
+      "heading": [
+        "Ziel des Epics",
+        "Zur Gestaltung"
+      ],
+      "textHash": "ae4b9b57ed31c8db4d8a005f77e00b9208eeec02d20da962585d410fcdd6fb31"
+    },
+    "BQ-PI08": {
+      "id": "BQ-PI08",
+      "title": "Betrieb und Daten",
+      "status": [
+        "Ziel vor Änderung dokumentieren"
+      ],
+      "approved": [
+        false
+      ],
+      "goals": [],
+      "refs": [],
+      "views": [
+        "1",
+        "19",
+        "20",
+        "warten",
+        "6",
+        "7",
+        "11",
+        "21",
+        "18"
+      ],
+      "heading": [
+        "Ziel der Initiative",
+        "Epics dieser Initiative",
+        "Zur Gestaltung"
+      ],
+      "textHash": "f510df12fbaba9b02a46ceec1b683f3fa65e1ce13a74bd8a683992a6ee03c01d"
+    },
+    "BQ-PI08-E01": {
+      "id": "BQ-PI08-E01",
+      "title": "Start und Abgleich",
+      "status": [
+        "✓ F-014 · Zielrevision 4 · freigegeben"
+      ],
+      "approved": [
+        true
+      ],
+      "goals": [
+        "Eltern sollen erkennen können, wann die Daten von Big Quest zuletzt erfolgreich synchronisiert wurden."
+      ],
+      "refs": [],
+      "views": [
+        "1",
+        "19",
+        "20",
+        "warten"
+      ],
+      "heading": [
+        "Ziel für F-014 im Epic",
+        "Zur Gestaltung"
+      ],
+      "textHash": "a03e7f0d264d785e137fc6f4167288aa2f258581f771888f388a6e3edc59b8e6"
+    },
+    "BQ-PI03-E03": {
+      "id": "BQ-PI03-E03",
+      "title": "Fach und Lernverlauf",
+      "status": [
+        "✓ Zielrevision 1 · freigegeben"
+      ],
+      "approved": [
+        true
+      ],
+      "goals": [
+        "Eltern sollen für jedes Thema nachvollziehen können, was ihrem Kind bereits gelingt, wie sich sein Übungsstand in Big Quest entwickelt und wo sie es sinnvoll unterstützen können.\n\nLiegt eine schulische Einstufung vor, bildet sie den Ausgangspunkt des Lernverlaufs. Für Eltern soll erkennbar sein, wie die Schule die Leistungen ihres Kindes zum Zeitpunkt der Evaluation eingeschätzt hat und ab wann die Einstufung in Big Quest auf den Übungsergebnissen des Kindes beruht.\n\nOhne schulische Einstufung lässt sich die Lernentwicklung allein anhand der Übungen in Big Quest verfolgen. Eltern sollen erkennen können, ob bislang keine Ergebnisse vorliegen oder erste Ergebnisse noch nicht für eine Einschätzung ausreichen. Sobald die Übungsergebnisse eine Einstufung erlauben, weist Big Quest den erreichten Übungsstand aus.\n\nBesteht für ein Thema ein Lernziel, soll auch im weiteren Lernverlauf nachvollziehbar bleiben, ob und wann das Kind dieses Ziel erreicht und anschließend bestätigt hat. Nach einer längeren Übungspause bleibt der zuletzt ermittelte Übungsstand mit dem zugehörigen Datum sichtbar, sofern dieses bekannt ist. Die Pause allein führt zu keiner Rückstufung."
+      ],
+      "refs": [],
+      "views": [
+        "2",
+        "quest",
+        "handbuch"
+      ],
+      "heading": [
+        "Ziel des Epics",
+        "Fundstellen im Styleguide",
+        "Zur Gestaltung"
+      ],
+      "textHash": "1a63cf7e96fa8bf0d819e2bd33aa78b845418ad60f5026837d9211e80264dd83"
+    },
+    "BQ-PI03": {
+      "id": "BQ-PI03",
+      "title": "Lernentwicklung verstehen",
+      "status": [
+        "✓ Zielrevision 1 · freigegeben"
+      ],
+      "approved": [
+        true
+      ],
+      "goals": [
+        "Eltern sollen verstehen, wie sich ihr Kind beim Lernen entwickelt und was es interessiert. So können sie mit ihrem Kind über seine Erfahrungen und Lösungswege sprechen und einschätzen, wie sie es beim weiteren Lernen unterstützen können."
+      ],
+      "refs": [],
+      "views": [
+        "1",
+        "20",
+        "2",
+        "quest"
+      ],
+      "heading": [
+        "Ziel der Initiative",
+        "Epics dieser Initiative",
+        "Zur Gestaltung"
+      ],
+      "textHash": "5038c09df978d119f1b302e33e4453b878e3409fa8b3718f9483f3419bf4f46a"
+    },
+    "BQ-PI04-E03": {
+      "id": "BQ-PI04-E03",
+      "title": "Aufgaben steuern",
+      "status": [
+        "Ziel R01 · Entwurf zur Freigabe"
+      ],
+      "approved": [
+        false
+      ],
+      "goals": [
+        "Eltern können nachvollziehen, warum ihr Kind ein Thema übt, welches Lernziel gerade zusätzlich berücksichtigt wird und welche Ziele warten. Sie erkennen, wann ein Lernziel erreicht, bestätigt oder das zusätzliche Üben beendet wurde. Sie können die Reihenfolge ändern, zusätzliche Übungen beenden oder wieder aufnehmen und die Themen selbst auswählen. Dabei bleibt die Bewertung der Schule erhalten."
+      ],
+      "refs": [],
+      "views": [
+        "4",
+        "14",
+        "handbuch"
+      ],
+      "heading": [
+        "Ziel des Epics",
+        "Zur Gestaltung"
+      ],
+      "textHash": "2b0c83b8f6f0ef01172da9647752e6f2866660dbb2bc080207d22540be8a8ff3"
+    }
+  },
+  "chapters": {
+    "BQ-PI05": {
+      "id": "BQ-PI05",
+      "title": "Üben und Lernen",
+      "status": [
+        "Ziel R01 · Entwurf zur Freigabe"
+      ],
+      "approved": [
+        false
+      ],
+      "goals": [
+        "Kinder können Aufgaben auf ihren Geräten und auf Papier bearbeiten. Ihre Ergebnisse bleiben der jeweiligen Aufgabe zugeordnet."
+      ],
+      "refs": [
+        [
+          "18.12.2026 · N02 R01 · Blattzuordnung · Zielentwurf ↗",
+          "https://github.com/pahlborn/bis-school-app_src/blob/atlas1-bq/n02-blattzuordnung/docs/pruefung/2026-12-18-n02/README.md",
+          "_blank",
+          "noopener"
+        ],
+        [
+          "N02 · Auftrag und Kriterien zur Blattzuordnung ↗",
+          "https://github.com/pahlborn/bis-school-app_src/issues/477#issuecomment-7839792241",
+          "_blank",
+          "noopener"
+        ]
+      ],
+      "views": [
+        "13",
+        "2",
+        "quest"
+      ],
+      "heading": [
+        "Ziel der Initiative",
+        "Epics dieser Initiative",
+        "Zur Gestaltung"
+      ]
+    },
+    "BQ-PI05-E02": {
+      "id": "BQ-PI05-E02",
+      "title": "Arbeitsblätter",
+      "status": [
+        "Ziel R01 · Entwurf zur Freigabe"
+      ],
+      "approved": [
+        false
+      ],
+      "goals": [
+        "Kinder können das gewählte Übungsblatt bearbeiten. Die Familie erkennt, welche Aufgaben auf diesem Blatt noch offen sind. Jedes Ergebnis zählt nur für die gewählte Aufgabe und das zugehörige Kind."
+      ],
+      "refs": [
+        [
+          "N02-US01 · Das gewählte Übungsblatt bearbeiten ↗",
+          "https://github.com/pahlborn/bis-school-app_src/issues/477#issuecomment-7839792241",
+          "_blank",
+          "noopener"
+        ],
+        [
+          "N02-T01 · Gleichzeitig erstellte Blätter unterscheiden ↗",
+          "https://github.com/pahlborn/bis-school-app_src/blob/atlas1-bq/n02-blattzuordnung/docs/pruefung/2026-12-18-n02/README.md#t01",
+          "_blank",
+          "noopener"
+        ],
+        [
+          "N02-T02 · Das gewählte Blatt öffnen, bewerten und verwerfen ↗",
+          "https://github.com/pahlborn/bis-school-app_src/blob/atlas1-bq/n02-blattzuordnung/docs/pruefung/2026-12-18-n02/README.md#t02",
+          "_blank",
+          "noopener"
+        ],
+        [
+          "18.12.2026 · N02 R01 · Blattzuordnung · Zielentwurf ↗",
+          "https://github.com/pahlborn/bis-school-app_src/blob/atlas1-bq/n02-blattzuordnung/docs/pruefung/2026-12-18-n02/README.md",
+          "_blank",
+          "noopener"
+        ],
+        [
+          "N02 · Auftrag und Kriterien zur Blattzuordnung ↗",
+          "https://github.com/pahlborn/bis-school-app_src/issues/477#issuecomment-7839792241",
+          "_blank",
+          "noopener"
+        ]
+      ],
+      "views": [
+        "2"
+      ],
+      "heading": [
+        "Ziel des Epics",
+        "Zur Gestaltung"
+      ]
+    },
+    "BQ-PI08": {
+      "id": "BQ-PI08",
+      "title": "Betrieb und Daten",
+      "status": [
+        "Ziel R01 · Entwurf zur Freigabe"
+      ],
+      "approved": [
+        false
+      ],
+      "goals": [
+        "Familien können auf verschiedenen Geräten weiterarbeiten. Beim Abgleich bleiben die Angaben für jedes Kind getrennt und nachvollziehbar."
+      ],
+      "refs": [
+        [
+          "18.12.2026 · N02 R01 · Blattzuordnung · Zielentwurf ↗",
+          "https://github.com/pahlborn/bis-school-app_src/blob/atlas1-bq/n02-blattzuordnung/docs/pruefung/2026-12-18-n02/README.md",
+          "_blank",
+          "noopener"
+        ],
+        [
+          "N02 · Auftrag und Kriterien zur Blattzuordnung ↗",
+          "https://github.com/pahlborn/bis-school-app_src/issues/477#issuecomment-7839792241",
+          "_blank",
+          "noopener"
+        ]
+      ],
+      "views": [
+        "1",
+        "19",
+        "20",
+        "warten",
+        "6",
+        "7",
+        "11",
+        "21",
+        "18"
+      ],
+      "heading": [
+        "Ziel der Initiative",
+        "Epics dieser Initiative",
+        "Zur Gestaltung"
+      ]
+    },
+    "BQ-PI08-E01": {
+      "id": "BQ-PI08-E01",
+      "title": "Start und Abgleich",
+      "status": [
+        "✓ F-014 · Zielrevision 4 · freigegeben",
+        "Ziel R01 · Entwurf zur Freigabe"
+      ],
+      "approved": [
+        true,
+        false
+      ],
+      "goals": [
+        "Eltern sollen erkennen können, wann die Daten von Big Quest zuletzt erfolgreich synchronisiert wurden.",
+        "Nach dem Abgleich lassen sich getrennt erstellte Blätter und ihre Ergebnisse weiterhin unterscheiden. Wiederholt übertragene Ergebnisse zählen einmal. Bei unklarer Zuordnung bleibt eine persönliche Antwort aus."
+      ],
+      "refs": [
+        [
+          "N02 · Auftrag und Kriterien zur Blattzuordnung ↗",
+          "https://github.com/pahlborn/bis-school-app_src/issues/477#issuecomment-7839792241",
+          "_blank",
+          "noopener"
+        ],
+        [
+          "N02-US02 · Blätter und Versuche beim Abgleich zuordnen ↗",
+          "https://github.com/pahlborn/bis-school-app_src/issues/477#issuecomment-7839792241",
+          "_blank",
+          "noopener"
+        ],
+        [
+          "N02-T03 · Zwei Geräte in beiden Reihenfolgen abgleichen ↗",
+          "https://github.com/pahlborn/bis-school-app_src/blob/atlas1-bq/n02-blattzuordnung/docs/pruefung/2026-12-18-n02/README.md#t03",
+          "_blank",
+          "noopener"
+        ],
+        [
+          "N02-T04 · Ältere Blätter bei unklarer Zuordnung schützen ↗",
+          "https://github.com/pahlborn/bis-school-app_src/blob/atlas1-bq/n02-blattzuordnung/docs/pruefung/2026-12-18-n02/README.md#t04",
+          "_blank",
+          "noopener"
+        ],
+        [
+          "N02-T05 · Wiederholungen, Blattwechsel und Kindwechsel prüfen ↗",
+          "https://github.com/pahlborn/bis-school-app_src/blob/atlas1-bq/n02-blattzuordnung/docs/pruefung/2026-12-18-n02/README.md#t05",
+          "_blank",
+          "noopener"
+        ],
+        [
+          "18.12.2026 · N02 R01 · Blattzuordnung · Zielentwurf ↗",
+          "https://github.com/pahlborn/bis-school-app_src/blob/atlas1-bq/n02-blattzuordnung/docs/pruefung/2026-12-18-n02/README.md",
+          "_blank",
+          "noopener"
+        ],
+        [
+          "N02 · Auftrag und Kriterien zur Blattzuordnung ↗",
+          "https://github.com/pahlborn/bis-school-app_src/issues/477#issuecomment-7839792241",
+          "_blank",
+          "noopener"
+        ]
+      ],
+      "views": [
+        "1",
+        "19",
+        "20",
+        "warten"
+      ],
+      "heading": [
+        "Ziel für F-014 im Epic",
+        "Ziel für N02 im Epic",
+        "Zur Gestaltung"
+      ]
+    },
+    "BQ-PI03-E03": {
+      "id": "BQ-PI03-E03",
+      "title": "Fach und Lernverlauf",
+      "status": [
+        "✓ Zielrevision 1 · freigegeben"
+      ],
+      "approved": [
+        true
+      ],
+      "goals": [
+        "Eltern sollen für jedes Thema nachvollziehen können, was ihrem Kind bereits gelingt, wie sich sein Übungsstand in Big Quest entwickelt und wo sie es sinnvoll unterstützen können.\n\nLiegt eine schulische Einstufung vor, bildet sie den Ausgangspunkt des Lernverlaufs. Für Eltern soll erkennbar sein, wie die Schule die Leistungen ihres Kindes zum Zeitpunkt der Evaluation eingeschätzt hat und ab wann die Einstufung in Big Quest auf den Übungsergebnissen des Kindes beruht.\n\nOhne schulische Einstufung lässt sich die Lernentwicklung allein anhand der Übungen in Big Quest verfolgen. Eltern sollen erkennen können, ob bislang keine Ergebnisse vorliegen oder erste Ergebnisse noch nicht für eine Einschätzung ausreichen. Sobald die Übungsergebnisse eine Einstufung erlauben, weist Big Quest den erreichten Übungsstand aus.\n\nBesteht für ein Thema ein Lernziel, soll auch im weiteren Lernverlauf nachvollziehbar bleiben, ob und wann das Kind dieses Ziel erreicht und anschließend bestätigt hat. Nach einer längeren Übungspause bleibt der zuletzt ermittelte Übungsstand mit dem zugehörigen Datum sichtbar, sofern dieses bekannt ist. Die Pause allein führt zu keiner Rückstufung."
+      ],
+      "refs": [
+        [
+          "N02-T03 · Nach einem Lösungsaufruf keine alte Antwort zeigen ↗",
+          "https://github.com/pahlborn/bis-school-app_src/blob/atlas1-bq/n02-blattzuordnung/docs/pruefung/2026-12-18-n02/README.md#t03",
+          "_blank",
+          "noopener"
+        ],
+        [
+          "N02-T04 · Bei unklarer Zuordnung allgemein helfen ↗",
+          "https://github.com/pahlborn/bis-school-app_src/blob/atlas1-bq/n02-blattzuordnung/docs/pruefung/2026-12-18-n02/README.md#t04",
+          "_blank",
+          "noopener"
+        ],
+        [
+          "N02-T05 · Nur belegte Antworten zum Kind und zum Thema zeigen ↗",
+          "https://github.com/pahlborn/bis-school-app_src/blob/atlas1-bq/n02-blattzuordnung/docs/pruefung/2026-12-18-n02/README.md#t05",
+          "_blank",
+          "noopener"
+        ],
+        [
+          "18.12.2026 · N02 R01 · Prüfverweise zur Elternhilfe ↗",
+          "https://github.com/pahlborn/bis-school-app_src/blob/atlas1-bq/n02-blattzuordnung/docs/pruefung/2026-12-18-n02/README.md",
+          "_blank",
+          "noopener"
+        ],
+        [
+          "N02 · Auftrag und Kriterien zur Blattzuordnung ↗",
+          "https://github.com/pahlborn/bis-school-app_src/issues/477#issuecomment-7839792241",
+          "_blank",
+          "noopener"
+        ]
+      ],
+      "views": [
+        "2",
+        "quest",
+        "handbuch"
+      ],
+      "heading": [
+        "Ziel des Epics",
+        "Fundstellen im Styleguide",
+        "Zur Gestaltung"
+      ]
+    },
+    "BQ-PI03": {
+      "id": "BQ-PI03",
+      "title": "Lernentwicklung verstehen",
+      "status": [
+        "✓ Zielrevision 1 · freigegeben"
+      ],
+      "approved": [
+        true
+      ],
+      "goals": [
+        "Eltern sollen verstehen, wie sich ihr Kind beim Lernen entwickelt und was es interessiert. So können sie mit ihrem Kind über seine Erfahrungen und Lösungswege sprechen und einschätzen, wie sie es beim weiteren Lernen unterstützen können."
+      ],
+      "refs": [],
+      "views": [
+        "1",
+        "20",
+        "2",
+        "quest"
+      ],
+      "heading": [
+        "Ziel der Initiative",
+        "Epics dieser Initiative",
+        "Zur Gestaltung"
+      ]
+    },
+    "BQ-PI04-E03": {
+      "id": "BQ-PI04-E03",
+      "title": "Aufgaben steuern",
+      "status": [
+        "Ziel R01 · Entwurf zur Freigabe"
+      ],
+      "approved": [
+        false
+      ],
+      "goals": [
+        "Eltern können nachvollziehen, warum ihr Kind ein Thema übt, welches Lernziel gerade zusätzlich berücksichtigt wird und welche Ziele warten. Sie erkennen, wann ein Lernziel erreicht, bestätigt oder das zusätzliche Üben beendet wurde. Sie können die Reihenfolge ändern, zusätzliche Übungen beenden oder wieder aufnehmen und die Themen selbst auswählen. Dabei bleibt die Bewertung der Schule erhalten."
+      ],
+      "refs": [],
+      "views": [
+        "4",
+        "14",
+        "handbuch"
+      ],
+      "heading": [
+        "Ziel des Epics",
+        "Zur Gestaltung"
+      ]
+    }
+  },
+  "ended": "2026-12-18T12:11:11.850Z"
+}

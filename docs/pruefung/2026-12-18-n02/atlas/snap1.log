@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: US7.6: 6 000 Ereignisse - Schnappschuss + Rest = alle ohne Schnappschuss, auf dem alten und auf einem neuen Geraet
+ok 1 - US7.6: 6 000 Ereignisse - Schnappschuss + Rest = alle ohne Schnappschuss, auf dem alten und auf einem neuen Geraet
+  ---
+  duration_ms: 2068.312838
+  type: 'test'
+  ...
+# Subtest: Verspaetet: Ereignis mit frueherem Zeitpunkt nach dem Schnappschuss -> "voll" mit allen Ereignissen; neues Geraet -> erst nachladen
+ok 2 - Verspaetet: Ereignis mit frueherem Zeitpunkt nach dem Schnappschuss -> "voll" mit allen Ereignissen; neues Geraet -> erst nachladen
+  ---
+  duration_ms: 6907.787038
+  type: 'test'
+  ...
+# Subtest: Gleiche Anzahl, andere Ereignisse: eines fehlt, ein verspaetetes ist da -> nicht der Schnappschuss, sondern "voll"
+ok 3 - Gleiche Anzahl, andere Ereignisse: eines fehlt, ein verspaetetes ist da -> nicht der Schnappschuss, sondern "voll"
+  ---
+  duration_ms: 898.003066
+  type: 'test'
+  ...
+# Subtest: Gleiche Kennung, anderer Inhalt (zweite Fassung eines Ereignisses) -> Pruefsumme passt nicht, "voll"
+ok 4 - Gleiche Kennung, anderer Inhalt (zweite Fassung eines Ereignisses) -> Pruefsumme passt nicht, "voll"
+  ---
+  duration_ms: 1431.859393
+  type: 'test'
+  ...
+# Subtest: Fehlen nur alte Ereignisse (Geraet war offline, nichts verspaetet) -> nachladen; danach passt der Schnappschuss
+ok 5 - Fehlen nur alte Ereignisse (Geraet war offline, nichts verspaetet) -> nachladen; danach passt der Schnappschuss
+  ---
+  duration_ms: 738.530123
+  type: 'test'
+  ...
+# Subtest: Doppelt und gemischt: Reihenfolge und Wiederholungen aendern weder den Schnappschuss noch den Stand (10 Laeufe)
+ok 6 - Doppelt und gemischt: Reihenfolge und Wiederholungen aendern weder den Schnappschuss noch den Stand (10 Laeufe)
+  ---
+  duration_ms: 7470.005757
+  type: 'test'
+  ...
+# Subtest: Schwelle: 4 999 -> kein Schnappschuss, 5 000 -> ja; nach einem Schnappschuss zaehlt neu; Doppelte, Ungueltige und Schnappschuesse zaehlen nicht
+ok 7 - Schwelle: 4 999 -> kein Schnappschuss, 5 000 -> ja; nach einem Schnappschuss zaehlt neu; Doppelte, Ungueltige und Schnappschuesse zaehlen nicht
+  ---
+  duration_ms: 816.312455
+  type: 'test'
+  ...
+# Subtest: Kuerzungen: attempts 200, ev 60, due 40 (und Blaetter 8) sind ueber den Schnappschuss hinweg gleich
+ok 8 - Kuerzungen: attempts 200, ev 60, due 40 (und Blaetter 8) sind ueber den Schnappschuss hinweg gleich
+  ---
+  duration_ms: 670.775838
+  type: 'test'
+  ...
+# Subtest: Uhr: Ereignis mehr als 24 h in der Zukunft verhaelt sich wie in effectiveTime (zaehlt als "jetzt")
+ok 9 - Uhr: Ereignis mehr als 24 h in der Zukunft verhaelt sich wie in effectiveTime (zaehlt als "jetzt")
+  ---
+  duration_ms: 2700.731801
+  type: 'test'
+  ...
+# Subtest: Schnappschuss: nur ein Elternteil darf ihn schreiben (Modul annahme); ohne Ereignisse vor "jetzt" gibt es keinen
+ok 10 - Schnappschuss: nur ein Elternteil darf ihn schreiben (Modul annahme); ohne Ereignisse vor "jetzt" gibt es keinen
+  ---
+  duration_ms: 44.024646
+  type: 'test'
+  ...
+# Subtest: Eingaben: "now" ist Pflicht; ungueltiger Schnappschuss oder ungueltiger Autor bricht ab
+ok 11 - Eingaben: "now" ist Pflicht; ungueltiger Schnappschuss oder ungueltiger Autor bricht ab
+  ---
+  duration_ms: 321.985223
+  type: 'test'
+  ...
+# Subtest: Reinheit: kein Netz, kein Speicher, keine Uhr, kein Zufall; Importe nur aus Modulen; Hilfsnamen mit sn/SN_
+ok 12 - Reinheit: kein Netz, kein Speicher, keine Uhr, kein Zufall; Importe nur aus Modulen; Hilfsnamen mit sn/SN_
+  ---
+  duration_ms: 1.19529
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 24609.72721

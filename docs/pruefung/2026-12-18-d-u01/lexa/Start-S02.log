@@ -1,0 +1,95 @@
+Tastatur Fri Dec 18 17:13:27 UTC 2026
+node:fs:440
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+
+Error: ENOENT: no such file or directory, open '/workspace/work/du01/probe/docs/lizenzen/advent-nussknacker.json'
+    at Object.readFileSync (node:fs:440:20)
+    at file:///workspace/work/du01/probe/werkzeug/adventgeschichte.mjs:8:50
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async file:///workspace/work/du01/lexa/abgabe/Basis-S02.mjs:18:30 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/workspace/work/du01/probe/docs/lizenzen/advent-nussknacker.json'
+}
+
+Node.js v22.24.0
+Fehler in Tastatur
+Ablauf Fri Dec 18 17:13:28 UTC 2026
+node:fs:440
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+
+Error: ENOENT: no such file or directory, open '/workspace/work/du01/probe/docs/lizenzen/advent-nussknacker.json'
+    at Object.readFileSync (node:fs:440:20)
+    at file:///workspace/work/du01/probe/werkzeug/adventgeschichte.mjs:8:50
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async file:///workspace/work/du01/lexa/abgabe/Basis-S02.mjs:18:30 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/workspace/work/du01/probe/docs/lizenzen/advent-nussknacker.json'
+}
+
+Node.js v22.24.0
+Fehler in Ablauf
+Hilfe Fri Dec 18 17:13:28 UTC 2026
+node:fs:440
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+
+Error: ENOENT: no such file or directory, open '/workspace/work/du01/probe/docs/lizenzen/advent-nussknacker.json'
+    at Object.readFileSync (node:fs:440:20)
+    at file:///workspace/work/du01/probe/werkzeug/adventgeschichte.mjs:8:50
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async file:///workspace/work/du01/lexa/abgabe/Basis-S02.mjs:18:30 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/workspace/work/du01/probe/docs/lizenzen/advent-nussknacker.json'
+}
+
+Node.js v22.24.0
+Fehler in Hilfe
+Varianten Fri Dec 18 17:13:28 UTC 2026
+node:fs:440
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+
+Error: ENOENT: no such file or directory, open '/workspace/work/du01/probe/docs/lizenzen/advent-nussknacker.json'
+    at Object.readFileSync (node:fs:440:20)
+    at file:///workspace/work/du01/probe/werkzeug/adventgeschichte.mjs:8:50
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async file:///workspace/work/du01/lexa/abgabe/Basis-S02.mjs:18:30 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/workspace/work/du01/probe/docs/lizenzen/advent-nussknacker.json'
+}
+
+Node.js v22.24.0
+Fehler in Varianten
+Ausgabe Fri Dec 18 17:13:29 UTC 2026
+node:fs:440
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+
+Error: ENOENT: no such file or directory, open '/workspace/work/du01/probe/docs/lizenzen/advent-nussknacker.json'
+    at Object.readFileSync (node:fs:440:20)
+    at file:///workspace/work/du01/probe/werkzeug/adventgeschichte.mjs:8:50
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async file:///workspace/work/du01/lexa/abgabe/Basis-S02.mjs:18:30 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/workspace/work/du01/probe/docs/lizenzen/advent-nussknacker.json'
+}
+
+Node.js v22.24.0
+Fehler in Ausgabe

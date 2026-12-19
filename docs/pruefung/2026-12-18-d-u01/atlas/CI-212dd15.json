@@ -1,0 +1,166 @@
+[
+  {
+    "run": 50347552291,
+    "name": "Parent styleguide Part3 and C20 screenshot artifacts",
+    "result": "success",
+    "jobs": [
+      {
+        "name": "screenshot-matrix (c20)",
+        "id": 155316007940,
+        "result": "success",
+        "head": "212dd159a16da69da24cb9daf542f32555e3462b",
+        "seen": true,
+        "a": [
+          "  ref: 212dd159a16da69da24cb9daf542f32555e3462b",
+          "Artifact download URL: https://github.com/pahlborn/bis-school-app_src/actions/runs/50347552291/artifacts/17247819390"
+        ],
+        "err": []
+      },
+      {
+        "name": "screenshot-matrix (teil3)",
+        "id": 155316008715,
+        "result": "success",
+        "head": "212dd159a16da69da24cb9daf542f32555e3462b",
+        "seen": true,
+        "a": [
+          "  ref: 212dd159a16da69da24cb9daf542f32555e3462b",
+          "Artifact download URL: https://github.com/pahlborn/bis-school-app_src/actions/runs/50347552291/artifacts/17250535558"
+        ],
+        "err": []
+      }
+    ]
+  },
+  {
+    "run": 50347552269,
+    "name": "Verify child first start release",
+    "result": "failure",
+    "jobs": [
+      {
+        "name": "verify (5)",
+        "id": 155316007758,
+        "result": "success",
+        "head": "212dd159a16da69da24cb9daf542f32555e3462b",
+        "seen": true,
+        "a": [
+          "  ref: 212dd159a16da69da24cb9daf542f32555e3462b",
+          "# tests 295",
+          "# pass 295",
+          "# fail 0",
+          "# cancelled 0",
+          "# skipped 0",
+          "# todo 0",
+          "# duration_ms 464522.31227"
+        ],
+        "err": []
+      },
+      {
+        "name": "verify (2)",
+        "id": 155316008148,
+        "result": "success",
+        "head": "212dd159a16da69da24cb9daf542f32555e3462b",
+        "seen": true,
+        "a": [
+          "  ref: 212dd159a16da69da24cb9daf542f32555e3462b",
+          "# tests 451",
+          "# pass 451",
+          "# fail 0",
+          "# cancelled 0",
+          "# skipped 0",
+          "# todo 0",
+          "# duration_ms 359303.954026"
+        ],
+        "err": []
+      },
+      {
+        "name": "verify (1)",
+        "id": 155316008212,
+        "result": "success",
+        "head": "212dd159a16da69da24cb9daf542f32555e3462b",
+        "seen": true,
+        "a": [
+          "  ref: 212dd159a16da69da24cb9daf542f32555e3462b",
+          "# tests 228",
+          "# pass 228",
+          "# fail 0",
+          "# cancelled 0",
+          "# skipped 0",
+          "# todo 0",
+          "# duration_ms 285442.549196"
+        ],
+        "err": []
+      },
+      {
+        "name": "build",
+        "id": 155316008236,
+        "result": "success",
+        "head": "212dd159a16da69da24cb9daf542f32555e3462b",
+        "seen": true,
+        "a": [
+          "  ref: 212dd159a16da69da24cb9daf542f32555e3462b",
+          "Artifact download URL: https://github.com/pahlborn/bis-school-app_src/actions/runs/50347552269/artifacts/17250046106"
+        ],
+        "err": []
+      },
+      {
+        "name": "verify (4)",
+        "id": 155316008354,
+        "result": "failure",
+        "head": "212dd159a16da69da24cb9daf542f32555e3462b",
+        "seen": true,
+        "a": [
+          "  ref: 212dd159a16da69da24cb9daf542f32555e3462b",
+          "not ok 18 - S1 · DE · private 503 help has a usable 44 × 44 target and a keyboard retry",
+          "not ok 19 - S1 · EN-US · private 503 help has a usable 44 × 44 target and a keyboard retry",
+          "# tests 275",
+          "# pass 273",
+          "# fail 2",
+          "# cancelled 0",
+          "# skipped 0",
+          "# todo 0",
+          "# duration_ms 314253.485015",
+          "##[error]Process completed with exit code 1."
+        ],
+        "err": [
+          "not ok 18 - S1 · DE · private 503 help has a usable 44 × 44 target and a keyboard retry\n  ---\n  duration_ms: 39534.802471\n  type: 'test'\n  location: '/home/runner/work/bis-school-app_src/bis-school-app_src/tests/bq-sync-nacharbeit.test.mjs:153:31'\n  failureType: 'testCodeFailure'\n  error: 'page.waitForFunction: Timeout 30000ms exceeded.'\n  code: 'ERR_TEST_FAILURE'\n  name: 'TimeoutError'\n  stack: |-\n    TestContext.<anonymous> (/home/runner/work/bis-school-app_src/bis-school-app_src/tests/bq-sync-nacharbeit.test.mjs:197:11)\n  ...\n# Subtest: S1 · EN-US · private 503 help has a usable 44 × 44 target and a keyboard retry\nnot ok 19 - S1 · EN-US · private 503 help has a usable 44 × 44 target and a keyboard retry\n  ---\n  duration_ms: 38973.590778\n  type: 'test'\n  location: '/home/runner/work/bis-school-app_src/bis-school-app_src/tests/bq-sync-nacharbeit.test.mjs:153:31'",
+          "not ok 19 - S1 · EN-US · private 503 help has a usable 44 × 44 target and a keyboard retry\n  ---\n  duration_ms: 38973.590778\n  type: 'test'\n  location: '/home/runner/work/bis-school-app_src/bis-school-app_src/tests/bq-sync-nacharbeit.test.mjs:153:31'\n  failureType: 'testCodeFailure'\n  error: 'page.waitForFunction: Timeout 30000ms exceeded.'\n  code: 'ERR_TEST_FAILURE'\n  name: 'TimeoutError'\n  stack: |-\n    TestContext.<anonymous> (/home/runner/work/bis-school-app_src/bis-school-app_src/tests/bq-sync-nacharbeit.test.mjs:197:11)\n  ...\n# Subtest: first setup stores a salted PIN verifier, not the PIN; mismatched confirmation does not unlock\nok 20 - first setup stores a salted PIN verifier, not the PIN; mismatched confirmation does not unlock\n  ---\n  duration_ms: 1023.254912\n  type: 'test'\n  ..."
+        ]
+      },
+      {
+        "name": "verify (6)",
+        "id": 155316008365,
+        "result": "success",
+        "head": "212dd159a16da69da24cb9daf542f32555e3462b",
+        "seen": true,
+        "a": [
+          "  ref: 212dd159a16da69da24cb9daf542f32555e3462b",
+          "# tests 307",
+          "# pass 307",
+          "# fail 0",
+          "# cancelled 0",
+          "# skipped 0",
+          "# todo 0",
+          "# duration_ms 230164.245966"
+        ],
+        "err": []
+      },
+      {
+        "name": "verify (3)",
+        "id": 155316008560,
+        "result": "success",
+        "head": "212dd159a16da69da24cb9daf542f32555e3462b",
+        "seen": true,
+        "a": [
+          "  ref: 212dd159a16da69da24cb9daf542f32555e3462b",
+          "# tests 305",
+          "# pass 305",
+          "# fail 0",
+          "# cancelled 0",
+          "# skipped 0",
+          "# todo 0",
+          "# duration_ms 346002.733076"
+        ],
+        "err": []
+      }
+    ]
+  }
+]

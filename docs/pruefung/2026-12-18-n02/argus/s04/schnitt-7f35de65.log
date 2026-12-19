@@ -1,0 +1,16 @@
+pin 7f35de65d8d64ca7f614283eef71fc69f88b3221 68603a4ac6fab5f04a67eaa74a0e7c707af799a048f0060d78f5995a33d144b5
+pin 0950d3b49ab1875939fa012a6770863e1f69c7dc b0a2c7a0936305be42d33213a5f0f3a9b752a595d674334bb7c33acb1302c206
+start 2026-12-18T12:42:52.419Z v22.24.0 after
+restore {"kind":"otherDevice","expected":"","full":"","old":"","loops":["",""],"kept":"","suffix":""}
+restore {"kind":"sameContents","expected":"","full":"","old":"","loops":["",""],"kept":"","suffix":""}
+restore {"kind":"reused","expected":"b-","full":"b-","old":"","loops":["b-","b-"],"kept":"b-","suffix":""}
+restore {"kind":"reusedAgain","expected":"a-","full":"a-","old":"","loops":["a-","a-"],"kept":"a-","suffix":""}
+restore {"kind":"viaRestore","expected":"b-","full":"b-","old":"","loops":["b-","b-"],"kept":"b-","suffix":""}
+restore {"kind":"knownLateResult","expected":"b-","full":"b-","old":"bno","loops":["b-","b-"],"kept":"b-","suffix":"b-"}
+restore {"kind":"knownIntentResult","expected":"b-","full":"b-","old":"bno","loops":["b-","b-"],"kept":"b-","suffix":"bno"}
+restore {"kind":"normalResult","expected":"bno","full":"bno","old":"bno","loops":["bno","bno"],"kept":"bno","suffix":"bno"}
+restore {"kind":"earlyDiscard","expected":"b-","full":"b-","old":"b-","loops":["b-","b-"],"kept":"b-","suffix":"b-"}
+restore {"kind":"unknownOrigin","expected":"","full":"","old":"","loops":["",""],"kept":"","suffix":""}
+initialStore {"prior":"other","left":"b-"}
+initialStore {"prior":"same","left":""}
+end 2026-12-18T12:42:52.541Z

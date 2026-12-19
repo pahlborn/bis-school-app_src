@@ -1,0 +1,107 @@
+TAP version 13
+# Subtest: SG-CR-007 · 299/300 ms, 5/15 s, no duplicate status, no artificial delay or stale timer
+ok 1 - SG-CR-007 · 299/300 ms, 5/15 s, no duplicate status, no artificial delay or stale timer
+  ---
+  duration_ms: 2816.335035
+  type: 'test'
+  ...
+# Subtest: SG-CR-007 · account language arrives during startup without restarting the 300 ms or 5 s timers
+ok 2 - SG-CR-007 · account language arrives during startup without restarting the 300 ms or 5 s timers
+  ---
+  duration_ms: 1973.409544
+  type: 'test'
+  ...
+# Subtest: SG-CR-007 · file progress has a byte denominator, resets on progress and disappears on cancel
+ok 3 - SG-CR-007 · file progress has a byte denominator, resets on progress and disappears on cancel
+  ---
+  duration_ms: 2428.062355
+  type: 'test'
+  ...
+# Subtest: SG-CR-007 · DE/EN-US distinguish reasons and rate limit hides the retry control
+ok 4 - SG-CR-007 · DE/EN-US distinguish reasons and rate limit hides the retry control
+  ---
+  duration_ms: 1945.953247
+  type: 'test'
+  ...
+# Subtest: SG-CR-007 · canceled microphone request releases late stream and leaves recorder usable
+ok 5 - SG-CR-007 · canceled microphone request releases late stream and leaves recorder usable
+  ---
+  duration_ms: 2484.424653
+  type: 'test'
+  ...
+# Subtest: SG-CR-007 · original answer survives quota error, no cross-context deletion or invitation replay
+ok 6 - SG-CR-007 · original answer survives quota error, no cross-context deletion or invitation replay
+  ---
+  duration_ms: 10413.580566
+  type: 'test'
+  ...
+# Subtest: SG-CR-007 · DE default · partial result, keyboard retry, single announcement
+ok 7 - SG-CR-007 · DE default · partial result, keyboard retry, single announcement
+  ---
+  duration_ms: 14649.793115
+  type: 'test'
+  ...
+# Subtest: SG-CR-007 · EN-US · partial result, keyboard retry, single announcement
+ok 8 - SG-CR-007 · EN-US · partial result, keyboard retry, single announcement
+  ---
+  duration_ms: 14990.180392
+  type: 'test'
+  ...
+# Subtest: SG-CR-007 · visible operations keep a single local indicator, stop at 15 s and accept no late timer
+ok 9 - SG-CR-007 · visible operations keep a single local indicator, stop at 15 s and accept no late timer
+  ---
+  duration_ms: 2397.590291
+  type: 'test'
+  ...
+# Subtest: \#456 · D-U01 exact N01 inverse, including negative controls
+ok 10 - \#456 · D-U01 exact N01 inverse, including negative controls
+  ---
+  duration_ms: 611.989846
+  type: 'test'
+  ...
+# Subtest: \#456 · MENÜ-T01/02 QA-T03/04 · one held selection and actual replacement card
+ok 11 - \#456 · MENÜ-T01/02 QA-T03/04 · one held selection and actual replacement card
+  ---
+  duration_ms: 14421.98264
+  type: 'test'
+  ...
+# Subtest: \#456 · QA-T04/05 D-01-T02 · error links are actions on the rejection path
+ok 12 - \#456 · QA-T04/05 D-01-T02 · error links are actions on the rejection path
+  ---
+  duration_ms: 12911.69966
+  type: 'test'
+  ...
+# Error frame {"targets":[],"inline":[{"id":"a.bq-inline-link.bq-button.bq-button--text","valid":false,"display":"flex","height":46,"minHeight":"46px"}],"text":[],"closed":[],"overflow":false,"canvas":false}
+# Subtest: F-014-Z01/S01 · DE/US · confirmed times, passive status, Info and handbook
+ok 13 - F-014-Z01/S01 · DE/US · confirmed times, passive status, Info and handbook
+  ---
+  duration_ms: 17949.027426
+  type: 'test'
+  ...
+# Subtest: F-014-Z02/S02 · de · failed first sync, keyboard retry, deadline and recovery
+ok 14 - F-014-Z02/S02 · de · failed first sync, keyboard retry, deadline and recovery
+  ---
+  duration_ms: 15267.609676
+  type: 'test'
+  ...
+# Subtest: F-014-Z02/S02 · en · failed first sync, keyboard retry, deadline and recovery
+ok 15 - F-014-Z02/S02 · en · failed first sync, keyboard retry, deadline and recovery
+  ---
+  duration_ms: 17928.08123
+  type: 'test'
+  ...
+# Subtest: F-014-Z03/S03 · background interval, rate limit, failed automatic retry and recovery
+ok 16 - F-014-Z03/S03 · background interval, rate limit, failed automatic retry and recovery
+  ---
+  duration_ms: 15406.637426
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 150747.124163

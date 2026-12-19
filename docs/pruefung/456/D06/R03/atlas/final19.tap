@@ -1,0 +1,148 @@
+TAP version 13
+# Subtest: teacher sees observations read-only: no focus, settings, profile or sheet entry
+ok 1 - teacher sees observations read-only: no focus, settings, profile or sheet entry
+  ---
+  duration_ms: 8565.291687
+  type: 'test'
+  ...
+# Subtest: Teil2 consolidated copy preserves real parent requests, source consent and complete editor data against the actual Guide
+ok 2 - Teil2 consolidated copy preserves real parent requests, source consent and complete editor data against the actual Guide
+  ---
+  duration_ms: 60011.162349
+  type: 'test'
+  ...
+# Subtest: T3 routes: \#eltern/einstellungen/<section> opens ⚙ with that section; browser back and "← back" lead to the overview; ? opens the guide
+ok 3 - T3 routes: \#eltern/einstellungen/<section> opens ⚙ with that section; browser back and "← back" lead to the overview; ? opens the guide
+  ---
+  duration_ms: 13645.593491
+  type: 'test'
+  ...
+# Subtest: T13 teacher: with "learning" only no school data anywhere; with "school data" block, dot and history
+ok 4 - T13 teacher: with "learning" only no school data anywhere; with "school data" block, dot and history
+  ---
+  duration_ms: 14654.034107
+  type: 'test'
+  ...
+# Subtest: F-016 · live · per-child switch, logout, teacher grant and direct manual route
+ok 5 - F-016 · live · per-child switch, logout, teacher grant and direct manual route
+  ---
+  duration_ms: 21585.021816
+  type: 'test'
+  ...
+# Subtest: F-016 · test · per-child switch, logout, teacher grant and direct manual route
+ok 6 - F-016 · test · per-child switch, logout, teacher grant and direct manual route
+  ---
+  duration_ms: 17528.742037
+  type: 'test'
+  ...
+# Subtest: frau: a granted adult neither sees private feedback/Explain nor changes it on navigation/reload
+ok 7 - frau: a granted adult neither sees private feedback/Explain nor changes it on navigation/reload
+  ---
+  duration_ms: 13611.52543
+  type: 'test'
+  ...
+# Subtest: chef: a granted adult neither sees private feedback/Explain nor changes it on navigation/reload
+ok 8 - chef: a granted adult neither sees private feedback/Explain nor changes it on navigation/reload
+  ---
+  duration_ms: 7031.848585
+  type: 'test'
+  ...
+# Subtest: echte App: Testbau setzt sich ohne Namenskonflikt zusammen; Live-Bau enthaelt keine Stufe-2-Module (US11.1)
+ok 9 - echte App: Testbau setzt sich ohne Namenskonflikt zusammen; Live-Bau enthaelt keine Stufe-2-Module (US11.1)
+  ---
+  duration_ms: 1995.315124
+  type: 'test'
+  ...
+# Subtest: U01 Z01–09 · 390 · DE/US, 0/1/2, selection, names, keyboard and actions
+ok 10 - U01 Z01–09 · 390 · DE/US, 0/1/2, selection, names, keyboard and actions
+  ---
+  duration_ms: 33380.482213
+  type: 'test'
+  ...
+# Subtest: U01 Z01–09 · 1280 · DE/US, 0/1/2, selection, names, keyboard and actions
+ok 11 - U01 Z01–09 · 1280 · DE/US, 0/1/2, selection, names, keyboard and actions
+  ---
+  duration_ms: 29133.383826
+  type: 'test'
+  ...
+# Subtest: U01 Z08 · 19 open topics, 5 locked, archive excluded, 24 after opt-in
+ok 12 - U01 Z08 · 19 open topics, 5 locked, archive excluded, 24 after opt-in
+  ---
+  duration_ms: 16280.311409
+  type: 'test'
+  ...
+# Subtest: C: full app siblings sanitize locally, fresh exact consent, no raw fallback, cancel and manual preview/confirm
+ok 13 - C: full app siblings sanitize locally, fresh exact consent, no raw fallback, cancel and manual preview/confirm
+  ---
+  duration_ms: 51579.478574
+  type: 'test'
+  ...
+# Subtest: Speicherstellen: jede Stelle im Code steht im Verzeichnis (K11)
+ok 14 - Speicherstellen: jede Stelle im Code steht im Verzeichnis (K11)
+  ---
+  duration_ms: 3241.890914
+  type: 'test'
+  ...
+# Subtest: UI sanitized editor preserves Enter and literal markup as exact plaintext, with a measured visible field and fresh permission only
+ok 15 - UI sanitized editor preserves Enter and literal markup as exact plaintext, with a measured visible field and fresh permission only
+  ---
+  duration_ms: 26178.216237
+  type: 'test'
+  ...
+# Subtest: real parent file restore converts legacy once, preserves a higher earned title, exports checkpoint and blocks new-star promotion after reload
+ok 16 - real parent file restore converts legacy once, preserves a higher earned title, exports checkpoint and blocks new-star promotion after reload
+  ---
+  duration_ms: 14946.967274
+  type: 'test'
+  ...
+# Subtest: E6 mit der echten App: ohne Freigabe liest die Lehrkraft nichts, mit Freigabe alles, nach dem Ende (widerrufen oder abgelaufen) nichts Neues
+not ok 17 - E6 mit der echten App: ohne Freigabe liest die Lehrkraft nichts, mit Freigabe alles, nach dem Ende (widerrufen oder abgelaufen) nichts Neues
+  ---
+  duration_ms: 3625.081973
+  type: 'test'
+  location: '/workspace/work/d06r03/work/tests/zwei-geraete.test.mjs:199:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Peters Laptop
+    + actual - expected
+
+    + [
+    +   {
+    +     bereich: 'kind:lern:p_73TMGN7169CETQP6V4TCMYGT7P',
+    +     grund: 'geraet-nicht-angemeldet',
+    +     id: 'e_7cfa9fad302c8864de8bad0d',
+    +     kennung: 'd_HC33WN9KYRFEM7YXDCWW/1',
+    +     typ: 'profile_set'
+    +   }
+    + ]
+    - []
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0:
+      bereich: 'kind:lern:p_73TMGN7169CETQP6V4TCMYGT7P'
+      kennung: 'd_HC33WN9KYRFEM7YXDCWW/1'
+      id: 'e_7cfa9fad302c8864de8bad0d'
+      grund: 'geraet-nicht-angemeldet'
+      typ: 'profile_set'
+  operator: 'deepStrictEqual'
+  stack: |-
+    sync (file:///workspace/work/d06r03/work/tests/zwei-geraete.test.mjs:204:92)
+    async TestContext.<anonymous> (file:///workspace/work/d06r03/work/tests/zwei-geraete.test.mjs:206:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Peters Laptop: BQ_SEED=456063
+# Kathies iPad: BQ_SEED=456063
+# Geraet der Lehrkraft: BQ_SEED=456063
+1..17
+# tests 17
+# suites 0
+# pass 16
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 134186.721696

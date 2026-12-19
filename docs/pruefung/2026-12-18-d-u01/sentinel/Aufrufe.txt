@@ -1,0 +1,16 @@
+Lokaler Ausführungsordner /workspace/work/du01/sentinel. Die Skripte wurden identisch in die Abgabe übernommen.
+Ergebnisse jeweils in einem neuen Ordner. Bestehende Belege bleiben unverändert.
+export PATH=/workspace/work/tools/node_modules/.bin:$PATH PLAYWRIGHT_BROWSERS_PATH=/workspace/work/browsers NODE_USE_ENV_PROXY=0 npm_config_cache=/workspace/work/npm-cache BQ_SEED=45601 TZ=UTC
+python3 /workspace/work/r433/reap.py node pilot.mjs >pilot.log 2>&1
+python3 /workspace/work/r433/reap.py node suite.mjs abgabe/focus focus matrix >focus.log 2>&1
+python3 /workspace/work/r433/reap.py node suite2.mjs abgabe/menu menu matrix >menu.log 2>&1
+python3 /workspace/work/r433/reap.py node suite3.mjs abgabe/qa menu qa >qa.log 2>&1
+python3 /workspace/work/r433/reap.py node suite2.mjs abgabe/menu-pairs menu extra >pairs.log 2>&1
+python3 /workspace/work/r433/reap.py node suite4.mjs abgabe/rejection menu pairQA >pairqa.log 2>&1
+python3 /workspace/work/r433/reap.py node suite4.mjs abgabe/context menu contexts >context.log 2>&1
+python3 /workspace/work/r433/reap.py node suite5.mjs abgabe/focus-extra focus focus-extra >extra.log 2>&1
+python3 /workspace/work/r433/reap.py node suite5.mjs abgabe/content menu body >content.log 2>&1
+python3 /workspace/work/r433/reap.py node suite6.mjs abgabe/recheck menu recheck >recheck.log 2>&1
+python3 /workspace/work/r433/reap.py node suite6.mjs abgabe/fallback focus focus-extra de-390-32-light-limit de-390-32-light-removed-topic de-390-32-light-delta >fallback.log 2>&1
+python3 /workspace/work/r433/reap.py node suite6.mjs abgabe/paired-before menu extra de-390-16-light-before-mouse-delta de-390-16-light-before-mouse-steady >paired-before.log 2>&1
+python3 abgabe/auswertung.py > abgabe/Auswertung.txt

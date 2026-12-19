@@ -169,8 +169,9 @@ test('A10: Elternseite zeigt nur den Stand – keine Eingabeknoepfe; leeres Blat
   assert.deepEqual(await d1.locator('.sres').allTextContents(), ['✓ Richtig', '🤝 Mit Hilfe', '↻ Noch nicht', '○ noch offen', '○ noch offen', '○ noch offen']);
   assert.equal(await d1.locator('[data-discard]').count(), 0, 'a sheet with entries stays');
   // discard the empty sheet 2 - only grown-ups, only here
-  page.once('dialog', (d) => d.accept());
   await d2.locator('[data-discard]').click();
+  await page.locator('#discardSheetDlg [data-confirm-discard]').click();
+  await d2.waitFor({state:'detached'});
   assert.deepEqual((await lies(page, 'sheets')).map((s) => s.id), [b1.id]);
   await elternMenueAktion(page,'.phdr [data-plang="en"]');
   const englishPartial=page.locator(`details.psheet[data-sheetid="${b1.id}"]`);assert.match(await englishPartial.locator('summary').textContent(),/Sheet 1 ·/);assert.equal(await englishPartial.locator('progress').evaluate(e=>e.value),3);assert.equal(await englishPartial.locator('progress').evaluate(e=>e.max),6);assert.equal(await englishPartial.locator('.bq-sheet-progress > span').textContent(),'3 of 6');assert.equal(await englishPartial.locator('.psheet-st').textContent(),'In progress');

@@ -129,7 +129,8 @@ test('T14 a teacher looking through a grant writes nothing; parents see the gap 
   await page.locator('[data-psubj="maths"]').click(); await page.waitForSelector('#pBack');
   await page.locator('.pquest').evaluateAll(ds=>ds.forEach(d=>d.open=true));
   const karte = (k) => page.locator(`[data-parent-quest="${k}"]`);
-  assert.match(await karte('numbers').locator('.ptag.gap').innerText(), /🎯 Learning goal · wird extra geübt/);
+  assert.equal(await karte('numbers').locator('.ptag.gap svg[data-goal-status=open]').count(),1);
+  assert.match(await karte('numbers').locator('.ptag.gap').innerText(), /Learning goal · wird extra geübt/);
   assert.match(await karte('detective').locator('.ptag.gapwait').innerText(), /Learning goal · kommt danach dran/);
   for(const [k,rating] of [['numbers','Requires support (RS)'],['detective','Consolidating (C)']]){
     const school=karte(k).locator('[data-milestone=school]');

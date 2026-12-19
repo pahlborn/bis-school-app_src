@@ -1,0 +1,15 @@
+pin 6a1a20462814e1e2db6bd4ca51d77344257bd3f2 81c366f22a2463d66bdcd473ab6e0d2d59415f8dd55c6b4368e6a27a1ebef662
+pin 0950d3b49ab1875939fa012a6770863e1f69c7dc b0a2c7a0936305be42d33213a5f0f3a9b752a595d674334bb7c33acb1302c206
+start 2026-12-18T12:17:27.729Z v22.24.0 after
+unique {"expected":"89","shown":"89","full":{"sheets":1,"slots":1,"inconsistent":0,"results":"no","due":2},"incEqual":true,"splitDeltas":[],"oldSnapshotOnly":"89"}
+repeat {"expected":"89","shown":"89","full":{"sheets":1,"slots":1,"inconsistent":0,"results":"no","due":2},"incEqual":true,"splitDeltas":[],"oldSnapshotOnly":"89"}
+duplicate {"expected":"-","shown":"-","full":{"sheets":2,"slots":0,"inconsistent":0,"results":"-/-","due":2},"incEqual":true,"splitDeltas":[],"oldSnapshotOnly":"89"}
+fresh {"expected":"87","shown":"87","full":{"sheets":2,"slots":0,"inconsistent":0,"results":"-/-","due":2},"incEqual":true,"splitDeltas":[],"oldSnapshotOnly":"87"}
+swapped {"expected":"-","shown":"-","full":{"sheets":2,"slots":0,"inconsistent":0,"results":"-/-","due":2},"incEqual":true,"splitDeltas":[],"oldSnapshotOnly":"-"}
+foreign {"expected":"-","shown":"-","full":{"sheets":2,"slots":0,"inconsistent":0,"results":"-/-","due":1},"incEqual":true,"splitDeltas":[],"oldSnapshotOnly":"89"}
+mismatch {"expected":"-","shown":"-","full":{"sheets":1,"slots":0,"inconsistent":0,"results":"-","due":1},"incEqual":true,"splitDeltas":[],"oldSnapshotOnly":"-"}
+late {"expected":"-","shown":"-","full":{"sheets":8,"slots":0,"inconsistent":0,"results":"-/-/-/-/-/-/-/-","due":1},"incEqual":true,"splitDeltas":[],"oldSnapshotOnly":"89"}
+late-fresh {"expected":"87","shown":"87","full":{"sheets":8,"slots":0,"inconsistent":0,"results":"-/-/-/-/-/-/-/-","due":1},"incEqual":true,"splitDeltas":[],"oldSnapshotOnly":"87"}
+discard {"expected":"-","shown":"-","full":{"sheets":2,"slots":0,"inconsistent":0,"results":"-/-","due":0},"incEqual":true,"splitDeltas":[],"oldSnapshotOnly":"-"}
+end 2026-12-18T12:17:39.314Z
+legacyLimit {"eventsWithout":11,"eventsWith":13,"same":true,"changedKeys":[]}

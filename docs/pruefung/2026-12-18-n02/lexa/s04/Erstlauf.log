@@ -1,0 +1,163 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+... Skipped lines
+
+  [
+    {
+      at: '2026-12-18T11:00:00.000Z',
+      author: 'p_kind',
+      device: 'd_lexa1',
+...
+    },
++   {
++     at: '2026-12-18T11:00:30.000Z',
++     author: 'p_kind',
++     device: 'd_N3NWQ9RBD0Z2YAA9DMS0',
++     id: 'e_806e747746616e51ef7c857b',
++     payload: {
++       baseline: true,
++       discovered: [],
++       extending: [],
++       legacy: 0,
++       secure: [],
++       tokens: []
++     },
++     type: 'tree_record',
++     v: 1
++   },
++   {
++     at: '2026-12-18T11:00:30.001Z',
++     author: 'p_kind',
++     device: 'd_N3NWQ9RBD0Z2YAA9DMS0',
++     id: 'e_d366287d5d1da3be131098d5',
++     payload: {
++       policy: 'legacy.v1',
++       rank: 'Explorer'
++     },
++     type: 'rank_seen',
++     v: 1
++   }
+  ]
+
+    at probe (file:///workspace/work/u01/n02/lexa/s04/Pruefen.mjs:56:9)
+    at file:///workspace/work/u01/n02/lexa/s04/Pruefen.mjs:92:33
+    at Array.map (<anonymous>)
+    at file:///workspace/work/u01/n02/lexa/s04/Pruefen.mjs:92:26 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    {
+      id: 'e_010101010101010101010101',
+      v: 1,
+      type: 'sheet_created',
+      at: '2026-12-18T11:00:00.000Z',
+      author: 'p_kind',
+      device: 'd_lexa1',
+      payload: {
+        sheet: '2026-12-18-mxsvmjk0',
+        day: '2026-12-18',
+        no: 1,
+        items: [ { q: [Object], res: null } ],
+        writing: 'en'
+      }
+    },
+    {
+      id: 'e_020202020202020202020202',
+      v: 1,
+      type: 'sheet_discarded',
+      at: '2026-12-18T11:00:00.001Z',
+      author: 'p_eltern',
+      device: 'd_lexa1',
+      payload: { sheet: '2026-12-18-mxsvmjk0' }
+    },
+    {
+      id: 'e_0b0b0b0b0b0b0b0b0b0b0b0b',
+      v: 1,
+      type: 'sheet_created',
+      at: '2026-12-18T11:00:00.010Z',
+      author: 'p_kind',
+      device: 'd_lexa2',
+      payload: {
+        sheet: '2026-12-18-mxsvmjk0',
+        day: '2026-12-18',
+        no: 11,
+        items: [ { q: [Object], res: null } ],
+        writing: 'en'
+      }
+    },
+    {
+      id: 'e_806e747746616e51ef7c857b',
+      v: 1,
+      type: 'tree_record',
+      at: '2026-12-18T11:00:30.000Z',
+      author: 'p_kind',
+      device: 'd_N3NWQ9RBD0Z2YAA9DMS0',
+      payload: {
+        secure: [],
+        extending: [],
+        discovered: [],
+        baseline: true,
+        legacy: 0,
+        tokens: []
+      }
+    },
+    {
+      id: 'e_d366287d5d1da3be131098d5',
+      v: 1,
+      type: 'rank_seen',
+      at: '2026-12-18T11:00:30.001Z',
+      author: 'p_kind',
+      device: 'd_N3NWQ9RBD0Z2YAA9DMS0',
+      payload: { rank: 'Explorer', policy: 'legacy.v1' }
+    }
+  ],
+  expected: [
+    {
+      id: 'e_010101010101010101010101',
+      v: 1,
+      type: 'sheet_created',
+      at: '2026-12-18T11:00:00.000Z',
+      author: 'p_kind',
+      device: 'd_lexa1',
+      payload: {
+        sheet: '2026-12-18-mxsvmjk0',
+        day: '2026-12-18',
+        no: 1,
+        items: [ { q: [Object], res: null } ],
+        writing: 'en'
+      }
+    },
+    {
+      id: 'e_020202020202020202020202',
+      v: 1,
+      type: 'sheet_discarded',
+      at: '2026-12-18T11:00:00.001Z',
+      author: 'p_eltern',
+      device: 'd_lexa1',
+      payload: { sheet: '2026-12-18-mxsvmjk0' }
+    },
+    {
+      id: 'e_0b0b0b0b0b0b0b0b0b0b0b0b',
+      v: 1,
+      type: 'sheet_created',
+      at: '2026-12-18T11:00:00.010Z',
+      author: 'p_kind',
+      device: 'd_lexa2',
+      payload: {
+        sheet: '2026-12-18-mxsvmjk0',
+        day: '2026-12-18',
+        no: 11,
+        items: [ { q: [Object], res: null } ],
+        writing: 'en'
+      }
+    }
+  ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.24.0

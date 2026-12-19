@@ -1,0 +1,25 @@
+Zurückweisung s02-de/lauf.jsonl 0 1 True True
+Zurückweisung s02-en/lauf.jsonl 0 1 True True
+S03 Anzahl 72
+Geometrie {True: 72}
+Pixel {True: 72}
+Treffer {1936: 72}
+Symbolpixel {510: 12, 318: 12, 158: 12, 509: 12, 316: 12, 157: 12}
+Fehlpixel {0: 72}
+Kontur_Text {0: 72}
+Kontur_Symbol {0: 72}
+Text_aktiv {0: 72}
+Aktionen {12: 4, 0: 64, 13: 4}
+Eingaben_gleich {True: 8, '': 64}
+Daten_gleich {True: 72}
+ausstehend_Ziel_und_Rahmen {True: 72}
+ausstehend_vollständig {True: 68, False: 4}
+BQ-3001_Ziel_und_Rahmen {True: 36, None: 36}
+BQ-3001_vollständig {True: 36, None: 36}
+retry_Ziel_und_Rahmen {True: 36, None: 36}
+retry_vollständig {True: 36, None: 36}
+wiederholen_Ziel_und_Rahmen {True: 36, None: 36}
+wiederholen_vollständig {True: 36, None: 36}
+bestätigt_Ziel_und_Rahmen {True: 72}
+bestätigt_vollständig {True: 72}
+Aktionen 100 Symbolpixel 23616

@@ -1,0 +1,11 @@
+pin 0950d3b49ab1875939fa012a6770863e1f69c7dc b0a2c7a0936305be42d33213a5f0f3a9b752a595d674334bb7c33acb1302c206
+start 2026-12-18T12:16:28.016Z v22.24.0 before
+confirm {"bauart":"live","kind":"normal","after":[],"expected":[],"ok":true}
+confirm {"bauart":"live","kind":"added","after":[],"expected":["round"],"ok":false}
+confirm {"bauart":"live","kind":"duplicate","after":[],"expected":["numbers","round"],"ok":false}
+confirm {"bauart":"live","kind":"replacement","after":[],"expected":["round"],"ok":false}
+confirm {"bauart":"test","kind":"normal","after":[],"expected":[],"ok":true}
+confirm {"bauart":"test","kind":"added","after":["round"],"expected":["round"],"ok":true}
+confirm {"bauart":"test","kind":"duplicate","after":[],"expected":["numbers","round"],"ok":false}
+confirm {"bauart":"test","kind":"replacement","after":[],"expected":["round"],"ok":false}
+end 2026-12-18T12:16:29.929Z
