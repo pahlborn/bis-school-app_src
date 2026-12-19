@@ -1,0 +1,3616 @@
+{
+  "chromium": "153.0.8010.0",
+  "synthetic": true,
+  "keyboard": {
+    "appSha256": "77dc98fdb705e12f5f1648dd5d66eb7628ac98938b566b5f1ede915cfb80be16",
+    "results": [
+      {
+        "case": "de-normal",
+        "step": "same-sheet-through-keyup",
+        "status": "passed",
+        "sheetIds": [
+          "s-fdf6ff5dca4ad302c0e7870e21793142"
+        ],
+        "open": false,
+        "focus": "pWorksheet-numbers",
+        "events": [
+          [
+            1411,
+            "focusin",
+            "pWorksheet-numbers",
+            null,
+            null,
+            true,
+            "pWorksheet-numbers",
+            false,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1413,
+            "click",
+            "pWorksheet-numbers",
+            null,
+            null,
+            true,
+            "pWorksheet-numbers",
+            false,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1549,
+            "keydown",
+            "",
+            "Tab",
+            false,
+            true,
+            "",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1550,
+            "focusin",
+            "sheetPdf",
+            null,
+            null,
+            true,
+            "sheetPdf",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1551,
+            "keyup",
+            "sheetPdf",
+            "Tab",
+            false,
+            true,
+            "sheetPdf",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1560,
+            "keydown",
+            "sheetPdf",
+            "Tab",
+            false,
+            true,
+            "sheetPdf",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1561,
+            "focusin",
+            "sheetPrint",
+            null,
+            null,
+            true,
+            "sheetPrint",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1562,
+            "keyup",
+            "sheetPrint",
+            "Tab",
+            false,
+            true,
+            "sheetPrint",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1578,
+            "keydown",
+            "sheetPrint",
+            "Tab",
+            false,
+            true,
+            "sheetPrint",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1579,
+            "focusin",
+            "sheetClose",
+            null,
+            null,
+            true,
+            "sheetClose",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1587,
+            "keyup",
+            "sheetClose",
+            "Tab",
+            false,
+            true,
+            "sheetClose",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1610,
+            "keydown",
+            "sheetClose",
+            "Enter",
+            false,
+            true,
+            "sheetClose",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1611,
+            "click",
+            "sheetClose",
+            null,
+            null,
+            true,
+            "sheetClose",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1615,
+            "close",
+            "sheetDlg",
+            null,
+            null,
+            true,
+            "sheetClose",
+            false,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1615,
+            "focusin",
+            "pWorksheet-numbers",
+            null,
+            null,
+            true,
+            "pWorksheet-numbers",
+            false,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1644,
+            "keyup",
+            "pWorksheet-numbers",
+            "Enter",
+            false,
+            true,
+            "pWorksheet-numbers",
+            false,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ]
+        ]
+      },
+      {
+        "case": "de-normal",
+        "step": "fresh-activation",
+        "status": "passed",
+        "sheetIds": [
+          "s-fdf6ff5dca4ad302c0e7870e21793142",
+          "s-06d875426163b322eb5d08ab3cbc3df5"
+        ],
+        "open": true,
+        "focus": "",
+        "events": [
+          [
+            1411,
+            "focusin",
+            "pWorksheet-numbers",
+            null,
+            null,
+            true,
+            "pWorksheet-numbers",
+            false,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1413,
+            "click",
+            "pWorksheet-numbers",
+            null,
+            null,
+            true,
+            "pWorksheet-numbers",
+            false,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1549,
+            "keydown",
+            "",
+            "Tab",
+            false,
+            true,
+            "",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1550,
+            "focusin",
+            "sheetPdf",
+            null,
+            null,
+            true,
+            "sheetPdf",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1551,
+            "keyup",
+            "sheetPdf",
+            "Tab",
+            false,
+            true,
+            "sheetPdf",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1560,
+            "keydown",
+            "sheetPdf",
+            "Tab",
+            false,
+            true,
+            "sheetPdf",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1561,
+            "focusin",
+            "sheetPrint",
+            null,
+            null,
+            true,
+            "sheetPrint",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1562,
+            "keyup",
+            "sheetPrint",
+            "Tab",
+            false,
+            true,
+            "sheetPrint",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1578,
+            "keydown",
+            "sheetPrint",
+            "Tab",
+            false,
+            true,
+            "sheetPrint",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1579,
+            "focusin",
+            "sheetClose",
+            null,
+            null,
+            true,
+            "sheetClose",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1587,
+            "keyup",
+            "sheetClose",
+            "Tab",
+            false,
+            true,
+            "sheetClose",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1610,
+            "keydown",
+            "sheetClose",
+            "Enter",
+            false,
+            true,
+            "sheetClose",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1611,
+            "click",
+            "sheetClose",
+            null,
+            null,
+            true,
+            "sheetClose",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1615,
+            "close",
+            "sheetDlg",
+            null,
+            null,
+            true,
+            "sheetClose",
+            false,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1615,
+            "focusin",
+            "pWorksheet-numbers",
+            null,
+            null,
+            true,
+            "pWorksheet-numbers",
+            false,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1644,
+            "keyup",
+            "pWorksheet-numbers",
+            "Enter",
+            false,
+            true,
+            "pWorksheet-numbers",
+            false,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1654,
+            "keydown",
+            "pWorksheet-numbers",
+            "Enter",
+            false,
+            true,
+            "pWorksheet-numbers",
+            false,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1655,
+            "click",
+            "pWorksheet-numbers",
+            null,
+            null,
+            true,
+            "pWorksheet-numbers",
+            false,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1690,
+            "keyup",
+            "",
+            "Enter",
+            false,
+            true,
+            "",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ]
+        ]
+      },
+      {
+        "case": "en-normal",
+        "step": "same-sheet-through-keyup",
+        "status": "passed",
+        "sheetIds": [
+          "s-f73866df388766ca101489a416660ff8"
+        ],
+        "open": false,
+        "focus": "pWorksheet-numbers",
+        "events": [
+          [
+            1144,
+            "focusin",
+            "pWorksheet-numbers",
+            null,
+            null,
+            true,
+            "pWorksheet-numbers",
+            false,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1146,
+            "click",
+            "pWorksheet-numbers",
+            null,
+            null,
+            true,
+            "pWorksheet-numbers",
+            false,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1243,
+            "keydown",
+            "",
+            "Tab",
+            false,
+            true,
+            "",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1243,
+            "focusin",
+            "sheetPdf",
+            null,
+            null,
+            true,
+            "sheetPdf",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1245,
+            "keyup",
+            "sheetPdf",
+            "Tab",
+            false,
+            true,
+            "sheetPdf",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1259,
+            "keydown",
+            "sheetPdf",
+            "Tab",
+            false,
+            true,
+            "sheetPdf",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1259,
+            "focusin",
+            "sheetPrint",
+            null,
+            null,
+            true,
+            "sheetPrint",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1261,
+            "keyup",
+            "sheetPrint",
+            "Tab",
+            false,
+            true,
+            "sheetPrint",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1269,
+            "keydown",
+            "sheetPrint",
+            "Tab",
+            false,
+            true,
+            "sheetPrint",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1270,
+            "focusin",
+            "sheetClose",
+            null,
+            null,
+            true,
+            "sheetClose",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1271,
+            "keyup",
+            "sheetClose",
+            "Tab",
+            false,
+            true,
+            "sheetClose",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1288,
+            "keydown",
+            "sheetClose",
+            "Enter",
+            false,
+            true,
+            "sheetClose",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1289,
+            "click",
+            "sheetClose",
+            null,
+            null,
+            true,
+            "sheetClose",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1293,
+            "close",
+            "sheetDlg",
+            null,
+            null,
+            true,
+            "sheetClose",
+            false,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1293,
+            "focusin",
+            "pWorksheet-numbers",
+            null,
+            null,
+            true,
+            "pWorksheet-numbers",
+            false,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1316,
+            "keyup",
+            "pWorksheet-numbers",
+            "Enter",
+            false,
+            true,
+            "pWorksheet-numbers",
+            false,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ]
+        ]
+      },
+      {
+        "case": "en-normal",
+        "step": "fresh-activation",
+        "status": "passed",
+        "sheetIds": [
+          "s-f73866df388766ca101489a416660ff8",
+          "s-80984072069aa04698ee5ab9711c0542"
+        ],
+        "open": true,
+        "focus": "",
+        "events": [
+          [
+            1144,
+            "focusin",
+            "pWorksheet-numbers",
+            null,
+            null,
+            true,
+            "pWorksheet-numbers",
+            false,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1146,
+            "click",
+            "pWorksheet-numbers",
+            null,
+            null,
+            true,
+            "pWorksheet-numbers",
+            false,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1243,
+            "keydown",
+            "",
+            "Tab",
+            false,
+            true,
+            "",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1243,
+            "focusin",
+            "sheetPdf",
+            null,
+            null,
+            true,
+            "sheetPdf",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1245,
+            "keyup",
+            "sheetPdf",
+            "Tab",
+            false,
+            true,
+            "sheetPdf",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1259,
+            "keydown",
+            "sheetPdf",
+            "Tab",
+            false,
+            true,
+            "sheetPdf",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1259,
+            "focusin",
+            "sheetPrint",
+            null,
+            null,
+            true,
+            "sheetPrint",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1261,
+            "keyup",
+            "sheetPrint",
+            "Tab",
+            false,
+            true,
+            "sheetPrint",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1269,
+            "keydown",
+            "sheetPrint",
+            "Tab",
+            false,
+            true,
+            "sheetPrint",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1270,
+            "focusin",
+            "sheetClose",
+            null,
+            null,
+            true,
+            "sheetClose",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1271,
+            "keyup",
+            "sheetClose",
+            "Tab",
+            false,
+            true,
+            "sheetClose",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1288,
+            "keydown",
+            "sheetClose",
+            "Enter",
+            false,
+            true,
+            "sheetClose",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1289,
+            "click",
+            "sheetClose",
+            null,
+            null,
+            true,
+            "sheetClose",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1293,
+            "close",
+            "sheetDlg",
+            null,
+            null,
+            true,
+            "sheetClose",
+            false,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1293,
+            "focusin",
+            "pWorksheet-numbers",
+            null,
+            null,
+            true,
+            "pWorksheet-numbers",
+            false,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1316,
+            "keyup",
+            "pWorksheet-numbers",
+            "Enter",
+            false,
+            true,
+            "pWorksheet-numbers",
+            false,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1331,
+            "keydown",
+            "pWorksheet-numbers",
+            "Enter",
+            false,
+            true,
+            "pWorksheet-numbers",
+            false,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1332,
+            "click",
+            "pWorksheet-numbers",
+            null,
+            null,
+            true,
+            "pWorksheet-numbers",
+            false,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1369,
+            "keyup",
+            "",
+            "Enter",
+            false,
+            true,
+            "",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ]
+        ]
+      },
+      {
+        "case": "de-repeat",
+        "step": "same-sheet-through-keyup",
+        "status": "passed",
+        "sheetIds": [
+          "s-375436444f6f565ea95dd4ccb82c3e17"
+        ],
+        "open": false,
+        "focus": "pWorksheet-numbers",
+        "events": [
+          [
+            1229,
+            "focusin",
+            "pWorksheet-numbers",
+            null,
+            null,
+            true,
+            "pWorksheet-numbers",
+            false,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1230,
+            "click",
+            "pWorksheet-numbers",
+            null,
+            null,
+            true,
+            "pWorksheet-numbers",
+            false,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1309,
+            "keydown",
+            "",
+            "Tab",
+            false,
+            true,
+            "",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1310,
+            "focusin",
+            "sheetPdf",
+            null,
+            null,
+            true,
+            "sheetPdf",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1312,
+            "keyup",
+            "sheetPdf",
+            "Tab",
+            false,
+            true,
+            "sheetPdf",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1319,
+            "keydown",
+            "sheetPdf",
+            "Tab",
+            false,
+            true,
+            "sheetPdf",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1319,
+            "focusin",
+            "sheetPrint",
+            null,
+            null,
+            true,
+            "sheetPrint",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1321,
+            "keyup",
+            "sheetPrint",
+            "Tab",
+            false,
+            true,
+            "sheetPrint",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1331,
+            "keydown",
+            "sheetPrint",
+            "Tab",
+            false,
+            true,
+            "sheetPrint",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1331,
+            "focusin",
+            "sheetClose",
+            null,
+            null,
+            true,
+            "sheetClose",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1332,
+            "keyup",
+            "sheetClose",
+            "Tab",
+            false,
+            true,
+            "sheetClose",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1350,
+            "keydown",
+            "sheetClose",
+            "Enter",
+            false,
+            true,
+            "sheetClose",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1351,
+            "click",
+            "sheetClose",
+            null,
+            null,
+            true,
+            "sheetClose",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1355,
+            "close",
+            "sheetDlg",
+            null,
+            null,
+            true,
+            "sheetClose",
+            false,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1355,
+            "focusin",
+            "pWorksheet-numbers",
+            null,
+            null,
+            true,
+            "pWorksheet-numbers",
+            false,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1367,
+            "keydown",
+            "pWorksheet-numbers",
+            "Enter",
+            true,
+            true,
+            "pWorksheet-numbers",
+            false,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            1368,
+            "keyup",
+            "pWorksheet-numbers",
+            "Enter",
+            false,
+            true,
+            "pWorksheet-numbers",
+            false,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ]
+        ]
+      },
+      {
+        "case": "en-repeat",
+        "step": "same-sheet-through-keyup",
+        "status": "passed",
+        "sheetIds": [
+          "s-158a3279d614b2b516a9b0eb10e98cf1"
+        ],
+        "open": false,
+        "focus": "pWorksheet-numbers",
+        "events": [
+          [
+            872,
+            "focusin",
+            "pWorksheet-numbers",
+            null,
+            null,
+            true,
+            "pWorksheet-numbers",
+            false,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            873,
+            "click",
+            "pWorksheet-numbers",
+            null,
+            null,
+            true,
+            "pWorksheet-numbers",
+            false,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            930,
+            "keydown",
+            "",
+            "Tab",
+            false,
+            true,
+            "",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            931,
+            "focusin",
+            "sheetPdf",
+            null,
+            null,
+            true,
+            "sheetPdf",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            933,
+            "keyup",
+            "sheetPdf",
+            "Tab",
+            false,
+            true,
+            "sheetPdf",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            945,
+            "keydown",
+            "sheetPdf",
+            "Tab",
+            false,
+            true,
+            "sheetPdf",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            946,
+            "focusin",
+            "sheetPrint",
+            null,
+            null,
+            true,
+            "sheetPrint",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            947,
+            "keyup",
+            "sheetPrint",
+            "Tab",
+            false,
+            true,
+            "sheetPrint",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            958,
+            "keydown",
+            "sheetPrint",
+            "Tab",
+            false,
+            true,
+            "sheetPrint",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            958,
+            "focusin",
+            "sheetClose",
+            null,
+            null,
+            true,
+            "sheetClose",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            959,
+            "keyup",
+            "sheetClose",
+            "Tab",
+            false,
+            true,
+            "sheetClose",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            975,
+            "keydown",
+            "sheetClose",
+            "Enter",
+            false,
+            true,
+            "sheetClose",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            976,
+            "click",
+            "sheetClose",
+            null,
+            null,
+            true,
+            "sheetClose",
+            true,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            984,
+            "close",
+            "sheetDlg",
+            null,
+            null,
+            true,
+            "sheetClose",
+            false,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            984,
+            "focusin",
+            "pWorksheet-numbers",
+            null,
+            null,
+            true,
+            "pWorksheet-numbers",
+            false,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            996,
+            "keydown",
+            "pWorksheet-numbers",
+            "Enter",
+            true,
+            true,
+            "pWorksheet-numbers",
+            false,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ],
+          [
+            997,
+            "keyup",
+            "pWorksheet-numbers",
+            "Enter",
+            false,
+            true,
+            "pWorksheet-numbers",
+            false,
+            "#eltern/fach/maths?kind=p_5VJVFCRT8SCYY1H2XVC9KRX7W3"
+          ]
+        ]
+      }
+    ]
+  },
+  "pointer": {
+    "two-before": [
+      {
+        "utc": "2026-12-19T10:45:24.720109+00:00",
+        "sha256": "9ad513efd5a548dba7df3175fcdf8807e9bfe23f1226f5c0d7fd06462aedbbb3"
+      },
+      {
+        "lang": "de",
+        "mode": "click",
+        "expected": 1,
+        "actual": 1,
+        "pass": true,
+        "initial": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "SUMMARY"
+        },
+        "started": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "alt1"
+        },
+        "before_release": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "alt1"
+        },
+        "same_node": true,
+        "final": {
+          "route": "#eltern?kind=alt1",
+          "history": 3,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "H2"
+        },
+        "events": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "target": "alt1"
+          },
+          {
+            "type": "pointerup",
+            "trusted": true,
+            "target": "alt1"
+          },
+          {
+            "type": "click",
+            "trusted": true,
+            "target": "alt1"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "lang": "de",
+        "mode": "same-data-redraw-false",
+        "expected": 1,
+        "actual": 0,
+        "pass": false,
+        "initial": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "SUMMARY"
+        },
+        "started": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "alt1"
+        },
+        "before_release": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": false,
+          "focus": "BODY"
+        },
+        "same_node": false,
+        "final": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": false,
+          "focus": "BODY"
+        },
+        "events": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "target": "alt1"
+          },
+          {
+            "type": "pointerup",
+            "trusted": true,
+            "target": "DIV"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "lang": "de",
+        "mode": "same-data-redraw-true",
+        "expected": 1,
+        "actual": 0,
+        "pass": false,
+        "initial": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "SUMMARY"
+        },
+        "started": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "alt1"
+        },
+        "before_release": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": false,
+          "focus": "BODY"
+        },
+        "same_node": false,
+        "final": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": false,
+          "focus": "BODY"
+        },
+        "events": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "target": "alt1"
+          },
+          {
+            "type": "pointerup",
+            "trusted": true,
+            "target": "DIV"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "lang": "de",
+        "mode": "withdraw",
+        "expected": 0,
+        "actual": 0,
+        "pass": true,
+        "initial": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "SUMMARY"
+        },
+        "started": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "alt1"
+        },
+        "before_release": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0"
+          ],
+          "open": true,
+          "focus": "alt1"
+        },
+        "same_node": true,
+        "final": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "pRouteUnavailable"
+        },
+        "events": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "target": "alt1"
+          },
+          {
+            "type": "pointerup",
+            "trusted": true,
+            "target": "alt1"
+          },
+          {
+            "type": "click",
+            "trusted": true,
+            "target": "alt1"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "lang": "de",
+        "mode": "withdraw-with-redraw",
+        "expected": 0,
+        "actual": 0,
+        "pass": true,
+        "initial": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "SUMMARY"
+        },
+        "started": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "alt1"
+        },
+        "before_release": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "BODY"
+        },
+        "same_node": false,
+        "final": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "BODY"
+        },
+        "events": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "target": "alt1"
+          },
+          {
+            "type": "pointerup",
+            "trusted": true,
+            "target": "DIV"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "lang": "de",
+        "mode": "redraw-with-no-selection",
+        "expected": 0,
+        "actual": 0,
+        "pass": true,
+        "initial": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "SUMMARY"
+        },
+        "started": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "SUMMARY"
+        },
+        "before_release": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": false,
+          "focus": "BODY"
+        },
+        "same_node": false,
+        "final": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": false,
+          "focus": "BODY"
+        },
+        "events": [],
+        "errors": []
+      },
+      {
+        "lang": "en",
+        "mode": "click",
+        "expected": 1,
+        "actual": 1,
+        "pass": true,
+        "initial": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "SUMMARY"
+        },
+        "started": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "alt1"
+        },
+        "before_release": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "alt1"
+        },
+        "same_node": true,
+        "final": {
+          "route": "#eltern?kind=alt1",
+          "history": 3,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "H2"
+        },
+        "events": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "target": "alt1"
+          },
+          {
+            "type": "pointerup",
+            "trusted": true,
+            "target": "alt1"
+          },
+          {
+            "type": "click",
+            "trusted": true,
+            "target": "alt1"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "lang": "en",
+        "mode": "same-data-redraw-false",
+        "expected": 1,
+        "actual": 0,
+        "pass": false,
+        "initial": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "SUMMARY"
+        },
+        "started": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "alt1"
+        },
+        "before_release": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": false,
+          "focus": "BODY"
+        },
+        "same_node": false,
+        "final": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": false,
+          "focus": "BODY"
+        },
+        "events": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "target": "alt1"
+          },
+          {
+            "type": "pointerup",
+            "trusted": true,
+            "target": "DIV"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "lang": "en",
+        "mode": "same-data-redraw-true",
+        "expected": 1,
+        "actual": 0,
+        "pass": false,
+        "initial": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "SUMMARY"
+        },
+        "started": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "alt1"
+        },
+        "before_release": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": false,
+          "focus": "BODY"
+        },
+        "same_node": false,
+        "final": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": false,
+          "focus": "BODY"
+        },
+        "events": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "target": "alt1"
+          },
+          {
+            "type": "pointerup",
+            "trusted": true,
+            "target": "DIV"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "lang": "en",
+        "mode": "withdraw",
+        "expected": 0,
+        "actual": 0,
+        "pass": true,
+        "initial": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "SUMMARY"
+        },
+        "started": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "alt1"
+        },
+        "before_release": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0"
+          ],
+          "open": true,
+          "focus": "alt1"
+        },
+        "same_node": true,
+        "final": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "pRouteUnavailable"
+        },
+        "events": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "target": "alt1"
+          },
+          {
+            "type": "pointerup",
+            "trusted": true,
+            "target": "alt1"
+          },
+          {
+            "type": "click",
+            "trusted": true,
+            "target": "alt1"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "lang": "en",
+        "mode": "withdraw-with-redraw",
+        "expected": 0,
+        "actual": 0,
+        "pass": true,
+        "initial": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "SUMMARY"
+        },
+        "started": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "alt1"
+        },
+        "before_release": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "BODY"
+        },
+        "same_node": false,
+        "final": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "BODY"
+        },
+        "events": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "target": "alt1"
+          },
+          {
+            "type": "pointerup",
+            "trusted": true,
+            "target": "DIV"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "lang": "en",
+        "mode": "redraw-with-no-selection",
+        "expected": 0,
+        "actual": 0,
+        "pass": true,
+        "initial": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "SUMMARY"
+        },
+        "started": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "SUMMARY"
+        },
+        "before_release": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": false,
+          "focus": "BODY"
+        },
+        "same_node": false,
+        "final": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": false,
+          "focus": "BODY"
+        },
+        "events": [],
+        "errors": []
+      }
+    ],
+    "two-after": [
+      {
+        "utc": "2026-12-19T10:45:31.432118+00:00",
+        "sha256": "9155fb42c12f734f83759d3d1f31cb06893e52be6086692f5152e33b63a950ae"
+      },
+      {
+        "lang": "de",
+        "mode": "click",
+        "expected": 1,
+        "actual": 1,
+        "pass": true,
+        "initial": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "SUMMARY"
+        },
+        "started": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "alt1"
+        },
+        "before_release": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "alt1"
+        },
+        "same_node": true,
+        "final": {
+          "route": "#eltern?kind=alt1",
+          "history": 3,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "H2"
+        },
+        "events": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "target": "alt1"
+          },
+          {
+            "type": "pointerup",
+            "trusted": true,
+            "target": "alt1"
+          },
+          {
+            "type": "click",
+            "trusted": true,
+            "target": "alt1"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "lang": "de",
+        "mode": "same-data-redraw-false",
+        "expected": 1,
+        "actual": 1,
+        "pass": true,
+        "initial": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "SUMMARY"
+        },
+        "started": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "alt1"
+        },
+        "before_release": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "alt1"
+        },
+        "same_node": true,
+        "final": {
+          "route": "#eltern?kind=alt1",
+          "history": 3,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "H2"
+        },
+        "events": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "target": "alt1"
+          },
+          {
+            "type": "pointerup",
+            "trusted": true,
+            "target": "alt1"
+          },
+          {
+            "type": "click",
+            "trusted": true,
+            "target": "alt1"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "lang": "de",
+        "mode": "same-data-redraw-true",
+        "expected": 1,
+        "actual": 1,
+        "pass": true,
+        "initial": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "SUMMARY"
+        },
+        "started": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "alt1"
+        },
+        "before_release": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "alt1"
+        },
+        "same_node": true,
+        "final": {
+          "route": "#eltern?kind=alt1",
+          "history": 3,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "H2"
+        },
+        "events": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "target": "alt1"
+          },
+          {
+            "type": "pointerup",
+            "trusted": true,
+            "target": "alt1"
+          },
+          {
+            "type": "click",
+            "trusted": true,
+            "target": "alt1"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "lang": "de",
+        "mode": "withdraw",
+        "expected": 0,
+        "actual": 0,
+        "pass": true,
+        "initial": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "SUMMARY"
+        },
+        "started": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "alt1"
+        },
+        "before_release": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0"
+          ],
+          "open": true,
+          "focus": "alt1"
+        },
+        "same_node": true,
+        "final": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "pRouteUnavailable"
+        },
+        "events": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "target": "alt1"
+          },
+          {
+            "type": "pointerup",
+            "trusted": true,
+            "target": "alt1"
+          },
+          {
+            "type": "click",
+            "trusted": true,
+            "target": "alt1"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "lang": "de",
+        "mode": "withdraw-with-redraw",
+        "expected": 0,
+        "actual": 0,
+        "pass": true,
+        "initial": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "SUMMARY"
+        },
+        "started": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "alt1"
+        },
+        "before_release": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "BODY"
+        },
+        "same_node": false,
+        "final": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "BODY"
+        },
+        "events": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "target": "alt1"
+          },
+          {
+            "type": "pointerup",
+            "trusted": true,
+            "target": "DIV"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "lang": "de",
+        "mode": "redraw-with-no-selection",
+        "expected": 0,
+        "actual": 0,
+        "pass": true,
+        "initial": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "SUMMARY"
+        },
+        "started": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "SUMMARY"
+        },
+        "before_release": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": false,
+          "focus": "BODY"
+        },
+        "same_node": false,
+        "final": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": false,
+          "focus": "BODY"
+        },
+        "events": [],
+        "errors": []
+      },
+      {
+        "lang": "en",
+        "mode": "click",
+        "expected": 1,
+        "actual": 1,
+        "pass": true,
+        "initial": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "SUMMARY"
+        },
+        "started": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "alt1"
+        },
+        "before_release": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "alt1"
+        },
+        "same_node": true,
+        "final": {
+          "route": "#eltern?kind=alt1",
+          "history": 3,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "H2"
+        },
+        "events": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "target": "alt1"
+          },
+          {
+            "type": "pointerup",
+            "trusted": true,
+            "target": "alt1"
+          },
+          {
+            "type": "click",
+            "trusted": true,
+            "target": "alt1"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "lang": "en",
+        "mode": "same-data-redraw-false",
+        "expected": 1,
+        "actual": 1,
+        "pass": true,
+        "initial": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "SUMMARY"
+        },
+        "started": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "alt1"
+        },
+        "before_release": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "alt1"
+        },
+        "same_node": true,
+        "final": {
+          "route": "#eltern?kind=alt1",
+          "history": 3,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "H2"
+        },
+        "events": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "target": "alt1"
+          },
+          {
+            "type": "pointerup",
+            "trusted": true,
+            "target": "alt1"
+          },
+          {
+            "type": "click",
+            "trusted": true,
+            "target": "alt1"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "lang": "en",
+        "mode": "same-data-redraw-true",
+        "expected": 1,
+        "actual": 1,
+        "pass": true,
+        "initial": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "SUMMARY"
+        },
+        "started": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "alt1"
+        },
+        "before_release": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "alt1"
+        },
+        "same_node": true,
+        "final": {
+          "route": "#eltern?kind=alt1",
+          "history": 3,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "H2"
+        },
+        "events": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "target": "alt1"
+          },
+          {
+            "type": "pointerup",
+            "trusted": true,
+            "target": "alt1"
+          },
+          {
+            "type": "click",
+            "trusted": true,
+            "target": "alt1"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "lang": "en",
+        "mode": "withdraw",
+        "expected": 0,
+        "actual": 0,
+        "pass": true,
+        "initial": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "SUMMARY"
+        },
+        "started": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "alt1"
+        },
+        "before_release": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0"
+          ],
+          "open": true,
+          "focus": "alt1"
+        },
+        "same_node": true,
+        "final": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "pRouteUnavailable"
+        },
+        "events": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "target": "alt1"
+          },
+          {
+            "type": "pointerup",
+            "trusted": true,
+            "target": "alt1"
+          },
+          {
+            "type": "click",
+            "trusted": true,
+            "target": "alt1"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "lang": "en",
+        "mode": "withdraw-with-redraw",
+        "expected": 0,
+        "actual": 0,
+        "pass": true,
+        "initial": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "SUMMARY"
+        },
+        "started": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "alt1"
+        },
+        "before_release": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "BODY"
+        },
+        "same_node": false,
+        "final": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "BODY"
+        },
+        "events": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "target": "alt1"
+          },
+          {
+            "type": "pointerup",
+            "trusted": true,
+            "target": "DIV"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "lang": "en",
+        "mode": "redraw-with-no-selection",
+        "expected": 0,
+        "actual": 0,
+        "pass": true,
+        "initial": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "SUMMARY"
+        },
+        "started": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": true,
+          "focus": "SUMMARY"
+        },
+        "before_release": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": false,
+          "focus": "BODY"
+        },
+        "same_node": false,
+        "final": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0",
+            "alt1"
+          ],
+          "open": false,
+          "focus": "BODY"
+        },
+        "events": [],
+        "errors": []
+      }
+    ],
+    "one-after": [
+      {
+        "utc": "2026-12-19T10:55:06.434853+00:00",
+        "sha256": "f8451c1b2c6ce6ccd903262dc9ba482bb42d31f4865cba9e70cf76a6b71b1fbb"
+      },
+      {
+        "lang": "de",
+        "mode": "click",
+        "expected": 1,
+        "actual": 1,
+        "pass": true,
+        "initial": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "pRouteUnavailable"
+        },
+        "started": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "alt0"
+        },
+        "before_release": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "alt0"
+        },
+        "same_node": true,
+        "final": {
+          "route": "#eltern?kind=alt0",
+          "history": 3,
+          "eligible": [],
+          "open": null,
+          "focus": "H2"
+        },
+        "events": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "target": "alt0"
+          },
+          {
+            "type": "pointerup",
+            "trusted": true,
+            "target": "alt0"
+          },
+          {
+            "type": "click",
+            "trusted": true,
+            "target": "alt0"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "lang": "de",
+        "mode": "same-data-redraw-false",
+        "expected": 1,
+        "actual": 1,
+        "pass": true,
+        "initial": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "pRouteUnavailable"
+        },
+        "started": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "alt0"
+        },
+        "before_release": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "alt0"
+        },
+        "same_node": true,
+        "final": {
+          "route": "#eltern?kind=alt0",
+          "history": 3,
+          "eligible": [],
+          "open": null,
+          "focus": "H2"
+        },
+        "events": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "target": "alt0"
+          },
+          {
+            "type": "pointerup",
+            "trusted": true,
+            "target": "alt0"
+          },
+          {
+            "type": "click",
+            "trusted": true,
+            "target": "alt0"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "lang": "de",
+        "mode": "same-data-redraw-true",
+        "expected": 1,
+        "actual": 1,
+        "pass": true,
+        "initial": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "pRouteUnavailable"
+        },
+        "started": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "alt0"
+        },
+        "before_release": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "alt0"
+        },
+        "same_node": true,
+        "final": {
+          "route": "#eltern?kind=alt0",
+          "history": 3,
+          "eligible": [],
+          "open": null,
+          "focus": "H2"
+        },
+        "events": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "target": "alt0"
+          },
+          {
+            "type": "pointerup",
+            "trusted": true,
+            "target": "alt0"
+          },
+          {
+            "type": "click",
+            "trusted": true,
+            "target": "alt0"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "lang": "de",
+        "mode": "withdraw",
+        "expected": 0,
+        "actual": 0,
+        "pass": true,
+        "initial": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "pRouteUnavailable"
+        },
+        "started": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "alt0"
+        },
+        "before_release": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [],
+          "open": null,
+          "focus": "alt0"
+        },
+        "same_node": true,
+        "final": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [],
+          "open": null,
+          "focus": "pRouteUnavailable"
+        },
+        "events": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "target": "alt0"
+          },
+          {
+            "type": "pointerup",
+            "trusted": true,
+            "target": "alt0"
+          },
+          {
+            "type": "click",
+            "trusted": true,
+            "target": "alt0"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "lang": "de",
+        "mode": "withdraw-with-redraw",
+        "expected": 0,
+        "actual": 0,
+        "pass": true,
+        "initial": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "pRouteUnavailable"
+        },
+        "started": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "alt0"
+        },
+        "before_release": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [],
+          "open": null,
+          "focus": "BODY"
+        },
+        "same_node": false,
+        "final": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [],
+          "open": null,
+          "focus": "BODY"
+        },
+        "events": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "target": "alt0"
+          },
+          {
+            "type": "pointerup",
+            "trusted": true,
+            "target": "DIV"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "lang": "de",
+        "mode": "redraw-with-no-selection",
+        "expected": 0,
+        "actual": 0,
+        "pass": true,
+        "initial": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "pRouteUnavailable"
+        },
+        "started": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "pRouteUnavailable"
+        },
+        "before_release": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "BODY"
+        },
+        "same_node": false,
+        "final": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "BODY"
+        },
+        "events": [],
+        "errors": []
+      },
+      {
+        "lang": "en",
+        "mode": "click",
+        "expected": 1,
+        "actual": 1,
+        "pass": true,
+        "initial": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "pRouteUnavailable"
+        },
+        "started": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "alt0"
+        },
+        "before_release": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "alt0"
+        },
+        "same_node": true,
+        "final": {
+          "route": "#eltern?kind=alt0",
+          "history": 3,
+          "eligible": [],
+          "open": null,
+          "focus": "H2"
+        },
+        "events": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "target": "alt0"
+          },
+          {
+            "type": "pointerup",
+            "trusted": true,
+            "target": "alt0"
+          },
+          {
+            "type": "click",
+            "trusted": true,
+            "target": "alt0"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "lang": "en",
+        "mode": "same-data-redraw-false",
+        "expected": 1,
+        "actual": 1,
+        "pass": true,
+        "initial": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "pRouteUnavailable"
+        },
+        "started": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "alt0"
+        },
+        "before_release": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "alt0"
+        },
+        "same_node": true,
+        "final": {
+          "route": "#eltern?kind=alt0",
+          "history": 3,
+          "eligible": [],
+          "open": null,
+          "focus": "H2"
+        },
+        "events": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "target": "alt0"
+          },
+          {
+            "type": "pointerup",
+            "trusted": true,
+            "target": "alt0"
+          },
+          {
+            "type": "click",
+            "trusted": true,
+            "target": "alt0"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "lang": "en",
+        "mode": "same-data-redraw-true",
+        "expected": 1,
+        "actual": 1,
+        "pass": true,
+        "initial": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "pRouteUnavailable"
+        },
+        "started": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "alt0"
+        },
+        "before_release": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "alt0"
+        },
+        "same_node": true,
+        "final": {
+          "route": "#eltern?kind=alt0",
+          "history": 3,
+          "eligible": [],
+          "open": null,
+          "focus": "H2"
+        },
+        "events": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "target": "alt0"
+          },
+          {
+            "type": "pointerup",
+            "trusted": true,
+            "target": "alt0"
+          },
+          {
+            "type": "click",
+            "trusted": true,
+            "target": "alt0"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "lang": "en",
+        "mode": "withdraw",
+        "expected": 0,
+        "actual": 0,
+        "pass": true,
+        "initial": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "pRouteUnavailable"
+        },
+        "started": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "alt0"
+        },
+        "before_release": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [],
+          "open": null,
+          "focus": "alt0"
+        },
+        "same_node": true,
+        "final": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [],
+          "open": null,
+          "focus": "pRouteUnavailable"
+        },
+        "events": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "target": "alt0"
+          },
+          {
+            "type": "pointerup",
+            "trusted": true,
+            "target": "alt0"
+          },
+          {
+            "type": "click",
+            "trusted": true,
+            "target": "alt0"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "lang": "en",
+        "mode": "withdraw-with-redraw",
+        "expected": 0,
+        "actual": 0,
+        "pass": true,
+        "initial": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "pRouteUnavailable"
+        },
+        "started": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "alt0"
+        },
+        "before_release": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [],
+          "open": null,
+          "focus": "BODY"
+        },
+        "same_node": false,
+        "final": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [],
+          "open": null,
+          "focus": "BODY"
+        },
+        "events": [
+          {
+            "type": "pointerdown",
+            "trusted": true,
+            "target": "alt0"
+          },
+          {
+            "type": "pointerup",
+            "trusted": true,
+            "target": "DIV"
+          }
+        ],
+        "errors": []
+      },
+      {
+        "lang": "en",
+        "mode": "redraw-with-no-selection",
+        "expected": 0,
+        "actual": 0,
+        "pass": true,
+        "initial": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "pRouteUnavailable"
+        },
+        "started": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "pRouteUnavailable"
+        },
+        "before_release": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "BODY"
+        },
+        "same_node": false,
+        "final": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [
+            "alt0"
+          ],
+          "open": null,
+          "focus": "BODY"
+        },
+        "events": [],
+        "errors": []
+      }
+    ],
+    "zero-after": [
+      {
+        "utc": "2026-12-19T10:55:13.245575+00:00",
+        "sha256": "f8451c1b2c6ce6ccd903262dc9ba482bb42d31f4865cba9e70cf76a6b71b1fbb"
+      },
+      {
+        "lang": "de",
+        "mode": "redraw-with-no-selection",
+        "expected": 0,
+        "actual": 0,
+        "pass": true,
+        "initial": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [],
+          "open": null,
+          "focus": "pRouteUnavailable"
+        },
+        "started": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [],
+          "open": null,
+          "focus": "pRouteUnavailable"
+        },
+        "before_release": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [],
+          "open": null,
+          "focus": "BODY"
+        },
+        "same_node": false,
+        "final": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [],
+          "open": null,
+          "focus": "BODY"
+        },
+        "events": [],
+        "errors": []
+      },
+      {
+        "lang": "en",
+        "mode": "redraw-with-no-selection",
+        "expected": 0,
+        "actual": 0,
+        "pass": true,
+        "initial": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [],
+          "open": null,
+          "focus": "pRouteUnavailable"
+        },
+        "started": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [],
+          "open": null,
+          "focus": "pRouteUnavailable"
+        },
+        "before_release": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [],
+          "open": null,
+          "focus": "BODY"
+        },
+        "same_node": false,
+        "final": {
+          "route": "#eltern?kind=dead",
+          "history": 2,
+          "eligible": [],
+          "open": null,
+          "focus": "BODY"
+        },
+        "events": [],
+        "errors": []
+      }
+    ]
+  },
+  "focus": {
+    "css": [
+      "77dc98fdb705e12f5f1648dd5d66eb7628ac98938b566b5f1ede915cfb80be16",
+      "f8451c1b2c6ce6ccd903262dc9ba482bb42d31f4865cba9e70cf76a6b71b1fbb"
+    ],
+    "viewportWidth": 320,
+    "results": {
+      "594": [
+        {
+          "case": "de-320-light-False-4",
+          "outlinePx": 5,
+          "topPx": 536.765625,
+          "bottomPx": 3.234375,
+          "leftPx": 28,
+          "rightPx": 28,
+          "active": "✉️ Per E-Mail melden"
+        },
+        {
+          "case": "de-320-light-True-4",
+          "outlinePx": 5,
+          "topPx": 270.40625,
+          "bottomPx": 269.59375,
+          "leftPx": 28,
+          "rightPx": 28,
+          "active": "✉️ Per E-Mail melden"
+        },
+        {
+          "case": "de-320-dark-False-4",
+          "outlinePx": 5,
+          "topPx": 536.765625,
+          "bottomPx": 3.234375,
+          "leftPx": 28,
+          "rightPx": 28,
+          "active": "✉️ Per E-Mail melden"
+        },
+        {
+          "case": "de-320-dark-True-4",
+          "outlinePx": 5,
+          "topPx": 270.40625,
+          "bottomPx": 269.59375,
+          "leftPx": 28,
+          "rightPx": 28,
+          "active": "✉️ Per E-Mail melden"
+        },
+        {
+          "case": "en-320-light-False-4",
+          "outlinePx": 5,
+          "topPx": 537.390625,
+          "bottomPx": 2.609375,
+          "leftPx": 28,
+          "rightPx": 28,
+          "active": "✉️ Report by email"
+        },
+        {
+          "case": "en-320-light-True-4",
+          "outlinePx": 5,
+          "topPx": 270.4375,
+          "bottomPx": 269.5625,
+          "leftPx": 28,
+          "rightPx": 28,
+          "active": "✉️ Report by email"
+        },
+        {
+          "case": "en-320-dark-False-4",
+          "outlinePx": 5,
+          "topPx": 537.390625,
+          "bottomPx": 2.609375,
+          "leftPx": 28,
+          "rightPx": 28,
+          "active": "✉️ Report by email"
+        },
+        {
+          "case": "en-320-dark-True-4",
+          "outlinePx": 5,
+          "topPx": 270.4375,
+          "bottomPx": 269.5625,
+          "leftPx": 28,
+          "rightPx": 28,
+          "active": "✉️ Report by email"
+        }
+      ],
+      "650": [
+        {
+          "case": "de-320-light-False-4",
+          "outlinePx": 5,
+          "topPx": 588.375,
+          "bottomPx": 7.625,
+          "leftPx": 28,
+          "rightPx": 28,
+          "active": "✉️ Per E-Mail melden"
+        },
+        {
+          "case": "de-320-light-True-4",
+          "outlinePx": 5,
+          "topPx": 298.40625,
+          "bottomPx": 297.59375,
+          "leftPx": 28,
+          "rightPx": 28,
+          "active": "✉️ Per E-Mail melden"
+        },
+        {
+          "case": "de-320-dark-False-4",
+          "outlinePx": 5,
+          "topPx": 588.765625,
+          "bottomPx": 7.234375,
+          "leftPx": 28,
+          "rightPx": 28,
+          "active": "✉️ Per E-Mail melden"
+        },
+        {
+          "case": "de-320-dark-True-4",
+          "outlinePx": 5,
+          "topPx": 298.40625,
+          "bottomPx": 297.59375,
+          "leftPx": 28,
+          "rightPx": 28,
+          "active": "✉️ Per E-Mail melden"
+        },
+        {
+          "case": "en-320-light-False-4",
+          "outlinePx": 5,
+          "topPx": 542.390625,
+          "bottomPx": 53.609375,
+          "leftPx": 28,
+          "rightPx": 28,
+          "active": "✉️ Report by email"
+        },
+        {
+          "case": "en-320-light-True-4",
+          "outlinePx": 5,
+          "topPx": 593.4375,
+          "bottomPx": 2.5625,
+          "leftPx": 28,
+          "rightPx": 28,
+          "active": "✉️ Report by email"
+        },
+        {
+          "case": "en-320-dark-False-4",
+          "outlinePx": 5,
+          "topPx": 542.390625,
+          "bottomPx": 53.609375,
+          "leftPx": 28,
+          "rightPx": 28,
+          "active": "✉️ Report by email"
+        },
+        {
+          "case": "en-320-dark-True-4",
+          "outlinePx": 5,
+          "topPx": 593.046875,
+          "bottomPx": 2.953125,
+          "leftPx": 28,
+          "rightPx": 28,
+          "active": "✉️ Report by email"
+        }
+      ]
+    }
+  }
+}

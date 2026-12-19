@@ -8,6 +8,7 @@ import {join} from 'node:path';
 import {beforeF022} from '../f022-inversen.mjs';
 import {invertI02Functions,projectI02} from '../i02-inversen.mjs';
 import {withoutI02} from '../n01-inversen.mjs';
+import {withoutU03,invertU03Functions} from '../u03-inversen.mjs';
 
 const root=new URL('../../',import.meta.url);
 const branches=[
@@ -33,10 +34,10 @@ test('#477 I02 · replay each approved delta exactly and reject foreign bytes',t
     assert.ok(projectI02(file,actual,id)===expected,`exact #${id} bytes`);
     assert.ok(projectI02('other.html',actual,id)===actual,`foreign path for #${id}`);
   }
-  assert.ok(actual===merged,'every integrated index byte equals the ordered replay');
+  assert.ok(withoutU03(file,actual)===merged,'every I02 index byte equals the ordered replay');
   assert.ok(withoutI02(file,actual)===original,'every #478 byte restored');
 
-  for(const point of ['data-goal-status','function activeSheet(','function parentTaskAccess(','function standOf(']){
+  for(const point of ['data-goal-status','function activeSheet(','function parentTaskAccess(','function standOf(','function parentQuestPracticed(','function d06KeepPress(','function parentSyncTimes(']){
     const changed=actual.replace(point,()=>point+' ');
     assert.ok(changed!==actual,point);
     for(const [id] of branches)assert.ok(projectI02(file,changed,id)===changed,`#${id} ${point}`);
@@ -53,5 +54,6 @@ test('#477 I02 · combined bodies invert exactly and retain single-byte mutation
     assert.equal(invertI02Functions({[name]:fn})[name],before,name);
     const changed=fn+' ';
     assert.equal(invertI02Functions({[name]:changed})[name],changed,name);
+    assert.equal(invertU03Functions({[name]:changed})[name],changed,name);
   }
 });
