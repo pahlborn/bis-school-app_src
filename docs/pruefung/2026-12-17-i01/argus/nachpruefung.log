@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: L6 addendum exact approved inverses and no-container transforms retain fault sensitivity
+ok 1 - L6 addendum exact approved inverses and no-container transforms retain fault sensitivity
+  ---
+  duration_ms: 598.174991
+  type: 'test'
+  ...
+# Subtest: L6 addendum visible parent/child/login fields and actual unchecked native paint pass3:1; low border mutant fails
+ok 2 - L6 addendum visible parent/child/login fields and actual unchecked native paint pass3:1; low border mutant fails
+  ---
+  duration_ms: 15891.638516
+  type: 'test'
+  ...
+# Subtest: L6 addendum real five scenes without container support at390/820 light/dark; real content/overflow/button counterexamples
+ok 3 - L6 addendum real five scenes without container support at390/820 light/dark; real content/overflow/button counterexamples
+  ---
+  duration_ms: 23774.968957
+  type: 'test'
+  ...
+# Subtest: historical L6 school-table fallback still detects original narrow-table fault with unchanged semantics
+ok 4 - historical L6 school-table fallback still detects original narrow-table fault with unchanged semantics
+  ---
+  duration_ms: 11648.873426
+  type: 'test'
+  ...
+# Subtest: \#467 F-017 · protect the entire source, including neighbours and individual functions
+ok 5 - \#467 F-017 · protect the entire source, including neighbours and individual functions
+  ---
+  duration_ms: 251.099811
+  type: 'test'
+  ...
+# Subtest: \#440 F-018 · protect the entire source, including neighbours and individual functions
+ok 6 - \#440 F-018 · protect the entire source, including neighbours and individual functions
+  ---
+  duration_ms: 298.767493
+  type: 'test'
+  ...
+# Subtest: I01 · beide Quellprüfungen erkennen ausschließlich die gemeinsame Referenz J
+ok 7 - I01 · beide Quellprüfungen erkennen ausschließlich die gemeinsame Referenz J
+  ---
+  duration_ms: 106.866817
+  type: 'test'
+  ...
+# Subtest: I01 · beide Funktionsmengen greifen gemeinsam und schützen auch die Schnittstelle
+ok 8 - I01 · beide Funktionsmengen greifen gemeinsam und schützen auch die Schnittstelle
+  ---
+  duration_ms: 199.879607
+  type: 'test'
+  ...
+# Subtest: \#457 · protect the entire source, including neighbours and individual functions
+ok 9 - \#457 · protect the entire source, including neighbours and individual functions
+  ---
+  duration_ms: 566.582091
+  type: 'test'
+  ...
+# Subtest: V4 actual adapter preserves authored variants, independent checks and native details across rerenders
+ok 10 - V4 actual adapter preserves authored variants, independent checks and native details across rerenders
+  ---
+  duration_ms: 16365.614841
+  type: 'test'
+  ...
+# Subtest: V4 R2 catalogue preserves actual parent and granted teacher/admin access, denies learning-only and detects R1 loss
+ok 11 - V4 R2 catalogue preserves actual parent and granted teacher/admin access, denies learning-only and detects R1 loss
+  ---
+  duration_ms: 13382.032866
+  type: 'test'
+  ...
+# Subtest: V4 R2 exact original footer nesting and compact arrow paint match equal component/query widths and reject R1 conflicts
+ok 12 - V4 R2 exact original footer nesting and compact arrow paint match equal component/query widths and reject R1 conflicts
+  ---
+  duration_ms: 14411.396313
+  type: 'test'
+  ...
+# Subtest: V4 R2 six exact parent navigation consumers are real child-scoped anchors with single keyboard navigation and retained button roles
+ok 13 - V4 R2 six exact parent navigation consumers are real child-scoped anchors with single keyboard navigation and retained button roles
+  ---
+  duration_ms: 18807.167072
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 117761.44325

@@ -1,0 +1,24 @@
+synthetic 2026-12-18T11:26:01.282Z v22.24.0 202c2f69c7a6bb92ba9a35cec6a79ea0178b5375 b0a2c7a0936305be42d33213a5f0f3a9b752a595d674334bb7c33acb1302c206
+R02 en { rows: 208, positive: 206, quests: 24, paragraphs: 110, once: 16 }
+R02 de { rows: 208, positive: 206, quests: 24, paragraphs: 110, once: 16 }
+sum 1000 500 + 500 650 + 350 [ 900, 1000, 1100 ]
+sum 600 200 + 200 + 200 350 + 150 + 100 [ 600, 800, 900 ]
+sum 900 300 + 300 + 300 450 + 250 + 200 [ 900, 1000, 1100 ]
+sum 905 500 + 400 + 5 600 + 300 + 5 [ 805, 905, 950, 1005 ]
+generator en {
+  choices: 19,
+  yes: 42,
+  no: 15,
+  invalid: 76,
+  unitLabels: 4,
+  control: '22.2'
+}
+generator de {
+  choices: 19,
+  yes: 42,
+  no: 15,
+  invalid: 76,
+  unitLabels: 4,
+  control: '22.2'
+}
+PASS 2026-12-18T11:26:02.934Z

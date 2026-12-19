@@ -1,0 +1,160 @@
+TAP version 13
+# Subtest: SG-CR-007 · 299/300 ms, 5/15 s, no duplicate status, no artificial delay or stale timer
+ok 1 - SG-CR-007 · 299/300 ms, 5/15 s, no duplicate status, no artificial delay or stale timer
+  ---
+  duration_ms: 1477.335791
+  type: 'test'
+  ...
+# Subtest: SG-CR-007 · account language arrives during startup without restarting the 300 ms or 5 s timers
+ok 2 - SG-CR-007 · account language arrives during startup without restarting the 300 ms or 5 s timers
+  ---
+  duration_ms: 1194.616032
+  type: 'test'
+  ...
+# Subtest: SG-CR-007 · file progress has a byte denominator, resets on progress and disappears on cancel
+ok 3 - SG-CR-007 · file progress has a byte denominator, resets on progress and disappears on cancel
+  ---
+  duration_ms: 1228.172477
+  type: 'test'
+  ...
+# Subtest: SG-CR-007 · DE/EN-US distinguish reasons and rate limit hides the retry control
+ok 4 - SG-CR-007 · DE/EN-US distinguish reasons and rate limit hides the retry control
+  ---
+  duration_ms: 1002.716551
+  type: 'test'
+  ...
+# Subtest: SG-CR-007 · canceled microphone request releases late stream and leaves recorder usable
+ok 5 - SG-CR-007 · canceled microphone request releases late stream and leaves recorder usable
+  ---
+  duration_ms: 927.809827
+  type: 'test'
+  ...
+# Subtest: SG-CR-007 · original answer survives quota error, no cross-context deletion or invitation replay
+ok 6 - SG-CR-007 · original answer survives quota error, no cross-context deletion or invitation replay
+  ---
+  duration_ms: 6860.946371
+  type: 'test'
+  ...
+# Subtest: SG-CR-007 · DE default · partial result, keyboard retry, single announcement
+ok 7 - SG-CR-007 · DE default · partial result, keyboard retry, single announcement
+  ---
+  duration_ms: 9787.396768
+  type: 'test'
+  ...
+# Subtest: SG-CR-007 · EN-US · partial result, keyboard retry, single announcement
+ok 8 - SG-CR-007 · EN-US · partial result, keyboard retry, single announcement
+  ---
+  duration_ms: 10904.319043
+  type: 'test'
+  ...
+# Subtest: SG-CR-007 · visible operations keep a single local indicator, stop at 15 s and accept no late timer
+ok 9 - SG-CR-007 · visible operations keep a single local indicator, stop at 15 s and accept no late timer
+  ---
+  duration_ms: 1418.661179
+  type: 'test'
+  ...
+# Subtest: SYNC-001 · time requires the current complete report, including empty family and all child areas
+ok 10 - SYNC-001 · time requires the current complete report, including empty family and all child areas
+  ---
+  duration_ms: 8145.257585
+  type: 'test'
+  ...
+# Subtest: SYNC-001 · overlapping wakeups share a pass, new work gets exactly one follow-up
+ok 11 - SYNC-001 · overlapping wakeups share a pass, new work gets exactly one follow-up
+  ---
+  duration_ms: 7266.886985
+  type: 'test'
+  ...
+# Subtest: SYNC-001 · a rate limit suppresses retries, one automatic wakeup at expiry
+ok 12 - SYNC-001 · a rate limit suppresses retries, one automatic wakeup at expiry
+  ---
+  duration_ms: 8912.395735
+  type: 'test'
+  ...
+# Subtest: SYNC-001 · logout revokes even a late background producer’s write capability
+ok 13 - SYNC-001 · logout revokes even a late background producer’s write capability
+  ---
+  duration_ms: 7930.791913
+  type: 'test'
+  ...
+# Subtest: SYNC-001 · an inaccessible repository cannot remove a known account, its family or keys
+ok 14 - SYNC-001 · an inaccessible repository cannot remove a known account, its family or keys
+  ---
+  duration_ms: 7564.933109
+  type: 'test'
+  ...
+# Subtest: SYNC-001 · an active retry blocks a second click, expiry allows a new attempt and denies the late writer
+ok 15 - SYNC-001 · an active retry blocks a second click, expiry allows a new attempt and denies the late writer
+  ---
+  duration_ms: 7988.134772
+  type: 'test'
+  ...
+# Subtest: SYNC-001 · another parent owns the screen and timestamp after account switch
+ok 16 - SYNC-001 · another parent owns the screen and timestamp after account switch
+  ---
+  duration_ms: 9949.645244
+  type: 'test'
+  ...
+# Subtest: F011 native headers hang: deadline, Settings-preserving fresh retry, closed old batch and ignored late response
+ok 17 - F011 native headers hang: deadline, Settings-preserving fresh retry, closed old batch and ignored late response
+  ---
+  duration_ms: 8570.363501
+  type: 'test'
+  ...
+# Subtest: F011 native body hang: deadline, Settings-preserving fresh retry, closed old batch and ignored late response
+ok 18 - F011 native body hang: deadline, Settings-preserving fresh retry, closed old batch and ignored late response
+  ---
+  duration_ms: 9059.855556
+  type: 'test'
+  ...
+# Subtest: F011 native key-load hang: deadline, fresh reads and old cached-promise generation exclusion
+ok 19 - F011 native key-load hang: deadline, fresh reads and old cached-promise generation exclusion
+  ---
+  duration_ms: 8057.095441
+  type: 'test'
+  ...
+# Subtest: F011 native cancellation finishes the old E1 batch with real rejection metadata, not success; the next separate clean retry resolves it
+ok 20 - F011 native cancellation finishes the old E1 batch with real rejection metadata, not success; the next separate clean retry resolves it
+  ---
+  duration_ms: 8239.723727
+  type: 'test'
+  ...
+# Subtest: F011 held key read cannot restore removed keys after parent logout
+ok 21 - F011 held key read cannot restore removed keys after parent logout
+  ---
+  duration_ms: 7690.062549
+  type: 'test'
+  ...
+# Subtest: F011 held key read cannot restore removed keys after all logout
+ok 22 - F011 held key read cannot restore removed keys after all logout
+  ---
+  duration_ms: 7835.088165
+  type: 'test'
+  ...
+# Subtest: F011 local child handoff waits for actual key deletion commit and preserves the existing sibling
+ok 23 - F011 local child handoff waits for actual key deletion commit and preserves the existing sibling
+  ---
+  duration_ms: 9188.77484
+  type: 'test'
+  ...
+# Subtest: F011 local child handoff waits for actual key deletion failure and preserves the existing sibling
+ok 24 - F011 local child handoff waits for actual key deletion failure and preserves the existing sibling
+  ---
+  duration_ms: 8230.777643
+  type: 'test'
+  ...
+# Subtest: \#446 · confirmed sync refreshes the current child’s forecast in place after a quick switch
+ok 25 - \#446 · confirmed sync refreshes the current child’s forecast in place after a quick switch
+  ---
+  duration_ms: 18658.04165
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 102645.918069

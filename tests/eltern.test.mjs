@@ -140,13 +140,13 @@ test('observation overview uses the school words only behind PIN and labels shar
   const text=await page.textContent('#aboutBody');
   assert.ok(text.includes('Meeting expectations'));
   const card=page.locator('[data-parent-quest="round"]');await card.locator(':scope > summary').click();
-  assert.match(await card.locator('.pqchips .pst').first().innerText(),/Meeting expectations \(M\)/,'the same ten correct L2 answers already meet the common status');
+  assert.match(await card.locator('.qh-history [data-milestone]:last-child .qh-level.pst').innerText(),/Meeting expectations \(M\)/,'the same ten correct L2 answers already meet the common status');
   assert.equal(await card.locator('.psure').count(),0);
   assert.match(await card.locator('[data-practice-count="answered"] td').textContent(),/^10 an 3 Tagen/,'show the actual sample alongside M');
   assert.match(text,/Details zum (letzten|aktuellen) Übungsstand/);
   await page.locator('#pHelp').click();await page.locator('#pQuickAnswers > summary').click();await page.locator('[data-faq="goal"] > summary').click();assert.match(await page.locator('[data-faq="goal"]').innerText(),/keine schulische Bewertung und keinen Nachweis, wer selbst geantwortet hat/,'the full limitation remains reachable in Help after duplicate removal');await page.goBack();await card.waitFor();
   await elternMenueAktion(page,'.phdr [data-plang="en"]');
-  assert.match(await card.locator('.pqchips .pst').first().innerText(),/Meeting expectations \(M\)/);
+  assert.match(await card.locator('.qh-history [data-milestone]:last-child .qh-level.pst').innerText(),/Meeting expectations \(M\)/);
   assert.equal(await card.locator('.psure').count(),0);
   assert.match(await card.locator('[data-practice-count="answered"] td').textContent(),/^10 on 3 days/);
   await zurStart(page);

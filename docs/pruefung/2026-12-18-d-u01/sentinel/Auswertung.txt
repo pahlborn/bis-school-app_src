@@ -1,0 +1,20 @@
+content suite5.mjs fixture4.mjs 1 2026-12-18T17:09:17.206Z 2026-12-18T17:10:18.955Z 4 {'failed': 2, 'passed': 2}
+context suite4.mjs fixture4.mjs 2 2026-12-18T17:06:57.801Z 2026-12-18T17:07:53.718Z 3 {'passed': 2, 'invalid': 1}
+fallback suite6.mjs fixture4.mjs 1 2026-12-18T17:11:07.437Z 2026-12-18T17:11:30.887Z 3 {'passed': 1, 'failed': 2}
+focus suite.mjs fixture.mjs 1 2026-12-18T17:02:14.535Z 2026-12-18T17:11:50.810Z 72 {'failed': 36, 'passed': 36}
+focus-extra suite5.mjs fixture4.mjs 2 2026-12-18T17:07:10.741Z 2026-12-18T17:09:13.393Z 8 {'invalid': 1, 'failed': 2, 'passed': 5}
+menu suite2.mjs fixture.mjs 1 2026-12-18T17:03:34.725Z 2026-12-18T17:10:00.688Z 36 {'failed': 36}
+menu-pairs suite2.mjs fixture.mjs 2 2026-12-18T17:05:27.504Z 2026-12-18T17:10:07.988Z 24 {'failed': 11, 'passed': 12, 'invalid': 1}
+paired-before suite6.mjs fixture4.mjs 1 2026-12-18T17:12:47.670Z 2026-12-18T17:13:02.433Z 2 {'failed': 1, 'passed': 1}
+qa suite3.mjs fixture3.mjs 1 2026-12-18T17:04:33.945Z 2026-12-18T17:05:58.433Z 8 {'failed': 2, 'passed': 6}
+recheck suite6.mjs fixture4.mjs 0 2026-12-18T17:10:19.857Z 2026-12-18T17:11:04.979Z 5 {'passed': 5}
+rejection suite4.mjs fixture4.mjs 0 2026-12-18T17:05:58.796Z 2026-12-18T17:06:55.413Z 4 {'passed': 4}
+retry held 36 Kontur 36 ganz außerhalb 0 Auswahl {'pGlance-forces-0': 36}
+success held 36 Kontur 36 ganz außerhalb 0 Auswahl {'pGlance-forces-0': 36}
+retry error 36 Kontur 22 ganz außerhalb 12 Auswahl {'pGlance-forces-0': 36}
+retry reverse4 36 Kontur 34 ganz außerhalb 0 Auswahl {'retry': 36}
+retry retry 36 Kontur 24 ganz außerhalb 6 Auswahl {'work': 36}
+retry confirmed 36 Kontur 22 ganz außerhalb 14 Auswahl {'pMenu': 36}
+success confirmed 36 Kontur 36 ganz außerhalb 0 Auswahl {'pGlance-forces-0': 36}
+retry next 36 Kontur 36 ganz außerhalb 0 Auswahl {'BUTTON': 36}
+success next 36 Kontur 34 ganz außerhalb 0 Auswahl {'pGlance-combos-0': 36}

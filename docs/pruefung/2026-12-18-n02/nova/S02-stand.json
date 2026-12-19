@@ -1,0 +1,110 @@
+{
+  "start": "2026-12-18T12:30:05.342Z",
+  "end": "2026-12-18T12:30:05.672Z",
+  "manifest": 78,
+  "versions": [
+    {
+      "sha": "0950d3b49ab1875939fa012a6770863e1f69c7dc",
+      "html": "b0a2c7a0936305be42d33213a5f0f3a9b752a595d674334bb7c33acb1302c206",
+      "css": "3efdec7043b6cb63ebe1bcb6d81dfc81a859bb92bcb921a5784a63384a3a64c6",
+      "modules": "6f0ddce072c71c8589e72cd4788a2977fab18846"
+    },
+    {
+      "sha": "6a1a20462814e1e2db6bd4ca51d77344257bd3f2",
+      "html": "81c366f22a2463d66bdcd473ab6e0d2d59415f8dd55c6b4368e6a27a1ebef662",
+      "css": "3efdec7043b6cb63ebe1bcb6d81dfc81a859bb92bcb921a5784a63384a3a64c6",
+      "modules": "01a1619949e5ee00072f352731177c76e2908e3c"
+    },
+    {
+      "sha": "492a1801f14191a1ca708602b54a31200a5239c8",
+      "html": "4eb4c51f2d784a30b25f08fae96edfc626c0c23910b48a4701fd195a7256cdda",
+      "css": "3efdec7043b6cb63ebe1bcb6d81dfc81a859bb92bcb921a5784a63384a3a64c6",
+      "modules": "63faba80b7282e62b60ba3c0426d23dd2e129822"
+    },
+    {
+      "sha": "153e918ff99ae3b8e1a2752ac1da6b0c8be80a8e",
+      "html": "acb5ab9cb12e8907bc99bda196785f09fa0fcab62ac2d5a1854114b96ca6bb97",
+      "css": "3efdec7043b6cb63ebe1bcb6d81dfc81a859bb92bcb921a5784a63384a3a64c6",
+      "modules": "63faba80b7282e62b60ba3c0426d23dd2e129822"
+    },
+    {
+      "sha": "89899af0eae9b2ad0a4b28cc75f337e0e8116b89",
+      "html": "9b48a0e215a3d645e0dc1dcfa2f12b1b300fa41b51dda3d47a896a155d4555ce",
+      "css": "3efdec7043b6cb63ebe1bcb6d81dfc81a859bb92bcb921a5784a63384a3a64c6",
+      "modules": "63faba80b7282e62b60ba3c0426d23dd2e129822"
+    },
+    {
+      "sha": "b189a8e51f0d7e352d37032bd6920dbaf105e973",
+      "html": "9b48a0e215a3d645e0dc1dcfa2f12b1b300fa41b51dda3d47a896a155d4555ce",
+      "css": "3efdec7043b6cb63ebe1bcb6d81dfc81a859bb92bcb921a5784a63384a3a64c6",
+      "modules": "63faba80b7282e62b60ba3c0426d23dd2e129822"
+    }
+  ],
+  "fixture": [
+    [
+      "ee2c81f73c6a5ba2151ae0e5899438439b787b3717ff45e93bb5c42c01193881",
+      "even"
+    ],
+    [
+      "bc1c2cfc15599a3e96a0fb3ee6e2ad3375940d44a4378a9024bde0711d7c4152",
+      "odd"
+    ]
+  ],
+  "views": [
+    {
+      "start": "2026-12-18T12:22:03.062Z",
+      "end": "2026-12-18T12:24:01.149Z",
+      "geometry": 96,
+      "help": [
+        "AB/de",
+        "AB/en",
+        "BA/de",
+        "BA/en"
+      ],
+      "attemptsSheetsDue": [
+        3,
+        1,
+        2
+      ]
+    },
+    {
+      "start": "2026-12-18T12:22:04.118Z",
+      "end": "2026-12-18T12:23:40.129Z",
+      "geometry": 96,
+      "help": [
+        "AB/de",
+        "AB/en",
+        "BA/de",
+        "BA/en"
+      ],
+      "attemptsSheetsDue": [
+        4,
+        2,
+        2
+      ]
+    },
+    {
+      "start": "2026-12-18T12:24:08.491Z",
+      "end": "2026-12-18T12:25:21.070Z",
+      "geometry": 96,
+      "help": [
+        "AB/de",
+        "AB/en",
+        "BA/de",
+        "BA/en"
+      ],
+      "attemptsSheetsDue": [
+        4,
+        2,
+        2
+      ]
+    }
+  ],
+  "outsideDiscard": "639f4d1594ff853fcf90ae2424cc1e38308abbbce7d9f27b9aa94476880ecaa5",
+  "dialogStart": "2026-12-18T12:24:03.487Z",
+  "dialogEnd": "2026-12-18T12:24:26.226Z",
+  "languageStart": "2026-12-18T12:25:57.191Z",
+  "languageEnd": "2026-12-18T12:26:01.248Z",
+  "synthetic": true,
+  "complete": true
+}

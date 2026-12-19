@@ -37,7 +37,13 @@ test('parent overview, fixed quest order, unlock/undo, focus transition and avai
   assert.deepEqual(await page.locator('[data-parent-quest]').evaluateAll(xs=>xs.map(x=>x.dataset.parentQuest)),['numbers','round','combos','wordprob','detective']);assert.equal(await page.locator('.pquest [data-pfocus]').count(),0);assert.equal(await page.locator('.pquest[open]').count(),0);assert.equal(await page.locator('.pquest .pbasis:visible').count(),0,'H01 whole card hides practice details');await detailsOeffnen(page,'.ppreview');
   await page.locator('.ppreview [data-punlock="times"]').click();assert.equal(await page.locator('[data-parent-quest="times"]').count(),1);await page.locator('[data-punlock-undo="times"]').click();assert.equal(await page.locator('[data-parent-quest="times"]').count(),0);await page.locator('[data-all-unlocks]').click();assert.equal(await page.locator('#pAllUnlocks').evaluate(d=>d.open),true);
   await focusModus(page,'manual');await focusOeffnen(page);await focusQuest(page,'round');assert.equal(await page.locator('[data-fmode="manual"]').getAttribute('aria-pressed'),'true');await focusModus(page,'auto');assert.equal(await page.locator('[data-fmode="auto"]').getAttribute('aria-pressed'),'true');
-  await elternSeite(page,'home');assert.match(await page.locator('#pWhere [data-psubj="maths"]').innerText(),/5 von 10/);assert.equal(await page.locator('#pGlance [data-pmore]').count(),0);await page.locator('#pHelp').click();await page.waitForSelector('#pFirstSteps');assert.equal(await page.locator('#pFirstSteps li').count(),7);assert.equal(await page.locator('[data-faq]').count(),12,'native-only question hidden in browser');assert.equal(await page.locator('[data-support-mail]').count(),0);assert.equal(await page.locator('.pissues').evaluate(d=>d.open),false);assert.equal(await page.locator('[data-issue]').count(),7);for(const lang of['en','de']){await elternMenueAktion(page,'.phdr [data-plang="'+lang+'"]');assert.equal(await page.locator('#pLearnMore h2').innerText(),lang==='de'?'📖 Anwenderhandbuch':'📖 User manual');assert.ok((await page.locator('#pLearnMore a').evaluateAll(xs=>xs.map(e=>e.getAttribute('href')))).every(h=>h.startsWith('#eltern/handbuch/')),'manual topics link directly to chapters');}assert.equal(await page.locator('#pLearnMore a[data-parent-manual="data"]').count(),1);assert.match(await page.locator('#pLearnMore a[data-parent-manual="data"]').getAttribute('href'),/#eltern\/handbuch\/data/);
+  await elternSeite(page,'home');assert.match(await page.locator('#pWhere [data-psubj="maths"]').innerText(),/5 von 10/);assert.equal(await page.locator('#pGlance [data-pmore]').count(),0);await page.locator('#pHelp').click();await page.waitForSelector('#pFirstSteps');assert.equal(await page.locator('#pFirstSteps li').count(),7);assert.equal(await page.locator('[data-faq]').count(),12,'native-only question hidden in browser');assert.equal(await page.locator('[data-support-mail]').count(),0);assert.equal(await page.locator('.pissues').evaluate(d=>d.open),false);for(const lang of['en','de']){await elternMenueAktion(page,'.phdr [data-plang="'+lang+'"]');
+    const messages=await page.locator('[data-issue]').evaluateAll(items=>items.map(item=>{
+      const code=item.dataset.issue,title=item.querySelector(':scope > summary')?.textContent;
+      return title?.startsWith(code+' · ')&&title.slice(code.length+3).trim()?code:title;
+    }));
+    assert.deepEqual(messages.sort(),[1001,2001,2002,2003,2004,2005,2006,2007,3001,3002,5001,5002,5003].map(id=>'BQ-'+id),lang);
+    assert.equal(await page.locator('#pLearnMore h2').innerText(),lang==='de'?'📖 Anwenderhandbuch':'📖 User manual');assert.ok((await page.locator('#pLearnMore a').evaluateAll(xs=>xs.map(e=>e.getAttribute('href')))).every(h=>h.startsWith('#eltern/handbuch/')),'manual topics link directly to chapters');}assert.equal(await page.locator('#pLearnMore a[data-parent-manual="data"]').count(),1);assert.match(await page.locator('#pLearnMore a[data-parent-manual="data"]').getAttribute('href'),/#eltern\/handbuch\/data/);
   await detailsOeffnen(page,'#pQuickAnswers');await detailsOeffnen(page,'[data-faq="colors"]');await page.locator('[data-faq="colors"] [data-phelp-concept]').click();assert.equal(await page.locator('[data-parent-concept]').count(),1);assert.equal(await page.locator('[data-parent-concept] details.about-sec').filter({has:page.locator(':scope > summary',{hasText:'Wie Big Quest einstuft'})}).evaluate(d=>d.open),true,'exact requested Concept chapter opens while existing first chapter may remain open');assert.deepEqual(fehler,[]);
  }finally{await ctx.close();}
 });
@@ -51,15 +57,74 @@ test('native-only help question and Toddle clause appear only with the actual wr
  }finally{await ctx.close();}
 });
 
-test('retained E with its first date wraps inside the requested 320/768 px viewport in DE/EN',async()=>{
+// F-019 applies to the header only. A legitimate Extending (E) in the history must survive.
+async function assertTopicHeader(topic,width){
+ const header=topic.locator('.phead'),subtitle=header.locator('.small');
+ const title=await subtitle.innerText();
+ assert.ok(title.trim());
+ assert.equal(await header.textContent(),title);
+ assert.equal(await header.locator(':scope > *').count(),1);
+ assert.equal(await header.locator('.pqchips,.pqmilestone,.focus,[aria-label],[title]').count(),0);
+ assert.doesNotMatch(await header.ariaSnapshot(),/🍎|🍃|🌱|🆕|🎯|Extending|sicher|secure|Neuland|wächst|growing/i);
+ const box=await header.boundingBox(),history=await topic.locator('.qh-history').boundingBox();
+ assert.ok(box.x>=0&&box.x+box.width<=width);
+ assert.ok(Math.abs(history.y-box.y-box.height-22)<1,'22 px from subtitle to history');
+}
+
+test('F-019 · retained E stays in storage, with no extra line at 320/768 px in DE/US',async()=>{
  const server=await appServer();servers.push(server);
+ const ledger={version:1,secure:['round','combos'],extending:['round','combos'],
+  secureSince:{round:'2026-11-29'},extendingSince:{round:'2026-11-30'}};
  for(const width of[320,768]){const{ctx,page,fehler}=await appOeffnen(browser,server.url,{viewport:{width,height:900}});try{
-  await page.evaluate(()=>localStorage.setItem('bq2_treeLedger',JSON.stringify({version:1,secure:['round'],extending:['round'],secureSince:{round:'2026-11-29'},extendingSince:{round:'2026-11-30'}})));await elternOeffnen(page);
-  for(const lang of['de','en']){await elternMenueAktion(page,'.phdr [data-plang="'+lang+'"]');await page.locator('[data-psubj="maths"]').click();assert.match(await page.locator('[data-parent-quest="round"] .pqmilestone').innerText(),/Extending/);const geometry=await page.evaluate(()=>({document:document.documentElement.scrollWidth,inner:innerWidth}));assert.ok(geometry.document<=width,lang+' retained date within requested '+width+': '+JSON.stringify(geometry));await page.locator('#pBack').click();}assert.deepEqual(fehler,[]);
+  await page.evaluate(data=>localStorage.setItem('bq2_treeLedger',JSON.stringify(data)),ledger);
+  await elternOeffnen(page);
+  for(const lang of['de','en']){
+   await elternMenueAktion(page,'.phdr [data-plang="'+lang+'"]');
+   await page.locator('[data-psubj="maths"]').click();
+   for(const key of ['round','combos']){
+    const topic=page.locator('#parent-quest-'+key),toggle=topic.locator(':scope > summary');
+    assert.equal(await topic.locator('.pqmilestone').count(),0);
+    await toggle.press('Enter');
+    await assertTopicHeader(topic,width);
+    const geometry=await page.evaluate(()=>({document:document.documentElement.scrollWidth,inner:innerWidth}));
+    assert.ok(geometry.document<=width,lang+' retained E within '+width+': '+JSON.stringify(geometry));
+    await toggle.press('Enter');
+   }
+   await page.locator('#pBack').click();
+  }
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('bq2_treeLedger'))),ledger);
+  assert.deepEqual(fehler,[]);
  }finally{await ctx.close();}}
 });
 test('BQ-2001 is reachable in the real logged-out Help, with the actual modern or legacy recovery route',async()=>{
  for(const modern of[false,true]){const server=modern?await appServer({bauart:'test',anpassen:h=>h.replace('/*BQ_SPEICHER*/null',()=>JSON.stringify({art:'github',repo:'synthetic/bq-local-test',basis:'http://127.0.0.1:1'}))}):await kontenServer(accounts);servers.push(server);const{ctx,page,fehler}=await oeffnen(browser,server);try{
   assert.equal(await page.locator('#parentClose').count(),0,'no parent login needed');await page.locator('.login-help > summary').click();const text=await page.locator('[data-login-issue="BQ-2001"]').innerText();assert.match(text,/Lost access/);assert.match(text,/Your child can keep practicing/);assert.match(text,/admin/);assert.match(text,modern?/recovery code in your password manager or files/:/Try your start code/);assert.deepEqual(fehler,[]);
  }finally{await ctx.close();}}
+});
+test('F-019 · history remains accessible with retained M, missing date or no evidence',async()=>{
+ const server=await appServer();servers.push(server);
+ const {ctx,page,fehler}=await appOeffnen(browser,server.url,{viewport:{width:320,height:900}});
+ try{
+  await page.evaluate(()=>localStorage.setItem('bq2_treeLedger',JSON.stringify({
+   version:1,secure:['round','combos'],extending:[],secureSince:{round:'2026-11-29'}
+  })));
+  await elternOeffnen(page);
+  for(const lang of ['de','en']){
+   await elternMenueAktion(page,'.phdr [data-plang="'+lang+'"]');
+   await page.locator('[data-psubj="maths"]').click();
+   for(const key of ['round','combos','numbers']){
+    const topic=page.locator('[data-parent-quest="'+key+'"]');
+    const toggle=topic.locator(':scope > summary');
+    assert.equal(await topic.locator('.pqmilestone:visible').count(),0);
+    await toggle.press('Enter');
+    const history=topic.locator('.qh-history');
+    assert.ok(await history.isVisible());
+    await assertTopicHeader(topic,320);
+    await toggle.press('Enter');
+    assert.equal(await history.isVisible(),false);
+   }
+   await page.locator('#pBack').click();
+  }
+  assert.deepEqual(fehler,[]);
+ }finally{await ctx.close();}
 });

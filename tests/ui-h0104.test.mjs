@@ -38,7 +38,9 @@ for(const width of[390,1280])test('H01–H03 actual initial/return state, hierar
  await p.locator('[data-psubj="maths"]').first().click();
  assert.ok(await p.locator('.pquest').count());assert.equal(await p.locator('.pquest[open]').count(),0,'fresh subject entry keeps all whole quest cards closed');
  const quest=p.locator('#parent-quest-numbers');await quest.locator(':scope > summary').click();
- assert.equal(await quest.evaluate(e=>e.open),true);assert.ok(await quest.locator('.passessment').isVisible());
+ assert.equal(await quest.evaluate(e=>e.open),true);assert.ok(await quest.locator('.qh-history').isVisible());
+ assert.ok(await quest.locator('[data-part=guide] > summary').isVisible());
+ assert.equal(await quest.locator('details[open]').count(),0);
  assert.equal(await quest.locator('.bq-detail-footer > .bq-actions').count(),1,'open inner canonical recipe retained');
  await p.locator('#pHelp').click();await p.goBack();await quest.waitFor();assert.equal(await quest.evaluate(e=>e.open),true,'back navigation retains already-open reading state');
  await elternSeite(p,'sheets');
@@ -78,11 +80,24 @@ test('H04 actual retained legacy M/E/parent history and help are reachable in bo
   const saved=await p.evaluate(id=>localStorage.getItem('bq2_'+id+'__gaps'),id);
   for(const lang of['en','de']){
    await language(p,lang);await elternSeite(p,'home');await p.locator('[data-psubj="maths"]').click();
-   const school=p.locator('.pquests');await expand(p,'#parent-quest-numbers');await expand(p,'#parent-quest-detective');await expand(p,'#parent-quest-round');for(const j of await school.locator('[data-quest-journey]').all())if(!await j.evaluate(e=>e.open))await j.locator(':scope > summary').click();
+   const school=p.locator('.pquests');await expand(p,'#parent-quest-numbers');await expand(p,'#parent-quest-detective');await expand(p,'#parent-quest-round');
+   const proofs=school.locator('[data-part=history][data-quest-journey]');
+   assert.equal(await school.locator('[data-part=proof],.goal-line,.pquest>summary [data-goal-status]').count(),0);
+   assert.equal(await proofs.count(),3);
+   for(const j of await proofs.all()){
+    assert.equal(await j.evaluate(e=>e.open),false);
+    await j.locator(':scope > summary').click();
+   }
    for(const [standard,grade]of[['M-N1','Meeting expectations (M)'],['M-N3','Extending (E)']]){
     const journey=school.locator('[data-journey="'+standard+'"]');assert.ok(await journey.isVisible(),'existing reachable retained history '+standard);assert.equal(await journey.locator('[data-stage]').count(),4);assert.ok((await journey.locator('[data-stage="4"]').innerText()).includes((lang==='en'?'Evaluation: ':'Laut Evaluation: ')+grade+'.'));
    }
-   const parent=school.locator('[data-journey="M-N2"]');assert.ok((await parent.locator('[data-stage="4"]').innerText()).includes(lang==='en'?'You chose “Stop extra practice.”':'Sie haben „Nicht mehr extra üben“ gewählt.'));assert.ok((await parent.locator('[data-stage="1"]').innerText()).includes('Extending (E)'),'parent reason and actual school grade stay separate');
+   const parent=school.locator('[data-journey="M-N2"]');assert.ok((await parent.locator('[data-stage="4"]').innerText()).includes(lang==='en'?'You chose “Stop extra practice.”':'Sie haben „Nicht mehr extra üben“ gewählt.'));
+   const mark=school.locator('#parent-quest-detective [data-milestone=school]');
+   assert.equal(await mark.locator('.qh-level').innerText(),'Extending (E)','school rating stays separate from the parent decision');
+   const stamp=await mark.locator('small').first().innerText();
+   assert.match(stamp,/\d{4}/);
+   assert.ok((await parent.locator('[data-stage="1"]').innerText()).includes(stamp),'retained stage points to the same evaluation date');
+   assert.doesNotMatch(await parent.locator('[data-stage="1"]').innerText(),/Extending \(E\)/,'no duplicate rating');
    for(const theme of['light','dark']){
     await p.emulateMedia({colorScheme:theme});await p.waitForFunction(t=>document.documentElement.dataset.theme===t,theme);
     for(const [standard,label]of[['M-N1','school-M'],['M-N3','school-E'],['M-N2','parent-closed']]){await school.locator('[data-journey="'+standard+'"] [data-stage="4"]').scrollIntoViewIfNeeded();await capture(p,label+'-'+lang,width);}

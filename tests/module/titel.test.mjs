@@ -1,3 +1,4 @@
+import {withCheckedSheetLookup} from '../n02-inversen.mjs';
 import{test}from'node:test';import assert from'node:assert/strict';import{execFileSync}from'node:child_process';
 import{RANKS,RANK_POLICY,RANK_MIGRATION,knowledgeRankFor,titleKnowledge,titleNext}from'../../src/module/titel.mjs';
 import{derive}from'../../src/module/ableitung.mjs';import{newEvent,checkEvent}from'../../src/module/ereignisse.mjs';
@@ -95,7 +96,7 @@ test('W1 questions, guidance, Today, held/R2 and tree stay exact; approved EP04 
  // Bind those exact implementations to the independently checked EP04/F01 freeze.
  const accepted='d3b391524461687277b0aa96f2a41d721e7cf7a0',approved=committedApp(accepted).replace(/\/\*BQ_JSON:(DAILY_WORD_DATA|DAILY_EXPLAIN_DATA)\*\/null/g,(_,name)=>JSON.stringify(JSON.parse(execFileSync('git',['show',`${accepted}:${MODUL_JSON[name]}`],{encoding:'utf8'}))).replace(/</g,'\\u003c'));
  const A=appSandbox({seed:203,anpassen:()=>approved});
- for(const name of['score','showResults','jokeFor']){let actual=String(S.holen(name));if(name==='score')actual=actual.replace("  const firstTreeSolution=!starRewards.read().solved.includes(q.world);\n",'').replace("  if(ok)knowledgeTree.correct(q,firstTreeSolution);else knowledgeTree.observe();\n",'');assert.equal(actual,String(A.holen(name)),name+' exact EP04 behavior with only approved EP05 observation');}
+ for(const name of['score','showResults','jokeFor']){let actual=String(S.holen(name));if(name==='score')actual=actual.replace("  const firstTreeSolution=!starRewards.read().solved.includes(q.world);\n",'').replace("  if(ok)knowledgeTree.correct(q,firstTreeSolution);else knowledgeTree.observe();\n",'');assert.equal(actual,withCheckedSheetLookup(name,String(A.holen(name))),name+' exact EP04 behavior with EP05 observation and N02 sheet selection');}
  const quests=S.holen('SUBJECTS').flatMap(s=>s.items).filter(k=>S.holen('WORLDS')[k]);
  for(const k of quests){const a=S.holen('WORLDS')[k].build,b=B.holen('WORLDS')[k].build;if(k==='examples'){assert.equal(String(S.holen('examplesRandomRound')),String(b),'unchanged original examples random wrapper');assert.equal(String(S.holen('buildExamples')),String(B.holen('buildExamples')),'unchanged examples sampling and difficulty distribution');assert.equal(String(a),'()=>ohneDoppelte(examplesRandomRound(),()=>[],{id:qId,level:levelOf,tries:0,fallback:exampleFallbackPool})','only approved bounded catalogue fallback');}else assert.equal(String(a),String(b),k);}
 });

@@ -1,0 +1,11 @@
+Auto-merging index.html
+CONFLICT (content): Merge conflict in index.html
+Auto-merging tests/elternansicht.test.mjs
+Auto-merging tests/lieferung6-nachtrag.test.mjs
+CONFLICT (content): Merge conflict in tests/lieferung6-nachtrag.test.mjs
+Auto-merging tests/styleguide-ui-korrektur.test.mjs
+Auto-merging tests/styleguide-v4.test.mjs
+CONFLICT (content): Merge conflict in tests/styleguide-v4.test.mjs
+Auto-merging tests/ui-011-inversen.mjs
+CONFLICT (content): Merge conflict in tests/ui-011-inversen.mjs
+Automatic merge failed; fix conflicts and then commit the result.

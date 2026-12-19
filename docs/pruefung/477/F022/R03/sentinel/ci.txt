@@ -1,0 +1,12 @@
+https://github.com/pahlborn/bis-school-app_src/actions/runs/50295929310/job/155137540035
+2026-12-18T12:32:21.9336011Z   ref: 671165a07a1c39c8d8b4f53a6c4981f429536c68
+2026-12-18T12:35:32.4083612Z # Subtest: U01 Z01–09 · 390 · DE/US, 0/1/2, selection, names, keyboard and actions
+2026-12-18T12:35:32.4084554Z ok 150 - U01 Z01–09 · 390 · DE/US, 0/1/2, selection, names, keyboard and actions
+2026-12-18T12:35:32.4086701Z # Subtest: U01 Z01–09 · 1280 · DE/US, 0/1/2, selection, names, keyboard and actions
+2026-12-18T12:35:32.4087491Z not ok 151 - U01 Z01–09 · 1280 · DE/US, 0/1/2, selection, names, keyboard and actions
+2026-12-18T12:35:32.4089345Z   location: '/home/runner/work/bis-school-app_src/bis-school-app_src/tests/module/ueh-browser.test.mjs:103:31'
+2026-12-18T12:35:32.4090790Z     locator.waitFor: Timeout 30000ms exceeded.
+2026-12-18T12:35:32.4091910Z       - waiting for locator('[data-psubj=maths]') to be visible
+2026-12-18T12:35:32.4096812Z   name: 'TimeoutError'
+2026-12-18T12:35:32.4097835Z     TestContext.<anonymous> (/home/runner/work/bis-school-app_src/bis-school-app_src/tests/module/ueh-browser.test.mjs:141:45)
+2026-12-18T12:36:13.7989217Z ##[error]Process completed with exit code 1.

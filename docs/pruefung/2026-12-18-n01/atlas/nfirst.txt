@@ -1,0 +1,15 @@
+not ok 1 - T17 supporting your child: our suggestion on top, link to the calendar reminder, five rules, no time words
+not ok 5 - grown-ups area: every section has ⓘ with a German explanation; no guide jump (would log out)
+not ok 6 - Teil1 exact parent presentation inverse restores7d4; question, F012, storage/security and neighbor mutations still fail
+not ok 9 - \#467 F-017 · protect the entire source, including neighbours and individual functions
+not ok 10 - \#440 F-018 · protect the entire source, including neighbours and individual functions
+not ok 11 - I01 · beide Quellprüfungen erkennen nur die gemeinsame Fassung nach F-019
+not ok 13 - \#474 · only the approved parent help and its CSS differ from \#475
+not ok 14 - K01 · \#478 plus exactly the two approved \#479 regions, in both directions
+not ok 15 - K01 · mutations to either feature survive the combined function guards
+not ok 16 - \#477 · only exact U01 sources and methods project to the reviewed I01 input
+# tests 165
+# pass 155
+# fail 10
+# skipped 0
+# duration_ms 54021.453494

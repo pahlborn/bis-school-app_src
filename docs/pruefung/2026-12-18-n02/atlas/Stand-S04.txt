@@ -1,0 +1,15 @@
+7f35de65d8d64ca7f614283eef71fc69f88b3221 2026-12-18T13:42:26+01:00 N02 T04/T05 · Bekannte Doppelbelegung nach Verdrängung oder früherem Verwerfen weiter sperren (#477)
+ae4821068a2dbf5d3fbf6886173398e76c2f954c 2026-12-18T13:44:40+01:00 N02 T04 · Eigene Erzeugung auch von einem inhaltsgleichen Altbestand unterscheiden (#477)
+d73fcf65c65c72afb46f76ab11b5c9c510fd90b9 2026-12-18T13:46:38+01:00 N02 T04/T05 · V1-Schnappschuss mit eindeutigen Folgeblättern und den originalen acht Kollisionen prüfen (#477)
+68603a4ac6fab5f04a67eaa74a0e7c707af799a048f0060d78f5995a33d144b5  index.html
+03fa87ffc7bfb6c78bbb30c2a890d1ef26d96e19f5c1ade5bdff9d0e001debeb  src/module/ableitung.mjs
+d83e4bef0210a5ec903fec9381aed3a792849cf9d290ce2dbec39f3934bf0df8  src/module/lesen.mjs
+v22.24.0
+1.56.1
+ index.html                          | 12 ++++++++++--
+ src/module/ableitung.mjs            | 25 +++++++++++++++++--------
+ src/module/lesen.mjs                | 23 ++++++++++++++---------
+ tests/fixtures/n02-allowance.json   |  8 ++++----
+ tests/module/n02.test.mjs           | 37 +++++++++++++++++++++++++++++++++++++
+ tests/module/schnappschuss.test.mjs | 23 +++++++++++++++++++++--
+ 6 files changed, 103 insertions(+), 25 deletions(-)

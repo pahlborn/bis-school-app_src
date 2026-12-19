@@ -97,7 +97,8 @@ test('T15 a teacher with a grant: no line "since your last visit", the rest is s
   await setze(page, { attempts: zahlen().concat(versuche('numbers', 4, [1, 2, 3])) });
   const t = await besuch(page, 'frau');
   assert.ok(!t.includes('🌱'), 'no first line for the teacher');
-  assert.match(t, /🎯\s+Lernziel[\s\S]*Time & Numbers[^]*Löst das Kind/);
+  assert.equal(await page.locator('#pGlance svg[data-goal-status=open]').count(),1);
+  assert.match(t, /Lernziel[\s\S]*Time & Numbers[^]*Löst das Kind/);
   assert.equal(await page.locator('#pGlance [data-gapact]').count(), 0);
   assert.deepEqual(fehler, []);
   await ctx.close();

@@ -1,0 +1,627 @@
+TAP version 13
+# Subtest: overview: same subjects as the child, summary in words, colours explained, fits a phone
+ok 1 - overview: same subjects as the child, summary in words, colours explained, fits a phone
+  ---
+  duration_ms: 4087.240393
+  type: 'test'
+  ...
+# Subtest: subject page: status with school term, how sure, basis, trend, recency, tip; careful with little data
+ok 2 - subject page: status with school term, how sure, basis, trend, recency, tip; careful with little data
+  ---
+  duration_ms: 2400.374572
+  type: 'test'
+  ...
+# Subtest: focus: "Automatic" (class topics + where support helps) or "Manual", each explained; a switch starts manual mode
+ok 3 - focus: "Automatic" (class topics + where support helps) or "Manual", each explained; a switch starts manual mode
+  ---
+  duration_ms: 4596.386674
+  type: 'test'
+  ...
+# Subtest: DE/EN switch changes the whole grown-ups view and is remembered
+ok 4 - DE/EN switch changes the whole grown-ups view and is remembered
+  ---
+  duration_ms: 2350.14624
+  type: 'test'
+  ...
+# Subtest: without any practice the summary says so and every quest is "not yet possible to judge"
+ok 5 - without any practice the summary says so and every quest is "not yet possible to judge"
+  ---
+  duration_ms: 2393.942691
+  type: 'test'
+  ...
+# Subtest: T13 school facts retain exact Evaluation destinations after removing subject/overview duplicates
+ok 6 - T13 school facts retain exact Evaluation destinations after removing subject/overview duplicates
+  ---
+  duration_ms: 5118.969505
+  type: 'test'
+  ...
+# Subtest: T13 teacher: with "learning" only no school data anywhere; with "school data" block, dot and history
+ok 7 - T13 teacher: with "learning" only no school data anywhere; with "school data" block, dot and history
+  ---
+  duration_ms: 5038.55556
+  type: 'test'
+  ...
+# Subtest: C/G original school terms in both parent languages preserve source data
+ok 8 - C/G original school terms in both parent languages preserve source data
+  ---
+  duration_ms: 9762.249917
+  type: 'test'
+  ...
+# Subtest: Display-name source delta is exact; every changed hunk and every security neighbor remains guarded
+ok 9 - Display-name source delta is exact; every changed hunk and every security neighbor remains guarded
+  ---
+  duration_ms: 1598.037515
+  type: 'test'
+  ...
+# Subtest: SYNC-001 · exact technical changes, preserving every historical source guard
+ok 10 - SYNC-001 · exact technical changes, preserving every historical source guard
+  ---
+  duration_ms: 3297.753745
+  type: 'test'
+  ...
+# Subtest: SYNC-002 · exact presentation changes, preserving every historical source guard
+ok 11 - SYNC-002 · exact presentation changes, preserving every historical source guard
+  ---
+  duration_ms: 11109.775964
+  type: 'test'
+  ...
+# Subtest: Teil1 exact parent presentation inverse restores7d4; question, F012, storage/security and neighbor mutations still fail
+ok 12 - Teil1 exact parent presentation inverse restores7d4; question, F012, storage/security and neighbor mutations still fail
+  ---
+  duration_ms: 25936.376816
+  type: 'test'
+  ...
+# Subtest: Teil1 previously protected helpers allow only exact presentation edits; child worksheet markup and adjacent logic remain pinned
+ok 13 - Teil1 previously protected helpers allow only exact presentation edits; child worksheet markup and adjacent logic remain pinned
+  ---
+  duration_ms: 1029.371741
+  type: 'test'
+  ...
+# Subtest: Teil1 retains the exact baseline native capability predicate and iPad/Toddle visibility guards
+ok 14 - Teil1 retains the exact baseline native capability predicate and iPad/Toddle visibility guards
+  ---
+  duration_ms: 1.424972
+  type: 'test'
+  ...
+# Subtest: Teil2 exact additive presentation inverse retains every original pin and rejects every changed hunk and security neighbor
+ok 15 - Teil2 exact additive presentation inverse retains every original pin and rejects every changed hunk and security neighbor
+  ---
+  duration_ms: 28909.986343
+  type: 'test'
+  ...
+# Subtest: F-018 RA-06 · Früheres M ohne genaues Datum und späteres C bleiben unterscheidbar
+ok 16 - F-018 RA-06 · Früheres M ohne genaues Datum und späteres C bleiben unterscheidbar
+  ---
+  duration_ms: 2742.051873
+  type: 'test'
+  ...
+# Subtest: F-018 RA-06 · M vor der Schulevaluation belegt kein Erreichen danach
+ok 17 - F-018 RA-06 · M vor der Schulevaluation belegt kein Erreichen danach
+  ---
+  duration_ms: 920.652194
+  type: 'test'
+  ...
+# Subtest: F-018 RA-07 · Eine angezeigte Lösung zählt als Eintrag ohne eigene Antwort
+ok 18 - F-018 RA-07 · Eine angezeigte Lösung zählt als Eintrag ohne eigene Antwort
+  ---
+  duration_ms: 1448.974287
+  type: 'test'
+  ...
+# Subtest: F-018 Z01 · 011111111111 → M · 11/12
+ok 19 - F-018 Z01 · 011111111111 → M · 11/12
+  ---
+  duration_ms: 1519.363669
+  type: 'test'
+  ...
+# Subtest: F-018 Z02 · 01111111111100 → C · 11/14
+ok 20 - F-018 Z02 · 01111111111100 → C · 11/14
+  ---
+  duration_ms: 990.743587
+  type: 'test'
+  ...
+# Subtest: F-018 Z03 · 011111111111001 → M · 12/15
+ok 21 - F-018 Z03 · 011111111111001 → M · 12/15
+  ---
+  duration_ms: 709.087002
+  type: 'test'
+  ...
+# Subtest: F-018 Z04 · 011111111111 → M · 11/12
+ok 22 - F-018 Z04 · 011111111111 → M · 11/12
+  ---
+  duration_ms: 2135.39167
+  type: 'test'
+  ...
+# Subtest: F-018 Z05 · 0011110011111 → C · 9/13
+ok 23 - F-018 Z05 · 0011110011111 → C · 9/13
+  ---
+  duration_ms: 1273.354894
+  type: 'test'
+  ...
+# Subtest: F-018 Z07 · leer → NA · ohne Quote
+ok 24 - F-018 Z07 · leer → NA · ohne Quote
+  ---
+  duration_ms: 1685.277983
+  type: 'test'
+  ...
+# Subtest: F-018 Z08 · 110 → NA · 2/3
+ok 25 - F-018 Z08 · 110 → NA · 2/3
+  ---
+  duration_ms: 982.614027
+  type: 'test'
+  ...
+# Subtest: F-018 Z09 · 111110 → M · 5/6
+ok 26 - F-018 Z09 · 111110 → M · 5/6
+  ---
+  duration_ms: 750.42693
+  type: 'test'
+  ...
+# Subtest: F-018 Z10 · 11110 → M · 4/5
+ok 27 - F-018 Z10 · 11110 → M · 4/5
+  ---
+  duration_ms: 1085.330995
+  type: 'test'
+  ...
+# Subtest: F-018 Z11 · 111100 → C · 4/6
+ok 28 - F-018 Z11 · 111100 → C · 4/6
+  ---
+  duration_ms: 1421.076526
+  type: 'test'
+  ...
+# Subtest: F-018 Z12 · 111110 → M · 5/6
+ok 29 - F-018 Z12 · 111110 → M · 5/6
+  ---
+  duration_ms: 1349.508456
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.1 · 11111s → C · 5/5
+ok 30 - F-018 Z06.1 · 11111s → C · 5/5
+  ---
+  duration_ms: 2005.105426
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.2 · 11111h → C · 5/5
+ok 31 - F-018 Z06.2 · 11111h → C · 5/5
+  ---
+  duration_ms: 1775.596742
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.3 · 11111e → C · 5/5
+ok 32 - F-018 Z06.3 · 11111e → C · 5/5
+  ---
+  duration_ms: 1336.268206
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.4 · 11111 → NA · 5/5
+ok 33 - F-018 Z06.4 · 11111 → NA · 5/5
+  ---
+  duration_ms: 1184.463888
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.5 · 111111 → M · 6/6
+ok 34 - F-018 Z06.5 · 111111 → M · 6/6
+  ---
+  duration_ms: 1944.157229
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.6 · 111111111100 → M · 10/12
+ok 35 - F-018 Z06.6 · 111111111100 → M · 10/12
+  ---
+  duration_ms: 2262.69331
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.7 · 111111111110 → M · 11/12
+ok 36 - F-018 Z06.7 · 111111111110 → M · 11/12
+  ---
+  duration_ms: 2734.873095
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.8 · 11111111111h → M · 11/11
+ok 37 - F-018 Z06.8 · 11111111111h → M · 11/11
+  ---
+  duration_ms: 2640.837607
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.9 · 1111111111hh → M · 10/10
+ok 38 - F-018 Z06.9 · 1111111111hh → M · 10/10
+  ---
+  duration_ms: 2698.910094
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.10 · 111111111000111111 → M · 15/18
+ok 39 - F-018 Z06.10 · 111111111000111111 → M · 15/18
+  ---
+  duration_ms: 1303.789678
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.11 · 111111111000111110 → C · 14/18
+ok 40 - F-018 Z06.11 · 111111111000111110 → C · 14/18
+  ---
+  duration_ms: 910.144845
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.12 · 1111111110001111hh → M · 13/16
+ok 41 - F-018 Z06.12 · 1111111110001111hh → M · 13/16
+  ---
+  duration_ms: 1290.725138
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.13 · 11111111100011111h → M · 14/17
+ok 42 - F-018 Z06.13 · 11111111100011111h → M · 14/17
+  ---
+  duration_ms: 1716.930869
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.14 · 111111111111eeee → E · 12/12
+ok 43 - F-018 Z06.14 · 111111111111eeee → E · 12/12
+  ---
+  duration_ms: 1877.498203
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.15 · 111111100000000000000000 → RS · 3/20
+ok 44 - F-018 Z06.15 · 111111100000000000000000 → RS · 3/20
+  ---
+  duration_ms: 749.034395
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.16 · 111111111111 → M · 12/12
+ok 45 - F-018 Z06.16 · 111111111111 → M · 12/12
+  ---
+  duration_ms: 459.827467
+  type: 'test'
+  ...
+# Subtest: F-018 Z06.17 · 111111111111 → M · 12/12
+ok 46 - F-018 Z06.17 · 111111111111 → M · 12/12
+  ---
+  duration_ms: 1388.838112
+  type: 'test'
+  ...
+# Subtest: F-018 · Nur die tatsächlich bearbeiteten Folgeaufgaben bilden den Nenner
+ok 47 - F-018 · Nur die tatsächlich bearbeiteten Folgeaufgaben bilden den Nenner
+  ---
+  duration_ms: 2336.602534
+  type: 'test'
+  ...
+# Subtest: F-018 Z06-A1 · Beide Quellen bereits im Verlauf datiert
+ok 48 - F-018 Z06-A1 · Beide Quellen bereits im Verlauf datiert
+  ---
+  duration_ms: 1590.580194
+  type: 'test'
+  ...
+# Subtest: F-018 Z06-A2 · Beide Quellen bereits im Verlauf datiert
+ok 49 - F-018 Z06-A2 · Beide Quellen bereits im Verlauf datiert
+  ---
+  duration_ms: 1200.212707
+  type: 'test'
+  ...
+# Subtest: F-018 Z06-A3 · Beide Quellen bereits im Verlauf datiert
+ok 50 - F-018 Z06-A3 · Beide Quellen bereits im Verlauf datiert
+  ---
+  duration_ms: 914.678152
+  type: 'test'
+  ...
+# Subtest: F-018 Z06-A4 · Datum und Wertung trennen, Tipp am Folgetag ohne neuen Stand
+ok 51 - F-018 Z06-A4 · Datum und Wertung trennen, Tipp am Folgetag ohne neuen Stand
+  ---
+  duration_ms: 1356.69388
+  type: 'test'
+  ...
+# Subtest: F-018 Z06-A4 · Keine Chronologie bei unklarem Tag, Gleichstand, späterer Übung oder ohne eigene Stufe
+ok 52 - F-018 Z06-A4 · Keine Chronologie bei unklarem Tag, Gleichstand, späterer Übung oder ohne eigene Stufe
+  ---
+  duration_ms: 10055.603781
+  type: 'test'
+  ...
+# Subtest: \#440 F-018 · protect the entire source, including neighbours and individual functions
+ok 53 - \#440 F-018 · protect the entire source, including neighbours and individual functions
+  ---
+  duration_ms: 1911.837168
+  type: 'test'
+  ...
+# Subtest: F-018-Z06 · Tastatur, Quellenrückweg, Kind- und Rollenwechsel auf 390 px
+ok 54 - F-018-Z06 · Tastatur, Quellenrückweg, Kind- und Rollenwechsel auf 390 px
+  ---
+  duration_ms: 32492.422048
+  type: 'test'
+  ...
+# Subtest: F-018 Z06-A4 · Reine Schulfreigabe gibt auch über den Themenlink keinen Übungsstand frei
+ok 55 - F-018 Z06-A4 · Reine Schulfreigabe gibt auch über den Themenlink keinen Übungsstand frei
+  ---
+  duration_ms: 14784.418318
+  type: 'test'
+  ...
+# Subtest: F-018-Z01/S01 · zusammenhängende Stationen bis zum aktuellen Übungsstand
+ok 56 - F-018-Z01/S01 · zusammenhängende Stationen bis zum aktuellen Übungsstand
+  ---
+  duration_ms: 16613.793905
+  type: 'test'
+  ...
+# Subtest: \#446 · exact overview changes, preserving every historical source guard
+ok 57 - \#446 · exact overview changes, preserving every historical source guard
+  ---
+  duration_ms: 1273.957635
+  type: 'test'
+  ...
+# Subtest: \#446 · confirmed sync refreshes the current child’s forecast in place after a quick switch
+ok 58 - \#446 · confirmed sync refreshes the current child’s forecast in place after a quick switch
+  ---
+  duration_ms: 91868.059484
+  type: 'test'
+  ...
+# Subtest: first visit counts local days including day six, never day seven, across topics and retries
+ok 59 - first visit counts local days including day six, never day seven, across topics and retries
+  ---
+  duration_ms: 1505.410875
+  type: 'test'
+  ...
+# Subtest: 457-US1-Z · first visit without data provides exactly one message and no claims
+ok 60 - 457-US1-Z · first visit without data provides exactly one message and no claims
+  ---
+  duration_ms: 404.887345
+  type: 'test'
+  ...
+# Subtest: 457-US2-Z · a newer C answer cannot displace either practiced M/E topic, even beyond seven days
+ok 61 - 457-US2-Z · a newer C answer cannot displace either practiced M/E topic, even beyond seven days
+  ---
+  duration_ms: 327.89337
+  type: 'test'
+  ...
+# Subtest: 457-US4-Z · real subject totals for secure round, units and numbers drive the Scientist table
+ok 62 - 457-US4-Z · real subject totals for secure round, units and numbers drive the Scientist table
+  ---
+  duration_ms: 740.79674
+  type: 'test'
+  ...
+# Subtest: old, invalid, future or missing dates and loading never invent activity or a false zero
+ok 63 - old, invalid, future or missing dates and loading never invent activity or a false zero
+  ---
+  duration_ms: 2026.000519
+  type: 'test'
+  ...
+# Subtest: 457-US2-Z · hints, retries, solutions and first correct answers cannot replace secure topics
+ok 64 - 457-US2-Z · hints, retries, solutions and first correct answers cannot replace secure topics
+  ---
+  duration_ms: 990.134174
+  type: 'test'
+  ...
+# Subtest: a worksheet, isolated score, locked topic, login, visits and school rating are not app activity
+ok 65 - a worksheet, isolated score, locked topic, login, visits and school rating are not app activity
+  ---
+  duration_ms: 2453.701907
+  type: 'test'
+  ...
+# Subtest: full local log recovers attributable displaced dates, not a seed, sheet or stale trace
+ok 66 - full local log recovers attributable displaced dates, not a seed, sheet or stale trace
+  ---
+  duration_ms: 801.688671
+  type: 'test'
+  ...
+# Subtest: event reader handles 200 rows, multiple devices, a marked answer and a learning restore
+ok 67 - event reader handles 200 rows, multiple devices, a marked answer and a learning restore
+  ---
+  duration_ms: 1380.86495
+  type: 'test'
+  ...
+# Subtest: multiple quests name the simulated quest, and one or two correct answers never promise closure
+ok 68 - multiple quests name the simulated quest, and one or two correct answers never promise closure
+  ---
+  duration_ms: 1446.418988
+  type: 'test'
+  ...
+# Subtest: M reached, parent hold and genuine confirmation are distinct
+ok 69 - M reached, parent hold and genuine confirmation are distinct
+  ---
+  duration_ms: 4179.52333
+  type: 'test'
+  ...
+# Subtest: rank retention, direct table, actual open criterion and highest title, in both languages
+ok 70 - rank retention, direct table, actual open criterion and highest title, in both languages
+  ---
+  duration_ms: 536.980096
+  type: 'test'
+  ...
+# Subtest: all rotating home questions are shared, correctly attributed and escaped, including coins
+ok 71 - all rotating home questions are shared, correctly attributed and escaped, including coins
+  ---
+  duration_ms: 1026.217209
+  type: 'test'
+  ...
+# Subtest: mixed legacy events, complete local history beyond 60 and overlapping worksheet scores
+ok 72 - mixed legacy events, complete local history beyond 60 and overlapping worksheet scores
+  ---
+  duration_ms: 4130.063582
+  type: 'test'
+  ...
+# Subtest: 457-US3-Z · a school assessment without practice evidence cannot support a forecast
+ok 73 - 457-US3-Z · a school assessment without practice evidence cannot support a forecast
+  ---
+  duration_ms: 976.067111
+  type: 'test'
+  ...
+# Subtest: 457-US4-Z · retained Legend alone cannot imply an active practice topic or a new target
+ok 74 - 457-US4-Z · retained Legend alone cannot imply an active practice topic or a new target
+  ---
+  duration_ms: 216.907007
+  type: 'test'
+  ...
+# Subtest: out-of-date projections do not support a precise prediction
+ok 75 - out-of-date projections do not support a precise prediction
+  ---
+  duration_ms: 1385.138813
+  type: 'test'
+  ...
+# Subtest: progress belongs to the selected child and requires a learning grant
+ok 76 - progress belongs to the selected child and requires a learning grant
+  ---
+  duration_ms: 1727.893272
+  type: 'test'
+  ...
+# Subtest: \#433 · exact correction changes, preserving every historical source guard
+ok 77 - \#433 · exact correction changes, preserving every historical source guard
+  ---
+  duration_ms: 2004.905542
+  type: 'test'
+  ...
+# Subtest: \#436 · exact profile conflict changes, preserving every historical source guard
+ok 78 - \#436 · exact profile conflict changes, preserving every historical source guard
+  ---
+  duration_ms: 994.65738
+  type: 'test'
+  ...
+# Subtest: \#451 · exact settings and help changes, preserving every historical source guard
+ok 79 - \#451 · exact settings and help changes, preserving every historical source guard
+  ---
+  duration_ms: 4076.661263
+  type: 'test'
+  ...
+# Subtest: \#451 + \#453 · removing the menu preserves the confirmed forecast until the overview is reversed
+ok 80 - \#451 + \#453 · removing the menu preserves the confirmed forecast until the overview is reversed
+  ---
+  duration_ms: 254.543534
+  type: 'test'
+  ...
+# Subtest: \#440 · exact Stand 7 changes, preserving every historical source guard
+ok 81 - \#440 · exact Stand 7 changes, preserving every historical source guard
+  ---
+  duration_ms: 3945.956323
+  type: 'test'
+  ...
+# Subtest: \#457 · protect the entire source, including neighbours and individual functions
+ok 82 - \#457 · protect the entire source, including neighbours and individual functions
+  ---
+  duration_ms: 1433.28439
+  type: 'test'
+  ...
+# Subtest: school data in the grown-ups area (C1): correct Quest plus Evaluation details retain standards, next steps and learning skills; history of the assignments; school rating next to the app status
+ok 83 - school data in the grown-ups area (C1): correct Quest plus Evaluation details retain standards, next steps and learning skills; history of the assignments; school rating next to the app status
+  ---
+  duration_ms: 21073.43099
+  type: 'test'
+  ...
+# Subtest: the school rating is the starting point for the task mix while there is too little own practice
+ok 84 - the school rating is the starting point for the task mix while there is too little own practice
+  ---
+  duration_ms: 12279.512688
+  type: 'test'
+  ...
+# Subtest: another child has no school ratings: overview says so, no starting point
+ok 85 - another child has no school ratings: overview says so, no starting point
+  ---
+  duration_ms: 12895.772451
+  type: 'test'
+  ...
+# Subtest: EV3: alle Lernbereiche nach Fach, ohne Quest mit Hinweis, DE/EN und per Tastatur bei 320 px
+ok 86 - EV3: alle Lernbereiche nach Fach, ohne Quest mit Hinweis, DE/EN und per Tastatur bei 320 px
+  ---
+  duration_ms: 38544.78907
+  type: 'test'
+  ...
+# Subtest: T1–T3 table, filters, sorting and fixed outline (German, 60 assignments)
+ok 87 - T1–T3 table, filters, sorting and fixed outline (German, 60 assignments)
+  ---
+  duration_ms: 28077.080533
+  type: 'test'
+  ...
+# Subtest: T4 English: the same view, no German
+ok 88 - T4 English: the same view, no German
+  ---
+  duration_ms: 14073.175568
+  type: 'test'
+  ...
+# Subtest: T5 iPhone width: cards instead of the table, nothing sticks out
+ok 89 - T5 iPhone width: cards instead of the table, nothing sticks out
+  ---
+  duration_ms: 5977.363567
+  type: 'test'
+  ...
+# Subtest: T6 the child sees none of it; a teacher only with the grant "school data" - then the same view
+ok 90 - T6 the child sees none of it; a teacher only with the grant "school data" - then the same view
+  ---
+  duration_ms: 6791.438494
+  type: 'test'
+  ...
+# Subtest: T7 no fixed dates: the concept page is as of the build of the version; the home page names no date
+ok 91 - T7 no fixed dates: the concept page is as of the build of the version; the home page names no date
+  ---
+  duration_ms: 2118.712729
+  type: 'test'
+  ...
+# Subtest: SG-CR-002 · subject navigation stays on the right, only a disclosure turns
+ok 92 - SG-CR-002 · subject navigation stays on the right, only a disclosure turns
+  ---
+  duration_ms: 25996.965983
+  type: 'test'
+  ...
+# Subtest: SG-CR-003–006 · de · help, chapter links, role context, reading position and keyboard focus
+ok 93 - SG-CR-003–006 · de · help, chapter links, role context, reading position and keyboard focus
+  ---
+  duration_ms: 37523.619302
+  type: 'test'
+  ...
+# Subtest: SG-CR-003–006 · en · help, chapter links, role context, reading position and keyboard focus
+ok 94 - SG-CR-003–006 · en · help, chapter links, role context, reading position and keyboard focus
+  ---
+  duration_ms: 35252.691867
+  type: 'test'
+  ...
+# ┌─────────┬──────────────┬────────────┬──────────┬─────────┬───────┬──────┬─────────┬──────────┬──────┬──────────┬───────────┐
+# │ (index) │ name         │ rows       │ original │ display │ first │ hint │ example │ solution │ year │ evidence │ simulated │
+# ├─────────┼──────────────┼────────────┼──────────┼─────────┼───────┼──────┼─────────┼──────────┼──────┼──────────┼───────────┤
+# │ 0       │ 'R'          │ '1R'       │ 1        │ 1       │ 1     │ 0    │ 0       │ 0        │ 1    │ [ 2, 1 ] │ 'M'       │
+# │ 1       │ 'FR'         │ '1F 2R'    │ 1        │ 1       │ 1     │ 0    │ 0       │ 0        │ 1    │ [ 2, 0 ] │ 'M'       │
+# │ 2       │ 'TR'         │ '0T 1R'    │ 1        │ 1       │ 1     │ 1    │ 0       │ 0        │ 0    │ [ 1, 1 ] │ 'M'       │
+# │ 3       │ 'TBR'        │ '0T 0B 1R' │ 1        │ 1       │ 1     │ 1    │ 1       │ 0        │ 0    │ [ 1, 1 ] │ 'M'       │
+# │ 4       │ 'TL'         │ '0T 0L'    │ 0        │ 0       │ 0     │ 1    │ 0       │ 1        │ 0    │ [ 1, 0 ] │ 'M'       │
+# │ 5       │ 'FL'         │ '1F 1L'    │ 2        │ 1       │ 1     │ 0    │ 0       │ 1        │ 1    │ [ 2, 0 ] │ 'M'       │
+# │ 6       │ 'FBR'        │ '1F 1B 2R' │ 2        │ 1       │ 1     │ 0    │ 1       │ 0        │ 1    │ [ 2, 0 ] │ 'M'       │
+# │ 7       │ 'FBL'        │ '1F 1B 1L' │ 3        │ 1       │ 1     │ 0    │ 1       │ 1        │ 1    │ [ 2, 0 ] │ 'M'       │
+# │ 8       │ 'TBL'        │ '0T 0B 0L' │ 0        │ 0       │ 0     │ 1    │ 1       │ 1        │ 0    │ [ 1, 0 ] │ 'M'       │
+# │ 9       │ 'FX'         │ '1F 2F 2L' │ 1        │ 1       │ 1     │ 0    │ 0       │ 1        │ 1    │ [ 2, 0 ] │ 'M'       │
+# │ 10      │ 'TF'         │ '0T 1F 1L' │ 2        │ 1       │ 1     │ 1    │ 0       │ 1        │ 0    │ [ 1, 0 ] │ 'M'       │
+# │ 11      │ 'F-2-binary' │ '1F 1L'    │ 2        │ 1       │ 1     │ 0    │ 0       │ 1        │ 1    │ [ 2, 0 ] │ 'M'       │
+# │ 12      │ 'TR-1'       │ '0T 1R'    │ 1        │ 1       │ 1     │ 1    │ 0       │ 0        │ 0    │ [ 1, 1 ] │ 'M'       │
+# └─────────┴──────────────┴────────────┴──────────┴─────────┴───────┴──────┴─────────┴──────────┴──────┴──────────┴───────────┘
+# Subtest: \#438 · 13 actual click sequences, recorded scores and rendered activity
+ok 95 - \#438 · 13 actual click sequences, recorded scores and rendered activity
+  ---
+  duration_ms: 22402.653002
+  type: 'test'
+  ...
+# Subtest: SG-CR-008–010 · confirmed, C, M again, day 21, both breaks, same-size levels and truthful dates
+ok 96 - SG-CR-008–010 · confirmed, C, M again, day 21, both breaks, same-size levels and truthful dates
+  ---
+  duration_ms: 8823.165911
+  type: 'test'
+  ...
+# Subtest: SG-CR-008–010 · window, RS/E, missing data, mixed school sources, uncertain and unmatched confirmation
+ok 97 - SG-CR-008–010 · window, RS/E, missing data, mixed school sources, uncertain and unmatched confirmation
+  ---
+  duration_ms: 7110.537124
+  type: 'test'
+  ...
+# Subtest: \#438 · repeated ID, sample and trend boundaries, no inferred help, exact review only
+ok 98 - \#438 · repeated ID, sample and trend boundaries, no inferred help, exact review only
+  ---
+  duration_ms: 5690.897099
+  type: 'test'
+  ...
+# Subtest: \#440 C1 · dated Quest scores survive 199/200 other answers, without inventing log entries
+ok 99 - \#440 C1 · dated Quest scores survive 199/200 other answers, without inventing log entries
+  ---
+  duration_ms: 9428.502686
+  type: 'test'
+  ...
+# Subtest: \#440 C2 · independent closed disclosures, concise explanation and keyboard return in DE and EN-US
+ok 100 - \#440 C2 · independent closed disclosures, concise explanation and keyboard return in DE and EN-US
+  ---
+  duration_ms: 4144.405433
+  type: 'test'
+  ...
+1..100
+# tests 100
+# suites 0
+# pass 100
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 369935.871615

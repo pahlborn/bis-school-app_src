@@ -1,0 +1,2628 @@
+{
+ "begin": "2026-12-17T20:33:25.772Z",
+ "script": "0e8c60819b207f9e484ad458041513059af9383c4410f0f30ab13408655248bc",
+ "node": "v22.24.0",
+ "synthetic": true,
+ "runs": [
+  {
+   "begin": "2026-12-17T20:33:25.797Z",
+   "commit": "da1e834205db4a29328c2df27512e5c9053d151f",
+   "index": "5d913f83240d31babc95ab702b05d13bca06257f357578d3e20543960052f18a",
+   "rows": [
+    {
+     "role": "adult",
+     "person": "alpha",
+     "width": 320,
+     "theme": "dark",
+     "lang": "en",
+     "topic": "round",
+     "direct": false,
+     "mark": "C",
+     "label": "Rounding Road · Big Quest · Consolidating (C)",
+     "visible": "Rounding to tens, hundreds and thousands – with the number line and the halfway point 🍎 Extending since Nov 26, 2026",
+     "history": "LEARNING JOURNEY School evaluation Nov 26, 2026 Extending (E) Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C) Grade-level questions 67% C 50% M 80% 4 of 6 correct on the first try.",
+     "ax": [
+      [
+       "StaticText",
+       "Rounding to tens, hundreds and thousands – with the number line and the halfway point"
+      ],
+      [
+       "StaticText",
+       "🍎 Extending since Nov 26, 2026"
+      ]
+     ],
+     "hidden": [
+      "🎯 In focus"
+     ],
+     "aria": "- group:\n  - img \"Rounding Road · Big Quest · Consolidating (C)\": C\n  - text: Rounding to tens, hundreds and thousands – with the number line and the halfway point 🍎 Extending since Nov 26, 2026 Learning journey\n  - list:\n    - listitem: School evaluation Nov 26, 2026 Extending (E)\n    - listitem: Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C)\n  - text: Grade-level questions 67%\n  - paragraph: 4 of 6 correct on the first try.\n  - group: School evaluation\n  - group: Practice details\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - text: needs practice\n  - button \"👀 View tasks\"\n  - button \"📄 Practice sheet\""
+    },
+    {
+     "role": "adult",
+     "person": "alpha",
+     "width": 320,
+     "theme": "dark",
+     "lang": "en",
+     "topic": "combos",
+     "direct": false,
+     "mark": "C",
+     "label": "Number Combinations · Big Quest · Consolidating (C)",
+     "visible": "Make a number in more than one way (e.g. 500 = 300 + 200) 🍃 secure since Nov 24, 2026",
+     "history": "LEARNING JOURNEY Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C) Grade-level questions 67% C 50% M 80% 4 of 6 correct on the first try.",
+     "ax": [
+      [
+       "StaticText",
+       "Make a number in more than one way (e.g. 500 = 300 + 200)"
+      ],
+      [
+       "StaticText",
+       "🍃 secure since Nov 24, 2026"
+      ]
+     ],
+     "hidden": [
+      "🎯 In focus"
+     ],
+     "aria": "- group:\n  - img \"Number Combinations · Big Quest · Consolidating (C)\": C\n  - text: Make a number in more than one way (e.g. 500 = 300 + 200) 🍃 secure since Nov 24, 2026 Learning journey\n  - list:\n    - listitem: Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C)\n  - text: Grade-level questions 67%\n  - paragraph: 4 of 6 correct on the first try.\n  - group: Practice details\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - text: needs practice\n  - button \"👀 View tasks\"\n  - button \"📄 Practice sheet\""
+    },
+    {
+     "role": "adult",
+     "person": "alpha",
+     "width": 320,
+     "theme": "dark",
+     "lang": "en",
+     "topic": "wordprob",
+     "direct": false,
+     "mark": "C",
+     "label": "Word Problems · Big Quest · Consolidating (C)",
+     "visible": "Word problems: find the right numbers, then calculate step by step; also missing parts (278 + ? = 503) 🍃 secure",
+     "history": "LEARNING JOURNEY Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C) Grade-level questions 67% C 50% M 80% 4 of 6 correct on the first try.",
+     "ax": [
+      [
+       "StaticText",
+       "Word problems: find the right numbers, then calculate step by step; also missing parts (278 + ? = 503)"
+      ],
+      [
+       "StaticText",
+       "🍃 secure"
+      ]
+     ],
+     "hidden": [
+      "🎯 In focus"
+     ],
+     "aria": "- group:\n  - img \"Word Problems · Big Quest · Consolidating (C)\": C\n  - text: \"Word problems: find the right numbers, then calculate step by step; also missing parts (278 + ? = 503) 🍃 secure Learning journey\"\n  - list:\n    - listitem: Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C)\n  - text: Grade-level questions 67%\n  - paragraph: 4 of 6 correct on the first try.\n  - group: Practice details\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - text: needs practice\n  - button \"👀 View tasks\"\n  - button \"📄 Practice sheet\""
+    },
+    {
+     "role": "adult",
+     "person": "alpha",
+     "width": 320,
+     "theme": "dark",
+     "lang": "en",
+     "topic": "detective",
+     "direct": false,
+     "mark": "C",
+     "label": "Data Detective · Big Quest · Consolidating (C)",
+     "visible": "Read tables, estimate, compare with > and < 🍎 Extending",
+     "history": "LEARNING JOURNEY Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C) Grade-level questions 67% C 50% M 80% 4 of 6 correct on the first try.",
+     "ax": [
+      [
+       "StaticText",
+       "Read tables, estimate, compare with > and <"
+      ],
+      [
+       "StaticText",
+       "🍎 Extending"
+      ]
+     ],
+     "hidden": [
+      "🎯 In focus"
+     ],
+     "aria": "- group:\n  - img \"Data Detective · Big Quest · Consolidating (C)\": C\n  - text: Read tables, estimate, compare with > and < 🍎 Extending Learning journey\n  - list:\n    - listitem: Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C)\n  - text: Grade-level questions 67%\n  - paragraph: 4 of 6 correct on the first try.\n  - group: Practice details\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - text: needs practice\n  - button \"👀 View tasks\"\n  - button \"📄 Practice sheet\""
+    },
+    {
+     "role": "adult",
+     "person": "alpha",
+     "width": 320,
+     "theme": "dark",
+     "lang": "en",
+     "topic": "numbers",
+     "direct": false,
+     "mark": "–",
+     "label": "Time & Numbers · Not yet rated",
+     "visible": "Time, number lines, and place value up to 9,999",
+     "history": "LEARNING JOURNEY No practice results are available for this topic yet.",
+     "ax": [
+      [
+       "StaticText",
+       "Time, number lines, and place value up to 9,999"
+      ]
+     ],
+     "hidden": [
+      "🆕 New"
+     ],
+     "aria": "- group:\n  - img \"Time & Numbers · Not yet rated\": –\n  - text: Time, number lines, and place value up to 9,999 Learning journey\n  - paragraph: No practice results are available for this topic yet.\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - button \"👀 View tasks\"\n  - button \"📄 Practice sheet\""
+    },
+    {
+     "role": "adult",
+     "person": "alpha",
+     "width": 320,
+     "theme": "dark",
+     "lang": "en",
+     "topic": "round",
+     "direct": true,
+     "mark": "C",
+     "label": "Rounding Road · Big Quest · Consolidating (C)",
+     "visible": "Rounding to tens, hundreds and thousands – with the number line and the halfway point 🍎 Extending since Nov 26, 2026",
+     "history": "LEARNING JOURNEY School evaluation Nov 26, 2026 Extending (E) Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C) Grade-level questions 67% C 50% M 80% 4 of 6 correct on the first try.",
+     "ax": [
+      [
+       "StaticText",
+       "Rounding to tens, hundreds and thousands – with the number line and the halfway point"
+      ],
+      [
+       "StaticText",
+       "🍎 Extending since Nov 26, 2026"
+      ]
+     ],
+     "hidden": [
+      "🎯 In focus"
+     ],
+     "aria": "- group:\n  - img \"Rounding Road · Big Quest · Consolidating (C)\": C\n  - text: Rounding to tens, hundreds and thousands – with the number line and the halfway point 🍎 Extending since Nov 26, 2026 Learning journey\n  - list:\n    - listitem: School evaluation Nov 26, 2026 Extending (E)\n    - listitem: Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C)\n  - text: Grade-level questions 67%\n  - paragraph: 4 of 6 correct on the first try.\n  - group: School evaluation\n  - group: Practice details\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - text: needs practice\n  - button \"👀 View tasks\"\n  - button \"📄 Practice sheet\""
+    },
+    {
+     "role": "adult",
+     "person": "beta",
+     "width": 320,
+     "theme": "dark",
+     "lang": "en",
+     "topic": "round",
+     "direct": false,
+     "mark": "M",
+     "label": "Rounding Road · Big Quest · Meeting expectations (M)",
+     "visible": "Rounding to tens, hundreds and thousands – with the number line and the halfway point 🍃 secure since Dec 10, 2026",
+     "history": "LEARNING JOURNEY Current practice level Dec 10, 2026 · Based on practice in Big Quest Meeting expectations (M) Grade-level questions 83% C 50% M 80% 5 of 6 correct on the first try.",
+     "ax": [
+      [
+       "StaticText",
+       "Rounding to tens, hundreds and thousands – with the number line and the halfway point"
+      ],
+      [
+       "StaticText",
+       "🍃 secure since Dec 10, 2026"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Rounding Road · Big Quest · Meeting expectations (M)\": M\n  - text: Rounding to tens, hundreds and thousands – with the number line and the halfway point 🍃 secure since Dec 10, 2026 Learning journey\n  - list:\n    - listitem: Current practice level Dec 10, 2026 · Based on practice in Big Quest Meeting expectations (M)\n  - text: Grade-level questions 83%\n  - paragraph: 5 of 6 correct on the first try.\n  - group: Practice details\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - button \"👀 View tasks\"\n  - button \"📄 Practice sheet\""
+    },
+    {
+     "role": "adult",
+     "person": "beta",
+     "width": 320,
+     "theme": "dark",
+     "lang": "en",
+     "topic": "combos",
+     "direct": false,
+     "mark": "E",
+     "label": "Number Combinations · Big Quest · Extending (E)",
+     "visible": "Make a number in more than one way (e.g. 500 = 300 + 200) 🍎 Extending since Dec 11, 2026",
+     "history": "LEARNING JOURNEY Current practice level Dec 11, 2026 · Based on practice in Big Quest Extending (E) Grade-level questions 83% C 50% M 80% 5 of 6 correct on the first try.",
+     "ax": [
+      [
+       "StaticText",
+       "Make a number in more than one way (e.g. 500 = 300 + 200)"
+      ],
+      [
+       "StaticText",
+       "🍎 Extending since Dec 11, 2026"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Number Combinations · Big Quest · Extending (E)\": E\n  - text: Make a number in more than one way (e.g. 500 = 300 + 200) 🍎 Extending since Dec 11, 2026 Learning journey\n  - list:\n    - listitem: Current practice level Dec 11, 2026 · Based on practice in Big Quest Extending (E)\n  - text: Grade-level questions 83%\n  - paragraph: 5 of 6 correct on the first try.\n  - group: Practice details\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - button \"👀 View tasks\"\n  - button \"📄 Practice sheet\""
+    },
+    {
+     "role": "adult",
+     "person": "beta",
+     "width": 320,
+     "theme": "dark",
+     "lang": "en",
+     "topic": "wordprob",
+     "direct": false,
+     "mark": "–",
+     "label": "Word Problems · Not yet rated",
+     "visible": "Word problems: find the right numbers, then calculate step by step; also missing parts (278 + ? = 503)",
+     "history": "LEARNING JOURNEY First results Dec 10, 2026 Not yet rated 1 of 6 scored entries There aren’t enough results to determine a practice level yet. 1 of 1 grade-level question correct on the first try.",
+     "ax": [
+      [
+       "StaticText",
+       "Word problems: find the right numbers, then calculate step by step; also missing parts (278 + ? = 503)"
+      ]
+     ],
+     "hidden": [
+      "🌱 growing"
+     ],
+     "aria": "- group:\n  - img \"Word Problems · Not yet rated\": –\n  - text: \"Word problems: find the right numbers, then calculate step by step; also missing parts (278 + ? = 503) Learning journey\"\n  - list:\n    - listitem: First results Dec 10, 2026 Not yet rated\n  - text: 1 of 6 scored entries There aren’t enough results to determine a practice level yet.\n  - paragraph: 1 of 1 grade-level question correct on the first try.\n  - group: Practice details\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - button \"👀 View tasks\"\n  - button \"📄 Practice sheet\""
+    },
+    {
+     "role": "adult",
+     "person": "beta",
+     "width": 320,
+     "theme": "dark",
+     "lang": "en",
+     "topic": "detective",
+     "direct": false,
+     "mark": "C",
+     "label": "Data Detective · Big Quest · Consolidating (C)",
+     "visible": "Read tables, estimate, compare with > and <",
+     "history": "LEARNING JOURNEY Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C) Grade-level questions 67% C 50% M 80% 4 of 6 correct on the first try.",
+     "ax": [
+      [
+       "StaticText",
+       "Read tables, estimate, compare with > and <"
+      ]
+     ],
+     "hidden": [
+      "🎯 In focus",
+      "🌱 growing"
+     ],
+     "aria": "- group:\n  - img \"Data Detective · Big Quest · Consolidating (C)\": C\n  - text: Read tables, estimate, compare with > and < Learning journey\n  - list:\n    - listitem: Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C)\n  - text: Grade-level questions 67%\n  - paragraph: 4 of 6 correct on the first try.\n  - group: Practice details\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - text: needs practice\n  - button \"👀 View tasks\"\n  - button \"📄 Practice sheet\""
+    },
+    {
+     "role": "adult",
+     "person": "beta",
+     "width": 320,
+     "theme": "dark",
+     "lang": "en",
+     "topic": "numbers",
+     "direct": false,
+     "mark": "M",
+     "label": "Time & Numbers · Big Quest · Meeting expectations (M)",
+     "visible": "Time, number lines, and place value up to 9,999 🍃 secure since Nov 3, 2026",
+     "history": "LEARNING JOURNEY Last recorded practice level Nov 3, 2026 Meeting expectations (M) Grade-level questions 83% C 50% M 80% 5 of 6 correct on the first try.",
+     "ax": [
+      [
+       "StaticText",
+       "Time, number lines, and place value up to 9,999"
+      ],
+      [
+       "StaticText",
+       "🍃 secure since Nov 3, 2026"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Time & Numbers · Big Quest · Meeting expectations (M)\": M\n  - text: Time, number lines, and place value up to 9,999 🍃 secure since Nov 3, 2026 Learning journey\n  - list:\n    - listitem: Last recorded practice level Nov 3, 2026 Meeting expectations (M)\n  - text: Grade-level questions 83%\n  - paragraph: 5 of 6 correct on the first try.\n  - group: Last recorded practice details\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - button \"👀 View tasks\"\n  - button \"📄 Practice sheet\""
+    },
+    {
+     "role": "adult",
+     "person": "beta",
+     "width": 320,
+     "theme": "dark",
+     "lang": "en",
+     "topic": "combos",
+     "direct": true,
+     "mark": "E",
+     "label": "Number Combinations · Big Quest · Extending (E)",
+     "visible": "Make a number in more than one way (e.g. 500 = 300 + 200) 🍎 Extending since Dec 11, 2026",
+     "history": "LEARNING JOURNEY Current practice level Dec 11, 2026 · Based on practice in Big Quest Extending (E) Grade-level questions 83% C 50% M 80% 5 of 6 correct on the first try.",
+     "ax": [
+      [
+       "StaticText",
+       "Make a number in more than one way (e.g. 500 = 300 + 200)"
+      ],
+      [
+       "StaticText",
+       "🍎 Extending since Dec 11, 2026"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Number Combinations · Big Quest · Extending (E)\": E\n  - text: Make a number in more than one way (e.g. 500 = 300 + 200) 🍎 Extending since Dec 11, 2026 Learning journey\n  - list:\n    - listitem: Current practice level Dec 11, 2026 · Based on practice in Big Quest Extending (E)\n  - text: Grade-level questions 83%\n  - paragraph: 5 of 6 correct on the first try.\n  - group: Practice details\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - button \"👀 View tasks\"\n  - button \"📄 Practice sheet\""
+    },
+    {
+     "role": "adult",
+     "person": "alpha",
+     "width": 320,
+     "theme": "dark",
+     "lang": "de",
+     "topic": "round",
+     "direct": false,
+     "mark": "C",
+     "label": "Rounding Road · Big Quest · Consolidating (C)",
+     "visible": "Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte 🍎 Extending seit 26.11.2026",
+     "history": "LERNVERLAUF Evaluation der Schule 26.11.2026 Extending (E) Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C) Aufgaben auf Klassenniveau 67 % C 50% M 80% 4 von 6 beim ersten Versuch richtig.",
+     "ax": [
+      [
+       "StaticText",
+       "Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte"
+      ],
+      [
+       "StaticText",
+       "🍎 Extending seit 26.11.2026"
+      ]
+     ],
+     "hidden": [
+      "🎯 Im Fokus"
+     ],
+     "aria": "- group:\n  - img \"Rounding Road · Big Quest · Consolidating (C)\": C\n  - text: Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte 🍎 Extending seit 26.11.2026 Lernverlauf\n  - list:\n    - listitem: Evaluation der Schule 26.11.2026 Extending (E)\n    - listitem: Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C)\n  - text: Aufgaben auf Klassenniveau 67 %\n  - paragraph: 4 von 6 beim ersten Versuch richtig.\n  - group: Evaluation der Schule\n  - group: Details zum Übungsstand\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - text: braucht Übung\n  - button \"👀 Aufgaben ansehen\"\n  - button \"📄 Übungsblatt\""
+    },
+    {
+     "role": "adult",
+     "person": "alpha",
+     "width": 320,
+     "theme": "dark",
+     "lang": "de",
+     "topic": "combos",
+     "direct": false,
+     "mark": "C",
+     "label": "Number Combinations · Big Quest · Consolidating (C)",
+     "visible": "Eine Zahl auf mehreren Wegen bilden (z. B. 500 = 300 + 200) 🍃 sicher seit 24.11.2026",
+     "history": "LERNVERLAUF Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C) Aufgaben auf Klassenniveau 67 % C 50% M 80% 4 von 6 beim ersten Versuch richtig.",
+     "ax": [
+      [
+       "StaticText",
+       "Eine Zahl auf mehreren Wegen bilden (z. B. 500 = 300 + 200)"
+      ],
+      [
+       "StaticText",
+       "🍃 sicher seit 24.11.2026"
+      ]
+     ],
+     "hidden": [
+      "🎯 Im Fokus"
+     ],
+     "aria": "- group:\n  - img \"Number Combinations · Big Quest · Consolidating (C)\": C\n  - text: Eine Zahl auf mehreren Wegen bilden (z. B. 500 = 300 + 200) 🍃 sicher seit 24.11.2026 Lernverlauf\n  - list:\n    - listitem: Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C)\n  - text: Aufgaben auf Klassenniveau 67 %\n  - paragraph: 4 von 6 beim ersten Versuch richtig.\n  - group: Details zum Übungsstand\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - text: braucht Übung\n  - button \"👀 Aufgaben ansehen\"\n  - button \"📄 Übungsblatt\""
+    },
+    {
+     "role": "adult",
+     "person": "alpha",
+     "width": 320,
+     "theme": "dark",
+     "lang": "de",
+     "topic": "wordprob",
+     "direct": false,
+     "mark": "C",
+     "label": "Word Problems · Big Quest · Consolidating (C)",
+     "visible": "Sachaufgaben: die richtigen Zahlen finden, dann Schritt für Schritt rechnen; auch fehlende Teile (278 + ? = 503) 🍃 sicher",
+     "history": "LERNVERLAUF Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C) Aufgaben auf Klassenniveau 67 % C 50% M 80% 4 von 6 beim ersten Versuch richtig.",
+     "ax": [
+      [
+       "StaticText",
+       "Sachaufgaben: die richtigen Zahlen finden, dann Schritt für Schritt rechnen; auch fehlende Teile (278 + ? = 503)"
+      ],
+      [
+       "StaticText",
+       "🍃 sicher"
+      ]
+     ],
+     "hidden": [
+      "🎯 Im Fokus"
+     ],
+     "aria": "- group:\n  - img \"Word Problems · Big Quest · Consolidating (C)\": C\n  - text: \"Sachaufgaben: die richtigen Zahlen finden, dann Schritt für Schritt rechnen; auch fehlende Teile (278 + ? = 503) 🍃 sicher Lernverlauf\"\n  - list:\n    - listitem: Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C)\n  - text: Aufgaben auf Klassenniveau 67 %\n  - paragraph: 4 von 6 beim ersten Versuch richtig.\n  - group: Details zum Übungsstand\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - text: braucht Übung\n  - button \"👀 Aufgaben ansehen\"\n  - button \"📄 Übungsblatt\""
+    },
+    {
+     "role": "adult",
+     "person": "alpha",
+     "width": 320,
+     "theme": "dark",
+     "lang": "de",
+     "topic": "detective",
+     "direct": false,
+     "mark": "C",
+     "label": "Data Detective · Big Quest · Consolidating (C)",
+     "visible": "Tabellen lesen, schätzen, mit > und < vergleichen 🍎 Extending",
+     "history": "LERNVERLAUF Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C) Aufgaben auf Klassenniveau 67 % C 50% M 80% 4 von 6 beim ersten Versuch richtig.",
+     "ax": [
+      [
+       "StaticText",
+       "Tabellen lesen, schätzen, mit > und < vergleichen"
+      ],
+      [
+       "StaticText",
+       "🍎 Extending"
+      ]
+     ],
+     "hidden": [
+      "🎯 Im Fokus"
+     ],
+     "aria": "- group:\n  - img \"Data Detective · Big Quest · Consolidating (C)\": C\n  - text: Tabellen lesen, schätzen, mit > und < vergleichen 🍎 Extending Lernverlauf\n  - list:\n    - listitem: Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C)\n  - text: Aufgaben auf Klassenniveau 67 %\n  - paragraph: 4 von 6 beim ersten Versuch richtig.\n  - group: Details zum Übungsstand\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - text: braucht Übung\n  - button \"👀 Aufgaben ansehen\"\n  - button \"📄 Übungsblatt\""
+    },
+    {
+     "role": "adult",
+     "person": "alpha",
+     "width": 320,
+     "theme": "dark",
+     "lang": "de",
+     "topic": "numbers",
+     "direct": false,
+     "mark": "–",
+     "label": "Time & Numbers · Noch keine Einstufung",
+     "visible": "Uhrzeit, Zahlenstrahl und Stellenwert bis 9999",
+     "history": "LERNVERLAUF Für dieses Thema liegen noch keine Übungsergebnisse vor.",
+     "ax": [
+      [
+       "StaticText",
+       "Uhrzeit, Zahlenstrahl und Stellenwert bis 9999"
+      ]
+     ],
+     "hidden": [
+      "🆕 Neuland"
+     ],
+     "aria": "- group:\n  - img \"Time & Numbers · Noch keine Einstufung\": –\n  - text: Uhrzeit, Zahlenstrahl und Stellenwert bis 9999 Lernverlauf\n  - paragraph: Für dieses Thema liegen noch keine Übungsergebnisse vor.\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - button \"👀 Aufgaben ansehen\"\n  - button \"📄 Übungsblatt\""
+    },
+    {
+     "role": "adult",
+     "person": "alpha",
+     "width": 320,
+     "theme": "dark",
+     "lang": "de",
+     "topic": "round",
+     "direct": true,
+     "mark": "C",
+     "label": "Rounding Road · Big Quest · Consolidating (C)",
+     "visible": "Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte 🍎 Extending seit 26.11.2026",
+     "history": "LERNVERLAUF Evaluation der Schule 26.11.2026 Extending (E) Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C) Aufgaben auf Klassenniveau 67 % C 50% M 80% 4 von 6 beim ersten Versuch richtig.",
+     "ax": [
+      [
+       "StaticText",
+       "Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte"
+      ],
+      [
+       "StaticText",
+       "🍎 Extending seit 26.11.2026"
+      ]
+     ],
+     "hidden": [
+      "🎯 Im Fokus"
+     ],
+     "aria": "- group:\n  - img \"Rounding Road · Big Quest · Consolidating (C)\": C\n  - text: Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte 🍎 Extending seit 26.11.2026 Lernverlauf\n  - list:\n    - listitem: Evaluation der Schule 26.11.2026 Extending (E)\n    - listitem: Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C)\n  - text: Aufgaben auf Klassenniveau 67 %\n  - paragraph: 4 von 6 beim ersten Versuch richtig.\n  - group: Evaluation der Schule\n  - group: Details zum Übungsstand\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - text: braucht Übung\n  - button \"👀 Aufgaben ansehen\"\n  - button \"📄 Übungsblatt\""
+    },
+    {
+     "role": "adult",
+     "person": "beta",
+     "width": 320,
+     "theme": "dark",
+     "lang": "de",
+     "topic": "round",
+     "direct": false,
+     "mark": "M",
+     "label": "Rounding Road · Big Quest · Meeting expectations (M)",
+     "visible": "Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte 🍃 sicher seit 10.12.2026",
+     "history": "LERNVERLAUF Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Meeting expectations (M) Aufgaben auf Klassenniveau 83 % C 50% M 80% 5 von 6 beim ersten Versuch richtig.",
+     "ax": [
+      [
+       "StaticText",
+       "Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte"
+      ],
+      [
+       "StaticText",
+       "🍃 sicher seit 10.12.2026"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Rounding Road · Big Quest · Meeting expectations (M)\": M\n  - text: Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte 🍃 sicher seit 10.12.2026 Lernverlauf\n  - list:\n    - listitem: Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Meeting expectations (M)\n  - text: Aufgaben auf Klassenniveau 83 %\n  - paragraph: 5 von 6 beim ersten Versuch richtig.\n  - group: Details zum Übungsstand\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - button \"👀 Aufgaben ansehen\"\n  - button \"📄 Übungsblatt\""
+    },
+    {
+     "role": "adult",
+     "person": "beta",
+     "width": 320,
+     "theme": "dark",
+     "lang": "de",
+     "topic": "combos",
+     "direct": false,
+     "mark": "E",
+     "label": "Number Combinations · Big Quest · Extending (E)",
+     "visible": "Eine Zahl auf mehreren Wegen bilden (z. B. 500 = 300 + 200) 🍎 Extending seit 11.12.2026",
+     "history": "LERNVERLAUF Aktueller Übungsstand 11.12.2026 · Aus Übungen in Big Quest Extending (E) Aufgaben auf Klassenniveau 83 % C 50% M 80% 5 von 6 beim ersten Versuch richtig.",
+     "ax": [
+      [
+       "StaticText",
+       "Eine Zahl auf mehreren Wegen bilden (z. B. 500 = 300 + 200)"
+      ],
+      [
+       "StaticText",
+       "🍎 Extending seit 11.12.2026"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Number Combinations · Big Quest · Extending (E)\": E\n  - text: Eine Zahl auf mehreren Wegen bilden (z. B. 500 = 300 + 200) 🍎 Extending seit 11.12.2026 Lernverlauf\n  - list:\n    - listitem: Aktueller Übungsstand 11.12.2026 · Aus Übungen in Big Quest Extending (E)\n  - text: Aufgaben auf Klassenniveau 83 %\n  - paragraph: 5 von 6 beim ersten Versuch richtig.\n  - group: Details zum Übungsstand\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - button \"👀 Aufgaben ansehen\"\n  - button \"📄 Übungsblatt\""
+    },
+    {
+     "role": "adult",
+     "person": "beta",
+     "width": 320,
+     "theme": "dark",
+     "lang": "de",
+     "topic": "wordprob",
+     "direct": false,
+     "mark": "–",
+     "label": "Word Problems · Noch keine Einstufung",
+     "visible": "Sachaufgaben: die richtigen Zahlen finden, dann Schritt für Schritt rechnen; auch fehlende Teile (278 + ? = 503)",
+     "history": "LERNVERLAUF Erste Ergebnisse 10.12.2026 Noch nicht einschätzbar 1 von 6 gewerteten Einträgen Für eine Einstufung reichen die Ergebnisse noch nicht aus. 1 von 1 auf Klassenniveau beim ersten Versuch richtig.",
+     "ax": [
+      [
+       "StaticText",
+       "Sachaufgaben: die richtigen Zahlen finden, dann Schritt für Schritt rechnen; auch fehlende Teile (278 + ? = 503)"
+      ]
+     ],
+     "hidden": [
+      "🌱 wächst"
+     ],
+     "aria": "- group:\n  - img \"Word Problems · Noch keine Einstufung\": –\n  - text: \"Sachaufgaben: die richtigen Zahlen finden, dann Schritt für Schritt rechnen; auch fehlende Teile (278 + ? = 503) Lernverlauf\"\n  - list:\n    - listitem: Erste Ergebnisse 10.12.2026 Noch nicht einschätzbar\n  - text: 1 von 6 gewerteten Einträgen Für eine Einstufung reichen die Ergebnisse noch nicht aus.\n  - paragraph: 1 von 1 auf Klassenniveau beim ersten Versuch richtig.\n  - group: Details zum Übungsstand\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - button \"👀 Aufgaben ansehen\"\n  - button \"📄 Übungsblatt\""
+    },
+    {
+     "role": "adult",
+     "person": "beta",
+     "width": 320,
+     "theme": "dark",
+     "lang": "de",
+     "topic": "detective",
+     "direct": false,
+     "mark": "C",
+     "label": "Data Detective · Big Quest · Consolidating (C)",
+     "visible": "Tabellen lesen, schätzen, mit > und < vergleichen",
+     "history": "LERNVERLAUF Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C) Aufgaben auf Klassenniveau 67 % C 50% M 80% 4 von 6 beim ersten Versuch richtig.",
+     "ax": [
+      [
+       "StaticText",
+       "Tabellen lesen, schätzen, mit > und < vergleichen"
+      ]
+     ],
+     "hidden": [
+      "🎯 Im Fokus",
+      "🌱 wächst"
+     ],
+     "aria": "- group:\n  - img \"Data Detective · Big Quest · Consolidating (C)\": C\n  - text: Tabellen lesen, schätzen, mit > und < vergleichen Lernverlauf\n  - list:\n    - listitem: Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C)\n  - text: Aufgaben auf Klassenniveau 67 %\n  - paragraph: 4 von 6 beim ersten Versuch richtig.\n  - group: Details zum Übungsstand\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - text: braucht Übung\n  - button \"👀 Aufgaben ansehen\"\n  - button \"📄 Übungsblatt\""
+    },
+    {
+     "role": "adult",
+     "person": "beta",
+     "width": 320,
+     "theme": "dark",
+     "lang": "de",
+     "topic": "numbers",
+     "direct": false,
+     "mark": "M",
+     "label": "Time & Numbers · Big Quest · Meeting expectations (M)",
+     "visible": "Uhrzeit, Zahlenstrahl und Stellenwert bis 9999 🍃 sicher seit 03.11.2026",
+     "history": "LERNVERLAUF Letzter Übungsstand 03.11.2026 Meeting expectations (M) Aufgaben auf Klassenniveau 83 % C 50% M 80% 5 von 6 beim ersten Versuch richtig.",
+     "ax": [
+      [
+       "StaticText",
+       "Uhrzeit, Zahlenstrahl und Stellenwert bis 9999"
+      ],
+      [
+       "StaticText",
+       "🍃 sicher seit 03.11.2026"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Time & Numbers · Big Quest · Meeting expectations (M)\": M\n  - text: Uhrzeit, Zahlenstrahl und Stellenwert bis 9999 🍃 sicher seit 03.11.2026 Lernverlauf\n  - list:\n    - listitem: Letzter Übungsstand 03.11.2026 Meeting expectations (M)\n  - text: Aufgaben auf Klassenniveau 83 %\n  - paragraph: 5 von 6 beim ersten Versuch richtig.\n  - group: Details zum letzten Übungsstand\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - button \"👀 Aufgaben ansehen\"\n  - button \"📄 Übungsblatt\""
+    },
+    {
+     "role": "adult",
+     "person": "beta",
+     "width": 320,
+     "theme": "dark",
+     "lang": "de",
+     "topic": "combos",
+     "direct": true,
+     "mark": "E",
+     "label": "Number Combinations · Big Quest · Extending (E)",
+     "visible": "Eine Zahl auf mehreren Wegen bilden (z. B. 500 = 300 + 200) 🍎 Extending seit 11.12.2026",
+     "history": "LERNVERLAUF Aktueller Übungsstand 11.12.2026 · Aus Übungen in Big Quest Extending (E) Aufgaben auf Klassenniveau 83 % C 50% M 80% 5 von 6 beim ersten Versuch richtig.",
+     "ax": [
+      [
+       "StaticText",
+       "Eine Zahl auf mehreren Wegen bilden (z. B. 500 = 300 + 200)"
+      ],
+      [
+       "StaticText",
+       "🍎 Extending seit 11.12.2026"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Number Combinations · Big Quest · Extending (E)\": E\n  - text: Eine Zahl auf mehreren Wegen bilden (z. B. 500 = 300 + 200) 🍎 Extending seit 11.12.2026 Lernverlauf\n  - list:\n    - listitem: Aktueller Übungsstand 11.12.2026 · Aus Übungen in Big Quest Extending (E)\n  - text: Aufgaben auf Klassenniveau 83 %\n  - paragraph: 5 von 6 beim ersten Versuch richtig.\n  - group: Details zum Übungsstand\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - button \"👀 Aufgaben ansehen\"\n  - button \"📄 Übungsblatt\""
+    },
+    {
+     "role": "adult",
+     "person": "alpha",
+     "width": 1280,
+     "theme": "light",
+     "lang": "en",
+     "topic": "round",
+     "direct": false,
+     "mark": "C",
+     "label": "Rounding Road · Big Quest · Consolidating (C)",
+     "visible": "Rounding to tens, hundreds and thousands – with the number line and the halfway point 🍎 Extending since Nov 26, 2026",
+     "history": "LEARNING JOURNEY School evaluation Nov 26, 2026 Extending (E) Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C) Grade-level questions 67% C 50% M 80% 4 of 6 correct on the first try.",
+     "ax": [
+      [
+       "StaticText",
+       "Rounding to tens, hundreds and thousands – with the number line and the halfway point"
+      ],
+      [
+       "StaticText",
+       "🍎 Extending since Nov 26, 2026"
+      ]
+     ],
+     "hidden": [
+      "🎯 In focus"
+     ],
+     "aria": "- group:\n  - img \"Rounding Road · Big Quest · Consolidating (C)\": C\n  - text: Rounding to tens, hundreds and thousands – with the number line and the halfway point 🍎 Extending since Nov 26, 2026 Learning journey\n  - list:\n    - listitem: School evaluation Nov 26, 2026 Extending (E)\n    - listitem: Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C)\n  - text: Grade-level questions 67%\n  - paragraph: 4 of 6 correct on the first try.\n  - group: School evaluation\n  - group: Practice details\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - text: needs practice\n  - button \"👀 View tasks\"\n  - button \"📄 Practice sheet\""
+    },
+    {
+     "role": "adult",
+     "person": "alpha",
+     "width": 1280,
+     "theme": "light",
+     "lang": "en",
+     "topic": "combos",
+     "direct": false,
+     "mark": "C",
+     "label": "Number Combinations · Big Quest · Consolidating (C)",
+     "visible": "Make a number in more than one way (e.g. 500 = 300 + 200) 🍃 secure since Nov 24, 2026",
+     "history": "LEARNING JOURNEY Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C) Grade-level questions 67% C 50% M 80% 4 of 6 correct on the first try.",
+     "ax": [
+      [
+       "StaticText",
+       "Make a number in more than one way (e.g. 500 = 300 + 200)"
+      ],
+      [
+       "StaticText",
+       "🍃 secure since Nov 24, 2026"
+      ]
+     ],
+     "hidden": [
+      "🎯 In focus"
+     ],
+     "aria": "- group:\n  - img \"Number Combinations · Big Quest · Consolidating (C)\": C\n  - text: Make a number in more than one way (e.g. 500 = 300 + 200) 🍃 secure since Nov 24, 2026 Learning journey\n  - list:\n    - listitem: Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C)\n  - text: Grade-level questions 67%\n  - paragraph: 4 of 6 correct on the first try.\n  - group: Practice details\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - text: needs practice\n  - button \"👀 View tasks\"\n  - button \"📄 Practice sheet\""
+    },
+    {
+     "role": "adult",
+     "person": "alpha",
+     "width": 1280,
+     "theme": "light",
+     "lang": "en",
+     "topic": "wordprob",
+     "direct": false,
+     "mark": "C",
+     "label": "Word Problems · Big Quest · Consolidating (C)",
+     "visible": "Word problems: find the right numbers, then calculate step by step; also missing parts (278 + ? = 503) 🍃 secure",
+     "history": "LEARNING JOURNEY Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C) Grade-level questions 67% C 50% M 80% 4 of 6 correct on the first try.",
+     "ax": [
+      [
+       "StaticText",
+       "Word problems: find the right numbers, then calculate step by step; also missing parts (278 + ? = 503)"
+      ],
+      [
+       "StaticText",
+       "🍃 secure"
+      ]
+     ],
+     "hidden": [
+      "🎯 In focus"
+     ],
+     "aria": "- group:\n  - img \"Word Problems · Big Quest · Consolidating (C)\": C\n  - text: \"Word problems: find the right numbers, then calculate step by step; also missing parts (278 + ? = 503) 🍃 secure Learning journey\"\n  - list:\n    - listitem: Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C)\n  - text: Grade-level questions 67%\n  - paragraph: 4 of 6 correct on the first try.\n  - group: Practice details\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - text: needs practice\n  - button \"👀 View tasks\"\n  - button \"📄 Practice sheet\""
+    },
+    {
+     "role": "adult",
+     "person": "alpha",
+     "width": 1280,
+     "theme": "light",
+     "lang": "en",
+     "topic": "detective",
+     "direct": false,
+     "mark": "C",
+     "label": "Data Detective · Big Quest · Consolidating (C)",
+     "visible": "Read tables, estimate, compare with > and < 🍎 Extending",
+     "history": "LEARNING JOURNEY Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C) Grade-level questions 67% C 50% M 80% 4 of 6 correct on the first try.",
+     "ax": [
+      [
+       "StaticText",
+       "Read tables, estimate, compare with > and <"
+      ],
+      [
+       "StaticText",
+       "🍎 Extending"
+      ]
+     ],
+     "hidden": [
+      "🎯 In focus"
+     ],
+     "aria": "- group:\n  - img \"Data Detective · Big Quest · Consolidating (C)\": C\n  - text: Read tables, estimate, compare with > and < 🍎 Extending Learning journey\n  - list:\n    - listitem: Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C)\n  - text: Grade-level questions 67%\n  - paragraph: 4 of 6 correct on the first try.\n  - group: Practice details\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - text: needs practice\n  - button \"👀 View tasks\"\n  - button \"📄 Practice sheet\""
+    },
+    {
+     "role": "adult",
+     "person": "alpha",
+     "width": 1280,
+     "theme": "light",
+     "lang": "en",
+     "topic": "numbers",
+     "direct": false,
+     "mark": "–",
+     "label": "Time & Numbers · Not yet rated",
+     "visible": "Time, number lines, and place value up to 9,999",
+     "history": "LEARNING JOURNEY No practice results are available for this topic yet.",
+     "ax": [
+      [
+       "StaticText",
+       "Time, number lines, and place value up to 9,999"
+      ]
+     ],
+     "hidden": [
+      "🆕 New"
+     ],
+     "aria": "- group:\n  - img \"Time & Numbers · Not yet rated\": –\n  - text: Time, number lines, and place value up to 9,999 Learning journey\n  - paragraph: No practice results are available for this topic yet.\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - button \"👀 View tasks\"\n  - button \"📄 Practice sheet\""
+    },
+    {
+     "role": "adult",
+     "person": "alpha",
+     "width": 1280,
+     "theme": "light",
+     "lang": "en",
+     "topic": "round",
+     "direct": true,
+     "mark": "C",
+     "label": "Rounding Road · Big Quest · Consolidating (C)",
+     "visible": "Rounding to tens, hundreds and thousands – with the number line and the halfway point 🍎 Extending since Nov 26, 2026",
+     "history": "LEARNING JOURNEY School evaluation Nov 26, 2026 Extending (E) Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C) Grade-level questions 67% C 50% M 80% 4 of 6 correct on the first try.",
+     "ax": [
+      [
+       "StaticText",
+       "Rounding to tens, hundreds and thousands – with the number line and the halfway point"
+      ],
+      [
+       "StaticText",
+       "🍎 Extending since Nov 26, 2026"
+      ]
+     ],
+     "hidden": [
+      "🎯 In focus"
+     ],
+     "aria": "- group:\n  - img \"Rounding Road · Big Quest · Consolidating (C)\": C\n  - text: Rounding to tens, hundreds and thousands – with the number line and the halfway point 🍎 Extending since Nov 26, 2026 Learning journey\n  - list:\n    - listitem: School evaluation Nov 26, 2026 Extending (E)\n    - listitem: Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C)\n  - text: Grade-level questions 67%\n  - paragraph: 4 of 6 correct on the first try.\n  - group: School evaluation\n  - group: Practice details\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - text: needs practice\n  - button \"👀 View tasks\"\n  - button \"📄 Practice sheet\""
+    },
+    {
+     "role": "adult",
+     "person": "beta",
+     "width": 1280,
+     "theme": "light",
+     "lang": "en",
+     "topic": "round",
+     "direct": false,
+     "mark": "M",
+     "label": "Rounding Road · Big Quest · Meeting expectations (M)",
+     "visible": "Rounding to tens, hundreds and thousands – with the number line and the halfway point 🍃 secure since Dec 10, 2026",
+     "history": "LEARNING JOURNEY Current practice level Dec 10, 2026 · Based on practice in Big Quest Meeting expectations (M) Grade-level questions 83% C 50% M 80% 5 of 6 correct on the first try.",
+     "ax": [
+      [
+       "StaticText",
+       "Rounding to tens, hundreds and thousands – with the number line and the halfway point"
+      ],
+      [
+       "StaticText",
+       "🍃 secure since Dec 10, 2026"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Rounding Road · Big Quest · Meeting expectations (M)\": M\n  - text: Rounding to tens, hundreds and thousands – with the number line and the halfway point 🍃 secure since Dec 10, 2026 Learning journey\n  - list:\n    - listitem: Current practice level Dec 10, 2026 · Based on practice in Big Quest Meeting expectations (M)\n  - text: Grade-level questions 83%\n  - paragraph: 5 of 6 correct on the first try.\n  - group: Practice details\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - button \"👀 View tasks\"\n  - button \"📄 Practice sheet\""
+    },
+    {
+     "role": "adult",
+     "person": "beta",
+     "width": 1280,
+     "theme": "light",
+     "lang": "en",
+     "topic": "combos",
+     "direct": false,
+     "mark": "E",
+     "label": "Number Combinations · Big Quest · Extending (E)",
+     "visible": "Make a number in more than one way (e.g. 500 = 300 + 200) 🍎 Extending since Dec 11, 2026",
+     "history": "LEARNING JOURNEY Current practice level Dec 11, 2026 · Based on practice in Big Quest Extending (E) Grade-level questions 83% C 50% M 80% 5 of 6 correct on the first try.",
+     "ax": [
+      [
+       "StaticText",
+       "Make a number in more than one way (e.g. 500 = 300 + 200)"
+      ],
+      [
+       "StaticText",
+       "🍎 Extending since Dec 11, 2026"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Number Combinations · Big Quest · Extending (E)\": E\n  - text: Make a number in more than one way (e.g. 500 = 300 + 200) 🍎 Extending since Dec 11, 2026 Learning journey\n  - list:\n    - listitem: Current practice level Dec 11, 2026 · Based on practice in Big Quest Extending (E)\n  - text: Grade-level questions 83%\n  - paragraph: 5 of 6 correct on the first try.\n  - group: Practice details\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - button \"👀 View tasks\"\n  - button \"📄 Practice sheet\""
+    },
+    {
+     "role": "adult",
+     "person": "beta",
+     "width": 1280,
+     "theme": "light",
+     "lang": "en",
+     "topic": "wordprob",
+     "direct": false,
+     "mark": "–",
+     "label": "Word Problems · Not yet rated",
+     "visible": "Word problems: find the right numbers, then calculate step by step; also missing parts (278 + ? = 503)",
+     "history": "LEARNING JOURNEY First results Dec 10, 2026 Not yet rated 1 of 6 scored entries There aren’t enough results to determine a practice level yet. 1 of 1 grade-level question correct on the first try.",
+     "ax": [
+      [
+       "StaticText",
+       "Word problems: find the right numbers, then calculate step by step; also missing parts (278 + ? = 503)"
+      ]
+     ],
+     "hidden": [
+      "🌱 growing"
+     ],
+     "aria": "- group:\n  - img \"Word Problems · Not yet rated\": –\n  - text: \"Word problems: find the right numbers, then calculate step by step; also missing parts (278 + ? = 503) Learning journey\"\n  - list:\n    - listitem: First results Dec 10, 2026 Not yet rated\n  - text: 1 of 6 scored entries There aren’t enough results to determine a practice level yet.\n  - paragraph: 1 of 1 grade-level question correct on the first try.\n  - group: Practice details\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - button \"👀 View tasks\"\n  - button \"📄 Practice sheet\""
+    },
+    {
+     "role": "adult",
+     "person": "beta",
+     "width": 1280,
+     "theme": "light",
+     "lang": "en",
+     "topic": "detective",
+     "direct": false,
+     "mark": "C",
+     "label": "Data Detective · Big Quest · Consolidating (C)",
+     "visible": "Read tables, estimate, compare with > and <",
+     "history": "LEARNING JOURNEY Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C) Grade-level questions 67% C 50% M 80% 4 of 6 correct on the first try.",
+     "ax": [
+      [
+       "StaticText",
+       "Read tables, estimate, compare with > and <"
+      ]
+     ],
+     "hidden": [
+      "🎯 In focus",
+      "🌱 growing"
+     ],
+     "aria": "- group:\n  - img \"Data Detective · Big Quest · Consolidating (C)\": C\n  - text: Read tables, estimate, compare with > and < Learning journey\n  - list:\n    - listitem: Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C)\n  - text: Grade-level questions 67%\n  - paragraph: 4 of 6 correct on the first try.\n  - group: Practice details\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - text: needs practice\n  - button \"👀 View tasks\"\n  - button \"📄 Practice sheet\""
+    },
+    {
+     "role": "adult",
+     "person": "beta",
+     "width": 1280,
+     "theme": "light",
+     "lang": "en",
+     "topic": "numbers",
+     "direct": false,
+     "mark": "M",
+     "label": "Time & Numbers · Big Quest · Meeting expectations (M)",
+     "visible": "Time, number lines, and place value up to 9,999 🍃 secure since Nov 3, 2026",
+     "history": "LEARNING JOURNEY Last recorded practice level Nov 3, 2026 Meeting expectations (M) Grade-level questions 83% C 50% M 80% 5 of 6 correct on the first try.",
+     "ax": [
+      [
+       "StaticText",
+       "Time, number lines, and place value up to 9,999"
+      ],
+      [
+       "StaticText",
+       "🍃 secure since Nov 3, 2026"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Time & Numbers · Big Quest · Meeting expectations (M)\": M\n  - text: Time, number lines, and place value up to 9,999 🍃 secure since Nov 3, 2026 Learning journey\n  - list:\n    - listitem: Last recorded practice level Nov 3, 2026 Meeting expectations (M)\n  - text: Grade-level questions 83%\n  - paragraph: 5 of 6 correct on the first try.\n  - group: Last recorded practice details\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - button \"👀 View tasks\"\n  - button \"📄 Practice sheet\""
+    },
+    {
+     "role": "adult",
+     "person": "beta",
+     "width": 1280,
+     "theme": "light",
+     "lang": "en",
+     "topic": "combos",
+     "direct": true,
+     "mark": "E",
+     "label": "Number Combinations · Big Quest · Extending (E)",
+     "visible": "Make a number in more than one way (e.g. 500 = 300 + 200) 🍎 Extending since Dec 11, 2026",
+     "history": "LEARNING JOURNEY Current practice level Dec 11, 2026 · Based on practice in Big Quest Extending (E) Grade-level questions 83% C 50% M 80% 5 of 6 correct on the first try.",
+     "ax": [
+      [
+       "StaticText",
+       "Make a number in more than one way (e.g. 500 = 300 + 200)"
+      ],
+      [
+       "StaticText",
+       "🍎 Extending since Dec 11, 2026"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Number Combinations · Big Quest · Extending (E)\": E\n  - text: Make a number in more than one way (e.g. 500 = 300 + 200) 🍎 Extending since Dec 11, 2026 Learning journey\n  - list:\n    - listitem: Current practice level Dec 11, 2026 · Based on practice in Big Quest Extending (E)\n  - text: Grade-level questions 83%\n  - paragraph: 5 of 6 correct on the first try.\n  - group: Practice details\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - button \"👀 View tasks\"\n  - button \"📄 Practice sheet\""
+    },
+    {
+     "role": "adult",
+     "person": "alpha",
+     "width": 1280,
+     "theme": "light",
+     "lang": "de",
+     "topic": "round",
+     "direct": false,
+     "mark": "C",
+     "label": "Rounding Road · Big Quest · Consolidating (C)",
+     "visible": "Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte 🍎 Extending seit 26.11.2026",
+     "history": "LERNVERLAUF Evaluation der Schule 26.11.2026 Extending (E) Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C) Aufgaben auf Klassenniveau 67 % C 50% M 80% 4 von 6 beim ersten Versuch richtig.",
+     "ax": [
+      [
+       "StaticText",
+       "Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte"
+      ],
+      [
+       "StaticText",
+       "🍎 Extending seit 26.11.2026"
+      ]
+     ],
+     "hidden": [
+      "🎯 Im Fokus"
+     ],
+     "aria": "- group:\n  - img \"Rounding Road · Big Quest · Consolidating (C)\": C\n  - text: Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte 🍎 Extending seit 26.11.2026 Lernverlauf\n  - list:\n    - listitem: Evaluation der Schule 26.11.2026 Extending (E)\n    - listitem: Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C)\n  - text: Aufgaben auf Klassenniveau 67 %\n  - paragraph: 4 von 6 beim ersten Versuch richtig.\n  - group: Evaluation der Schule\n  - group: Details zum Übungsstand\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - text: braucht Übung\n  - button \"👀 Aufgaben ansehen\"\n  - button \"📄 Übungsblatt\""
+    },
+    {
+     "role": "adult",
+     "person": "alpha",
+     "width": 1280,
+     "theme": "light",
+     "lang": "de",
+     "topic": "combos",
+     "direct": false,
+     "mark": "C",
+     "label": "Number Combinations · Big Quest · Consolidating (C)",
+     "visible": "Eine Zahl auf mehreren Wegen bilden (z. B. 500 = 300 + 200) 🍃 sicher seit 24.11.2026",
+     "history": "LERNVERLAUF Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C) Aufgaben auf Klassenniveau 67 % C 50% M 80% 4 von 6 beim ersten Versuch richtig.",
+     "ax": [
+      [
+       "StaticText",
+       "Eine Zahl auf mehreren Wegen bilden (z. B. 500 = 300 + 200)"
+      ],
+      [
+       "StaticText",
+       "🍃 sicher seit 24.11.2026"
+      ]
+     ],
+     "hidden": [
+      "🎯 Im Fokus"
+     ],
+     "aria": "- group:\n  - img \"Number Combinations · Big Quest · Consolidating (C)\": C\n  - text: Eine Zahl auf mehreren Wegen bilden (z. B. 500 = 300 + 200) 🍃 sicher seit 24.11.2026 Lernverlauf\n  - list:\n    - listitem: Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C)\n  - text: Aufgaben auf Klassenniveau 67 %\n  - paragraph: 4 von 6 beim ersten Versuch richtig.\n  - group: Details zum Übungsstand\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - text: braucht Übung\n  - button \"👀 Aufgaben ansehen\"\n  - button \"📄 Übungsblatt\""
+    },
+    {
+     "role": "adult",
+     "person": "alpha",
+     "width": 1280,
+     "theme": "light",
+     "lang": "de",
+     "topic": "wordprob",
+     "direct": false,
+     "mark": "C",
+     "label": "Word Problems · Big Quest · Consolidating (C)",
+     "visible": "Sachaufgaben: die richtigen Zahlen finden, dann Schritt für Schritt rechnen; auch fehlende Teile (278 + ? = 503) 🍃 sicher",
+     "history": "LERNVERLAUF Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C) Aufgaben auf Klassenniveau 67 % C 50% M 80% 4 von 6 beim ersten Versuch richtig.",
+     "ax": [
+      [
+       "StaticText",
+       "Sachaufgaben: die richtigen Zahlen finden, dann Schritt für Schritt rechnen; auch fehlende Teile (278 + ? = 503)"
+      ],
+      [
+       "StaticText",
+       "🍃 sicher"
+      ]
+     ],
+     "hidden": [
+      "🎯 Im Fokus"
+     ],
+     "aria": "- group:\n  - img \"Word Problems · Big Quest · Consolidating (C)\": C\n  - text: \"Sachaufgaben: die richtigen Zahlen finden, dann Schritt für Schritt rechnen; auch fehlende Teile (278 + ? = 503) 🍃 sicher Lernverlauf\"\n  - list:\n    - listitem: Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C)\n  - text: Aufgaben auf Klassenniveau 67 %\n  - paragraph: 4 von 6 beim ersten Versuch richtig.\n  - group: Details zum Übungsstand\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - text: braucht Übung\n  - button \"👀 Aufgaben ansehen\"\n  - button \"📄 Übungsblatt\""
+    },
+    {
+     "role": "adult",
+     "person": "alpha",
+     "width": 1280,
+     "theme": "light",
+     "lang": "de",
+     "topic": "detective",
+     "direct": false,
+     "mark": "C",
+     "label": "Data Detective · Big Quest · Consolidating (C)",
+     "visible": "Tabellen lesen, schätzen, mit > und < vergleichen 🍎 Extending",
+     "history": "LERNVERLAUF Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C) Aufgaben auf Klassenniveau 67 % C 50% M 80% 4 von 6 beim ersten Versuch richtig.",
+     "ax": [
+      [
+       "StaticText",
+       "Tabellen lesen, schätzen, mit > und < vergleichen"
+      ],
+      [
+       "StaticText",
+       "🍎 Extending"
+      ]
+     ],
+     "hidden": [
+      "🎯 Im Fokus"
+     ],
+     "aria": "- group:\n  - img \"Data Detective · Big Quest · Consolidating (C)\": C\n  - text: Tabellen lesen, schätzen, mit > und < vergleichen 🍎 Extending Lernverlauf\n  - list:\n    - listitem: Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C)\n  - text: Aufgaben auf Klassenniveau 67 %\n  - paragraph: 4 von 6 beim ersten Versuch richtig.\n  - group: Details zum Übungsstand\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - text: braucht Übung\n  - button \"👀 Aufgaben ansehen\"\n  - button \"📄 Übungsblatt\""
+    },
+    {
+     "role": "adult",
+     "person": "alpha",
+     "width": 1280,
+     "theme": "light",
+     "lang": "de",
+     "topic": "numbers",
+     "direct": false,
+     "mark": "–",
+     "label": "Time & Numbers · Noch keine Einstufung",
+     "visible": "Uhrzeit, Zahlenstrahl und Stellenwert bis 9999",
+     "history": "LERNVERLAUF Für dieses Thema liegen noch keine Übungsergebnisse vor.",
+     "ax": [
+      [
+       "StaticText",
+       "Uhrzeit, Zahlenstrahl und Stellenwert bis 9999"
+      ]
+     ],
+     "hidden": [
+      "🆕 Neuland"
+     ],
+     "aria": "- group:\n  - img \"Time & Numbers · Noch keine Einstufung\": –\n  - text: Uhrzeit, Zahlenstrahl und Stellenwert bis 9999 Lernverlauf\n  - paragraph: Für dieses Thema liegen noch keine Übungsergebnisse vor.\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - button \"👀 Aufgaben ansehen\"\n  - button \"📄 Übungsblatt\""
+    },
+    {
+     "role": "adult",
+     "person": "alpha",
+     "width": 1280,
+     "theme": "light",
+     "lang": "de",
+     "topic": "round",
+     "direct": true,
+     "mark": "C",
+     "label": "Rounding Road · Big Quest · Consolidating (C)",
+     "visible": "Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte 🍎 Extending seit 26.11.2026",
+     "history": "LERNVERLAUF Evaluation der Schule 26.11.2026 Extending (E) Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C) Aufgaben auf Klassenniveau 67 % C 50% M 80% 4 von 6 beim ersten Versuch richtig.",
+     "ax": [
+      [
+       "StaticText",
+       "Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte"
+      ],
+      [
+       "StaticText",
+       "🍎 Extending seit 26.11.2026"
+      ]
+     ],
+     "hidden": [
+      "🎯 Im Fokus"
+     ],
+     "aria": "- group:\n  - img \"Rounding Road · Big Quest · Consolidating (C)\": C\n  - text: Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte 🍎 Extending seit 26.11.2026 Lernverlauf\n  - list:\n    - listitem: Evaluation der Schule 26.11.2026 Extending (E)\n    - listitem: Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C)\n  - text: Aufgaben auf Klassenniveau 67 %\n  - paragraph: 4 von 6 beim ersten Versuch richtig.\n  - group: Evaluation der Schule\n  - group: Details zum Übungsstand\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - text: braucht Übung\n  - button \"👀 Aufgaben ansehen\"\n  - button \"📄 Übungsblatt\""
+    },
+    {
+     "role": "adult",
+     "person": "beta",
+     "width": 1280,
+     "theme": "light",
+     "lang": "de",
+     "topic": "round",
+     "direct": false,
+     "mark": "M",
+     "label": "Rounding Road · Big Quest · Meeting expectations (M)",
+     "visible": "Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte 🍃 sicher seit 10.12.2026",
+     "history": "LERNVERLAUF Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Meeting expectations (M) Aufgaben auf Klassenniveau 83 % C 50% M 80% 5 von 6 beim ersten Versuch richtig.",
+     "ax": [
+      [
+       "StaticText",
+       "Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte"
+      ],
+      [
+       "StaticText",
+       "🍃 sicher seit 10.12.2026"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Rounding Road · Big Quest · Meeting expectations (M)\": M\n  - text: Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte 🍃 sicher seit 10.12.2026 Lernverlauf\n  - list:\n    - listitem: Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Meeting expectations (M)\n  - text: Aufgaben auf Klassenniveau 83 %\n  - paragraph: 5 von 6 beim ersten Versuch richtig.\n  - group: Details zum Übungsstand\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - button \"👀 Aufgaben ansehen\"\n  - button \"📄 Übungsblatt\""
+    },
+    {
+     "role": "adult",
+     "person": "beta",
+     "width": 1280,
+     "theme": "light",
+     "lang": "de",
+     "topic": "combos",
+     "direct": false,
+     "mark": "E",
+     "label": "Number Combinations · Big Quest · Extending (E)",
+     "visible": "Eine Zahl auf mehreren Wegen bilden (z. B. 500 = 300 + 200) 🍎 Extending seit 11.12.2026",
+     "history": "LERNVERLAUF Aktueller Übungsstand 11.12.2026 · Aus Übungen in Big Quest Extending (E) Aufgaben auf Klassenniveau 83 % C 50% M 80% 5 von 6 beim ersten Versuch richtig.",
+     "ax": [
+      [
+       "StaticText",
+       "Eine Zahl auf mehreren Wegen bilden (z. B. 500 = 300 + 200)"
+      ],
+      [
+       "StaticText",
+       "🍎 Extending seit 11.12.2026"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Number Combinations · Big Quest · Extending (E)\": E\n  - text: Eine Zahl auf mehreren Wegen bilden (z. B. 500 = 300 + 200) 🍎 Extending seit 11.12.2026 Lernverlauf\n  - list:\n    - listitem: Aktueller Übungsstand 11.12.2026 · Aus Übungen in Big Quest Extending (E)\n  - text: Aufgaben auf Klassenniveau 83 %\n  - paragraph: 5 von 6 beim ersten Versuch richtig.\n  - group: Details zum Übungsstand\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - button \"👀 Aufgaben ansehen\"\n  - button \"📄 Übungsblatt\""
+    },
+    {
+     "role": "adult",
+     "person": "beta",
+     "width": 1280,
+     "theme": "light",
+     "lang": "de",
+     "topic": "wordprob",
+     "direct": false,
+     "mark": "–",
+     "label": "Word Problems · Noch keine Einstufung",
+     "visible": "Sachaufgaben: die richtigen Zahlen finden, dann Schritt für Schritt rechnen; auch fehlende Teile (278 + ? = 503)",
+     "history": "LERNVERLAUF Erste Ergebnisse 10.12.2026 Noch nicht einschätzbar 1 von 6 gewerteten Einträgen Für eine Einstufung reichen die Ergebnisse noch nicht aus. 1 von 1 auf Klassenniveau beim ersten Versuch richtig.",
+     "ax": [
+      [
+       "StaticText",
+       "Sachaufgaben: die richtigen Zahlen finden, dann Schritt für Schritt rechnen; auch fehlende Teile (278 + ? = 503)"
+      ]
+     ],
+     "hidden": [
+      "🌱 wächst"
+     ],
+     "aria": "- group:\n  - img \"Word Problems · Noch keine Einstufung\": –\n  - text: \"Sachaufgaben: die richtigen Zahlen finden, dann Schritt für Schritt rechnen; auch fehlende Teile (278 + ? = 503) Lernverlauf\"\n  - list:\n    - listitem: Erste Ergebnisse 10.12.2026 Noch nicht einschätzbar\n  - text: 1 von 6 gewerteten Einträgen Für eine Einstufung reichen die Ergebnisse noch nicht aus.\n  - paragraph: 1 von 1 auf Klassenniveau beim ersten Versuch richtig.\n  - group: Details zum Übungsstand\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - button \"👀 Aufgaben ansehen\"\n  - button \"📄 Übungsblatt\""
+    },
+    {
+     "role": "adult",
+     "person": "beta",
+     "width": 1280,
+     "theme": "light",
+     "lang": "de",
+     "topic": "detective",
+     "direct": false,
+     "mark": "C",
+     "label": "Data Detective · Big Quest · Consolidating (C)",
+     "visible": "Tabellen lesen, schätzen, mit > und < vergleichen",
+     "history": "LERNVERLAUF Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C) Aufgaben auf Klassenniveau 67 % C 50% M 80% 4 von 6 beim ersten Versuch richtig.",
+     "ax": [
+      [
+       "StaticText",
+       "Tabellen lesen, schätzen, mit > und < vergleichen"
+      ]
+     ],
+     "hidden": [
+      "🎯 Im Fokus",
+      "🌱 wächst"
+     ],
+     "aria": "- group:\n  - img \"Data Detective · Big Quest · Consolidating (C)\": C\n  - text: Tabellen lesen, schätzen, mit > und < vergleichen Lernverlauf\n  - list:\n    - listitem: Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C)\n  - text: Aufgaben auf Klassenniveau 67 %\n  - paragraph: 4 von 6 beim ersten Versuch richtig.\n  - group: Details zum Übungsstand\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - text: braucht Übung\n  - button \"👀 Aufgaben ansehen\"\n  - button \"📄 Übungsblatt\""
+    },
+    {
+     "role": "adult",
+     "person": "beta",
+     "width": 1280,
+     "theme": "light",
+     "lang": "de",
+     "topic": "numbers",
+     "direct": false,
+     "mark": "M",
+     "label": "Time & Numbers · Big Quest · Meeting expectations (M)",
+     "visible": "Uhrzeit, Zahlenstrahl und Stellenwert bis 9999 🍃 sicher seit 03.11.2026",
+     "history": "LERNVERLAUF Letzter Übungsstand 03.11.2026 Meeting expectations (M) Aufgaben auf Klassenniveau 83 % C 50% M 80% 5 von 6 beim ersten Versuch richtig.",
+     "ax": [
+      [
+       "StaticText",
+       "Uhrzeit, Zahlenstrahl und Stellenwert bis 9999"
+      ],
+      [
+       "StaticText",
+       "🍃 sicher seit 03.11.2026"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Time & Numbers · Big Quest · Meeting expectations (M)\": M\n  - text: Uhrzeit, Zahlenstrahl und Stellenwert bis 9999 🍃 sicher seit 03.11.2026 Lernverlauf\n  - list:\n    - listitem: Letzter Übungsstand 03.11.2026 Meeting expectations (M)\n  - text: Aufgaben auf Klassenniveau 83 %\n  - paragraph: 5 von 6 beim ersten Versuch richtig.\n  - group: Details zum letzten Übungsstand\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - button \"👀 Aufgaben ansehen\"\n  - button \"📄 Übungsblatt\""
+    },
+    {
+     "role": "adult",
+     "person": "beta",
+     "width": 1280,
+     "theme": "light",
+     "lang": "de",
+     "topic": "combos",
+     "direct": true,
+     "mark": "E",
+     "label": "Number Combinations · Big Quest · Extending (E)",
+     "visible": "Eine Zahl auf mehreren Wegen bilden (z. B. 500 = 300 + 200) 🍎 Extending seit 11.12.2026",
+     "history": "LERNVERLAUF Aktueller Übungsstand 11.12.2026 · Aus Übungen in Big Quest Extending (E) Aufgaben auf Klassenniveau 83 % C 50% M 80% 5 von 6 beim ersten Versuch richtig.",
+     "ax": [
+      [
+       "StaticText",
+       "Eine Zahl auf mehreren Wegen bilden (z. B. 500 = 300 + 200)"
+      ],
+      [
+       "StaticText",
+       "🍎 Extending seit 11.12.2026"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Number Combinations · Big Quest · Extending (E)\": E\n  - text: Eine Zahl auf mehreren Wegen bilden (z. B. 500 = 300 + 200) 🍎 Extending seit 11.12.2026 Lernverlauf\n  - list:\n    - listitem: Aktueller Übungsstand 11.12.2026 · Aus Übungen in Big Quest Extending (E)\n  - text: Aufgaben auf Klassenniveau 83 %\n  - paragraph: 5 von 6 beim ersten Versuch richtig.\n  - group: Details zum Übungsstand\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - button \"👀 Aufgaben ansehen\"\n  - button \"📄 Übungsblatt\""
+    },
+    {
+     "role": "teach",
+     "person": "alpha",
+     "width": 320,
+     "theme": "light",
+     "lang": "en",
+     "topic": "round",
+     "direct": false,
+     "mark": "C",
+     "label": "Rounding Road · Big Quest · Consolidating (C)",
+     "visible": "Rounding to tens, hundreds and thousands – with the number line and the halfway point 🍎 Extending since Nov 26, 2026",
+     "history": "LEARNING JOURNEY Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C) Grade-level questions 67% C 50% M 80% 4 of 6 correct on the first try.",
+     "ax": [
+      [
+       "StaticText",
+       "Rounding to tens, hundreds and thousands – with the number line and the halfway point"
+      ],
+      [
+       "StaticText",
+       "🍎 Extending since Nov 26, 2026"
+      ]
+     ],
+     "hidden": [
+      "🎯 In focus"
+     ],
+     "aria": "- group:\n  - img \"Rounding Road · Big Quest · Consolidating (C)\": C\n  - text: Rounding to tens, hundreds and thousands – with the number line and the halfway point 🍎 Extending since Nov 26, 2026 Learning journey\n  - list:\n    - listitem: Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C)\n  - text: Grade-level questions 67%\n  - paragraph: 4 of 6 correct on the first try.\n  - group: Practice details\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - text: needs practice\n  - button \"👀 View tasks\""
+    },
+    {
+     "role": "teach",
+     "person": "alpha",
+     "width": 320,
+     "theme": "light",
+     "lang": "en",
+     "topic": "combos",
+     "direct": false,
+     "mark": "C",
+     "label": "Number Combinations · Big Quest · Consolidating (C)",
+     "visible": "Make a number in more than one way (e.g. 500 = 300 + 200) 🍃 secure since Nov 24, 2026",
+     "history": "LEARNING JOURNEY Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C) Grade-level questions 67% C 50% M 80% 4 of 6 correct on the first try.",
+     "ax": [
+      [
+       "StaticText",
+       "Make a number in more than one way (e.g. 500 = 300 + 200)"
+      ],
+      [
+       "StaticText",
+       "🍃 secure since Nov 24, 2026"
+      ]
+     ],
+     "hidden": [
+      "🎯 In focus"
+     ],
+     "aria": "- group:\n  - img \"Number Combinations · Big Quest · Consolidating (C)\": C\n  - text: Make a number in more than one way (e.g. 500 = 300 + 200) 🍃 secure since Nov 24, 2026 Learning journey\n  - list:\n    - listitem: Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C)\n  - text: Grade-level questions 67%\n  - paragraph: 4 of 6 correct on the first try.\n  - group: Practice details\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - text: needs practice\n  - button \"👀 View tasks\""
+    },
+    {
+     "role": "teach",
+     "person": "alpha",
+     "width": 320,
+     "theme": "light",
+     "lang": "en",
+     "topic": "round",
+     "direct": true,
+     "mark": "C",
+     "label": "Rounding Road · Big Quest · Consolidating (C)",
+     "visible": "Rounding to tens, hundreds and thousands – with the number line and the halfway point 🍎 Extending since Nov 26, 2026",
+     "history": "LEARNING JOURNEY Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C) Grade-level questions 67% C 50% M 80% 4 of 6 correct on the first try.",
+     "ax": [
+      [
+       "StaticText",
+       "Rounding to tens, hundreds and thousands – with the number line and the halfway point"
+      ],
+      [
+       "StaticText",
+       "🍎 Extending since Nov 26, 2026"
+      ]
+     ],
+     "hidden": [
+      "🎯 In focus"
+     ],
+     "aria": "- group:\n  - img \"Rounding Road · Big Quest · Consolidating (C)\": C\n  - text: Rounding to tens, hundreds and thousands – with the number line and the halfway point 🍎 Extending since Nov 26, 2026 Learning journey\n  - list:\n    - listitem: Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C)\n  - text: Grade-level questions 67%\n  - paragraph: 4 of 6 correct on the first try.\n  - group: Practice details\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - text: needs practice\n  - button \"👀 View tasks\""
+    },
+    {
+     "role": "teach",
+     "person": "alpha",
+     "width": 320,
+     "theme": "light",
+     "lang": "de",
+     "topic": "round",
+     "direct": false,
+     "mark": "C",
+     "label": "Rounding Road · Big Quest · Consolidating (C)",
+     "visible": "Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte 🍎 Extending seit 26.11.2026",
+     "history": "LERNVERLAUF Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C) Aufgaben auf Klassenniveau 67 % C 50% M 80% 4 von 6 beim ersten Versuch richtig.",
+     "ax": [
+      [
+       "StaticText",
+       "Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte"
+      ],
+      [
+       "StaticText",
+       "🍎 Extending seit 26.11.2026"
+      ]
+     ],
+     "hidden": [
+      "🎯 Im Fokus"
+     ],
+     "aria": "- group:\n  - img \"Rounding Road · Big Quest · Consolidating (C)\": C\n  - text: Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte 🍎 Extending seit 26.11.2026 Lernverlauf\n  - list:\n    - listitem: Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C)\n  - text: Aufgaben auf Klassenniveau 67 %\n  - paragraph: 4 von 6 beim ersten Versuch richtig.\n  - group: Details zum Übungsstand\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - text: braucht Übung\n  - button \"👀 Aufgaben ansehen\""
+    },
+    {
+     "role": "teach",
+     "person": "alpha",
+     "width": 320,
+     "theme": "light",
+     "lang": "de",
+     "topic": "combos",
+     "direct": false,
+     "mark": "C",
+     "label": "Number Combinations · Big Quest · Consolidating (C)",
+     "visible": "Eine Zahl auf mehreren Wegen bilden (z. B. 500 = 300 + 200) 🍃 sicher seit 24.11.2026",
+     "history": "LERNVERLAUF Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C) Aufgaben auf Klassenniveau 67 % C 50% M 80% 4 von 6 beim ersten Versuch richtig.",
+     "ax": [
+      [
+       "StaticText",
+       "Eine Zahl auf mehreren Wegen bilden (z. B. 500 = 300 + 200)"
+      ],
+      [
+       "StaticText",
+       "🍃 sicher seit 24.11.2026"
+      ]
+     ],
+     "hidden": [
+      "🎯 Im Fokus"
+     ],
+     "aria": "- group:\n  - img \"Number Combinations · Big Quest · Consolidating (C)\": C\n  - text: Eine Zahl auf mehreren Wegen bilden (z. B. 500 = 300 + 200) 🍃 sicher seit 24.11.2026 Lernverlauf\n  - list:\n    - listitem: Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C)\n  - text: Aufgaben auf Klassenniveau 67 %\n  - paragraph: 4 von 6 beim ersten Versuch richtig.\n  - group: Details zum Übungsstand\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - text: braucht Übung\n  - button \"👀 Aufgaben ansehen\""
+    },
+    {
+     "role": "teach",
+     "person": "alpha",
+     "width": 320,
+     "theme": "light",
+     "lang": "de",
+     "topic": "round",
+     "direct": true,
+     "mark": "C",
+     "label": "Rounding Road · Big Quest · Consolidating (C)",
+     "visible": "Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte 🍎 Extending seit 26.11.2026",
+     "history": "LERNVERLAUF Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C) Aufgaben auf Klassenniveau 67 % C 50% M 80% 4 von 6 beim ersten Versuch richtig.",
+     "ax": [
+      [
+       "StaticText",
+       "Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte"
+      ],
+      [
+       "StaticText",
+       "🍎 Extending seit 26.11.2026"
+      ]
+     ],
+     "hidden": [
+      "🎯 Im Fokus"
+     ],
+     "aria": "- group:\n  - img \"Rounding Road · Big Quest · Consolidating (C)\": C\n  - text: Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte 🍎 Extending seit 26.11.2026 Lernverlauf\n  - list:\n    - listitem: Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C)\n  - text: Aufgaben auf Klassenniveau 67 %\n  - paragraph: 4 von 6 beim ersten Versuch richtig.\n  - group: Details zum Übungsstand\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - text: braucht Übung\n  - button \"👀 Aufgaben ansehen\""
+    }
+   ],
+   "help": [
+    {
+     "lang": "en",
+     "faq": "colors",
+     "content": "What do the colors mean?\n\nThe colors represent four levels. Extending (E) · Meeting expectations (M) · Consolidating (C) · Requires support (RS). A gray marker with a dash means there’s no rating yet, even if your child has started practicing. An outline shows the school’s rating. Once a quest has six scored entries, a solid color shows the practice level in Big Quest.\n\nLearn more ›"
+    },
+    {
+     "lang": "en",
+     "faq": "rewards",
+     "content": "What are stars, titles, and badges for?\n\nStars reward tasks where practice helps. Titles show how many quests your child can do securely. Badges recognize courage, perseverance, and curiosity, even when something does not work out. The knowledge tree grows with each secure quest: Every quest makes you grow. Perseverance, courage, and growth are recognized. Achievements stay.\n\nLearn more ›"
+    },
+    {
+     "lang": "en",
+     "manual": "practice-focus",
+     "content": "Practice settings and practice status\n\nOpen “Evaluations & Practice Settings” from the menu. Under “Automatic,” Big Quest adjusts the focus as your child practices and as new evaluations come in. “Manual” lets you choose the focus across subjects and pauses extra practice for Learning goals. Switching back to “Automatic” clears your manual selection.\n\nIn the overview, each marker represents one quest available for practice. Open a subject and select a topic to see the learning journey right below it. Select the same row again to close it.\n\nThe school evaluation shows the teacher’s assessment on that date. With fewer than six scored entries, Big Quest uses the latest available school rating for the quest’s main standard as a starting point. Showing the answer can count as an entry even if your child didn’t answer.\n\nAn outline shows the school’s rating. Without a school rating, the marker stays gray and shows a dash until the sixth scored entry. From then on, a solid color shows the practice level in Big Quest.\n\nThe grade-level percentage covers up to 20 recent answers at that level. Answers at other levels can also affect practice status. A confirmed Learning goal stays in the learning journey even if the current level changes.\n\nAfter a break of more than 21 days in this topic, the card shows the last recorded level and date. The break itself does not lower the level.\n\nEvaluations & Practice Settings\n›\nHow can I support my child?\n›\nHow Learning goals work\n›\nContents ›"
+    },
+    {
+     "lang": "en",
+     "manual": "rewards",
+     "content": "Rewards\n\nStars show what your child has earned while practicing. Badges recognize specific actions, such as taking on a challenge or finishing a practice sheet. A title reflects progress across quests.\n\nIn the knowledge tree, the first secure quest in a subject grows a branch. Other secure quests add leaves. A flower marks a new discovery.\n\nTo see how a particular topic is going, open a subject in the overview and choose the quest. The card shows the school evaluation and practice status separately.\n\nHow rewards work\n›\nUnderstanding practice status\n›\nContents ›"
+    },
+    {
+     "lang": "de",
+     "faq": "colors",
+     "content": "Was bedeuten die Farben?\n\nDie Farben stehen für vier Stufen. Extending (E) · Meeting expectations (M) · Consolidating (C) · Requires support (RS). Ist die Markierung grau und zeigt einen Strich, liegt noch keine Einstufung vor. Das gilt auch nach ersten Übungen. Eine Umrandung zeigt die Einschätzung der Schule. Sobald für eine Quest sechs gewertete Einträge vorliegen, zeigt die ausgefüllte Farbe den Übungsstand in Big Quest.\n\nMehr dazu ›"
+    },
+    {
+     "lang": "de",
+     "faq": "rewards",
+     "content": "Wofür gibt es Sterne, Titel und Abzeichen?\n\nSterne gibt es für Aufgaben, bei denen Üben lohnt. Titel zeigen, wie viele Quests Ihr Kind sicher kann. Abzeichen würdigen Mut, Ausdauer und Neugier, auch wenn etwas nicht klappt. Der Wissensbaum wächst mit jeder sicheren Quest: Every quest makes you grow. Gewürdigt werden Ausdauer, Mut und Wachstum. Erreichtes bleibt.\n\nMehr dazu ›"
+    },
+    {
+     "lang": "de",
+     "manual": "practice-focus",
+     "content": "Steuerung und Übungsstand\n\nÖffnen Sie im Menü „Evaluations & Aufgabensteuerung“. Im Modus „Automatisch“ passt Big Quest den Fokus an den Übungsstand und an neue Evaluations an. Bei „Manuell“ wählen Sie den Fokus für alle Fächer selbst. Das zusätzliche Üben der Learning goals pausiert. Beim Wechsel zurück zu „Automatisch“ entfällt Ihre manuelle Auswahl.\n\nIn der Fächerübersicht steht jede Markierung für eine zum Üben freigegebene Quest. Öffnen Sie ein Fach und wählen Sie ein Thema. Der Lernverlauf öffnet sich direkt darunter. Mit derselben Zeile schließen Sie ihn wieder.\n\nDie Evaluation zeigt die Einschätzung der Lehrkraft zum angegebenen Datum. Bei weniger als sechs gewerteten Einträgen dient die letzte verfügbare schulische Einstufung des Hauptstandards dieser Quest als Ausgangspunkt. Auch eine angezeigte Lösung ohne eigene Antwort kann als Eintrag zählen.\n\nEine Umrandung zeigt die Einschätzung der Schule. Fehlt eine schulische Einstufung, bleibt die Markierung bis zum sechsten gewerteten Eintrag grau mit Strich. Ab dann zeigt die ausgefüllte Farbe den Übungsstand in Big Quest.\n\nDer Prozentwert bezieht sich auf bis zu 20 der zuletzt gewerteten Antworten auf Klassenniveau. Auch Antworten auf anderen Stufen können den Übungsstand beeinflussen. Ein bestätigtes Learning goal bleibt im Lernverlauf sichtbar, auch wenn sich der Übungsstand ändert.\n\nNach mehr als 21 Tagen Pause in diesem Thema zeigt die Karte den letzten Stand mit Datum. Die Pause allein führt zu keiner Rückstufung.\n\nEvaluations & Aufgabensteuerung\n›\nWie kann ich mein Kind unterstützen?\n›\nWie Learning goals funktionieren\n›\nInhaltsverzeichnis ›"
+    },
+    {
+     "lang": "de",
+     "manual": "rewards",
+     "content": "Belohnungen\n\nSterne zeigen, was Ihr Kind beim Üben gesammelt hat. Abzeichen würdigen einzelne Schritte, etwa eine angenommene Herausforderung oder ein abgeschlossenes Übungsblatt. Ein Titel zeigt den Fortschritt über mehrere Quests hinweg.\n\nIm Wissensbaum wächst für die erste sichere Quest eines Fachs ein Ast. Weitere sichere Quests bringen Blätter hinzu. Eine Blüte steht für eine neue Entdeckung.\n\nWie es bei einem bestimmten Thema läuft, sehen Sie in der Übersicht. Öffnen Sie das Fach und wählen Sie die Quest. Die Karte zeigt die Evaluation der Schule und den Übungsstand getrennt.\n\nWie Belohnungen funktionieren\n›\nDen Übungsstand verstehen\n›\nInhaltsverzeichnis ›"
+    }
+   ],
+   "chromium": "141.0.7390.37",
+   "end": "2026-12-17T20:33:41.160Z"
+  },
+  {
+   "begin": "2026-12-17T20:33:41.194Z",
+   "commit": "f999dc247747cf19a751ff27fac7a0e8d792b085",
+   "index": "482ee861d67f70a0cec7b7ac699a5ce2937200d8656dc6cf33f3f0f70daa37d7",
+   "rows": [
+    {
+     "role": "adult",
+     "person": "alpha",
+     "width": 320,
+     "theme": "dark",
+     "lang": "en",
+     "topic": "round",
+     "direct": false,
+     "mark": "C",
+     "label": "Rounding Road · Big Quest · Consolidating (C)",
+     "visible": "Rounding to tens, hundreds and thousands – with the number line and the halfway point",
+     "history": "LEARNING JOURNEY School evaluation Nov 26, 2026 Extending (E) Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C) Grade-level questions 67% C 50% M 80% 4 of 6 correct on the first try.",
+     "ax": [
+      [
+       "StaticText",
+       "Rounding to tens, hundreds and thousands – with the number line and the halfway point"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Rounding Road · Big Quest · Consolidating (C)\": C\n  - text: Rounding to tens, hundreds and thousands – with the number line and the halfway point Learning journey\n  - list:\n    - listitem: School evaluation Nov 26, 2026 Extending (E)\n    - listitem: Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C)\n  - text: Grade-level questions 67%\n  - paragraph: 4 of 6 correct on the first try.\n  - group: School evaluation\n  - group: Practice details\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - text: needs practice\n  - button \"👀 View tasks\"\n  - button \"📄 Practice sheet\""
+    },
+    {
+     "role": "adult",
+     "person": "alpha",
+     "width": 320,
+     "theme": "dark",
+     "lang": "en",
+     "topic": "combos",
+     "direct": false,
+     "mark": "C",
+     "label": "Number Combinations · Big Quest · Consolidating (C)",
+     "visible": "Make a number in more than one way (e.g. 500 = 300 + 200)",
+     "history": "LEARNING JOURNEY Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C) Grade-level questions 67% C 50% M 80% 4 of 6 correct on the first try.",
+     "ax": [
+      [
+       "StaticText",
+       "Make a number in more than one way (e.g. 500 = 300 + 200)"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Number Combinations · Big Quest · Consolidating (C)\": C\n  - text: Make a number in more than one way (e.g. 500 = 300 + 200) Learning journey\n  - list:\n    - listitem: Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C)\n  - text: Grade-level questions 67%\n  - paragraph: 4 of 6 correct on the first try.\n  - group: Practice details\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - text: needs practice\n  - button \"👀 View tasks\"\n  - button \"📄 Practice sheet\""
+    },
+    {
+     "role": "adult",
+     "person": "alpha",
+     "width": 320,
+     "theme": "dark",
+     "lang": "en",
+     "topic": "wordprob",
+     "direct": false,
+     "mark": "C",
+     "label": "Word Problems · Big Quest · Consolidating (C)",
+     "visible": "Word problems: find the right numbers, then calculate step by step; also missing parts (278 + ? = 503)",
+     "history": "LEARNING JOURNEY Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C) Grade-level questions 67% C 50% M 80% 4 of 6 correct on the first try.",
+     "ax": [
+      [
+       "StaticText",
+       "Word problems: find the right numbers, then calculate step by step; also missing parts (278 + ? = 503)"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Word Problems · Big Quest · Consolidating (C)\": C\n  - text: \"Word problems: find the right numbers, then calculate step by step; also missing parts (278 + ? = 503) Learning journey\"\n  - list:\n    - listitem: Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C)\n  - text: Grade-level questions 67%\n  - paragraph: 4 of 6 correct on the first try.\n  - group: Practice details\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - text: needs practice\n  - button \"👀 View tasks\"\n  - button \"📄 Practice sheet\""
+    },
+    {
+     "role": "adult",
+     "person": "alpha",
+     "width": 320,
+     "theme": "dark",
+     "lang": "en",
+     "topic": "detective",
+     "direct": false,
+     "mark": "C",
+     "label": "Data Detective · Big Quest · Consolidating (C)",
+     "visible": "Read tables, estimate, compare with > and <",
+     "history": "LEARNING JOURNEY Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C) Grade-level questions 67% C 50% M 80% 4 of 6 correct on the first try.",
+     "ax": [
+      [
+       "StaticText",
+       "Read tables, estimate, compare with > and <"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Data Detective · Big Quest · Consolidating (C)\": C\n  - text: Read tables, estimate, compare with > and < Learning journey\n  - list:\n    - listitem: Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C)\n  - text: Grade-level questions 67%\n  - paragraph: 4 of 6 correct on the first try.\n  - group: Practice details\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - text: needs practice\n  - button \"👀 View tasks\"\n  - button \"📄 Practice sheet\""
+    },
+    {
+     "role": "adult",
+     "person": "alpha",
+     "width": 320,
+     "theme": "dark",
+     "lang": "en",
+     "topic": "numbers",
+     "direct": false,
+     "mark": "–",
+     "label": "Time & Numbers · Not yet rated",
+     "visible": "Time, number lines, and place value up to 9,999",
+     "history": "LEARNING JOURNEY No practice results are available for this topic yet.",
+     "ax": [
+      [
+       "StaticText",
+       "Time, number lines, and place value up to 9,999"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Time & Numbers · Not yet rated\": –\n  - text: Time, number lines, and place value up to 9,999 Learning journey\n  - paragraph: No practice results are available for this topic yet.\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - button \"👀 View tasks\"\n  - button \"📄 Practice sheet\""
+    },
+    {
+     "role": "adult",
+     "person": "alpha",
+     "width": 320,
+     "theme": "dark",
+     "lang": "en",
+     "topic": "round",
+     "direct": true,
+     "mark": "C",
+     "label": "Rounding Road · Big Quest · Consolidating (C)",
+     "visible": "Rounding to tens, hundreds and thousands – with the number line and the halfway point",
+     "history": "LEARNING JOURNEY School evaluation Nov 26, 2026 Extending (E) Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C) Grade-level questions 67% C 50% M 80% 4 of 6 correct on the first try.",
+     "ax": [
+      [
+       "StaticText",
+       "Rounding to tens, hundreds and thousands – with the number line and the halfway point"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Rounding Road · Big Quest · Consolidating (C)\": C\n  - text: Rounding to tens, hundreds and thousands – with the number line and the halfway point Learning journey\n  - list:\n    - listitem: School evaluation Nov 26, 2026 Extending (E)\n    - listitem: Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C)\n  - text: Grade-level questions 67%\n  - paragraph: 4 of 6 correct on the first try.\n  - group: School evaluation\n  - group: Practice details\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - text: needs practice\n  - button \"👀 View tasks\"\n  - button \"📄 Practice sheet\""
+    },
+    {
+     "role": "adult",
+     "person": "beta",
+     "width": 320,
+     "theme": "dark",
+     "lang": "en",
+     "topic": "round",
+     "direct": false,
+     "mark": "M",
+     "label": "Rounding Road · Big Quest · Meeting expectations (M)",
+     "visible": "Rounding to tens, hundreds and thousands – with the number line and the halfway point",
+     "history": "LEARNING JOURNEY Current practice level Dec 10, 2026 · Based on practice in Big Quest Meeting expectations (M) Grade-level questions 83% C 50% M 80% 5 of 6 correct on the first try.",
+     "ax": [
+      [
+       "StaticText",
+       "Rounding to tens, hundreds and thousands – with the number line and the halfway point"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Rounding Road · Big Quest · Meeting expectations (M)\": M\n  - text: Rounding to tens, hundreds and thousands – with the number line and the halfway point Learning journey\n  - list:\n    - listitem: Current practice level Dec 10, 2026 · Based on practice in Big Quest Meeting expectations (M)\n  - text: Grade-level questions 83%\n  - paragraph: 5 of 6 correct on the first try.\n  - group: Practice details\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - button \"👀 View tasks\"\n  - button \"📄 Practice sheet\""
+    },
+    {
+     "role": "adult",
+     "person": "beta",
+     "width": 320,
+     "theme": "dark",
+     "lang": "en",
+     "topic": "combos",
+     "direct": false,
+     "mark": "E",
+     "label": "Number Combinations · Big Quest · Extending (E)",
+     "visible": "Make a number in more than one way (e.g. 500 = 300 + 200)",
+     "history": "LEARNING JOURNEY Current practice level Dec 11, 2026 · Based on practice in Big Quest Extending (E) Grade-level questions 83% C 50% M 80% 5 of 6 correct on the first try.",
+     "ax": [
+      [
+       "StaticText",
+       "Make a number in more than one way (e.g. 500 = 300 + 200)"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Number Combinations · Big Quest · Extending (E)\": E\n  - text: Make a number in more than one way (e.g. 500 = 300 + 200) Learning journey\n  - list:\n    - listitem: Current practice level Dec 11, 2026 · Based on practice in Big Quest Extending (E)\n  - text: Grade-level questions 83%\n  - paragraph: 5 of 6 correct on the first try.\n  - group: Practice details\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - button \"👀 View tasks\"\n  - button \"📄 Practice sheet\""
+    },
+    {
+     "role": "adult",
+     "person": "beta",
+     "width": 320,
+     "theme": "dark",
+     "lang": "en",
+     "topic": "wordprob",
+     "direct": false,
+     "mark": "–",
+     "label": "Word Problems · Not yet rated",
+     "visible": "Word problems: find the right numbers, then calculate step by step; also missing parts (278 + ? = 503)",
+     "history": "LEARNING JOURNEY First results Dec 10, 2026 Not yet rated 1 of 6 scored entries There aren’t enough results to determine a practice level yet. 1 of 1 grade-level question correct on the first try.",
+     "ax": [
+      [
+       "StaticText",
+       "Word problems: find the right numbers, then calculate step by step; also missing parts (278 + ? = 503)"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Word Problems · Not yet rated\": –\n  - text: \"Word problems: find the right numbers, then calculate step by step; also missing parts (278 + ? = 503) Learning journey\"\n  - list:\n    - listitem: First results Dec 10, 2026 Not yet rated\n  - text: 1 of 6 scored entries There aren’t enough results to determine a practice level yet.\n  - paragraph: 1 of 1 grade-level question correct on the first try.\n  - group: Practice details\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - button \"👀 View tasks\"\n  - button \"📄 Practice sheet\""
+    },
+    {
+     "role": "adult",
+     "person": "beta",
+     "width": 320,
+     "theme": "dark",
+     "lang": "en",
+     "topic": "detective",
+     "direct": false,
+     "mark": "C",
+     "label": "Data Detective · Big Quest · Consolidating (C)",
+     "visible": "Read tables, estimate, compare with > and <",
+     "history": "LEARNING JOURNEY Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C) Grade-level questions 67% C 50% M 80% 4 of 6 correct on the first try.",
+     "ax": [
+      [
+       "StaticText",
+       "Read tables, estimate, compare with > and <"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Data Detective · Big Quest · Consolidating (C)\": C\n  - text: Read tables, estimate, compare with > and < Learning journey\n  - list:\n    - listitem: Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C)\n  - text: Grade-level questions 67%\n  - paragraph: 4 of 6 correct on the first try.\n  - group: Practice details\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - text: needs practice\n  - button \"👀 View tasks\"\n  - button \"📄 Practice sheet\""
+    },
+    {
+     "role": "adult",
+     "person": "beta",
+     "width": 320,
+     "theme": "dark",
+     "lang": "en",
+     "topic": "numbers",
+     "direct": false,
+     "mark": "M",
+     "label": "Time & Numbers · Big Quest · Meeting expectations (M)",
+     "visible": "Time, number lines, and place value up to 9,999",
+     "history": "LEARNING JOURNEY Last recorded practice level Nov 3, 2026 Meeting expectations (M) Grade-level questions 83% C 50% M 80% 5 of 6 correct on the first try.",
+     "ax": [
+      [
+       "StaticText",
+       "Time, number lines, and place value up to 9,999"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Time & Numbers · Big Quest · Meeting expectations (M)\": M\n  - text: Time, number lines, and place value up to 9,999 Learning journey\n  - list:\n    - listitem: Last recorded practice level Nov 3, 2026 Meeting expectations (M)\n  - text: Grade-level questions 83%\n  - paragraph: 5 of 6 correct on the first try.\n  - group: Last recorded practice details\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - button \"👀 View tasks\"\n  - button \"📄 Practice sheet\""
+    },
+    {
+     "role": "adult",
+     "person": "beta",
+     "width": 320,
+     "theme": "dark",
+     "lang": "en",
+     "topic": "combos",
+     "direct": true,
+     "mark": "E",
+     "label": "Number Combinations · Big Quest · Extending (E)",
+     "visible": "Make a number in more than one way (e.g. 500 = 300 + 200)",
+     "history": "LEARNING JOURNEY Current practice level Dec 11, 2026 · Based on practice in Big Quest Extending (E) Grade-level questions 83% C 50% M 80% 5 of 6 correct on the first try.",
+     "ax": [
+      [
+       "StaticText",
+       "Make a number in more than one way (e.g. 500 = 300 + 200)"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Number Combinations · Big Quest · Extending (E)\": E\n  - text: Make a number in more than one way (e.g. 500 = 300 + 200) Learning journey\n  - list:\n    - listitem: Current practice level Dec 11, 2026 · Based on practice in Big Quest Extending (E)\n  - text: Grade-level questions 83%\n  - paragraph: 5 of 6 correct on the first try.\n  - group: Practice details\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - button \"👀 View tasks\"\n  - button \"📄 Practice sheet\""
+    },
+    {
+     "role": "adult",
+     "person": "alpha",
+     "width": 320,
+     "theme": "dark",
+     "lang": "de",
+     "topic": "round",
+     "direct": false,
+     "mark": "C",
+     "label": "Rounding Road · Big Quest · Consolidating (C)",
+     "visible": "Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte",
+     "history": "LERNVERLAUF Evaluation der Schule 26.11.2026 Extending (E) Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C) Aufgaben auf Klassenniveau 67 % C 50% M 80% 4 von 6 beim ersten Versuch richtig.",
+     "ax": [
+      [
+       "StaticText",
+       "Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Rounding Road · Big Quest · Consolidating (C)\": C\n  - text: Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte Lernverlauf\n  - list:\n    - listitem: Evaluation der Schule 26.11.2026 Extending (E)\n    - listitem: Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C)\n  - text: Aufgaben auf Klassenniveau 67 %\n  - paragraph: 4 von 6 beim ersten Versuch richtig.\n  - group: Evaluation der Schule\n  - group: Details zum Übungsstand\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - text: braucht Übung\n  - button \"👀 Aufgaben ansehen\"\n  - button \"📄 Übungsblatt\""
+    },
+    {
+     "role": "adult",
+     "person": "alpha",
+     "width": 320,
+     "theme": "dark",
+     "lang": "de",
+     "topic": "combos",
+     "direct": false,
+     "mark": "C",
+     "label": "Number Combinations · Big Quest · Consolidating (C)",
+     "visible": "Eine Zahl auf mehreren Wegen bilden (z. B. 500 = 300 + 200)",
+     "history": "LERNVERLAUF Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C) Aufgaben auf Klassenniveau 67 % C 50% M 80% 4 von 6 beim ersten Versuch richtig.",
+     "ax": [
+      [
+       "StaticText",
+       "Eine Zahl auf mehreren Wegen bilden (z. B. 500 = 300 + 200)"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Number Combinations · Big Quest · Consolidating (C)\": C\n  - text: Eine Zahl auf mehreren Wegen bilden (z. B. 500 = 300 + 200) Lernverlauf\n  - list:\n    - listitem: Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C)\n  - text: Aufgaben auf Klassenniveau 67 %\n  - paragraph: 4 von 6 beim ersten Versuch richtig.\n  - group: Details zum Übungsstand\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - text: braucht Übung\n  - button \"👀 Aufgaben ansehen\"\n  - button \"📄 Übungsblatt\""
+    },
+    {
+     "role": "adult",
+     "person": "alpha",
+     "width": 320,
+     "theme": "dark",
+     "lang": "de",
+     "topic": "wordprob",
+     "direct": false,
+     "mark": "C",
+     "label": "Word Problems · Big Quest · Consolidating (C)",
+     "visible": "Sachaufgaben: die richtigen Zahlen finden, dann Schritt für Schritt rechnen; auch fehlende Teile (278 + ? = 503)",
+     "history": "LERNVERLAUF Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C) Aufgaben auf Klassenniveau 67 % C 50% M 80% 4 von 6 beim ersten Versuch richtig.",
+     "ax": [
+      [
+       "StaticText",
+       "Sachaufgaben: die richtigen Zahlen finden, dann Schritt für Schritt rechnen; auch fehlende Teile (278 + ? = 503)"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Word Problems · Big Quest · Consolidating (C)\": C\n  - text: \"Sachaufgaben: die richtigen Zahlen finden, dann Schritt für Schritt rechnen; auch fehlende Teile (278 + ? = 503) Lernverlauf\"\n  - list:\n    - listitem: Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C)\n  - text: Aufgaben auf Klassenniveau 67 %\n  - paragraph: 4 von 6 beim ersten Versuch richtig.\n  - group: Details zum Übungsstand\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - text: braucht Übung\n  - button \"👀 Aufgaben ansehen\"\n  - button \"📄 Übungsblatt\""
+    },
+    {
+     "role": "adult",
+     "person": "alpha",
+     "width": 320,
+     "theme": "dark",
+     "lang": "de",
+     "topic": "detective",
+     "direct": false,
+     "mark": "C",
+     "label": "Data Detective · Big Quest · Consolidating (C)",
+     "visible": "Tabellen lesen, schätzen, mit > und < vergleichen",
+     "history": "LERNVERLAUF Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C) Aufgaben auf Klassenniveau 67 % C 50% M 80% 4 von 6 beim ersten Versuch richtig.",
+     "ax": [
+      [
+       "StaticText",
+       "Tabellen lesen, schätzen, mit > und < vergleichen"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Data Detective · Big Quest · Consolidating (C)\": C\n  - text: Tabellen lesen, schätzen, mit > und < vergleichen Lernverlauf\n  - list:\n    - listitem: Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C)\n  - text: Aufgaben auf Klassenniveau 67 %\n  - paragraph: 4 von 6 beim ersten Versuch richtig.\n  - group: Details zum Übungsstand\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - text: braucht Übung\n  - button \"👀 Aufgaben ansehen\"\n  - button \"📄 Übungsblatt\""
+    },
+    {
+     "role": "adult",
+     "person": "alpha",
+     "width": 320,
+     "theme": "dark",
+     "lang": "de",
+     "topic": "numbers",
+     "direct": false,
+     "mark": "–",
+     "label": "Time & Numbers · Noch keine Einstufung",
+     "visible": "Uhrzeit, Zahlenstrahl und Stellenwert bis 9999",
+     "history": "LERNVERLAUF Für dieses Thema liegen noch keine Übungsergebnisse vor.",
+     "ax": [
+      [
+       "StaticText",
+       "Uhrzeit, Zahlenstrahl und Stellenwert bis 9999"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Time & Numbers · Noch keine Einstufung\": –\n  - text: Uhrzeit, Zahlenstrahl und Stellenwert bis 9999 Lernverlauf\n  - paragraph: Für dieses Thema liegen noch keine Übungsergebnisse vor.\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - button \"👀 Aufgaben ansehen\"\n  - button \"📄 Übungsblatt\""
+    },
+    {
+     "role": "adult",
+     "person": "alpha",
+     "width": 320,
+     "theme": "dark",
+     "lang": "de",
+     "topic": "round",
+     "direct": true,
+     "mark": "C",
+     "label": "Rounding Road · Big Quest · Consolidating (C)",
+     "visible": "Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte",
+     "history": "LERNVERLAUF Evaluation der Schule 26.11.2026 Extending (E) Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C) Aufgaben auf Klassenniveau 67 % C 50% M 80% 4 von 6 beim ersten Versuch richtig.",
+     "ax": [
+      [
+       "StaticText",
+       "Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Rounding Road · Big Quest · Consolidating (C)\": C\n  - text: Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte Lernverlauf\n  - list:\n    - listitem: Evaluation der Schule 26.11.2026 Extending (E)\n    - listitem: Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C)\n  - text: Aufgaben auf Klassenniveau 67 %\n  - paragraph: 4 von 6 beim ersten Versuch richtig.\n  - group: Evaluation der Schule\n  - group: Details zum Übungsstand\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - text: braucht Übung\n  - button \"👀 Aufgaben ansehen\"\n  - button \"📄 Übungsblatt\""
+    },
+    {
+     "role": "adult",
+     "person": "beta",
+     "width": 320,
+     "theme": "dark",
+     "lang": "de",
+     "topic": "round",
+     "direct": false,
+     "mark": "M",
+     "label": "Rounding Road · Big Quest · Meeting expectations (M)",
+     "visible": "Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte",
+     "history": "LERNVERLAUF Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Meeting expectations (M) Aufgaben auf Klassenniveau 83 % C 50% M 80% 5 von 6 beim ersten Versuch richtig.",
+     "ax": [
+      [
+       "StaticText",
+       "Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Rounding Road · Big Quest · Meeting expectations (M)\": M\n  - text: Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte Lernverlauf\n  - list:\n    - listitem: Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Meeting expectations (M)\n  - text: Aufgaben auf Klassenniveau 83 %\n  - paragraph: 5 von 6 beim ersten Versuch richtig.\n  - group: Details zum Übungsstand\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - button \"👀 Aufgaben ansehen\"\n  - button \"📄 Übungsblatt\""
+    },
+    {
+     "role": "adult",
+     "person": "beta",
+     "width": 320,
+     "theme": "dark",
+     "lang": "de",
+     "topic": "combos",
+     "direct": false,
+     "mark": "E",
+     "label": "Number Combinations · Big Quest · Extending (E)",
+     "visible": "Eine Zahl auf mehreren Wegen bilden (z. B. 500 = 300 + 200)",
+     "history": "LERNVERLAUF Aktueller Übungsstand 11.12.2026 · Aus Übungen in Big Quest Extending (E) Aufgaben auf Klassenniveau 83 % C 50% M 80% 5 von 6 beim ersten Versuch richtig.",
+     "ax": [
+      [
+       "StaticText",
+       "Eine Zahl auf mehreren Wegen bilden (z. B. 500 = 300 + 200)"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Number Combinations · Big Quest · Extending (E)\": E\n  - text: Eine Zahl auf mehreren Wegen bilden (z. B. 500 = 300 + 200) Lernverlauf\n  - list:\n    - listitem: Aktueller Übungsstand 11.12.2026 · Aus Übungen in Big Quest Extending (E)\n  - text: Aufgaben auf Klassenniveau 83 %\n  - paragraph: 5 von 6 beim ersten Versuch richtig.\n  - group: Details zum Übungsstand\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - button \"👀 Aufgaben ansehen\"\n  - button \"📄 Übungsblatt\""
+    },
+    {
+     "role": "adult",
+     "person": "beta",
+     "width": 320,
+     "theme": "dark",
+     "lang": "de",
+     "topic": "wordprob",
+     "direct": false,
+     "mark": "–",
+     "label": "Word Problems · Noch keine Einstufung",
+     "visible": "Sachaufgaben: die richtigen Zahlen finden, dann Schritt für Schritt rechnen; auch fehlende Teile (278 + ? = 503)",
+     "history": "LERNVERLAUF Erste Ergebnisse 10.12.2026 Noch nicht einschätzbar 1 von 6 gewerteten Einträgen Für eine Einstufung reichen die Ergebnisse noch nicht aus. 1 von 1 auf Klassenniveau beim ersten Versuch richtig.",
+     "ax": [
+      [
+       "StaticText",
+       "Sachaufgaben: die richtigen Zahlen finden, dann Schritt für Schritt rechnen; auch fehlende Teile (278 + ? = 503)"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Word Problems · Noch keine Einstufung\": –\n  - text: \"Sachaufgaben: die richtigen Zahlen finden, dann Schritt für Schritt rechnen; auch fehlende Teile (278 + ? = 503) Lernverlauf\"\n  - list:\n    - listitem: Erste Ergebnisse 10.12.2026 Noch nicht einschätzbar\n  - text: 1 von 6 gewerteten Einträgen Für eine Einstufung reichen die Ergebnisse noch nicht aus.\n  - paragraph: 1 von 1 auf Klassenniveau beim ersten Versuch richtig.\n  - group: Details zum Übungsstand\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - button \"👀 Aufgaben ansehen\"\n  - button \"📄 Übungsblatt\""
+    },
+    {
+     "role": "adult",
+     "person": "beta",
+     "width": 320,
+     "theme": "dark",
+     "lang": "de",
+     "topic": "detective",
+     "direct": false,
+     "mark": "C",
+     "label": "Data Detective · Big Quest · Consolidating (C)",
+     "visible": "Tabellen lesen, schätzen, mit > und < vergleichen",
+     "history": "LERNVERLAUF Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C) Aufgaben auf Klassenniveau 67 % C 50% M 80% 4 von 6 beim ersten Versuch richtig.",
+     "ax": [
+      [
+       "StaticText",
+       "Tabellen lesen, schätzen, mit > und < vergleichen"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Data Detective · Big Quest · Consolidating (C)\": C\n  - text: Tabellen lesen, schätzen, mit > und < vergleichen Lernverlauf\n  - list:\n    - listitem: Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C)\n  - text: Aufgaben auf Klassenniveau 67 %\n  - paragraph: 4 von 6 beim ersten Versuch richtig.\n  - group: Details zum Übungsstand\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - text: braucht Übung\n  - button \"👀 Aufgaben ansehen\"\n  - button \"📄 Übungsblatt\""
+    },
+    {
+     "role": "adult",
+     "person": "beta",
+     "width": 320,
+     "theme": "dark",
+     "lang": "de",
+     "topic": "numbers",
+     "direct": false,
+     "mark": "M",
+     "label": "Time & Numbers · Big Quest · Meeting expectations (M)",
+     "visible": "Uhrzeit, Zahlenstrahl und Stellenwert bis 9999",
+     "history": "LERNVERLAUF Letzter Übungsstand 03.11.2026 Meeting expectations (M) Aufgaben auf Klassenniveau 83 % C 50% M 80% 5 von 6 beim ersten Versuch richtig.",
+     "ax": [
+      [
+       "StaticText",
+       "Uhrzeit, Zahlenstrahl und Stellenwert bis 9999"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Time & Numbers · Big Quest · Meeting expectations (M)\": M\n  - text: Uhrzeit, Zahlenstrahl und Stellenwert bis 9999 Lernverlauf\n  - list:\n    - listitem: Letzter Übungsstand 03.11.2026 Meeting expectations (M)\n  - text: Aufgaben auf Klassenniveau 83 %\n  - paragraph: 5 von 6 beim ersten Versuch richtig.\n  - group: Details zum letzten Übungsstand\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - button \"👀 Aufgaben ansehen\"\n  - button \"📄 Übungsblatt\""
+    },
+    {
+     "role": "adult",
+     "person": "beta",
+     "width": 320,
+     "theme": "dark",
+     "lang": "de",
+     "topic": "combos",
+     "direct": true,
+     "mark": "E",
+     "label": "Number Combinations · Big Quest · Extending (E)",
+     "visible": "Eine Zahl auf mehreren Wegen bilden (z. B. 500 = 300 + 200)",
+     "history": "LERNVERLAUF Aktueller Übungsstand 11.12.2026 · Aus Übungen in Big Quest Extending (E) Aufgaben auf Klassenniveau 83 % C 50% M 80% 5 von 6 beim ersten Versuch richtig.",
+     "ax": [
+      [
+       "StaticText",
+       "Eine Zahl auf mehreren Wegen bilden (z. B. 500 = 300 + 200)"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Number Combinations · Big Quest · Extending (E)\": E\n  - text: Eine Zahl auf mehreren Wegen bilden (z. B. 500 = 300 + 200) Lernverlauf\n  - list:\n    - listitem: Aktueller Übungsstand 11.12.2026 · Aus Übungen in Big Quest Extending (E)\n  - text: Aufgaben auf Klassenniveau 83 %\n  - paragraph: 5 von 6 beim ersten Versuch richtig.\n  - group: Details zum Übungsstand\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - button \"👀 Aufgaben ansehen\"\n  - button \"📄 Übungsblatt\""
+    },
+    {
+     "role": "adult",
+     "person": "alpha",
+     "width": 1280,
+     "theme": "light",
+     "lang": "en",
+     "topic": "round",
+     "direct": false,
+     "mark": "C",
+     "label": "Rounding Road · Big Quest · Consolidating (C)",
+     "visible": "Rounding to tens, hundreds and thousands – with the number line and the halfway point",
+     "history": "LEARNING JOURNEY School evaluation Nov 26, 2026 Extending (E) Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C) Grade-level questions 67% C 50% M 80% 4 of 6 correct on the first try.",
+     "ax": [
+      [
+       "StaticText",
+       "Rounding to tens, hundreds and thousands – with the number line and the halfway point"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Rounding Road · Big Quest · Consolidating (C)\": C\n  - text: Rounding to tens, hundreds and thousands – with the number line and the halfway point Learning journey\n  - list:\n    - listitem: School evaluation Nov 26, 2026 Extending (E)\n    - listitem: Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C)\n  - text: Grade-level questions 67%\n  - paragraph: 4 of 6 correct on the first try.\n  - group: School evaluation\n  - group: Practice details\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - text: needs practice\n  - button \"👀 View tasks\"\n  - button \"📄 Practice sheet\""
+    },
+    {
+     "role": "adult",
+     "person": "alpha",
+     "width": 1280,
+     "theme": "light",
+     "lang": "en",
+     "topic": "combos",
+     "direct": false,
+     "mark": "C",
+     "label": "Number Combinations · Big Quest · Consolidating (C)",
+     "visible": "Make a number in more than one way (e.g. 500 = 300 + 200)",
+     "history": "LEARNING JOURNEY Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C) Grade-level questions 67% C 50% M 80% 4 of 6 correct on the first try.",
+     "ax": [
+      [
+       "StaticText",
+       "Make a number in more than one way (e.g. 500 = 300 + 200)"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Number Combinations · Big Quest · Consolidating (C)\": C\n  - text: Make a number in more than one way (e.g. 500 = 300 + 200) Learning journey\n  - list:\n    - listitem: Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C)\n  - text: Grade-level questions 67%\n  - paragraph: 4 of 6 correct on the first try.\n  - group: Practice details\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - text: needs practice\n  - button \"👀 View tasks\"\n  - button \"📄 Practice sheet\""
+    },
+    {
+     "role": "adult",
+     "person": "alpha",
+     "width": 1280,
+     "theme": "light",
+     "lang": "en",
+     "topic": "wordprob",
+     "direct": false,
+     "mark": "C",
+     "label": "Word Problems · Big Quest · Consolidating (C)",
+     "visible": "Word problems: find the right numbers, then calculate step by step; also missing parts (278 + ? = 503)",
+     "history": "LEARNING JOURNEY Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C) Grade-level questions 67% C 50% M 80% 4 of 6 correct on the first try.",
+     "ax": [
+      [
+       "StaticText",
+       "Word problems: find the right numbers, then calculate step by step; also missing parts (278 + ? = 503)"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Word Problems · Big Quest · Consolidating (C)\": C\n  - text: \"Word problems: find the right numbers, then calculate step by step; also missing parts (278 + ? = 503) Learning journey\"\n  - list:\n    - listitem: Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C)\n  - text: Grade-level questions 67%\n  - paragraph: 4 of 6 correct on the first try.\n  - group: Practice details\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - text: needs practice\n  - button \"👀 View tasks\"\n  - button \"📄 Practice sheet\""
+    },
+    {
+     "role": "adult",
+     "person": "alpha",
+     "width": 1280,
+     "theme": "light",
+     "lang": "en",
+     "topic": "detective",
+     "direct": false,
+     "mark": "C",
+     "label": "Data Detective · Big Quest · Consolidating (C)",
+     "visible": "Read tables, estimate, compare with > and <",
+     "history": "LEARNING JOURNEY Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C) Grade-level questions 67% C 50% M 80% 4 of 6 correct on the first try.",
+     "ax": [
+      [
+       "StaticText",
+       "Read tables, estimate, compare with > and <"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Data Detective · Big Quest · Consolidating (C)\": C\n  - text: Read tables, estimate, compare with > and < Learning journey\n  - list:\n    - listitem: Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C)\n  - text: Grade-level questions 67%\n  - paragraph: 4 of 6 correct on the first try.\n  - group: Practice details\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - text: needs practice\n  - button \"👀 View tasks\"\n  - button \"📄 Practice sheet\""
+    },
+    {
+     "role": "adult",
+     "person": "alpha",
+     "width": 1280,
+     "theme": "light",
+     "lang": "en",
+     "topic": "numbers",
+     "direct": false,
+     "mark": "–",
+     "label": "Time & Numbers · Not yet rated",
+     "visible": "Time, number lines, and place value up to 9,999",
+     "history": "LEARNING JOURNEY No practice results are available for this topic yet.",
+     "ax": [
+      [
+       "StaticText",
+       "Time, number lines, and place value up to 9,999"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Time & Numbers · Not yet rated\": –\n  - text: Time, number lines, and place value up to 9,999 Learning journey\n  - paragraph: No practice results are available for this topic yet.\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - button \"👀 View tasks\"\n  - button \"📄 Practice sheet\""
+    },
+    {
+     "role": "adult",
+     "person": "alpha",
+     "width": 1280,
+     "theme": "light",
+     "lang": "en",
+     "topic": "round",
+     "direct": true,
+     "mark": "C",
+     "label": "Rounding Road · Big Quest · Consolidating (C)",
+     "visible": "Rounding to tens, hundreds and thousands – with the number line and the halfway point",
+     "history": "LEARNING JOURNEY School evaluation Nov 26, 2026 Extending (E) Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C) Grade-level questions 67% C 50% M 80% 4 of 6 correct on the first try.",
+     "ax": [
+      [
+       "StaticText",
+       "Rounding to tens, hundreds and thousands – with the number line and the halfway point"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Rounding Road · Big Quest · Consolidating (C)\": C\n  - text: Rounding to tens, hundreds and thousands – with the number line and the halfway point Learning journey\n  - list:\n    - listitem: School evaluation Nov 26, 2026 Extending (E)\n    - listitem: Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C)\n  - text: Grade-level questions 67%\n  - paragraph: 4 of 6 correct on the first try.\n  - group: School evaluation\n  - group: Practice details\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - text: needs practice\n  - button \"👀 View tasks\"\n  - button \"📄 Practice sheet\""
+    },
+    {
+     "role": "adult",
+     "person": "beta",
+     "width": 1280,
+     "theme": "light",
+     "lang": "en",
+     "topic": "round",
+     "direct": false,
+     "mark": "M",
+     "label": "Rounding Road · Big Quest · Meeting expectations (M)",
+     "visible": "Rounding to tens, hundreds and thousands – with the number line and the halfway point",
+     "history": "LEARNING JOURNEY Current practice level Dec 10, 2026 · Based on practice in Big Quest Meeting expectations (M) Grade-level questions 83% C 50% M 80% 5 of 6 correct on the first try.",
+     "ax": [
+      [
+       "StaticText",
+       "Rounding to tens, hundreds and thousands – with the number line and the halfway point"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Rounding Road · Big Quest · Meeting expectations (M)\": M\n  - text: Rounding to tens, hundreds and thousands – with the number line and the halfway point Learning journey\n  - list:\n    - listitem: Current practice level Dec 10, 2026 · Based on practice in Big Quest Meeting expectations (M)\n  - text: Grade-level questions 83%\n  - paragraph: 5 of 6 correct on the first try.\n  - group: Practice details\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - button \"👀 View tasks\"\n  - button \"📄 Practice sheet\""
+    },
+    {
+     "role": "adult",
+     "person": "beta",
+     "width": 1280,
+     "theme": "light",
+     "lang": "en",
+     "topic": "combos",
+     "direct": false,
+     "mark": "E",
+     "label": "Number Combinations · Big Quest · Extending (E)",
+     "visible": "Make a number in more than one way (e.g. 500 = 300 + 200)",
+     "history": "LEARNING JOURNEY Current practice level Dec 11, 2026 · Based on practice in Big Quest Extending (E) Grade-level questions 83% C 50% M 80% 5 of 6 correct on the first try.",
+     "ax": [
+      [
+       "StaticText",
+       "Make a number in more than one way (e.g. 500 = 300 + 200)"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Number Combinations · Big Quest · Extending (E)\": E\n  - text: Make a number in more than one way (e.g. 500 = 300 + 200) Learning journey\n  - list:\n    - listitem: Current practice level Dec 11, 2026 · Based on practice in Big Quest Extending (E)\n  - text: Grade-level questions 83%\n  - paragraph: 5 of 6 correct on the first try.\n  - group: Practice details\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - button \"👀 View tasks\"\n  - button \"📄 Practice sheet\""
+    },
+    {
+     "role": "adult",
+     "person": "beta",
+     "width": 1280,
+     "theme": "light",
+     "lang": "en",
+     "topic": "wordprob",
+     "direct": false,
+     "mark": "–",
+     "label": "Word Problems · Not yet rated",
+     "visible": "Word problems: find the right numbers, then calculate step by step; also missing parts (278 + ? = 503)",
+     "history": "LEARNING JOURNEY First results Dec 10, 2026 Not yet rated 1 of 6 scored entries There aren’t enough results to determine a practice level yet. 1 of 1 grade-level question correct on the first try.",
+     "ax": [
+      [
+       "StaticText",
+       "Word problems: find the right numbers, then calculate step by step; also missing parts (278 + ? = 503)"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Word Problems · Not yet rated\": –\n  - text: \"Word problems: find the right numbers, then calculate step by step; also missing parts (278 + ? = 503) Learning journey\"\n  - list:\n    - listitem: First results Dec 10, 2026 Not yet rated\n  - text: 1 of 6 scored entries There aren’t enough results to determine a practice level yet.\n  - paragraph: 1 of 1 grade-level question correct on the first try.\n  - group: Practice details\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - button \"👀 View tasks\"\n  - button \"📄 Practice sheet\""
+    },
+    {
+     "role": "adult",
+     "person": "beta",
+     "width": 1280,
+     "theme": "light",
+     "lang": "en",
+     "topic": "detective",
+     "direct": false,
+     "mark": "C",
+     "label": "Data Detective · Big Quest · Consolidating (C)",
+     "visible": "Read tables, estimate, compare with > and <",
+     "history": "LEARNING JOURNEY Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C) Grade-level questions 67% C 50% M 80% 4 of 6 correct on the first try.",
+     "ax": [
+      [
+       "StaticText",
+       "Read tables, estimate, compare with > and <"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Data Detective · Big Quest · Consolidating (C)\": C\n  - text: Read tables, estimate, compare with > and < Learning journey\n  - list:\n    - listitem: Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C)\n  - text: Grade-level questions 67%\n  - paragraph: 4 of 6 correct on the first try.\n  - group: Practice details\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - text: needs practice\n  - button \"👀 View tasks\"\n  - button \"📄 Practice sheet\""
+    },
+    {
+     "role": "adult",
+     "person": "beta",
+     "width": 1280,
+     "theme": "light",
+     "lang": "en",
+     "topic": "numbers",
+     "direct": false,
+     "mark": "M",
+     "label": "Time & Numbers · Big Quest · Meeting expectations (M)",
+     "visible": "Time, number lines, and place value up to 9,999",
+     "history": "LEARNING JOURNEY Last recorded practice level Nov 3, 2026 Meeting expectations (M) Grade-level questions 83% C 50% M 80% 5 of 6 correct on the first try.",
+     "ax": [
+      [
+       "StaticText",
+       "Time, number lines, and place value up to 9,999"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Time & Numbers · Big Quest · Meeting expectations (M)\": M\n  - text: Time, number lines, and place value up to 9,999 Learning journey\n  - list:\n    - listitem: Last recorded practice level Nov 3, 2026 Meeting expectations (M)\n  - text: Grade-level questions 83%\n  - paragraph: 5 of 6 correct on the first try.\n  - group: Last recorded practice details\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - button \"👀 View tasks\"\n  - button \"📄 Practice sheet\""
+    },
+    {
+     "role": "adult",
+     "person": "beta",
+     "width": 1280,
+     "theme": "light",
+     "lang": "en",
+     "topic": "combos",
+     "direct": true,
+     "mark": "E",
+     "label": "Number Combinations · Big Quest · Extending (E)",
+     "visible": "Make a number in more than one way (e.g. 500 = 300 + 200)",
+     "history": "LEARNING JOURNEY Current practice level Dec 11, 2026 · Based on practice in Big Quest Extending (E) Grade-level questions 83% C 50% M 80% 5 of 6 correct on the first try.",
+     "ax": [
+      [
+       "StaticText",
+       "Make a number in more than one way (e.g. 500 = 300 + 200)"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Number Combinations · Big Quest · Extending (E)\": E\n  - text: Make a number in more than one way (e.g. 500 = 300 + 200) Learning journey\n  - list:\n    - listitem: Current practice level Dec 11, 2026 · Based on practice in Big Quest Extending (E)\n  - text: Grade-level questions 83%\n  - paragraph: 5 of 6 correct on the first try.\n  - group: Practice details\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - button \"👀 View tasks\"\n  - button \"📄 Practice sheet\""
+    },
+    {
+     "role": "adult",
+     "person": "alpha",
+     "width": 1280,
+     "theme": "light",
+     "lang": "de",
+     "topic": "round",
+     "direct": false,
+     "mark": "C",
+     "label": "Rounding Road · Big Quest · Consolidating (C)",
+     "visible": "Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte",
+     "history": "LERNVERLAUF Evaluation der Schule 26.11.2026 Extending (E) Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C) Aufgaben auf Klassenniveau 67 % C 50% M 80% 4 von 6 beim ersten Versuch richtig.",
+     "ax": [
+      [
+       "StaticText",
+       "Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Rounding Road · Big Quest · Consolidating (C)\": C\n  - text: Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte Lernverlauf\n  - list:\n    - listitem: Evaluation der Schule 26.11.2026 Extending (E)\n    - listitem: Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C)\n  - text: Aufgaben auf Klassenniveau 67 %\n  - paragraph: 4 von 6 beim ersten Versuch richtig.\n  - group: Evaluation der Schule\n  - group: Details zum Übungsstand\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - text: braucht Übung\n  - button \"👀 Aufgaben ansehen\"\n  - button \"📄 Übungsblatt\""
+    },
+    {
+     "role": "adult",
+     "person": "alpha",
+     "width": 1280,
+     "theme": "light",
+     "lang": "de",
+     "topic": "combos",
+     "direct": false,
+     "mark": "C",
+     "label": "Number Combinations · Big Quest · Consolidating (C)",
+     "visible": "Eine Zahl auf mehreren Wegen bilden (z. B. 500 = 300 + 200)",
+     "history": "LERNVERLAUF Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C) Aufgaben auf Klassenniveau 67 % C 50% M 80% 4 von 6 beim ersten Versuch richtig.",
+     "ax": [
+      [
+       "StaticText",
+       "Eine Zahl auf mehreren Wegen bilden (z. B. 500 = 300 + 200)"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Number Combinations · Big Quest · Consolidating (C)\": C\n  - text: Eine Zahl auf mehreren Wegen bilden (z. B. 500 = 300 + 200) Lernverlauf\n  - list:\n    - listitem: Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C)\n  - text: Aufgaben auf Klassenniveau 67 %\n  - paragraph: 4 von 6 beim ersten Versuch richtig.\n  - group: Details zum Übungsstand\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - text: braucht Übung\n  - button \"👀 Aufgaben ansehen\"\n  - button \"📄 Übungsblatt\""
+    },
+    {
+     "role": "adult",
+     "person": "alpha",
+     "width": 1280,
+     "theme": "light",
+     "lang": "de",
+     "topic": "wordprob",
+     "direct": false,
+     "mark": "C",
+     "label": "Word Problems · Big Quest · Consolidating (C)",
+     "visible": "Sachaufgaben: die richtigen Zahlen finden, dann Schritt für Schritt rechnen; auch fehlende Teile (278 + ? = 503)",
+     "history": "LERNVERLAUF Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C) Aufgaben auf Klassenniveau 67 % C 50% M 80% 4 von 6 beim ersten Versuch richtig.",
+     "ax": [
+      [
+       "StaticText",
+       "Sachaufgaben: die richtigen Zahlen finden, dann Schritt für Schritt rechnen; auch fehlende Teile (278 + ? = 503)"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Word Problems · Big Quest · Consolidating (C)\": C\n  - text: \"Sachaufgaben: die richtigen Zahlen finden, dann Schritt für Schritt rechnen; auch fehlende Teile (278 + ? = 503) Lernverlauf\"\n  - list:\n    - listitem: Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C)\n  - text: Aufgaben auf Klassenniveau 67 %\n  - paragraph: 4 von 6 beim ersten Versuch richtig.\n  - group: Details zum Übungsstand\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - text: braucht Übung\n  - button \"👀 Aufgaben ansehen\"\n  - button \"📄 Übungsblatt\""
+    },
+    {
+     "role": "adult",
+     "person": "alpha",
+     "width": 1280,
+     "theme": "light",
+     "lang": "de",
+     "topic": "detective",
+     "direct": false,
+     "mark": "C",
+     "label": "Data Detective · Big Quest · Consolidating (C)",
+     "visible": "Tabellen lesen, schätzen, mit > und < vergleichen",
+     "history": "LERNVERLAUF Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C) Aufgaben auf Klassenniveau 67 % C 50% M 80% 4 von 6 beim ersten Versuch richtig.",
+     "ax": [
+      [
+       "StaticText",
+       "Tabellen lesen, schätzen, mit > und < vergleichen"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Data Detective · Big Quest · Consolidating (C)\": C\n  - text: Tabellen lesen, schätzen, mit > und < vergleichen Lernverlauf\n  - list:\n    - listitem: Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C)\n  - text: Aufgaben auf Klassenniveau 67 %\n  - paragraph: 4 von 6 beim ersten Versuch richtig.\n  - group: Details zum Übungsstand\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - text: braucht Übung\n  - button \"👀 Aufgaben ansehen\"\n  - button \"📄 Übungsblatt\""
+    },
+    {
+     "role": "adult",
+     "person": "alpha",
+     "width": 1280,
+     "theme": "light",
+     "lang": "de",
+     "topic": "numbers",
+     "direct": false,
+     "mark": "–",
+     "label": "Time & Numbers · Noch keine Einstufung",
+     "visible": "Uhrzeit, Zahlenstrahl und Stellenwert bis 9999",
+     "history": "LERNVERLAUF Für dieses Thema liegen noch keine Übungsergebnisse vor.",
+     "ax": [
+      [
+       "StaticText",
+       "Uhrzeit, Zahlenstrahl und Stellenwert bis 9999"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Time & Numbers · Noch keine Einstufung\": –\n  - text: Uhrzeit, Zahlenstrahl und Stellenwert bis 9999 Lernverlauf\n  - paragraph: Für dieses Thema liegen noch keine Übungsergebnisse vor.\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - button \"👀 Aufgaben ansehen\"\n  - button \"📄 Übungsblatt\""
+    },
+    {
+     "role": "adult",
+     "person": "alpha",
+     "width": 1280,
+     "theme": "light",
+     "lang": "de",
+     "topic": "round",
+     "direct": true,
+     "mark": "C",
+     "label": "Rounding Road · Big Quest · Consolidating (C)",
+     "visible": "Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte",
+     "history": "LERNVERLAUF Evaluation der Schule 26.11.2026 Extending (E) Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C) Aufgaben auf Klassenniveau 67 % C 50% M 80% 4 von 6 beim ersten Versuch richtig.",
+     "ax": [
+      [
+       "StaticText",
+       "Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Rounding Road · Big Quest · Consolidating (C)\": C\n  - text: Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte Lernverlauf\n  - list:\n    - listitem: Evaluation der Schule 26.11.2026 Extending (E)\n    - listitem: Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C)\n  - text: Aufgaben auf Klassenniveau 67 %\n  - paragraph: 4 von 6 beim ersten Versuch richtig.\n  - group: Evaluation der Schule\n  - group: Details zum Übungsstand\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - text: braucht Übung\n  - button \"👀 Aufgaben ansehen\"\n  - button \"📄 Übungsblatt\""
+    },
+    {
+     "role": "adult",
+     "person": "beta",
+     "width": 1280,
+     "theme": "light",
+     "lang": "de",
+     "topic": "round",
+     "direct": false,
+     "mark": "M",
+     "label": "Rounding Road · Big Quest · Meeting expectations (M)",
+     "visible": "Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte",
+     "history": "LERNVERLAUF Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Meeting expectations (M) Aufgaben auf Klassenniveau 83 % C 50% M 80% 5 von 6 beim ersten Versuch richtig.",
+     "ax": [
+      [
+       "StaticText",
+       "Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Rounding Road · Big Quest · Meeting expectations (M)\": M\n  - text: Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte Lernverlauf\n  - list:\n    - listitem: Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Meeting expectations (M)\n  - text: Aufgaben auf Klassenniveau 83 %\n  - paragraph: 5 von 6 beim ersten Versuch richtig.\n  - group: Details zum Übungsstand\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - button \"👀 Aufgaben ansehen\"\n  - button \"📄 Übungsblatt\""
+    },
+    {
+     "role": "adult",
+     "person": "beta",
+     "width": 1280,
+     "theme": "light",
+     "lang": "de",
+     "topic": "combos",
+     "direct": false,
+     "mark": "E",
+     "label": "Number Combinations · Big Quest · Extending (E)",
+     "visible": "Eine Zahl auf mehreren Wegen bilden (z. B. 500 = 300 + 200)",
+     "history": "LERNVERLAUF Aktueller Übungsstand 11.12.2026 · Aus Übungen in Big Quest Extending (E) Aufgaben auf Klassenniveau 83 % C 50% M 80% 5 von 6 beim ersten Versuch richtig.",
+     "ax": [
+      [
+       "StaticText",
+       "Eine Zahl auf mehreren Wegen bilden (z. B. 500 = 300 + 200)"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Number Combinations · Big Quest · Extending (E)\": E\n  - text: Eine Zahl auf mehreren Wegen bilden (z. B. 500 = 300 + 200) Lernverlauf\n  - list:\n    - listitem: Aktueller Übungsstand 11.12.2026 · Aus Übungen in Big Quest Extending (E)\n  - text: Aufgaben auf Klassenniveau 83 %\n  - paragraph: 5 von 6 beim ersten Versuch richtig.\n  - group: Details zum Übungsstand\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - button \"👀 Aufgaben ansehen\"\n  - button \"📄 Übungsblatt\""
+    },
+    {
+     "role": "adult",
+     "person": "beta",
+     "width": 1280,
+     "theme": "light",
+     "lang": "de",
+     "topic": "wordprob",
+     "direct": false,
+     "mark": "–",
+     "label": "Word Problems · Noch keine Einstufung",
+     "visible": "Sachaufgaben: die richtigen Zahlen finden, dann Schritt für Schritt rechnen; auch fehlende Teile (278 + ? = 503)",
+     "history": "LERNVERLAUF Erste Ergebnisse 10.12.2026 Noch nicht einschätzbar 1 von 6 gewerteten Einträgen Für eine Einstufung reichen die Ergebnisse noch nicht aus. 1 von 1 auf Klassenniveau beim ersten Versuch richtig.",
+     "ax": [
+      [
+       "StaticText",
+       "Sachaufgaben: die richtigen Zahlen finden, dann Schritt für Schritt rechnen; auch fehlende Teile (278 + ? = 503)"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Word Problems · Noch keine Einstufung\": –\n  - text: \"Sachaufgaben: die richtigen Zahlen finden, dann Schritt für Schritt rechnen; auch fehlende Teile (278 + ? = 503) Lernverlauf\"\n  - list:\n    - listitem: Erste Ergebnisse 10.12.2026 Noch nicht einschätzbar\n  - text: 1 von 6 gewerteten Einträgen Für eine Einstufung reichen die Ergebnisse noch nicht aus.\n  - paragraph: 1 von 1 auf Klassenniveau beim ersten Versuch richtig.\n  - group: Details zum Übungsstand\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - button \"👀 Aufgaben ansehen\"\n  - button \"📄 Übungsblatt\""
+    },
+    {
+     "role": "adult",
+     "person": "beta",
+     "width": 1280,
+     "theme": "light",
+     "lang": "de",
+     "topic": "detective",
+     "direct": false,
+     "mark": "C",
+     "label": "Data Detective · Big Quest · Consolidating (C)",
+     "visible": "Tabellen lesen, schätzen, mit > und < vergleichen",
+     "history": "LERNVERLAUF Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C) Aufgaben auf Klassenniveau 67 % C 50% M 80% 4 von 6 beim ersten Versuch richtig.",
+     "ax": [
+      [
+       "StaticText",
+       "Tabellen lesen, schätzen, mit > und < vergleichen"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Data Detective · Big Quest · Consolidating (C)\": C\n  - text: Tabellen lesen, schätzen, mit > und < vergleichen Lernverlauf\n  - list:\n    - listitem: Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C)\n  - text: Aufgaben auf Klassenniveau 67 %\n  - paragraph: 4 von 6 beim ersten Versuch richtig.\n  - group: Details zum Übungsstand\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - text: braucht Übung\n  - button \"👀 Aufgaben ansehen\"\n  - button \"📄 Übungsblatt\""
+    },
+    {
+     "role": "adult",
+     "person": "beta",
+     "width": 1280,
+     "theme": "light",
+     "lang": "de",
+     "topic": "numbers",
+     "direct": false,
+     "mark": "M",
+     "label": "Time & Numbers · Big Quest · Meeting expectations (M)",
+     "visible": "Uhrzeit, Zahlenstrahl und Stellenwert bis 9999",
+     "history": "LERNVERLAUF Letzter Übungsstand 03.11.2026 Meeting expectations (M) Aufgaben auf Klassenniveau 83 % C 50% M 80% 5 von 6 beim ersten Versuch richtig.",
+     "ax": [
+      [
+       "StaticText",
+       "Uhrzeit, Zahlenstrahl und Stellenwert bis 9999"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Time & Numbers · Big Quest · Meeting expectations (M)\": M\n  - text: Uhrzeit, Zahlenstrahl und Stellenwert bis 9999 Lernverlauf\n  - list:\n    - listitem: Letzter Übungsstand 03.11.2026 Meeting expectations (M)\n  - text: Aufgaben auf Klassenniveau 83 %\n  - paragraph: 5 von 6 beim ersten Versuch richtig.\n  - group: Details zum letzten Übungsstand\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - button \"👀 Aufgaben ansehen\"\n  - button \"📄 Übungsblatt\""
+    },
+    {
+     "role": "adult",
+     "person": "beta",
+     "width": 1280,
+     "theme": "light",
+     "lang": "de",
+     "topic": "combos",
+     "direct": true,
+     "mark": "E",
+     "label": "Number Combinations · Big Quest · Extending (E)",
+     "visible": "Eine Zahl auf mehreren Wegen bilden (z. B. 500 = 300 + 200)",
+     "history": "LERNVERLAUF Aktueller Übungsstand 11.12.2026 · Aus Übungen in Big Quest Extending (E) Aufgaben auf Klassenniveau 83 % C 50% M 80% 5 von 6 beim ersten Versuch richtig.",
+     "ax": [
+      [
+       "StaticText",
+       "Eine Zahl auf mehreren Wegen bilden (z. B. 500 = 300 + 200)"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Number Combinations · Big Quest · Extending (E)\": E\n  - text: Eine Zahl auf mehreren Wegen bilden (z. B. 500 = 300 + 200) Lernverlauf\n  - list:\n    - listitem: Aktueller Übungsstand 11.12.2026 · Aus Übungen in Big Quest Extending (E)\n  - text: Aufgaben auf Klassenniveau 83 %\n  - paragraph: 5 von 6 beim ersten Versuch richtig.\n  - group: Details zum Übungsstand\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - button \"👀 Aufgaben ansehen\"\n  - button \"📄 Übungsblatt\""
+    },
+    {
+     "role": "teach",
+     "person": "alpha",
+     "width": 320,
+     "theme": "light",
+     "lang": "en",
+     "topic": "round",
+     "direct": false,
+     "mark": "C",
+     "label": "Rounding Road · Big Quest · Consolidating (C)",
+     "visible": "Rounding to tens, hundreds and thousands – with the number line and the halfway point",
+     "history": "LEARNING JOURNEY Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C) Grade-level questions 67% C 50% M 80% 4 of 6 correct on the first try.",
+     "ax": [
+      [
+       "StaticText",
+       "Rounding to tens, hundreds and thousands – with the number line and the halfway point"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Rounding Road · Big Quest · Consolidating (C)\": C\n  - text: Rounding to tens, hundreds and thousands – with the number line and the halfway point Learning journey\n  - list:\n    - listitem: Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C)\n  - text: Grade-level questions 67%\n  - paragraph: 4 of 6 correct on the first try.\n  - group: Practice details\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - text: needs practice\n  - button \"👀 View tasks\""
+    },
+    {
+     "role": "teach",
+     "person": "alpha",
+     "width": 320,
+     "theme": "light",
+     "lang": "en",
+     "topic": "combos",
+     "direct": false,
+     "mark": "C",
+     "label": "Number Combinations · Big Quest · Consolidating (C)",
+     "visible": "Make a number in more than one way (e.g. 500 = 300 + 200)",
+     "history": "LEARNING JOURNEY Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C) Grade-level questions 67% C 50% M 80% 4 of 6 correct on the first try.",
+     "ax": [
+      [
+       "StaticText",
+       "Make a number in more than one way (e.g. 500 = 300 + 200)"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Number Combinations · Big Quest · Consolidating (C)\": C\n  - text: Make a number in more than one way (e.g. 500 = 300 + 200) Learning journey\n  - list:\n    - listitem: Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C)\n  - text: Grade-level questions 67%\n  - paragraph: 4 of 6 correct on the first try.\n  - group: Practice details\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - text: needs practice\n  - button \"👀 View tasks\""
+    },
+    {
+     "role": "teach",
+     "person": "alpha",
+     "width": 320,
+     "theme": "light",
+     "lang": "en",
+     "topic": "round",
+     "direct": true,
+     "mark": "C",
+     "label": "Rounding Road · Big Quest · Consolidating (C)",
+     "visible": "Rounding to tens, hundreds and thousands – with the number line and the halfway point",
+     "history": "LEARNING JOURNEY Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C) Grade-level questions 67% C 50% M 80% 4 of 6 correct on the first try.",
+     "ax": [
+      [
+       "StaticText",
+       "Rounding to tens, hundreds and thousands – with the number line and the halfway point"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Rounding Road · Big Quest · Consolidating (C)\": C\n  - text: Rounding to tens, hundreds and thousands – with the number line and the halfway point Learning journey\n  - list:\n    - listitem: Current practice level Dec 10, 2026 · Based on practice in Big Quest Consolidating (C)\n  - text: Grade-level questions 67%\n  - paragraph: 4 of 6 correct on the first try.\n  - group: Practice details\n  - group: How is the practice level determined?\n  - group: How you can help your child\n  - text: needs practice\n  - button \"👀 View tasks\""
+    },
+    {
+     "role": "teach",
+     "person": "alpha",
+     "width": 320,
+     "theme": "light",
+     "lang": "de",
+     "topic": "round",
+     "direct": false,
+     "mark": "C",
+     "label": "Rounding Road · Big Quest · Consolidating (C)",
+     "visible": "Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte",
+     "history": "LERNVERLAUF Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C) Aufgaben auf Klassenniveau 67 % C 50% M 80% 4 von 6 beim ersten Versuch richtig.",
+     "ax": [
+      [
+       "StaticText",
+       "Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Rounding Road · Big Quest · Consolidating (C)\": C\n  - text: Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte Lernverlauf\n  - list:\n    - listitem: Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C)\n  - text: Aufgaben auf Klassenniveau 67 %\n  - paragraph: 4 von 6 beim ersten Versuch richtig.\n  - group: Details zum Übungsstand\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - text: braucht Übung\n  - button \"👀 Aufgaben ansehen\""
+    },
+    {
+     "role": "teach",
+     "person": "alpha",
+     "width": 320,
+     "theme": "light",
+     "lang": "de",
+     "topic": "combos",
+     "direct": false,
+     "mark": "C",
+     "label": "Number Combinations · Big Quest · Consolidating (C)",
+     "visible": "Eine Zahl auf mehreren Wegen bilden (z. B. 500 = 300 + 200)",
+     "history": "LERNVERLAUF Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C) Aufgaben auf Klassenniveau 67 % C 50% M 80% 4 von 6 beim ersten Versuch richtig.",
+     "ax": [
+      [
+       "StaticText",
+       "Eine Zahl auf mehreren Wegen bilden (z. B. 500 = 300 + 200)"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Number Combinations · Big Quest · Consolidating (C)\": C\n  - text: Eine Zahl auf mehreren Wegen bilden (z. B. 500 = 300 + 200) Lernverlauf\n  - list:\n    - listitem: Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C)\n  - text: Aufgaben auf Klassenniveau 67 %\n  - paragraph: 4 von 6 beim ersten Versuch richtig.\n  - group: Details zum Übungsstand\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - text: braucht Übung\n  - button \"👀 Aufgaben ansehen\""
+    },
+    {
+     "role": "teach",
+     "person": "alpha",
+     "width": 320,
+     "theme": "light",
+     "lang": "de",
+     "topic": "round",
+     "direct": true,
+     "mark": "C",
+     "label": "Rounding Road · Big Quest · Consolidating (C)",
+     "visible": "Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte",
+     "history": "LERNVERLAUF Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C) Aufgaben auf Klassenniveau 67 % C 50% M 80% 4 von 6 beim ersten Versuch richtig.",
+     "ax": [
+      [
+       "StaticText",
+       "Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte"
+      ]
+     ],
+     "hidden": [],
+     "aria": "- group:\n  - img \"Rounding Road · Big Quest · Consolidating (C)\": C\n  - text: Auf Zehner, Hunderter und Tausender runden – mit dem Zahlenstrahl und der Mitte Lernverlauf\n  - list:\n    - listitem: Aktueller Übungsstand 10.12.2026 · Aus Übungen in Big Quest Consolidating (C)\n  - text: Aufgaben auf Klassenniveau 67 %\n  - paragraph: 4 von 6 beim ersten Versuch richtig.\n  - group: Details zum Übungsstand\n  - group: Wie entsteht der Übungsstand?\n  - group: So können Sie Ihrem Kind helfen\n  - text: braucht Übung\n  - button \"👀 Aufgaben ansehen\""
+    }
+   ],
+   "help": [
+    {
+     "lang": "en",
+     "faq": "colors",
+     "content": "What do the colors mean?\n\nThe colors represent four levels. Extending (E) · Meeting expectations (M) · Consolidating (C) · Requires support (RS). A gray marker with a dash means there’s no rating yet, even if your child has started practicing. An outline shows the school’s rating. Once a quest has six scored entries, a solid color shows the practice level in Big Quest.\n\nLearn more ›"
+    },
+    {
+     "lang": "en",
+     "faq": "rewards",
+     "content": "What are stars, titles, and badges for?\n\nStars reward tasks where practice helps. Titles show how many quests your child can do securely. Badges recognize courage, perseverance, and curiosity, even when something does not work out. The knowledge tree grows with each secure quest: Every quest makes you grow. Perseverance, courage, and growth are recognized. Achievements stay.\n\nLearn more ›"
+    },
+    {
+     "lang": "en",
+     "manual": "practice-focus",
+     "content": "Practice settings and practice status\n\nOpen “Evaluations & Practice Settings” from the menu. Under “Automatic,” Big Quest adjusts the focus as your child practices and as new evaluations come in. “Manual” lets you choose the focus across subjects and pauses extra practice for Learning goals. Switching back to “Automatic” clears your manual selection.\n\nIn the overview, each marker represents one quest available for practice. Open a subject and select a topic to see the learning journey right below it. Select the same row again to close it.\n\nThe school evaluation shows the teacher’s assessment on that date. With fewer than six scored entries, Big Quest uses the latest available school rating for the quest’s main standard as a starting point. Showing the answer can count as an entry even if your child didn’t answer.\n\nAn outline shows the school’s rating. Without a school rating, the marker stays gray and shows a dash until the sixth scored entry. From then on, a solid color shows the practice level in Big Quest.\n\nThe grade-level percentage covers up to 20 recent answers at that level. Answers at other levels can also affect practice status. A confirmed Learning goal stays in the learning journey even if the current level changes.\n\nAfter a break of more than 21 days in this topic, the card shows the last recorded level and date. The break itself does not lower the level.\n\nEvaluations & Practice Settings\n›\nHow can I support my child?\n›\nHow Learning goals work\n›\nContents ›"
+    },
+    {
+     "lang": "en",
+     "manual": "rewards",
+     "content": "Rewards\n\nStars show what your child has earned while practicing. Badges recognize specific actions, such as taking on a challenge or finishing a practice sheet. A title reflects progress across quests.\n\nIn the knowledge tree, the first secure quest in a subject grows a branch. Other secure quests add leaves. A flower marks a new discovery.\n\nTo see how a particular topic is going, open a subject in the overview and choose the quest. The card shows the school evaluation and practice status separately.\n\nHow rewards work\n›\nUnderstanding practice status\n›\nContents ›"
+    },
+    {
+     "lang": "de",
+     "faq": "colors",
+     "content": "Was bedeuten die Farben?\n\nDie Farben stehen für vier Stufen. Extending (E) · Meeting expectations (M) · Consolidating (C) · Requires support (RS). Ist die Markierung grau und zeigt einen Strich, liegt noch keine Einstufung vor. Das gilt auch nach ersten Übungen. Eine Umrandung zeigt die Einschätzung der Schule. Sobald für eine Quest sechs gewertete Einträge vorliegen, zeigt die ausgefüllte Farbe den Übungsstand in Big Quest.\n\nMehr dazu ›"
+    },
+    {
+     "lang": "de",
+     "faq": "rewards",
+     "content": "Wofür gibt es Sterne, Titel und Abzeichen?\n\nSterne gibt es für Aufgaben, bei denen Üben lohnt. Titel zeigen, wie viele Quests Ihr Kind sicher kann. Abzeichen würdigen Mut, Ausdauer und Neugier, auch wenn etwas nicht klappt. Der Wissensbaum wächst mit jeder sicheren Quest: Every quest makes you grow. Gewürdigt werden Ausdauer, Mut und Wachstum. Erreichtes bleibt.\n\nMehr dazu ›"
+    },
+    {
+     "lang": "de",
+     "manual": "practice-focus",
+     "content": "Steuerung und Übungsstand\n\nÖffnen Sie im Menü „Evaluations & Aufgabensteuerung“. Im Modus „Automatisch“ passt Big Quest den Fokus an den Übungsstand und an neue Evaluations an. Bei „Manuell“ wählen Sie den Fokus für alle Fächer selbst. Das zusätzliche Üben der Learning goals pausiert. Beim Wechsel zurück zu „Automatisch“ entfällt Ihre manuelle Auswahl.\n\nIn der Fächerübersicht steht jede Markierung für eine zum Üben freigegebene Quest. Öffnen Sie ein Fach und wählen Sie ein Thema. Der Lernverlauf öffnet sich direkt darunter. Mit derselben Zeile schließen Sie ihn wieder.\n\nDie Evaluation zeigt die Einschätzung der Lehrkraft zum angegebenen Datum. Bei weniger als sechs gewerteten Einträgen dient die letzte verfügbare schulische Einstufung des Hauptstandards dieser Quest als Ausgangspunkt. Auch eine angezeigte Lösung ohne eigene Antwort kann als Eintrag zählen.\n\nEine Umrandung zeigt die Einschätzung der Schule. Fehlt eine schulische Einstufung, bleibt die Markierung bis zum sechsten gewerteten Eintrag grau mit Strich. Ab dann zeigt die ausgefüllte Farbe den Übungsstand in Big Quest.\n\nDer Prozentwert bezieht sich auf bis zu 20 der zuletzt gewerteten Antworten auf Klassenniveau. Auch Antworten auf anderen Stufen können den Übungsstand beeinflussen. Ein bestätigtes Learning goal bleibt im Lernverlauf sichtbar, auch wenn sich der Übungsstand ändert.\n\nNach mehr als 21 Tagen Pause in diesem Thema zeigt die Karte den letzten Stand mit Datum. Die Pause allein führt zu keiner Rückstufung.\n\nEvaluations & Aufgabensteuerung\n›\nWie kann ich mein Kind unterstützen?\n›\nWie Learning goals funktionieren\n›\nInhaltsverzeichnis ›"
+    },
+    {
+     "lang": "de",
+     "manual": "rewards",
+     "content": "Belohnungen\n\nSterne zeigen, was Ihr Kind beim Üben gesammelt hat. Abzeichen würdigen einzelne Schritte, etwa eine angenommene Herausforderung oder ein abgeschlossenes Übungsblatt. Ein Titel zeigt den Fortschritt über mehrere Quests hinweg.\n\nIm Wissensbaum wächst für die erste sichere Quest eines Fachs ein Ast. Weitere sichere Quests bringen Blätter hinzu. Eine Blüte steht für eine neue Entdeckung.\n\nWie es bei einem bestimmten Thema läuft, sehen Sie in der Übersicht. Öffnen Sie das Fach und wählen Sie die Quest. Die Karte zeigt die Evaluation der Schule und den Übungsstand getrennt.\n\nWie Belohnungen funktionieren\n›\nDen Übungsstand verstehen\n›\nInhaltsverzeichnis ›"
+    }
+   ],
+   "chromium": "141.0.7390.37",
+   "end": "2026-12-17T20:33:55.736Z"
+  }
+ ],
+ "ok": true,
+ "end": "2026-12-17T20:33:55.765Z"
+}

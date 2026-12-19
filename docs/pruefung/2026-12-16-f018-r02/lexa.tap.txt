@@ -1,0 +1,18 @@
+v22.24.0 {
+  index: '11cc4b867aa33c871e3a844aaa51920bf563ae4de16b35f148e64ec30593f4b3',
+  fixture: '88148e093576526402542b19f9f7f01228176d6a547d1f9d94aade6cabfa5e30',
+  guide: 'd359759254f789220e7c543daefd2a3eb869a5c5c4d7bf684b550e9305d1cca2'
+}
+Chromium 141.0.7390.37
+Z01 OK
+Z02 OK
+Z03 OK
+Z04 OK
+Z05 OK
+Z07 OK
+Z08 OK
+Z09 OK
+Z10 OK
+Z11 OK
+Z12 OK
+{ compared: 22, sources: 14, probes: 44 }

@@ -1,0 +1,44 @@
+import {appSandbox} from './app/tests/app-sandbox.mjs';
+import assert from 'node:assert/strict';
+const S=appSandbox({bauart:'live',seed:474}),get=S.holen,store=get('store');
+get('rememberWrong')(get('oddEven')());
+const entry=JSON.parse(JSON.stringify(store.get('due',[])[0]));
+const row={qid:entry.id,skill:'numbers',family:entry.q.label,attempt:1,ok:false,response:entry.q.options[(entry.q.answer+1)%4],level:2};
+let count=0;
+for(const lang of ['en','de']){
+  store.set(get('langKey')(),lang);
+  const check=(name,f,expected=false)=>{
+    const data={due:[structuredClone(entry)],attempts:[structuredClone(row)]};
+    f(data.due[0].q,data.attempts[0],data);
+    for(const [k,v] of Object.entries(data))store.set(k,v);
+    const before=JSON.stringify(data);
+    const help=get('helpHTML')(get('assessQuest')('numbers'));
+    assert.equal(help.includes('data-ueh-example'),expected,name);
+    assert.ok(help.includes(lang==='en'?'In development':'In Entwicklung'));
+    assert.ok(!help.includes('sentinel-private'));
+    assert.equal(before,JSON.stringify({due:store.get('due',[]),attempts:store.get('attempts',[])}));
+    console.log(lang,name,'ok');
+    count++;
+  };
+  check('original',()=>{},true);
+  check('sheetOnly',(q,r,d)=>d.attempts=[]);
+  check('sheetFlag',(q,r)=>r.sheet=true);
+  check('sheetAndReal',(q,r,d)=>d.attempts.push({...r,sheet:true}));
+  check('200limit',(q,r,d)=>d.attempts.push(...Array(200).fill({...r,qid:'other'})));
+  check('199limit',(q,r,d)=>d.attempts.push(...Array(199).fill({...r,qid:'other'})),true);
+  check('latest',(q,r,d)=>d.attempts.push({...r,ok:true,response:q.options[q.answer]}));
+  check('onlyHint',(q,r)=>r.hintShown=true);
+  check('hintAfter',(q,r,d)=>d.attempts.push({...r,hintShown:true,ok:true}),true);
+  check('otherSkill',(q,r)=>r.skill='round');
+  check('otherLevel',(q,r)=>r.level=1);
+  check('otherFamily',(q,r)=>r.family='place-value');
+  check('corruptVisual',(q,r)=>q.visual='<script>sentinel-private</script>');
+  check('corruptOptions',(q,r)=>q.options[2]=q.options[1]);
+  check('corruptDueId',(q,r)=>q.dueId='other');
+  check('missingResponse',(q,r)=>delete r.response);
+  check('noFirst',(q,r)=>r.attempt=2);
+  check('duplicateDue',(q,r,d)=>d.due.push(structuredClone(d.due[0])));
+  check('extraFreeText',(q,r)=>r.response='sentinel-private');
+  check('correctStringButFalseFlag',(q,r)=>r.response=q.options[q.answer]);
+}
+console.log(count);

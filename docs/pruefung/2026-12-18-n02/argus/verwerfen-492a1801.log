@@ -1,0 +1,7 @@
+verwerfen Wartezeit nach discardSheet +1ms
+pin 492a1801f14191a1ca708602b54a31200a5239c8 4eb4c51f2d784a30b25f08fae96edfc626c0c23910b48a4701fd195a7256cdda
+pin 0950d3b49ab1875939fa012a6770863e1f69c7dc b0a2c7a0936305be42d33213a5f0f3a9b752a595d674334bb7c33acb1302c206
+start 2026-12-18T12:21:30.496Z v22.24.0 after
+discardAfterRestore {"shift":1,"sameSheetId":false,"payload":["sheet"],"differentEventIds":true,"identicalExceptEventId":false,"lateLeaves":1,"intentionalLeaves":0,"beforeRestoreKnown":false}
+discardAfterRestore {"shift":0,"sameSheetId":true,"payload":["sheet"],"differentEventIds":true,"identicalExceptEventId":null,"lateLeaves":1,"intentionalLeaves":1,"beforeRestoreKnown":true}
+end 2026-12-18T12:21:41.498Z

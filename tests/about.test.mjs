@@ -90,7 +90,7 @@ test('the concept explains how titles, tree, badges and levels are worked out (P
   assert.match(t,/Gewachsenes bleibt, auch nach Rückfall oder Pause/);
   assert.ok(!t.includes('1, 3, 6, 10, 15 und 25 Tagen'),'the old day-growth rule is absent');
   assert.match(t,/derselbe Quest-Stand, ohne zusätzliche Mengen- oder Tageshürde/);
-  assert.match(t,/Bei weniger als 6 eigenen Antworten[\s\S]*letzte vorhandene Schuleinstufung/,'school fallback remains part of the common stand');
+  assert.match(t,/Bei weniger als 6 gewerteten Einträgen[\s\S]*letzte vorhandene Schuleinstufung/,'school fallback remains part of the common stand');
   assert.match(t,/ab 8 „erste Belege“, ab 20 „breitere Belege“/,'8/20 describe evidence quantity');
   assert.ok(!t.includes('8 ersten Versuchen an mindestens 3 Tagen'),'no old parent knowledge/day veto');
   assert.ok(!t.includes('1, 3 und 7 Tagen'), 'the review rule is in "So lernt das Kind" only (F2)');

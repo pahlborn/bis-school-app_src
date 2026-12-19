@@ -1,0 +1,166 @@
+TAP version 13
+# Subtest: F-016-Z01 · 2026-03-14 local midnight in both open views, including the 365-entry leap-year wrap
+ok 1 - F-016-Z01 · 2026-03-14 local midnight in both open views, including the 365-entry leap-year wrap
+  ---
+  duration_ms: 6657.57368
+  type: 'test'
+  ...
+# Subtest: F-016-Z01 · 2026-12-31 local midnight in both open views, including the 365-entry leap-year wrap
+ok 2 - F-016-Z01 · 2026-12-31 local midnight in both open views, including the 365-entry leap-year wrap
+  ---
+  duration_ms: 4585.635994
+  type: 'test'
+  ...
+# Subtest: F-016-Z01 · 2028-12-31 local midnight in both open views, including the 365-entry leap-year wrap
+ok 3 - F-016-Z01 · 2028-12-31 local midnight in both open views, including the 365-entry leap-year wrap
+  ---
+  duration_ms: 4236.527128
+  type: 'test'
+  ...
+# Subtest: F-016-S01 · en · question 331, accessible tip, parent text, help and manual
+ok 4 - F-016-S01 · en · question 331, accessible tip, parent text, help and manual
+  ---
+  duration_ms: 2617.940205
+  type: 'test'
+  ...
+# Subtest: F-016-S01 · de · question 331, accessible tip, parent text, help and manual
+ok 5 - F-016-S01 · de · question 331, accessible tip, parent text, help and manual
+  ---
+  duration_ms: 2224.294197
+  type: 'test'
+  ...
+# Subtest: F-016 · live · per-child switch, logout, teacher grant and direct manual route
+ok 6 - F-016 · live · per-child switch, logout, teacher grant and direct manual route
+  ---
+  duration_ms: 6279.036111
+  type: 'test'
+  ...
+# Subtest: F-016 · test · per-child switch, logout, teacher grant and direct manual route
+ok 7 - F-016 · test · per-child switch, logout, teacher grant and direct manual route
+  ---
+  duration_ms: 6405.065573
+  type: 'test'
+  ...
+# Subtest: live: daily word has no learning credit; real round story/joke feedback survives reload and parent read
+ok 8 - live: daily word has no learning credit; real round story/joke feedback survives reload and parent read
+  ---
+  duration_ms: 9173.645635
+  type: 'test'
+  ...
+# Subtest: test: daily word has no learning credit; real round story/joke feedback survives reload and parent read
+ok 9 - test: daily word has no learning credit; real round story/joke feedback survives reload and parent read
+  ---
+  duration_ms: 7328.521665
+  type: 'test'
+  ...
+# Subtest: live: real file backup/restore and undo keep a still-active joke rejection; event restore has separate unwrapped modern coverage
+ok 10 - live: real file backup/restore and undo keep a still-active joke rejection; event restore has separate unwrapped modern coverage
+  ---
+  duration_ms: 3697.936132
+  type: 'test'
+  ...
+# Subtest: frau: a granted adult neither sees private feedback/Explain nor changes it on navigation/reload
+ok 11 - frau: a granted adult neither sees private feedback/Explain nor changes it on navigation/reload
+  ---
+  duration_ms: 2963.368671
+  type: 'test'
+  ...
+# Subtest: chef: a granted adult neither sees private feedback/Explain nor changes it on navigation/reload
+ok 12 - chef: a granted adult neither sees private feedback/Explain nor changes it on navigation/reload
+  ---
+  duration_ms: 2936.007901
+  type: 'test'
+  ...
+# Subtest: DE/US-EN daily word and existing parent overview are touch-readable at 320/768/1024 without hover
+ok 13 - DE/US-EN daily word and existing parent overview are touch-readable at 320/768/1024 without hover
+  ---
+  duration_ms: 11023.892985
+  type: 'test'
+  ...
+# Subtest: joke rejection follows the current thumb, without resetting rotation or the seen boundary
+ok 14 - joke rejection follows the current thumb, without resetting rotation or the seen boundary
+  ---
+  duration_ms: 16.124921
+  type: 'test'
+  ...
+# Subtest: only a child may write private content votes; strict kind/value fields reject task ratings
+ok 15 - only a child may write private content votes; strict kind/value fields reject task ratings
+  ---
+  duration_ms: 1.478757
+  type: 'test'
+  ...
+# Subtest: live: actual word and story/joke thumb handlers produce no learning score; parent reads without writing
+ok 16 - live: actual word and story/joke thumb handlers produce no learning score; parent reads without writing
+  ---
+  duration_ms: 714.504941
+  type: 'test'
+  ...
+# Subtest: test: actual word and story/joke thumb handlers produce no learning score; parent reads without writing
+ok 17 - test: actual word and story/joke thumb handlers produce no learning score; parent reads without writing
+  ---
+  duration_ms: 705.923872
+  type: 'test'
+  ...
+# Subtest: actual ChildWriter votes survive replay, base, snapshot/new device and a mismatching-full fallback
+ok 18 - actual ChildWriter votes survive replay, base, snapshot/new device and a mismatching-full fallback
+  ---
+  duration_ms: 631.312507
+  type: 'test'
+  ...
+# Subtest: greeting retains active thumb handlers; Advent story does not alter general joke feedback
+ok 19 - greeting retains active thumb handlers; Advent story does not alter general joke feedback
+  ---
+  duration_ms: 1150.098632
+  type: 'test'
+  ...
+# Subtest: die App enthaelt jedes Live-Modul genau einmal und ohne import/export
+ok 20 - die App enthaelt jedes Live-Modul genau einmal und ohne import/export
+  ---
+  duration_ms: 1032.154951
+  type: 'test'
+  ...
+# Subtest: echte App: Testbau setzt sich ohne Namenskonflikt zusammen; Live-Bau enthaelt keine Stufe-2-Module (US11.1)
+ok 21 - echte App: Testbau setzt sich ohne Namenskonflikt zusammen; Live-Bau enthaelt keine Stufe-2-Module (US11.1)
+  ---
+  duration_ms: 384.95035
+  type: 'test'
+  ...
+# Subtest: Testbau-Module fehlen im Live-Bau
+ok 22 - Testbau-Module fehlen im Live-Bau
+  ---
+  duration_ms: 1.390843
+  type: 'test'
+  ...
+# Subtest: Importe zwischen Modulen fallen weg; CRLF bleibt CRLF; Buffer bleibt Buffer
+ok 23 - Importe zwischen Modulen fallen weg; CRLF bleibt CRLF; Buffer bleibt Buffer
+  ---
+  duration_ms: 0.620007
+  type: 'test'
+  ...
+# Subtest: Regelverstoesse brechen ab
+ok 24 - Regelverstoesse brechen ab
+  ---
+  duration_ms: 5.893034
+  type: 'test'
+  ...
+# Subtest: 365 original word options/answers/order and all Explain questions remain protected; contexts are present
+ok 25 - 365 original word options/answers/order and all Explain questions remain protected; contexts are present
+  ---
+  duration_ms: 11.34504
+  type: 'test'
+  ...
+# Subtest: daily selection is stable on reopening, changes by day, and covers the original 365 in order
+ok 26 - daily selection is stable on reopening, changes by day, and covers the original 365 in order
+  ---
+  duration_ms: 2.041949
+  type: 'test'
+  ...
+1..26
+# tests 26
+# suites 0
+# pass 26
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 38596.129223

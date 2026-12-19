@@ -1,0 +1,23 @@
+SHA-256 8f7c77199b5854edc6b1a0afd192ca54918c87af6a469263528506ed81b9253d
+en initial Not checked yet ⓘ
+en ready Last checked at 14:25 ⓘ
+en pending Last checked at 14:25 ⓘ
+en error Some progress is still missing. · Last checked at 14:25 ⓘ
+en empty 1 · At a glance · Your child No practice date available yet.
+en empty 1 · At a glance · Noël No practice date available yet.
+en pending Practice data hasn’t been confirmed yet.
+en unclear No reliable practice date is available.
+en partial Practice was recorded on at least 1 of the last 7 days. Last recorded practice on January 1 .
+en Professor 🔬 Noël is a Scientist . To become a Professor , Noël needs 6 more secure quests, including at least one in each of 3 more subjects. To become a Professor , Noël needs 2 more quests at Extending (E) . Secure quests 6 of 12 Subjects with secure quests 1 of 4 Quests at Extending (E) 0 of 2 Quests rated Meeting expectations (M) or Extending (E) count as secure.
+en Legend 🌟 Noël is a Legend .
+de initial Noch nicht geprüft ⓘ
+de ready Zuletzt geprüft um 14:25 ⓘ
+de pending Zuletzt geprüft um 14:25 ⓘ
+de error Ein Teil des Lernstands fehlt noch. · Zuletzt geprüft um 14:25 ⓘ
+de empty 1 · Auf einen Blick · Ihr Kind Noch kein Übungsdatum verfügbar.
+de empty 1 · Auf einen Blick · Noël Noch kein Übungsdatum verfügbar.
+de pending Übungsdaten sind noch nicht bestätigt.
+de unclear Das Übungsdatum lässt sich nicht sicher bestimmen.
+de partial In den letzten 7 Tagen ist mindestens ein Übungstag erfasst. Letzte erfasste Übung am 1. Januar .
+de Professor 🔬 Noël trägt den Titel Scientist . Für Professor fehlen noch 6 sichere Quests, davon mindestens eine in 3 weiteren Fächern je Fach. Für Professor fehlen noch 2 Quests auf Stufe Extending (E) . Sichere Quests 6 von 12 Fächer mit sicheren Quests 1 von 4 Quests auf Stufe Extending (E) 0 von 2 Als sicher zählen Quests auf den Stufen Meeting expectations (M) und Extending (E).
+de Legend 🌟 Noël trägt den Titel Legend .

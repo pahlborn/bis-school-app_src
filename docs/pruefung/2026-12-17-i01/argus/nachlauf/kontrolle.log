@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: \#467 F-017 · protect the entire source, including neighbours and individual functions
+ok 1 - \#467 F-017 · protect the entire source, including neighbours and individual functions
+  ---
+  duration_ms: 382.542456
+  type: 'test'
+  ...
+# Subtest: \#440 F-018 · protect the entire source, including neighbours and individual functions
+ok 2 - \#440 F-018 · protect the entire source, including neighbours and individual functions
+  ---
+  duration_ms: 511.523434
+  type: 'test'
+  ...
+# Subtest: I01 · beide Quellprüfungen erkennen nur die gemeinsame Fassung mit sichtbarem Erfolg
+ok 3 - I01 · beide Quellprüfungen erkennen nur die gemeinsame Fassung mit sichtbarem Erfolg
+  ---
+  duration_ms: 138.569608
+  type: 'test'
+  ...
+# Subtest: I01 · beide Funktionsmengen greifen gemeinsam und schützen auch die Schnittstelle
+ok 4 - I01 · beide Funktionsmengen greifen gemeinsam und schützen auch die Schnittstelle
+  ---
+  duration_ms: 225.62543
+  type: 'test'
+  ...
+# Subtest: \#457 · protect the entire source, including neighbours and individual functions
+ok 5 - \#457 · protect the entire source, including neighbours and individual functions
+  ---
+  duration_ms: 305.048021
+  type: 'test'
+  ...
+# Subtest: live: preview never writes either child at start, help, answers, completion, abort or reload; child counterprobe does write
+ok 6 - live: preview never writes either child at start, help, answers, completion, abort or reload; child counterprobe does write
+  ---
+  duration_ms: 6044.206942
+  type: 'test'
+  ...
+# Subtest: test: preview never writes either child at start, help, answers, completion, abort or reload; child counterprobe does write
+ok 7 - test: preview never writes either child at start, help, answers, completion, abort or reload; child counterprobe does write
+  ---
+  duration_ms: 6823.406166
+  type: 'test'
+  ...
+# Subtest: parent overview, fixed quest order, unlock/undo, focus transition and available concept destinations
+ok 8 - parent overview, fixed quest order, unlock/undo, focus transition and available concept destinations
+  ---
+  duration_ms: 5091.581277
+  type: 'test'
+  ...
+# Subtest: native-only help question and Toddle clause appear only with the actual wrapper capability
+ok 9 - native-only help question and Toddle clause appear only with the actual wrapper capability
+  ---
+  duration_ms: 2010.958791
+  type: 'test'
+  ...
+# Subtest: retained E with its first date wraps inside the requested 320/768 px viewport in DE/EN
+ok 10 - retained E with its first date wraps inside the requested 320/768 px viewport in DE/EN
+  ---
+  duration_ms: 2976.140121
+  type: 'test'
+  ...
+# Subtest: BQ-2001 is reachable in the real logged-out Help, with the actual modern or legacy recovery route
+ok 11 - BQ-2001 is reachable in the real logged-out Help, with the actual modern or legacy recovery route
+  ---
+  duration_ms: 1763.217531
+  type: 'test'
+  ...
+# Subtest: I01 · retained secure date stays readable above the history, with no milestone on an untouched topic
+ok 12 - I01 · retained secure date stays readable above the history, with no milestone on an untouched topic
+  ---
+  duration_ms: 1884.47568
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 28821.450227

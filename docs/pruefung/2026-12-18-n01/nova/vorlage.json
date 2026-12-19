@@ -1,0 +1,17 @@
+{
+  "patch": "bdd26ad9746613b0c558547bce7d09cd4368099468f4c370b06ea5c5fb0f8479",
+  "source": {
+    "25": {
+      "html": "cee0efeb46493cffb9c1d109c37dc63bf59f9b0f6cf54a30acb8c29ba7d61e03",
+      "cssLine": "244038a92fefec6f3ab67fb001f777cc24758665d1726e1a3ab9bfc5594444c1",
+      "rendererLine": "749b3c4c1ad9acd855436ebcdd6678c02ea9733178bf479bdbf3477f69989673",
+      "result": "45aec75e0883f4816240aaa3c47e4613cdbdab60a946c992925fcef8a337809f"
+    },
+    "27": {
+      "html": "6b13523f6f49248b1c32a4f2fcfedb547f88da43746a95ce5ae55fd65a9b6390",
+      "cssLine": "244038a92fefec6f3ab67fb001f777cc24758665d1726e1a3ab9bfc5594444c1",
+      "rendererLine": "749b3c4c1ad9acd855436ebcdd6678c02ea9733178bf479bdbf3477f69989673",
+      "result": "cf7c6052d65b14e15d4f05359bc79b9b6c913a40e684f70e52c04d1d16e9859a"
+    }
+  }
+}

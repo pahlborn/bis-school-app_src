@@ -1,0 +1,15 @@
+index 41157b3ee2311e964b467ea693c3ed79174ef81fa688a98f6097c4de4167d598
+141.0.7390.37 2026-12-11 2026-12-15
+school topic OK {"open":false,"score":false,"school":false,"mutate":false,"history":""}
+school invalid OK {"open":false,"score":false,"school":false,"mutate":false,"history":""}
+learning topic OK {"open":true,"score":true,"school":false,"mutate":false,"history":"Lernverlauf Aktueller Übungsstand11.12.2026 · Aus SYNTHETICs Übungen in Big Quest Meeting expectations (M)Aufgaben auf Klassenniveau 83 % C 50%M 80% SYNTHETIC hat 5 von 6 Aufgaben beim ersten Versuch richtig beantwortet."}
+learning invalid OK {"open":false,"score":false,"school":false,"mutate":false,"history":""}
+both topic OK {"open":true,"score":true,"school":true,"mutate":false,"history":"Lernverlauf Übungsstand in Big Quest11.12.2026 Meeting expectations (M) Evaluation der Schule15.12.2026 Consolidating (C)Aufgaben auf Klassenniveau 83 % C 50%M 80% Vor der Evaluation wurden 5 von 6 Aufgaben auf Klassenniveau als richtig gewertet."}
+both invalid OK {"open":false,"score":false,"school":false,"mutate":false,"history":""}
+expired topic OK {"open":false,"score":false,"school":false,"mutate":false,"history":""}
+expired invalid OK {"open":false,"score":false,"school":false,"mutate":false,"history":""}
+revoked topic OK {"open":false,"score":false,"school":false,"mutate":false,"history":""}
+revoked invalid OK {"open":false,"score":false,"school":false,"mutate":false,"history":""}
+none topic OK {"open":false,"score":false,"school":false,"mutate":false,"history":""}
+none invalid OK {"open":false,"score":false,"school":false,"mutate":false,"history":""}
+Gaps 0

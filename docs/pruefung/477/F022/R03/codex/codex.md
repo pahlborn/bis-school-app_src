@@ -1,0 +1,20 @@
+# BQ:477:F-022:U02 · R03-2 · 18.12.2026
+Codex-Entwicklung /root/codex_r03 an Atlas-4-WorkerBQ. Neue Instanz ohne Vorbefassung am eingegangenen Test. Ab dieser Änderung Autor, keine Selbstabnahme. #477 Kommentare 7847452817 und 7850611593. Ziel unverändert nach Auftrag und Übernahmeprotokoll, PI 03 · BQ-PI03-E03 · 03.03 · 03-B, US02 T05/T08 und US01 T01. Technische Regression U01 Z01–09 im bestehenden Test #474 F-018-US03. Keine UI-, Hilfe-, Text- oder Fachänderung. Kein eigener Styleguidevergleich.
+
+Gelesen vor Eingriff: bq-codex R01 mit references/rollen.md R01 über skills.read, beide Auftragskommentare, REGISTER R05 ac53798, BQ-Testprofile R01, agents, text, template R01 und ATLAS-EL R03 6b321cd in übergebener Kopie. Testpflege, Erstfehlernachweis, Zustandsvergleich und Gegenproben. QP01/QP04 unabhängig bei Sentinel/Argus durch Atlas. Keine separate Prüfung von CI, Auslieferung, Familien, Safari, Geräten oder Synchronisation. Lokal ausschließlich synthetische Konten ohne externen Abgleich.
+
+Basis und Rücksetzpunkt #482 671165a07a1c39c8d8b4f53a6c4981f429536c68 laut Übergabe. Arbeitsbaum durch Atlas als Git-Worktree verifiziert, index.html und ursprüngliche Testdatei bytegleich zu r03/base. Nur app/tests/module/ueh-browser.test.mjs geändert. Rücksetzdatei codex.before. SHA-256 des Ergebnisses dbe00881b087a27cefcf5dd392dc511cc6a4ccc75a8a48d30fdf693259163146.
+
+Der bisherige Test steuerte #pBack unmittelbar nach Schließen an. index.html 7877 gibt Fokus im späteren close-Ereignis an den ersetzten Auslöser zurück. Ein zeitlicher Konflikt ist möglich. Eine Ursache des historischen CI-Ausfalls ist damit nicht bewiesen. Nach n=3 jetzt vor Schließen Listener setzen, höchstens 5 s auf vertrauenswürdiges close, geschlossenes Dialogelement und Fokus auf [data-psheetq=numbers] warten. Bei n=0..3 Fokus auf #pBack prüfen, echtes keyboard.press, Ziel des keydown belegen und Übersicht binnen 5 s prüfen. Zähler, Anzahl und ID-Folge für dasselbe synthetische Konto vor und nach Enter mit Daten direkt nach Anlage bzw. vor Öffnen des Faches abgleichen. Diagnose mit Breite, Sprache, n, Route ohne Parameter, Dialog, Fokus, Ziel und Blattdaten auch bei Fehler. Keine Pausen oder Wiederholungslogik.
+
+Node v22.24.0, Playwright, aus app mit node --test tests/module/ueh-browser.test.mjs. Basis codex.base.log 4/4. Erstentwurf codex.draft nur n=3 gesichert, Protokoll codex.first.log. Vier isolierte Gegenproben des Entwurfs erkannten die beabsichtigte Abweichung (codex.{close,focus,count,identity}.log). Keine Fehler der App daraus ableitbar.
+
+Finale Negativkontrollen außerhalb des Repositories mit codex.mutate.final.py. Jeweils frische 1280-DE-Kopie, n=3 isoliert, echte App ohne Codeänderung. node --test --test-name-pattern=1280 codex.final.<Fall>.mjs. Alle vier erwarteten Fehlschläge erkannt, je mit Diagnose in codex.final.<Fall>.log.
+
+- close unterdrückt im Beobachter das Signal. Timeout nach 5000 ms trotz geschlossenem Dialog und wiederhergestelltem Fokus.
+- focus lenkt vor Prüfung auf pWorksheet-numbers um. Fehler vor Enter, kein Enter-Ziel.
+- count hängt nach Rückkehr ein zweites Blatt mit ID extra an. Anzahl 2 statt 1 erkannt.
+- identity ersetzt nach Rückkehr die einzige ID durch mutation. Abweichung trotz Anzahl 1 erkannt.
+
+Endstand codex.full.log Erstlauf. 16/16 Rückwege DE/US × 390/1280 × n=0..3, davon 4 mit nativem close und Fokusrückgabe pWorksheet-numbers. Route #eltern/fach/maths → #eltern, Enter an pBack, ID-Folge und Zähler identisch. DE n=0..2 ohne Blatt und n=3 mit einem Blatt, US n=0..2 mit demselben Blatt und n=3 mit zwei Blättern. Auswertung codex.verify.py zuerst während des laufenden Tests mit 16/32 Protokollzeilen erwartungsgemäß unvollständig (AssertionError: 16). Nach Abschluss beider Breiten am selben Lauf alle 32 Zeilen verifiziert.
+Erstentwurf und Endstand je 4/4 erfolgreich einschließlich Lehrkraftzugriff und Themenfreischaltung. Keine Testwiederholung auf unverändertem Stand. CI und unabhängige Prüfung bei Atlas. Kein Commit und keine Veröffentlichung durch diese Instanz.

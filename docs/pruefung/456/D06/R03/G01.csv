@@ -1,0 +1,40 @@
+Früherer G01-Job,Quelle,Fall,R03-Nachlauf
+155371053201,tests/elternbereich-f1.test.mjs:67:1,"T5/T7/T12 help per role: short, links into ⚙ that exist and open, no struck-out sentences",ok · final39.tap:73
+155371053201,tests/lieferung6-hinweisfarben.test.mjs:10:1,L6 Hinweisfarben exact approved source/CSS inverses reject paint and behavior counterexamples,ok · final39.tap:91
+155371053201,tests/module/eltern-styleguide-teil2-guard.test.mjs:11:1,Teil2 exact additive presentation inverse retains every original pin and rejects every changed hunk and security neighbor,ok · final39-fullrefs.tap:21
+155371053201,tests/module/f017-guard.test.mjs:7:1,"#467 F-017 · protect the entire source, including neighbours and individual functions",ok · final39.tap:2465
+155371053201,tests/module/glance-guard.test.mjs:8:1,"#446 · exact overview changes, preserving every historical source guard",ok · final39.tap:2477
+155371053201,tests/module/lieferung6-e1.test.mjs:33:1,E1 exact inverse rejects role/count/completion counterfaults; admission and validation sources stay byte-identical,ok · final39.tap:2495
+155371053201,tests/module/stand7-guard.test.mjs:8:1,"#440 · exact Stand 7 changes, preserving every historical source guard",ok · final39.tap:2531
+155371053201,tests/paket-s-teil3-schritt1.test.mjs:77:1,HISTORICAL 0.164 to merged 0.165: retained words/numbers/fields outside fully checked STEP2 components; original paint counterproof remains,ok · final39.tap:2555
+155371053214,tests/module/d-u01.test.mjs:14:1,"#456 · D-U01 exact N01 inverse, including negative controls",ok · final39.tap:121
+155371053214,tests/module/f018-guard.test.mjs:7:1,"#440 F-018 · protect the entire source, including neighbours and individual functions",ok · final39.tap:2471
+155371053303,tests/eltern-styleguide-teil1.test.mjs:177:1,"Teil1 exact inverse restores every baseline byte and rejects parent, child and neighboring mutations",ok · final39.tap:35
+155371053303,tests/eltern-styleguide-teil1.test.mjs:220:1,"11 December addendum: exact scoped inverse restores a072 and rejects text, deletion-neighbor and protected mutations",ok · final39.tap:41
+155371053303,tests/module/bq-sync-001-guard.test.mjs:8:1,"SYNC-001 · exact technical changes, preserving every historical source guard",ok · final39.tap:109
+155371053303,tests/module/eltern-styleguide-teil1-guard.test.mjs:6:1,"Teil1 exact parent presentation inverse restores7d4; question, F012, storage/security and neighbor mutations still fail",ok · final39-fullrefs.tap:15
+155371053303,tests/module/i01-guard.test.mjs:16:1,I01 · beide Quellprüfungen erkennen nur die gemeinsame Fassung nach F-019,ok · final39.tap:2483
+155371053303,tests/module/i01-guard.test.mjs:86:1,"K01 · #478 plus exactly the two approved #479 regions, in both directions",ok · final39.tap:2489
+155371053303,tests/module/nacharbeit-433-guard.test.mjs:8:1,"#433 · exact correction changes, preserving every historical source guard",ok · final39.tap:2507
+155371053334,tests/evaluation-eltern-browser.test.mjs:941:1,EV4 child guard: changing the actual child selection invalidates capture and a pending native reply,ok · final39.tap:79
+155371053334,tests/evaluation-eltern-browser.test.mjs:1309:1,EV6 child switch: notice and remap preview of the first child do not carry over to the second child,ok · final39.tap:85
+155371053334,tests/module/anzeigenamen-guard.test.mjs:8:1,Display-name source delta is exact; every changed hunk and every security neighbor remains guarded,ok · final39.tap:103
+155371053334,tests/module/f011.test.mjs:43:1,"F011 exact inverse restores every original source byte and rejects deadline, write-authority and body-timeout counterfaults",ok · final39.tap:2459
+155371053334,tests/module/settings-guard.test.mjs:10:1,"#451 · exact settings and help changes, preserving every historical source guard",ok · final39.tap:2519
+155371053334,tests/module/settings-guard.test.mjs:36:1,#451 + #453 · removing the menu preserves the confirmed forecast until the overview is reversed,ok · final39.tap:2525
+155371053334,tests/module/ui-010.test.mjs:11:1,#456 · only the seven disclosure selectors and the teacher icon differ from #454 on main,ok · final39.tap:2543
+155371053408,tests/eltern-styleguide-teil3.test.mjs:76:1,"Teil3 exact additive inverse restores baseline and rejects old combined structure, changed permission sinks and protected neighbors",ok · final39-fullrefs.tap:9
+155371053408,tests/lieferung6-nachtrag.test.mjs:9:1,L6 addendum exact approved inverses and no-container transforms retain fault sensitivity,ok · final39.tap:97
+155371053408,tests/module/bq-sync-002-guard.test.mjs:8:1,"SYNC-002 · exact presentation changes, preserving every historical source guard",ok · final39.tap:115
+155371053408,tests/paket-s-teil3-schritt2.test.mjs:97:1,"STEP2 restored full selected-child name and original version explanation retain canonical roles, content and fault sensitivity",ok · final39.tap:2562
+155371053408,tests/paket-s-teil3-schritt2.test.mjs:146:1,STEP2 Settings root keeps the exact child scope with a child and no invented child after completed last-child deletion,ok · final39.tap:2568
+155371053408,tests/ui-korrektur-erhalt.test.mjs:16:1,"HISTORICAL through Stand 6 · UI 0.165 to 0.165.1: retained rendered facts, actions and logical fields with only ID-scoped approved projections",ok · final39.tap:2580
+155371053480,tests/advent.test.mjs:62:1,original question objects and approved artwork retain their exact provenance,ok · final39.tap:3
+155371053480,tests/advent.test.mjs:78:1,STEP1/STEP2 complete style baseline rejects neighbor/title/link/canonical changes and keeps Advent provenance,ok · final39.tap:9
+155371053480,tests/eltern-styleguide-c20.test.mjs:13:1,C20 exact source and guide bounds preserve prior guards and reject legacy fallback and unauthorized guide neighbors,ok · final39-fullrefs.tap:3
+155371053480,tests/elternbereich-e2.test.mjs:64:1,"E2a maths: shortened ""How to help"" in the parts of 5.11, German and English",ok · final39.tap:67
+155371053480,tests/module/n01.test.mjs:13:1,#477 N01 · only the pinned presentation bytes and functions project to K01,ok · final39.tap:2501
+155371053480,tests/module/profilkonflikt-436-guard.test.mjs:8:1,"#436 · exact profile conflict changes, preserving every historical source guard",ok · final39.tap:2513
+155371053480,tests/module/u01-guard.test.mjs:10:1,#477 · only exact U01 sources and methods project to the reviewed I01 input,ok · final39.tap:2537
+155371053480,tests/module/ui-011-guard.test.mjs:7:1,"#457 · protect the entire source, including neighbours and individual functions",ok · final39.tap:2549
+155371053480,tests/paket3-schritt1.test.mjs:35:1,"parent overview, fixed quest order, unlock/undo, focus transition and available concept destinations",ok · final39.tap:2574

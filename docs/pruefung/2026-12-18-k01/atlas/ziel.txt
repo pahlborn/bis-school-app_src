@@ -1,0 +1,167 @@
+594d8b75a77bbb8c13b5beb51f081e9bdad9e375
+4cae3f4dc16bec8318fb2c0692afd166d38aabaafb18c8f24fcb945092f3f0c2  index.html
+TAP version 13
+# Subtest: Teil1 exact parent presentation inverse restores7d4; question, F012, storage/security and neighbor mutations still fail
+ok 1 - Teil1 exact parent presentation inverse restores7d4; question, F012, storage/security and neighbor mutations still fail
+  ---
+  duration_ms: 11613.055426
+  type: 'test'
+  ...
+# Subtest: Teil1 previously protected helpers allow only exact presentation edits; child worksheet markup and adjacent logic remain pinned
+ok 2 - Teil1 previously protected helpers allow only exact presentation edits; child worksheet markup and adjacent logic remain pinned
+  ---
+  duration_ms: 798.977036
+  type: 'test'
+  ...
+# Subtest: Teil1 retains the exact baseline native capability predicate and iPad/Toddle visibility guards
+ok 3 - Teil1 retains the exact baseline native capability predicate and iPad/Toddle visibility guards
+  ---
+  duration_ms: 3.919324
+  type: 'test'
+  ...
+# Subtest: \#467 F-017 · protect the entire source, including neighbours and individual functions
+ok 4 - \#467 F-017 · protect the entire source, including neighbours and individual functions
+  ---
+  duration_ms: 1295.505647
+  type: 'test'
+  ...
+# Subtest: \#440 F-018 · protect the entire source, including neighbours and individual functions
+ok 5 - \#440 F-018 · protect the entire source, including neighbours and individual functions
+  ---
+  duration_ms: 840.39519
+  type: 'test'
+  ...
+# Subtest: I01 · beide Quellprüfungen erkennen nur die gemeinsame Fassung nach F-019
+ok 6 - I01 · beide Quellprüfungen erkennen nur die gemeinsame Fassung nach F-019
+  ---
+  duration_ms: 511.16667
+  type: 'test'
+  ...
+# Subtest: I01 · beide Funktionsmengen greifen gemeinsam und schützen auch die Schnittstelle
+ok 7 - I01 · beide Funktionsmengen greifen gemeinsam und schützen auch die Schnittstelle
+  ---
+  duration_ms: 589.831954
+  type: 'test'
+  ...
+# Subtest: \#474 · only the approved parent help and its CSS differ from \#475
+ok 8 - \#474 · only the approved parent help and its CSS differ from \#475
+  ---
+  duration_ms: 331.184065
+  type: 'test'
+  ...
+# Subtest: K01 · \#478 plus exactly the two approved \#479 regions, in both directions
+ok 9 - K01 · \#478 plus exactly the two approved \#479 regions, in both directions
+  ---
+  duration_ms: 1263.076825
+  type: 'test'
+  ...
+# Subtest: K01 · mutations to either feature survive the combined function guards
+ok 10 - K01 · mutations to either feature survive the combined function guards
+  ---
+  duration_ms: 205.226512
+  type: 'test'
+  ...
+# Subtest: \#477 · only exact U01 sources and methods project to the reviewed I01 input
+ok 11 - \#477 · only exact U01 sources and methods project to the reviewed I01 input
+  ---
+  duration_ms: 537.503814
+  type: 'test'
+  ...
+# Subtest: every quest with an assessment has help in German and English (4 parts and a basis)
+ok 12 - every quest with an assessment has help in German and English (4 parts and a basis)
+  ---
+  duration_ms: 1029.462807
+  type: 'test'
+  ...
+# Subtest: help sits inside each initially closed quest: closed by default, highlighted where support helps; German and English
+ok 13 - help sits inside each initially closed quest: closed by default, highlighted where support helps; German and English
+  ---
+  duration_ms: 5503.68343
+  type: 'test'
+  ...
+# Subtest: F-020 · a real wrong choice leaves its first answer and solution in storage, only the count in practice details
+ok 14 - F-020 · a real wrong choice leaves its first answer and solution in storage, only the count in practice details
+  ---
+  duration_ms: 3995.933242
+  type: 'test'
+  ...
+# Subtest: a practice sheet on one topic straight from the quest
+ok 15 - a practice sheet on one topic straight from the quest
+  ---
+  duration_ms: 2167.624299
+  type: 'test'
+  ...
+# Subtest: activity counts only first answers and never infers requests from later attempts or legacy help flags
+ok 16 - activity counts only first answers and never infers requests from later attempts or legacy help flags
+  ---
+  duration_ms: 2385.804678
+  type: 'test'
+  ...
+# ┌─────────┬──────────────┬────────────┬──────────┬─────────┬───────┬──────┬─────────┬──────────┬──────┬──────────┬───────────┐
+# │ (index) │ name         │ rows       │ original │ display │ first │ hint │ example │ solution │ year │ evidence │ simulated │
+# ├─────────┼──────────────┼────────────┼──────────┼─────────┼───────┼──────┼─────────┼──────────┼──────┼──────────┼───────────┤
+# │ 0       │ 'R'          │ '1R'       │ 1        │ 1       │ 1     │ 0    │ 0       │ 0        │ 1    │ [ 2, 1 ] │ 'M'       │
+# │ 1       │ 'FR'         │ '1F 2R'    │ 1        │ 1       │ 1     │ 0    │ 0       │ 0        │ 1    │ [ 2, 0 ] │ 'M'       │
+# │ 2       │ 'TR'         │ '0T 1R'    │ 1        │ 1       │ 1     │ 1    │ 0       │ 0        │ 0    │ [ 1, 1 ] │ 'M'       │
+# │ 3       │ 'TBR'        │ '0T 0B 1R' │ 1        │ 1       │ 1     │ 1    │ 1       │ 0        │ 0    │ [ 1, 1 ] │ 'M'       │
+# │ 4       │ 'TL'         │ '0T 0L'    │ 0        │ 0       │ 0     │ 1    │ 0       │ 1        │ 0    │ [ 1, 0 ] │ 'M'       │
+# │ 5       │ 'FL'         │ '1F 1L'    │ 2        │ 1       │ 1     │ 0    │ 0       │ 1        │ 1    │ [ 2, 0 ] │ 'M'       │
+# │ 6       │ 'FBR'        │ '1F 1B 2R' │ 2        │ 1       │ 1     │ 0    │ 1       │ 0        │ 1    │ [ 2, 0 ] │ 'M'       │
+# │ 7       │ 'FBL'        │ '1F 1B 1L' │ 3        │ 1       │ 1     │ 0    │ 1       │ 1        │ 1    │ [ 2, 0 ] │ 'M'       │
+# │ 8       │ 'TBL'        │ '0T 0B 0L' │ 0        │ 0       │ 0     │ 1    │ 1       │ 1        │ 0    │ [ 1, 0 ] │ 'M'       │
+# │ 9       │ 'FX'         │ '1F 2F 2L' │ 1        │ 1       │ 1     │ 0    │ 0       │ 1        │ 1    │ [ 2, 0 ] │ 'M'       │
+# │ 10      │ 'TF'         │ '0T 1F 1L' │ 2        │ 1       │ 1     │ 1    │ 0       │ 1        │ 0    │ [ 1, 0 ] │ 'M'       │
+# │ 11      │ 'F-2-binary' │ '1F 1L'    │ 2        │ 1       │ 1     │ 0    │ 0       │ 1        │ 1    │ [ 2, 0 ] │ 'M'       │
+# │ 12      │ 'TR-1'       │ '0T 1R'    │ 1        │ 1       │ 1     │ 1    │ 0       │ 0        │ 0    │ [ 1, 1 ] │ 'M'       │
+# └─────────┴──────────────┴────────────┴──────────┴─────────┴───────┴──────┴─────────┴──────────┴──────┴──────────┴───────────┘
+# Subtest: \#438 · 13 actual click sequences, recorded scores and rendered activity
+ok 17 - \#438 · 13 actual click sequences, recorded scores and rendered activity
+  ---
+  duration_ms: 16779.106951
+  type: 'test'
+  ...
+# Subtest: SG-CR-008–010 · confirmed, C, M again, day 21, both breaks, same-size levels and truthful dates
+ok 18 - SG-CR-008–010 · confirmed, C, M again, day 21, both breaks, same-size levels and truthful dates
+  ---
+  duration_ms: 6392.943784
+  type: 'test'
+  ...
+# Subtest: SG-CR-008–010 · window, RS/E, missing data, mixed school sources, uncertain and unmatched confirmation
+ok 19 - SG-CR-008–010 · window, RS/E, missing data, mixed school sources, uncertain and unmatched confirmation
+  ---
+  duration_ms: 3852.944552
+  type: 'test'
+  ...
+# Subtest: \#438 · repeated ID, sample and trend boundaries, no inferred help
+ok 20 - \#438 · repeated ID, sample and trend boundaries, no inferred help
+  ---
+  duration_ms: 3598.688871
+  type: 'test'
+  ...
+# Subtest: \#477 F-020 · practice details count every open review for the selected topic without disclosing examples
+ok 21 - \#477 F-020 · practice details count every open review for the selected topic without disclosing examples
+  ---
+  duration_ms: 5054.386427
+  type: 'test'
+  ...
+# Subtest: \#440 C1 · dated Quest scores survive 199/200 other answers, without inventing log entries
+ok 22 - \#440 C1 · dated Quest scores survive 199/200 other answers, without inventing log entries
+  ---
+  duration_ms: 6901.511227
+  type: 'test'
+  ...
+# Subtest: \#440 C2 · independent closed disclosures, concise explanation and keyboard return in DE and EN-US
+ok 23 - \#440 C2 · independent closed disclosures, concise explanation and keyboard return in DE and EN-US
+  ---
+  duration_ms: 3956.07539
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 60345.576544

@@ -1,0 +1,28 @@
+// Externe Sentinel-Prüfung. Aufruf im eigenen Ausgabeverzeichnis, keine Schreiboperation im Checkout.
+import {resolve,join} from 'node:path';
+import {mkdirSync,writeFileSync,readFileSync,existsSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {execFileSync,spawnSync} from 'node:child_process';
+import assert from 'node:assert/strict';
+const [base,commit,folder,mode,docRoot=base]=process.argv.slice(2),root=resolve(base),out=resolve(folder);
+const git=(...args)=>execFileSync('git',['-C',root,...args],{encoding:'utf8'}).trim();
+const sha=f=>createHash('sha256').update(readFileSync(f)).digest('hex');
+const status=()=>({head:git('rev-parse','HEAD'),sha:sha(resolve(root,'index.html')),css:sha(resolve(root,'styleguide/bausteine.css')),tracked:git('status','--porcelain','--untracked-files=no')});
+const role=mode==='integration';
+assert(['all','geometry','arrows','semantics','preview','integration'].includes(mode));
+const script=resolve(docRoot,'docs/pruefung',role?'2026-12-17-f018-n01/sentinel/rollen.mjs':'2026-12-17-f017-a-r01/sentinel/sentinel.mjs');
+const start=Date.now(),before=status(),record={start:new Date(start).toISOString(),mode,before,scriptSHA:sha(script),node:process.version};
+assert.equal(before.head,commit);
+assert.equal(before.sha,commit.startsWith('793b95c5')?'c8aa775b87de281b4a584f64d2bc75efa38d0f174fe74c3c1236173577d39ba8':'4437790392119dd351434a66d1f3f7288bbbaa0f31e0e1bb2f5461e56a8feb3d');
+assert.equal(before.tracked,'');
+assert.equal(record.scriptSHA,role?'e2ceb482e118ac66c17632d910293594af83acf5468dfaf9af4511d31248701a':'b0afc7505179a6cb2cde4560c2cd64dca3bb91d4ad657fdf33087780edfbf0f4');
+mkdirSync(out);
+const args=[process.execPath,script,root,before.sha,join(out,'messung'),mode];
+const result=process.env.REAPER?spawnSync('python3',[process.env.REAPER,...args],{encoding:'utf8'}):spawnSync(args[0],args.slice(1),{encoding:'utf8'});
+record.after=status();record.durationMs=Date.now()-start;record.exit=result.status;record.signal=result.signal;
+record.log=[result.stdout,result.stderr].filter(Boolean).join('\n');
+const file=join(out,'messung',role?'rollen.json':'qa.json');
+if(existsSync(file))record.raw=JSON.parse(readFileSync(file,'utf8'));
+writeFileSync(join(out,'lauf.json'),JSON.stringify(record)+'\n');
+console.log(record.mode, record.exit, record.durationMs,record.log);
+assert.deepEqual(record.after,before);assert(record.raw);process.exitCode=record.exit??2;

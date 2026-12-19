@@ -1,0 +1,201 @@
+TAP version 13
+# Subtest: Teil1 migration: each correct opened Quest retains complete learning evidence and Evaluation destination
+ok 1 - Teil1 migration: each correct opened Quest retains complete learning evidence and Evaluation destination
+  ---
+  duration_ms: 3112.702291
+  type: 'test'
+  ...
+# Subtest: Teil1 current signed-in accounts: two Quests sharing a standard keep their own event-derived evidence
+ok 2 - Teil1 current signed-in accounts: two Quests sharing a standard keep their own event-derived evidence
+  ---
+  duration_ms: 9455.413061
+  type: 'test'
+  ...
+# Subtest: Teil1 removed duplicates have stronger destinations, full support answer and restorable concept page
+ok 3 - Teil1 removed duplicates have stronger destinations, full support answer and restorable concept page
+  ---
+  duration_ms: 9403.666453
+  type: 'test'
+  ...
+# Subtest: Teil1 Help uses actual container width; every message retains its internal identifier only in DE/EN, Honey light/dark at390/530/820
+ok 4 - Teil1 Help uses actual container width; every message retains its internal identifier only in DE/EN, Honey light/dark at390/530/820
+  ---
+  duration_ms: 9303.101693
+  type: 'test'
+  ...
+# Subtest: Teil1 Areas-of-Development-only Quest links to its original Evaluation without inventing a rating
+ok 5 - Teil1 Areas-of-Development-only Quest links to its original Evaluation without inventing a rating
+  ---
+  duration_ms: 7898.281856
+  type: 'test'
+  ...
+# Subtest: Teil1 visible in-body Concept link and Back retain the actual Help reading origin; import action preserves English and actual route
+ok 6 - Teil1 visible in-body Concept link and Back retain the actual Help reading origin; import action preserves English and actual route
+  ---
+  duration_ms: 8428.350183
+  type: 'test'
+  ...
+# Subtest: Teil1 parent worksheet uses canonical inline Help/actions and restores the unchanged child dialog
+ok 7 - Teil1 parent worksheet uses canonical inline Help/actions and restores the unchanged child dialog
+  ---
+  duration_ms: 1734.157442
+  type: 'test'
+  ...
+# Subtest: Teil1 relocated Concept source/school links and configured Help mail preserve departure confirmation and real reading origin
+ok 8 - Teil1 relocated Concept source/school links and configured Help mail preserve departure confirmation and real reading origin
+  ---
+  duration_ms: 11146.734412
+  type: 'test'
+  ...
+# Subtest: Teil1 overview omits Automatic and Manual focus lines, retains menu route, empty feedback and extras-off visibility without changing learning data
+ok 9 - Teil1 overview omits Automatic and Manual focus lines, retains menu route, empty feedback and extras-off visibility without changing learning data
+  ---
+  duration_ms: 9704.452497
+  type: 'test'
+  ...
+# Subtest: Teil1 parent preview uses canonical interactive MC and genuine numeric surfaces, preserves generated content and restores child nodes
+ok 10 - Teil1 parent preview uses canonical interactive MC and genuine numeric surfaces, preserves generated content and restores child nodes
+  ---
+  duration_ms: 8549.070361
+  type: 'test'
+  ...
+# seed417 actual mc round kinds: ["mc","mc","mc","mc","type","mc","mc","mc"]
+# seed417 actual type round kinds: ["mc","mc","mc","mc","type","mc","mc","mc"]
+# Subtest: Teil1 preview browser Back restores the same child surface and original keypad listeners on the same device
+ok 11 - Teil1 preview browser Back restores the same child surface and original keypad listeners on the same device
+  ---
+  duration_ms: 2004.30362
+  type: 'test'
+  ...
+# seed417 actual child round kinds: ["mc","mc","mc","mc","type","mc","mc","mc"]
+# Subtest: Teil1 exact inverse restores every baseline byte and rejects parent, child and neighboring mutations
+ok 12 - Teil1 exact inverse restores every baseline byte and rejects parent, child and neighboring mutations
+  ---
+  duration_ms: 658.5179
+  type: 'test'
+  ...
+# Subtest: Teil1 parent preview retains actual generated order questions, prefix feedback, completion and canonical handling without child writes
+ok 13 - Teil1 parent preview retains actual generated order questions, prefix feedback, completion and canonical handling without child writes
+  ---
+  duration_ms: 8978.784777
+  type: 'test'
+  ...
+# Subtest: Teil1 parent PDF exception uses exact DE/EN error and canonical paint at390/530/820 in both themes, then clears normally
+ok 14 - Teil1 parent PDF exception uses exact DE/EN error and canonical paint at390/530/820 in both themes, then clears normally
+  ---
+  duration_ms: 13134.931287
+  type: 'test'
+  ...
+# Subtest: Teil1 PDF translation preserves all four German child statuses in either parent language and actual PDF bytes
+ok 15 - Teil1 PDF translation preserves all four German child statuses in either parent language and actual PDF bytes
+  ---
+  duration_ms: 2426.711672
+  type: 'test'
+  ...
+# Subtest: Teil1 PDF EN delta has an exact parent-only literal inverse and rejects translation/style/child-gate mutations
+ok 16 - Teil1 PDF EN delta has an exact parent-only literal inverse and rejects translation/style/child-gate mutations
+  ---
+  duration_ms: 105.060082
+  type: 'test'
+  ...
+# Subtest: Teil1 parent PDF busy, saved and shared statuses follow DE/EN through real PDF/download and existing exit confirmation, with abort and no-write checks
+ok 17 - Teil1 parent PDF busy, saved and shared statuses follow DE/EN through real PDF/download and existing exit confirmation, with abort and no-write checks
+  ---
+  duration_ms: 10217.683296
+  type: 'test'
+  ...
+# Subtest: 11 December addendum: exact scoped inverse restores a072 and rejects text, deletion-neighbor and protected mutations
+ok 18 - 11 December addendum: exact scoped inverse restores a072 and rejects text, deletion-neighbor and protected mutations
+  ---
+  duration_ms: 641.781991
+  type: 'test'
+  ...
+# Subtest: 11 December addendum: named escaped feedback, complete existing destination, handbook subtitle and pronoun-free advice render in DE/EN
+ok 19 - 11 December addendum: named escaped feedback, complete existing destination, handbook subtitle and pronoun-free advice render in DE/EN
+  ---
+  duration_ms: 9330.134744
+  type: 'test'
+  ...
+# Subtest: E1 real producer: old mixed Nov history0 → fresh rejection1 → later same-area success0; history intact
+ok 20 - E1 real producer: old mixed Nov history0 → fresh rejection1 → later same-area success0; history intact
+  ---
+  duration_ms: 9245.99394
+  type: 'test'
+  ...
+# Subtest: E1 Done hides matching parent header/list, reload keeps receipt, fresh report returns, stale session cannot acknowledge
+ok 21 - E1 Done hides matching parent header/list, reload keeps receipt, fresh report returns, stale session cannot acknowledge
+  ---
+  duration_ms: 10530.459094
+  type: 'test'
+  ...
+# Subtest: E1 historical/technical DOM is Admin-only with unchanged area permissions, including direct routes and role change
+ok 22 - E1 historical/technical DOM is Admin-only with unchanged area permissions, including direct routes and role change
+  ---
+  duration_ms: 13611.384122
+  type: 'test'
+  ...
+# Subtest: E1 browser sync fixture retains its promise under native GC and propagates failure and noncompletion
+ok 23 - E1 browser sync fixture retains its promise under native GC and propagates failure and noncompletion
+  ---
+  duration_ms: 686.137981
+  type: 'test'
+  ...
+# Subtest: E1 retained actual sync promise propagates native cancellation and disposes its one real remote handle
+ok 24 - E1 retained actual sync promise propagates native cancellation and disposes its one real remote handle
+  ---
+  duration_ms: 7353.217512
+  type: 'test'
+  ...
+# Subtest: STEP1 real assembled app: canonical bytes/fonts, live system paint, retained data and meaningful fault counterchecks
+ok 25 - STEP1 real assembled app: canonical bytes/fonts, live system paint, retained data and meaningful fault counterchecks
+  ---
+  duration_ms: 8915.298844
+  type: 'test'
+  ...
+# Subtest: STEP1 all matching real surfaces: 390/1280, both modes, composite text contrast, targets, prose and collapsed cards
+ok 26 - STEP1 all matching real surfaces: 390/1280, both modes, composite text contrast, targets, prose and collapsed cards
+  ---
+  duration_ms: 19084.00007
+  type: 'test'
+  ...
+# {"contexts":108,"targets":2180,"texts":5836,"inline":76,"minContrast":4.528354630043138,"synthetic":true,"browser":"Chromium 141.0.7390.37"}
+# Subtest: HISTORICAL 0.164 to merged 0.165: retained words/numbers/fields outside fully checked STEP2 components; original paint counterproof remains
+ok 27 - HISTORICAL 0.164 to merged 0.165: retained words/numbers/fields outside fully checked STEP2 components; original paint counterproof remains
+  ---
+  duration_ms: 35583.040619
+  type: 'test'
+  ...
+# Subtest: STEP1 actual completed worksheet: Guide4.3 parent rows/badges, all six results, unchanged child markup/data and negative paint/spacing controls
+ok 28 - STEP1 actual completed worksheet: Guide4.3 parent rows/badges, all six results, unchanged child markup/data and negative paint/spacing controls
+  ---
+  duration_ms: 2677.646429
+  type: 'test'
+  ...
+# Subtest: STEP1 switch labels retain real words, one line, independent disclosure hit areas, keyboard and persisted state at390
+ok 29 - STEP1 switch labels retain real words, one line, independent disclosure hit areas, keyboard and persisted state at390
+  ---
+  duration_ms: 12041.903903
+  type: 'test'
+  ...
+# Subtest: STEP1 real quest help preserves surface backdrop and distinct soft tiles with original text, targets and disclosure state
+ok 30 - STEP1 real quest help preserves surface backdrop and distinct soft tiles with original text, targets and disclosure state
+  ---
+  duration_ms: 16918.420653
+  type: 'test'
+  ...
+# Subtest: HISTORICAL through Stand 6 · UI 0.165 to 0.165.1: retained rendered facts, actions and logical fields with only ID-scoped approved projections
+ok 31 - HISTORICAL through Stand 6 · UI 0.165 to 0.165.1: retained rendered facts, actions and logical fields with only ID-scoped approved projections
+  ---
+  duration_ms: 42973.14806
+  type: 'test'
+  ...
+# Exact function bytes protected: 534; enumerated UI changes: bqPresent, setFocusMode, toggleFocus, renderFun, profileAdminHTML, mySchoolAdminHTML, bindStoryCap, basisHTML, glanceHTML, parentHomeHTML, legendHTML, parentQuestStatus, parentQuestJourney, parentPracticeStatus, parentSubjectHTML, sheetsPageHTML, grantsHTML, backupDataHTML, backupHTML, extrasHTML, settingDialogButton, personalSettingsSummary, backupSettingsSummary, grantsSettingsSummary, familySettingsSummary, settingsSecs, settingsViewHTML, parentRouteCore, scrollToRouteSec, helpGoHash, parentLearnMore, syncRejectionsHTML, parentHelpBody, helpViewHTML, renderSheets, appendChildComingUp, practiceGoalHTML, practiceClosedGoalsHTML, practiceSettingsHTML, evaluationsViewHTML, bindPracticeSettings, askParentExit, parentHeaderHTML, kontoElternStart, parentLoadingHTML, parentLoadingHelpHTML, kontoFamilieHTML, kontoBlattHTML, schoolDetailHTML, schoolTaskEffectHTML, schoolListHTML, schoolNativeImportControl, schoolSourceHTML, schoolDocumentHTML, schoolEvaluationHTML, bindSchoolEvaluation, schoolStandardCatalogHTML, schoolHTML, bindSchoolList, reminderHTML, focusModeQuestion, canonicalCheck, issueSummary, practiceGoalActions, parentExitFocusState, restoreParentExitFocus, schoolStandardEffectHTML, schoolPlainReview
+1..31
+# tests 31
+# suites 0
+# pass 31
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 170507.573928

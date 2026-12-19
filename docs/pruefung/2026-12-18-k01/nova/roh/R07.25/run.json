@@ -1,0 +1,18 @@
+{
+  "phase": "R07.25",
+  "pin": [
+    "bdf38c2ae75421db8a304778752db7edca39eeb9",
+    "cee0efeb46493cffb9c1d109c37dc63bf59f9b0f6cf54a30acb8c29ba7d61e03"
+  ],
+  "synthetic": true,
+  "started": "2026-12-18T10:35:19.197Z",
+  "node": "v22.24.0",
+  "script": "e9fb5a0b79a72d74af78198735942cca689292327ce4cfd9688f992800b04914",
+  "input": {},
+  "errors": [],
+  "guideSection": "f421cbe965624b2c69dc4f905cbbfafdc566a3a5f05e86b9c430ae8e9815d32e",
+  "chromium": "141.0.7390.37",
+  "complete": true,
+  "ended": "2026-12-18T10:37:29.293Z",
+  "count": 160
+}

@@ -1,0 +1,15 @@
+HEAD 815dbf099fa671000499a7c3abfe55e4af81b9c8 index 5d913f83240d31babc95ab702b05d13bca06257f357578d3e20543960052f18a v22.24.0
+365 Fragen a1776e0f4b33cff612d91aa39ff8f12ded299f2fbf0cd7c6feff0f1476440505 Tagesauswahl 85459109d7f9642224ea9a17e455f787d6c5f5c5f84fc6d31e0247a6c877ea3a src außer tagesinhalte.mjs, werkzeug und docs/inhalte gleich
+index.html 5d913f83240d31babc95ab702b05d13bca06257f357578d3e20543960052f18a Dateimutationen 16
+src/module/tagesinhalte.mjs 16dff90fb2c859911967da45ff00ad83a8e31034f79718ed2c3add2efc48e4a8 Dateimutationen 4
+Lernen 25 assessQuest standOf yearLevelEv schoolStandFor schoolData schoolRatings questsIn isArchived isLocked gapVisibleClosures parentFirstAnswer daysBetween parentGoalProof parentQuestStatus setQuestAvailable focusTopics focusAuto adaptRound score observeAttempt showExample showHint showWorked classTopics gapProgress
+Rollen 14 parentKidAccess parentKidContentAvailable viewerGrant myGrantFor syncViewUser resolveParentRouteKid grantsExpire grantLog kidChoices kidHasData isTeacher contentCanVote contentParentCanRead extraOn
+Speicher 12 kidRead kidWrite evKindLog evKindSichtLog evKindZielLog evKindPendingLog evKindNeuLaden evNeuLaden evLesen eventWho eventHook childStoreKeys
+Abgleich 5 kontoAbgleich kontoAbgleichLauf kontoPlanen kontoFehlerklasse kontoNachAbgleich
+Blick 8 glanceTitle glanceActivity glanceBase glanceNow glanceNews glanceRecent glanceGoal glanceConfirmed
+Zwei Anzeigehaken exakt isoliert, veränderte Wartezeit und Bestätigung erkannt
+Selektive U01-Funktionsmutationen 31 von 31
+f017 Rückführung 8 Einzelmutationen Datei 13
+f018 Rückführung 19 Einzelmutationen Datei 13
+ui-011 Rückführung 11 Einzelmutationen Datei 13
+Einzelne Abweichungen im vollständigen Satz erkannt 37 von 37

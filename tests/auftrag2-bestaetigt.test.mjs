@@ -124,11 +124,11 @@ test('W1 real touch journey separates reached M and held, permits help, survives
   assert.equal(await page.evaluate(()=>window.__g.openGaps().length),1,'M alone leaves gap open');
   await enterParent(true);let t=await mathe(page);assert.match(t,/Meeting expectations \(M\) erreicht/);assert.match(t,/Learning goal noch offen/);
   const journey=page.locator('#parent-quest-numbers [data-quest-journey="numbers"]');assert.equal(await journey.locator('[data-stage]').count(),4);assert.equal(await journey.locator('[data-stage="4"].done').count(),0);
-  assert.match(await journey.innerText(),/Erste Antworten nach der Evaluation/);assert.match(await journey.innerText(),/von 6 bearbeitet/);
+  assert.match(await journey.innerText(),/Erste gewertete Einträge nach der Evaluation/);assert.match(await journey.innerText(),/von 6 bearbeitet/);
   await elternMenueAktion(page,'#parentClose',{touch:true});await page.waitForSelector('#home:not([hidden])');await openNumbers();
   for(let i=0;i<8;i++){const s=await zustand(page),q=s.round[s.idx];if(i===0){if(await page.locator('#takeChallenge').isVisible())await page.locator('#takeChallenge').tap();await page.locator('#helpBtn').tap();}await tapRight(page,q);await page.locator('#nextBtn').tap();}
   await home();await enterParent();t=await mathe(page);assert.match(t,/Learning goal geschlossen/);assert.equal(await journey.locator('[data-stage="4"].done').count(),1);
-  assert.match(await journey.innerText(),/Gehalten · 5 von 6 selbst im ersten Versuch richtig/);assert.ok(await page.evaluate(()=>window.__g.gapData().journey['M-N1'].quests.numbers.checks.some(x=>x.help)),'help occupies a slot; the other five independent answers confirm');
+  assert.match(await journey.innerText(),/Gehalten · 5 von 6 beim ersten Versuch ohne erfasste Hilfe richtig/);assert.ok(await page.evaluate(()=>window.__g.gapData().journey['M-N1'].quests.numbers.checks.some(x=>x.help)),'help occupies a slot; the other five independent answers confirm');
   for(const lang of['de','en']){await mathe(page,lang);for(const viewport of[{width:390,height:1100},{width:530,height:1100},{width:768,height:1024},{width:820,height:1100},{width:1024,height:768}]){
    await page.setViewportSize(viewport);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
    assert.equal(await journey.locator('[data-stage]').count(),4);
@@ -164,8 +164,8 @@ test('W1 parent shows the school M starting point with five wrong own answers an
    const card=page.locator('[data-parent-quest="numbers"]');
    assert.equal(await card.locator('.pbasis').evaluate(d=>d.open),false);
    await card.locator(':scope > summary').click();assert.equal(await card.locator('.pbasis > .bq-inline-body').isVisible(),false);
-   await card.locator('.pbasis > summary').tap();assert.ok(await card.locator('.pbasis > .bq-inline-body').isVisible());assert.match(await card.locator('.pstatus-row .bq-rating-outline').innerText(),/Meeting expectations \(M\)/);
-   assert.match(await card.innerText(),lang==='de'?/Ausgangspunkt aus der Evaluation der Schule/:/Starting point from the school evaluation/);assert.doesNotMatch(await card.innerText(),/Noch nicht einschätzbar|Not yet possible to judge/);
+   await card.locator('.pbasis > summary').tap();assert.ok(await card.locator('.pbasis > .bq-inline-body').isVisible());assert.match(await card.locator('[data-milestone=school] .bq-rating-outline').innerText(),/Meeting expectations \(M\)/);
+   assert.match(await card.innerText(),lang==='de'?/Ausgangspunkt für Big Quest/:/Starting point for Big Quest/);assert.doesNotMatch(await card.innerText(),/Noch nicht einschätzbar|Not yet possible to judge/);
   }
   assert.deepEqual(fehler,[]);
  }finally{await ctx.close();}
@@ -217,7 +217,7 @@ test('W1 independent-first touch: tip/example/solution preserve stars and raw co
   await page.locator('#adultBtn').tap();await anmelden(page,'adult','papa',C.papa);await passwortSetzen(page,'Moon-Glass-Paper-8812');await page.waitForSelector('#pMenu');
   for(const lang of['de','en']){
    await mathe(page,lang);const j=page.locator('#parent-quest-numbers [data-quest-journey="numbers"]');const text=await j.innerText();
-   assert.match(text,lang==='de'?/Gruppe 3/:/Group 3/);assert.match(text,lang==='de'?/Gruppe 1: 4 von 6/:/Group 1: 4 of 6/);assert.match(text,lang==='de'?/Gruppe 2: 0 von 6/:/Group 2: 0 of 6/);assert.match(text,lang==='de'?/selbst im ersten Versuch/:/independently on the first try/);
+   assert.match(text,lang==='de'?/Gruppe 3/:/Group 3/);assert.match(text,lang==='de'?/Gruppe 1: 4 von 6/:/Group 1: 4 of 6/);assert.match(text,lang==='de'?/Gruppe 2: 0 von 6/:/Group 2: 0 of 6/);assert.match(text,lang==='de'?/beim ersten Versuch ohne erfasste Hilfe/:/on the first try with no recorded help/);
    for(const viewport of[{width:390,height:1100},{width:530,height:1100},{width:768,height:1024},{width:820,height:1100},{width:1024,height:768}]){await page.setViewportSize(viewport);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));}
   }
   assert.deepEqual(fehler,[]);

@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: \#467 F-017 · protect the entire source, including neighbours and individual functions
+ok 1 - \#467 F-017 · protect the entire source, including neighbours and individual functions
+  ---
+  duration_ms: 1298.780941
+  type: 'test'
+  ...
+# Subtest: \#440 F-018 · protect the entire source, including neighbours and individual functions
+ok 2 - \#440 F-018 · protect the entire source, including neighbours and individual functions
+  ---
+  duration_ms: 1898.707413
+  type: 'test'
+  ...
+# Subtest: I01 · beide Quellprüfungen erkennen nur die gemeinsame Fassung mit sichtbarem Erfolg
+ok 3 - I01 · beide Quellprüfungen erkennen nur die gemeinsame Fassung mit sichtbarem Erfolg
+  ---
+  duration_ms: 804.804967
+  type: 'test'
+  ...
+# Subtest: I01 · beide Funktionsmengen greifen gemeinsam und schützen auch die Schnittstelle
+ok 4 - I01 · beide Funktionsmengen greifen gemeinsam und schützen auch die Schnittstelle
+  ---
+  duration_ms: 1947.802668
+  type: 'test'
+  ...
+# Subtest: \#451 · exact settings and help changes, preserving every historical source guard
+ok 5 - \#451 · exact settings and help changes, preserving every historical source guard
+  ---
+  duration_ms: 6864.251476
+  type: 'test'
+  ...
+# Subtest: \#451 + \#453 · removing the menu preserves the confirmed forecast until the overview is reversed
+ok 6 - \#451 + \#453 · removing the menu preserves the confirmed forecast until the overview is reversed
+  ---
+  duration_ms: 1581.562778
+  type: 'test'
+  ...
+# Subtest: \#477 · only exact U01 sources and methods project to the reviewed I01 input
+ok 7 - \#477 · only exact U01 sources and methods project to the reviewed I01 input
+  ---
+  duration_ms: 1807.551011
+  type: 'test'
+  ...
+# Subtest: \#457 · protect the entire source, including neighbours and individual functions
+ok 8 - \#457 · protect the entire source, including neighbours and individual functions
+  ---
+  duration_ms: 1402.872304
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 19429.020146

@@ -1,0 +1,9 @@
+--- a/docs/styleguide/stand-8/Big-Quest-Styleguide-8-Doku-R07.25.html
++++ b/docs/styleguide/stand-8/Big-Quest-Styleguide-8-Doku-R07.25.html
+@@ -2722,4 +2722,6 @@
+   "dialog h2{margin:8px 0 15px}dialog blockquote{margin:14px 0;padding:12px 16px;border-left:3px solid var(--bq-c);background:var(--soft)}\n"+
+   "\n"+
++  ".support077 .places079:not(:has(br)){grid-template-columns:repeat(4,1fr)}\n"+
++  ".support077 .places079:not(:has(br)) small{white-space:nowrap}\n"+
+   ".sheet .help th small{display:block;font-size:.84rem;margin-top:1px;color:var(--sub)}\n"+
+   ".sheet .help td{width:auto;white-space:nowrap;font-variant-numeric:tabular-nums}\n"+

@@ -1,0 +1,12 @@
+Synthetische Daten · Vorher a124646f0365ec9583cce97c939cec94d606fab6 · Nachher 6df312dbe9647e3386e82bf0e23d77c9850cd862
+160 App-Paare · 128 Vergleiche mit R07.21 · 18 px Abstand · 0 px Überlauf im App-Ausschnitt
+D0 32 Paare · Verkürzung in CSS-px 0.0 bis 0.0
+D1 32 Paare · Verkürzung in CSS-px 97.688 bis 368.594
+D2 32 Paare · Verkürzung in CSS-px 148.188 bis 553.047
+D3 32 Paare · Verkürzung in CSS-px 148.188 bis 553.047
+X1 32 Paare · Verkürzung in CSS-px 0.0 bis 0.0
+Worttrennung Tabelle vorher und nachher Counter({'-': 150, 'beantwortet': 10})
+R07.21 overD Counter({'13': 8})
+R07.21 overG Counter()
+R07.21 overH Counter({'7': 16, '5': 8})
+R07.21 pageOverflow Counter({'19': 8})

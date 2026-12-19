@@ -22,7 +22,7 @@ test('Teil1 migration: each correct opened Quest retains complete learning evide
   if(quest==='wordprob')assert.equal(await journey.locator('[data-stage="4"] .gjdot').nth(2).getAttribute('aria-label'),'3: ?','unknown independence preserved');
  }
  assert.equal(await p.evaluate(key=>localStorage.getItem(key),f.gapsKey),saved,'reading and migration do not rewrite stored evidence');
- await p.locator('#parent-quest-wordprob [data-pevaluation]').click();
+ await expand(p,'#parent-quest-wordprob [data-part=school]');await p.locator('#parent-quest-wordprob [data-pevaluation]').click();
  const detail=p.locator('[data-psdetrow]:not([hidden])');await detail.waitFor();
  const titleHeading=detail.locator('h3.bq-mini-title').filter({hasText:'Synthetic further assessments'});assert.equal(await titleHeading.textContent(),'Synthetic further assessments');assert.equal(await titleHeading.isVisible(),true);assert.deepEqual(await titleHeading.evaluate(e=>({size:getComputedStyle(e).fontSize,transform:getComputedStyle(e).textTransform})),{size:'16px',transform:'uppercase'});const text=await detail.innerText();for(const value of['Requires support (RS)','Consolidating (C)','Synthetischer nächster Schritt.','Synthetic self-management','selbstständig','Daraus im automatischen Fokus','Word Problems'])assert.ok(text.includes(value),'Evaluation retains '+value);
  assert.deepEqual(f.errors,[]);
@@ -42,7 +42,7 @@ test('Teil1 current signed-in accounts: two Quests sharing a standard keep their
  assert.ok((await b.locator('[data-stage="2"]').innerText()).includes('6 von 6 richtig'),'Word Problems own 6/6 retained');
  assert.deepEqual(await a.locator('.gjdot').allTextContents(),['○','○','○','○','○','○'],'combos does not inherit best other Quest held proof');
  assert.deepEqual(await b.locator('.gjdot').allTextContents(),['✓','✓','✓','✓','✓','✓'],'actual child events produce own held evidence');
- await p.locator('#parent-quest-wordprob [data-pevaluation]').click();const detail=p.locator('[data-psdetrow]:not([hidden])');await detail.waitFor();const titleHeading=detail.locator('h3.bq-mini-title').filter({hasText:'Synthetic modern assessments'});assert.equal(await titleHeading.textContent(),'Synthetic modern assessments');assert.equal(await titleHeading.isVisible(),true);assert.deepEqual(await titleHeading.evaluate(e=>({size:getComputedStyle(e).fontSize,transform:getComputedStyle(e).textTransform})),{size:'16px',transform:'uppercase'});const text=await detail.innerText();for(const value of['Consolidating (C)','Synthetischer moderner Schritt.','Synthetic collaboration','selbstständig','Daraus im automatischen Fokus'])assert.ok(text.includes(value),'current Evaluation retains '+value);
+ await expand(p,'#parent-quest-wordprob [data-part=school]');await p.locator('#parent-quest-wordprob [data-pevaluation]').click();const detail=p.locator('[data-psdetrow]:not([hidden])');await detail.waitFor();const titleHeading=detail.locator('h3.bq-mini-title').filter({hasText:'Synthetic modern assessments'});assert.equal(await titleHeading.textContent(),'Synthetic modern assessments');assert.equal(await titleHeading.isVisible(),true);assert.deepEqual(await titleHeading.evaluate(e=>({size:getComputedStyle(e).fontSize,transform:getComputedStyle(e).textTransform})),{size:'16px',transform:'uppercase'});const text=await detail.innerText();for(const value of['Consolidating (C)','Synthetischer moderner Schritt.','Synthetic collaboration','selbstständig','Daraus im automatischen Fokus'])assert.ok(text.includes(value),'current Evaluation retains '+value);
  assert.deepEqual(f.errors,[]);assert.deepEqual(f.K.errors,[]);
 });
 
@@ -52,7 +52,7 @@ test('Teil1 removed duplicates have stronger destinations, full support answer a
  assert.equal(await p.locator('.poverview-details,[data-psec="concept"],[data-psec="support"],#pSummary').count(),0,'only authorized overview duplicates removed');
  await p.locator('[data-psubj="maths"]').click();assert.equal(await p.locator('#pSchool').count(),0,'old school block removed');assert.ok(!(await p.locator('#aboutBody').innerText()).includes('Zusammenfassung zum Fach'));
  assert.equal(await p.locator('#pBack').innerText(),'‹ Übersicht');
- await expand(p,'#parent-quest-numbers');assert.equal(await p.locator('#parent-quest-numbers .pbasis').evaluate(e=>e.open),false,'Stand 7 starts with practice details closed');assert.equal(await p.locator('#parent-quest-numbers .phelpq').evaluate(e=>e.open),true,'Guide inner advice starts open');await expand(p,'#parent-quest-numbers .pbasis');await p.locator('#parent-quest-numbers .pbasis > summary').click();assert.equal(await p.locator('#parent-quest-numbers .pbasis').evaluate(e=>e.open),false,'native user collapse');await expand(p,'#parent-quest-numbers .phelpq');await p.locator('#parent-quest-numbers .phelpq').scrollIntoViewIfNeeded();const y=await p.evaluate(()=>scrollY);
+ await expand(p,'#parent-quest-numbers');assert.equal(await p.locator('#parent-quest-numbers [data-part=guide]').evaluate(e=>e.open),false,'R07.2 opens empty topics with the explanation closed');assert.equal(await p.locator('#parent-quest-numbers .phelpq').evaluate(e=>e.open),false,'F-018 inner advice starts closed');await expand(p,'#parent-quest-numbers [data-part=guide]');await p.locator('#parent-quest-numbers [data-part=guide] > summary').click();assert.equal(await p.locator('#parent-quest-numbers [data-part=guide]').evaluate(e=>e.open),false,'native user collapse');await expand(p,'#parent-quest-numbers .phelpq');await p.locator('#parent-quest-numbers .phelpq').scrollIntoViewIfNeeded();const y=await p.evaluate(()=>scrollY);
  await p.locator('#pHelp').evaluate(e=>e.click());assert.equal(await p.locator('#pHelpBack').innerText(),'‹ Übersicht');await expand(p,'#pQuickAnswers');await expand(p,'[data-faq="support"]');
  const support=p.locator('[data-faq="support"]');assert.equal(await support.locator('ol > li').count(),5);assert.ok((await support.innerText()).includes('2–3 Runden pro Woche'));assert.equal(await support.locator('a[href*="/kalender"]').count(),1);
  await p.locator('#pReadConcept').click();assert.equal(await p.locator('[data-parent-concept]').count(),1,'dedicated Concept page');assert.equal(await p.locator('.pwhere,[data-psec="concept"]').count(),0);
@@ -60,7 +60,7 @@ test('Teil1 removed duplicates have stronger destinations, full support answer a
  const thresholds=p.locator('[data-parent-concept] > details').filter({has:p.locator(':scope > summary h2',{hasText:'Genaue Schwellen'})});await thresholds.locator(':scope > summary').click();
  await p.locator('#pConceptBack').click();assert.equal(await support.evaluate(e=>e.open),true,'Concept Back retains FAQ disclosure');
  await p.goForward();await p.locator('[data-parent-concept]').waitFor();assert.equal(await thresholds.evaluate(e=>e.open),true,'forward restores Concept section');await p.goBack();await p.locator('[data-faq="support"]').waitFor();await p.goBack();await p.locator('#parent-quest-numbers').waitFor();
- assert.equal(await p.locator('#parent-quest-numbers').evaluate(e=>e.open),true);assert.equal(await p.locator('#parent-quest-numbers .phelpq').evaluate(e=>e.open),true);assert.equal(await p.locator('#parent-quest-numbers .pbasis').evaluate(e=>e.open),false,'Back retains explicit native inner collapse');assert.ok(Math.abs(await p.evaluate(()=>scrollY)-y)<3,'browser Back retains subject reading position');
+ assert.equal(await p.locator('#parent-quest-numbers').evaluate(e=>e.open),true);assert.equal(await p.locator('#parent-quest-numbers .phelpq').evaluate(e=>e.open),true);assert.equal(await p.locator('#parent-quest-numbers [data-part=guide]').evaluate(e=>e.open),false,'Back retains explicit native inner collapse');assert.ok(Math.abs(await p.evaluate(()=>scrollY)-y)<3,'browser Back retains subject reading position');
  await p.locator('#pHelp').click();await p.locator('#pHelpBack').click();await p.locator('#pWhere').waitFor();assert.equal(await p.locator('.pquest').count(),0,'Overview-labelled link reaches Overview');
  assert.deepEqual(f.errors,[]);
 });
@@ -71,7 +71,7 @@ test('Teil1 Help uses actual container width; every message retains its internal
  for(const width of[390,530,554,556,558,820])for(const lang of['de','en'])for(const theme of['light','dark']){
   await p.setViewportSize({width,height:1000});await elternMenueAktion(p,'.phdr [data-plang="'+lang+'"]');await p.emulateMedia({colorScheme:theme});await p.waitForFunction(t=>document.documentElement.dataset.theme===t,theme);
   const layout=await p.evaluate(()=>{const body=document.querySelector('#aboutBody'),row=document.querySelector('#pFirstSteps .bq-step-row'),link=row.querySelector('a'),codes=[...document.querySelectorAll('.pissue[data-issue] > summary')];return{containerType:getComputedStyle(body).containerType,width:body.getBoundingClientRect().width,columns:getComputedStyle(row).gridTemplateColumns.split(' ').length,linkColumn:getComputedStyle(link).gridColumnStart,codes:codes.map(e=>({code:e.parentElement.dataset.issue,text:e.innerText})), maxWidth:getComputedStyle(document.querySelector('#app')).maxWidth,overflow:document.documentElement.scrollWidth>innerWidth};});
-  assert.equal(layout.containerType,'inline-size');assert.equal(layout.columns,layout.width<=520?2:3,'canonical step recipe responds to available width');assert.equal(layout.linkColumn,layout.width<=520?'2':'auto');assert.equal(layout.maxWidth,'560px');assert.equal(layout.codes.length,7);assert.ok(layout.codes.every(c=>/^BQ-\d{4}$/.test(c.code)&&c.text.trim()&&!/BQ-\d{4}/.test(c.text)),'all seven issues keep their technical identifiers private');assert.equal(layout.overflow,false);
+  assert.equal(layout.containerType,'inline-size');assert.equal(layout.columns,layout.width<=520?2:3,'canonical step recipe responds to available width');assert.equal(layout.linkColumn,layout.width<=520?'2':'auto');assert.equal(layout.maxWidth,'560px');assert.deepEqual(layout.codes.map(c=>c.code).sort(),['BQ-1001','BQ-2001','BQ-2002','BQ-2003','BQ-2004','BQ-2005','BQ-2006','BQ-2007','BQ-3001','BQ-3002','BQ-5001','BQ-5002','BQ-5003']);assert.ok(layout.codes.every(c=>c.text.trim().startsWith(c.code+' · ')&&c.text.trim().length>c.code.length+3),'D-06: each catalogue title displays its own identifier');assert.equal(layout.overflow,false);
  }
  assert.deepEqual(f.errors,[]);
 });
@@ -80,7 +80,7 @@ test('Teil1 Areas-of-Development-only Quest links to its original Evaluation wit
  const {styledFixture}=await import('./paket-s-teil3-schritt1-hilfen.mjs');const f=await styledFixture(t),p=f.page;
  const day=new Date().toISOString().slice(0,10);await p.evaluate(day=>window.__step2.eventHook('school_import',{asOf:day,data:{asOf:day,tasks:[{day,area:'math',title:'Synthetic unrated next step',std:{},quests:['combos'],focusNext:['combos'],next:{de:'Synthetischer Originaltext ohne Note.',en:'Synthetic original text without a rating.'}}]}}),day);
  await elternMenueAktion(p,'.phdr [data-plang="de"]');await p.locator('[data-psubj="maths"]').click();await expand(p,'#parent-quest-combos');
- const assessment=p.locator('#parent-quest-combos .passessment');assert.ok((await assessment.innerText()).includes('Areas of Development'));assert.ok((await assessment.innerText()).includes('ohne Einstufung'));assert.equal(await assessment.locator('.bq-rating-outline').count(),0);
+ await expand(p,'#parent-quest-combos [data-part=school]');const assessment=p.locator('#parent-quest-combos [data-part=school]');assert.ok((await assessment.innerText()).includes('Areas of Development'));assert.ok((await assessment.innerText()).includes('ohne Einstufung'));assert.equal(await assessment.locator('.bq-rating-outline').count(),0);
  await assessment.locator('[data-pevaluation]').click();const detail=p.locator('[data-psdetrow]:not([hidden])');await detail.waitFor();assert.ok((await detail.innerText()).includes('Synthetischer Originaltext ohne Note.'));assert.deepEqual(f.errors,[]);
 });
 
@@ -108,9 +108,9 @@ test('Teil1 parent worksheet uses canonical inline Help/actions and restores the
 test('Teil1 relocated Concept source/school links and configured Help mail preserve departure confirmation and real reading origin',async t=>{
  const {readFile,writeFile}=await import('node:fs/promises'),{root,styledFixture}=await import('./paket-s-teil3-schritt1-hilfen.mjs'),{historicalModuleRoot}=await import('./ui-korrektur-erhalt-hilfen.mjs'),{detailsOeffnen}=await import('./app-hilfen.mjs');
  const modules=await historicalModuleRoot(t,'7d494108',root);
- // The fixture uses today's app controller. Supply its sync dependencies while
+ // The fixture uses today's app controller. Supply its sync and daily-content dependencies while
  // keeping the exact historical Help module and the configured-address check.
- for(const name of ['anmeldung','geraeteabgleich','github','konto','parent-loading']){
+ for(const name of ['anmeldung','geraeteabgleich','github','konto','parent-loading','tagesinhalte']){
   await writeFile(modules+'/'+name+'.mjs',await readFile(root+'src/module/'+name+'.mjs'));
  }
  const file=modules+'/elternuebersicht.mjs',moduleText=await readFile(file,'utf8');assert.ok(moduleText.includes("export const BQ_SUPPORT_EMAIL = '';"));await writeFile(file,moduleText.replace("export const BQ_SUPPORT_EMAIL = '';","export const BQ_SUPPORT_EMAIL = 'synthetic-support@example.invalid';"));
@@ -250,7 +250,7 @@ test('11 December addendum: named escaped feedback, complete existing destinatio
   assert.equal(await p.locator('#pContentFeedback h2 img,#pContentFeedback h2 b').count(),0,'actual name with literal replacement tokens is escaped rather than parsed as markup');
   await p.locator('[data-psubj="maths"]').click();
   assert.equal(await p.locator('[data-all-unlocks]').innerText(),lang==='de'?'Alle Fächer: Evaluations & Aufgabensteuerung › Quests freigeben ›':'All subjects: Evaluations & practice settings › Turn on quests ›');
-  if(lang==='en'){await expand(p,'#parent-quest-combos');const text=await p.locator('#parent-quest-combos .phelpq').innerText();assert.ok(text.includes(`let ${name} find different ways; every correct way counts.`));assert.equal(await p.locator('#parent-quest-combos .phelpq img').count(),0);}
+  if(lang==='en'){await expand(p,'#parent-quest-combos');await expand(p,'#parent-quest-combos .phelpq');const text=await p.locator('#parent-quest-combos .phelpq').innerText();assert.ok(text.includes(`let ${name} find different ways; every correct way counts.`));assert.equal(await p.locator('#parent-quest-combos .phelpq img').count(),0);}
   await p.locator('[data-all-unlocks]').click();await p.locator('#pAllUnlocks').waitFor();
   assert.equal(new URL(p.url()).hash.split('?')[0],'#eltern/steuerung','existing practice route preserved');assert.equal(await p.locator('#pAllUnlocks').evaluate(e=>e.open),true,'existing unlock target still opens');
   await p.locator('#pHelp').click();

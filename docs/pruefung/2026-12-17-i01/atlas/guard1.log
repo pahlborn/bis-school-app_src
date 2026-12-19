@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: Display-name source delta is exact; every changed hunk and every security neighbor remains guarded
+ok 1 - Display-name source delta is exact; every changed hunk and every security neighbor remains guarded
+  ---
+  duration_ms: 946.286
+  type: 'test'
+  ...
+# Subtest: SYNC-001 · exact technical changes, preserving every historical source guard
+ok 2 - SYNC-001 · exact technical changes, preserving every historical source guard
+  ---
+  duration_ms: 1257.673777
+  type: 'test'
+  ...
+# Subtest: SYNC-002 · exact presentation changes, preserving every historical source guard
+ok 3 - SYNC-002 · exact presentation changes, preserving every historical source guard
+  ---
+  duration_ms: 4123.891229
+  type: 'test'
+  ...
+# Subtest: Teil1 exact parent presentation inverse restores7d4; question, F012, storage/security and neighbor mutations still fail
+ok 4 - Teil1 exact parent presentation inverse restores7d4; question, F012, storage/security and neighbor mutations still fail
+  ---
+  duration_ms: 10168.353552
+  type: 'test'
+  ...
+# Subtest: Teil1 previously protected helpers allow only exact presentation edits; child worksheet markup and adjacent logic remain pinned
+ok 5 - Teil1 previously protected helpers allow only exact presentation edits; child worksheet markup and adjacent logic remain pinned
+  ---
+  duration_ms: 319.70053
+  type: 'test'
+  ...
+# Subtest: Teil1 retains the exact baseline native capability predicate and iPad/Toddle visibility guards
+ok 6 - Teil1 retains the exact baseline native capability predicate and iPad/Toddle visibility guards
+  ---
+  duration_ms: 1.044419
+  type: 'test'
+  ...
+# Subtest: Teil2 exact additive presentation inverse retains every original pin and rejects every changed hunk and security neighbor
+ok 7 - Teil2 exact additive presentation inverse retains every original pin and rejects every changed hunk and security neighbor
+  ---
+  duration_ms: 10551.044491
+  type: 'test'
+  ...
+# Subtest: \#467 F-017 · protect the entire source, including neighbours and individual functions
+ok 8 - \#467 F-017 · protect the entire source, including neighbours and individual functions
+  ---
+  duration_ms: 355.067525
+  type: 'test'
+  ...
+# Subtest: \#440 F-018 · protect the entire source, including neighbours and individual functions
+ok 9 - \#440 F-018 · protect the entire source, including neighbours and individual functions
+  ---
+  duration_ms: 371.347905
+  type: 'test'
+  ...
+# Subtest: \#446 · exact overview changes, preserving every historical source guard
+ok 10 - \#446 · exact overview changes, preserving every historical source guard
+  ---
+  duration_ms: 417.413307
+  type: 'test'
+  ...
+# Subtest: I01 · beide Quellprüfungen erkennen ausschließlich die gemeinsame Referenz J
+ok 11 - I01 · beide Quellprüfungen erkennen ausschließlich die gemeinsame Referenz J
+  ---
+  duration_ms: 189.455786
+  type: 'test'
+  ...
+# Subtest: I01 · beide Funktionsmengen greifen gemeinsam und schützen auch die Schnittstelle
+ok 12 - I01 · beide Funktionsmengen greifen gemeinsam und schützen auch die Schnittstelle
+  ---
+  duration_ms: 553.306963
+  type: 'test'
+  ...
+# Subtest: \#433 · exact correction changes, preserving every historical source guard
+ok 13 - \#433 · exact correction changes, preserving every historical source guard
+  ---
+  duration_ms: 777.724754
+  type: 'test'
+  ...
+# Subtest: \#436 · exact profile conflict changes, preserving every historical source guard
+ok 14 - \#436 · exact profile conflict changes, preserving every historical source guard
+  ---
+  duration_ms: 470.892122
+  type: 'test'
+  ...
+# Subtest: \#451 · exact settings and help changes, preserving every historical source guard
+ok 15 - \#451 · exact settings and help changes, preserving every historical source guard
+  ---
+  duration_ms: 2111.226326
+  type: 'test'
+  ...
+# Subtest: \#451 + \#453 · removing the menu preserves the confirmed forecast until the overview is reversed
+ok 16 - \#451 + \#453 · removing the menu preserves the confirmed forecast until the overview is reversed
+  ---
+  duration_ms: 100.207853
+  type: 'test'
+  ...
+# Subtest: \#440 · exact Stand 7 changes, preserving every historical source guard
+ok 17 - \#440 · exact Stand 7 changes, preserving every historical source guard
+  ---
+  duration_ms: 973.921942
+  type: 'test'
+  ...
+# Subtest: \#457 · protect the entire source, including neighbours and individual functions
+ok 18 - \#457 · protect the entire source, including neighbours and individual functions
+  ---
+  duration_ms: 648.004977
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 18539.901559

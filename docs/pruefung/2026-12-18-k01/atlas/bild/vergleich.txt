@@ -1,0 +1,8 @@
+U01 archive vs K01 672 cases {'US02': 352, 'F016': 64, 'K1': 32, 'F015': 128, 'F014': 96}
+changed fields {('US02', 'box'): 226} height deltas {20.7: 72, 36.3: 90, -6.5: 16, -0.6: 4, -0.5: 16, -27.2: 16, -36.9: 12}
+K1 archive vs K01 64 cases {'K1': 64}
+changed fields {} height deltas {}
+Z01 vs K01 352 cases {'US02': 352}
+changed fields {('US02', 'box'): 198} height deltas {20.7: 88, 36.3: 110}
+Z01 vs K01 with old collapsed help caption (diagnostic) 352 cases {'US02': 352}
+changed fields {} height deltas {}

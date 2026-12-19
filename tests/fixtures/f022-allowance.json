@@ -1,0 +1,117 @@
+{
+  "baseline": "0950d3b49ab1875939fa012a6770863e1f69c7dc",
+  "beforeSHA256": "b0a2c7a0936305be42d33213a5f0f3a9b752a595d674334bb7c33acb1302c206",
+  "afterSHA256": "4b15be1f2cb733eecec9fad40375e1f72ff261547c576be2fd505df0249de9c0",
+  "functions": {
+    "gapJourneyHTML": {
+      "afterSHA256": "f6c1ebd5af4381b56fe2e8fda7c4b26833fadc14cae6012a5e5e2f2100f08448",
+      "start": 224689,
+      "length": 4308
+    },
+    "gapsSubjectHTML": {
+      "afterSHA256": "9f2f505cde461012e7e05f8d8297ad6fa858fca8a92851bf801963330ef30e89",
+      "start": 230447,
+      "length": 2262
+    },
+    "questMarker": {
+      "afterSHA256": "088554b4e2c2e6a2ef3a3f1266db5bcac2fac916659288e3f3afdf6f17d342f8",
+      "start": 253059,
+      "length": 294
+    },
+    "questCard": {
+      "afterSHA256": "956ae848c77f146c3acbb1a8aba7b752341d3172ca2a1cfc0b63386e56bde30a",
+      "start": 253354,
+      "length": 1360
+    },
+    "glanceGoal": {
+      "afterSHA256": "b2e472b8a3bb144e2fcd0ad56caa8abc30c4e66a41942e4717009a7ca521feb8",
+      "start": 545414,
+      "length": 2711
+    },
+    "parentHomeHTML": {
+      "afterSHA256": "c819c1b2d183c9aaf60e3d72be01e25e09fd04fb6441371e88f1a66e035710af",
+      "start": 556249,
+      "length": 2954
+    },
+    "legendHTML": {
+      "afterSHA256": "3ebf38b28413735a346c1e12b30776d5a09165222a84eb7e83c257f92b835c6f",
+      "start": 559204,
+      "length": 790
+    },
+    "parentGoalProof": {
+      "afterSHA256": "312e6238fbe32a1ba4b6a945e72045533e2c4418d1f3e4155843a0557c92b096",
+      "start": 559995,
+      "length": 702
+    },
+    "parentQuestProof": {
+      "afterSHA256": "09f6763071e239ebe95d9edba5aa99df4e53add709af6f962e8111de74fb3028",
+      "start": 569541,
+      "length": 2371
+    },
+    "parentSubjectHTML": {
+      "afterSHA256": "431dfde2b7c7e24595fd8df4993dbab2e9239225f6dd45d8f2b2c61c4e4c3df8",
+      "start": 574526,
+      "length": 5245
+    },
+    "parentManualHTML": {
+      "afterSHA256": "d29cdcec68193db4575a638664e18e9ce32ad48fd553867632a923e2d6ff7c43",
+      "start": 686383,
+      "length": 1234
+    },
+    "parentHelpBody": {
+      "afterSHA256": "6250d124a6a56a7fa7ae76c4f180882593395aa0677c70a6ede778bb1cd3a443",
+      "start": 687618,
+      "length": 21454
+    },
+    "practiceGoalHTML": {
+      "afterSHA256": "41628a368393299d890b8fda463cc44088b3ef3e97c5a71bf3a0f7d32a8e6e92",
+      "start": 733506,
+      "length": 560
+    },
+    "practiceClosedGoalsHTML": {
+      "afterSHA256": "8416f1ae5161bb24d7b2e440e21e21f8f23bd63af5b0a30f77308b2bf6b3f433",
+      "start": 734232,
+      "length": 1466
+    },
+    "practiceSettingsHTML": {
+      "afterSHA256": "69da279f3c4449773706db8a3669e81ff0cd081fa4dae630ae2b6ef5850aaf6e",
+      "start": 735699,
+      "length": 14552
+    },
+    "schoolStandardEffectHTML": {
+      "afterSHA256": "6d87cc4c5846200455621faf111c6c829809fbcd4648a1e2973c33238e240e5d",
+      "start": 997042,
+      "length": 1520
+    },
+    "goalLegend": {
+      "afterSHA256": "2562ca59509b15fdce0a16464281e7cc375646b2282c95801e06a34333b51a47",
+      "start": 0,
+      "length": 0
+    },
+    "goalSymbol": {
+      "afterSHA256": "492e2eeed6daef30c5c6592eca81fa4548be8f48ae011387c31936e14d3872ec",
+      "start": 0,
+      "length": 0
+    },
+    "goalStatus": {
+      "afterSHA256": "d0e0acf51ebf61dfe0705e51e912087265663f43c8e21b11e12b141dff9420ed",
+      "start": 0,
+      "length": 0
+    },
+    "goalGroup": {
+      "afterSHA256": "f2607fcb26ee769f9210bb34b5f205a989e3a91e59a38fa6a5d8d0726168655b",
+      "start": 0,
+      "length": 0
+    },
+    "goalLine": {
+      "afterSHA256": "171586d545209c0e3a5ba5164dfb8e7085e80bd90671b6c2145f8b6fab1cf8fb",
+      "start": 0,
+      "length": 0
+    },
+    "practiceGoalIcon": {
+      "afterSHA256": "fec546ab401c1f869d1e6aad68a3294b9eaacd41f1f75d03e72c66bb0f4e0858",
+      "start": 0,
+      "length": 0
+    }
+  }
+}

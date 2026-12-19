@@ -1,0 +1,10 @@
+HEAD 3bf91a5b9a60051e4ad24611a45b1fd99c2f9345 index c1ec040b771def7b41b2b44d5a5435e0dd7f85ee736c6b6e21e5efadd9ce1342 Chromium 141.0.7390.37 v22.24.0
+de 390 schule-eins-sheet-content OK {"hasContent":true,"otherKid":false}
+de 390 schule-eins-sheet-return OK {"before":925,"kid":"schule-eins","focused":"numbers","open":true,"after":925}
+de 390 lernen-zwei-sheet-content OK {"hasContent":true,"otherKid":false}
+de 390 lernen-zwei-sheet-return OK {"before":954,"kid":"lernen-zwei","focused":"numbers","open":true,"after":954}
+en 1280 schule-eins-sheet-content OK {"hasContent":true,"otherKid":false}
+en 1280 schule-eins-sheet-return OK {"before":670,"kid":"schule-eins","focused":"numbers","open":true,"after":670}
+en 1280 lernen-zwei-sheet-content OK {"hasContent":true,"otherKid":false}
+en 1280 lernen-zwei-sheet-return OK {"before":670,"kid":"lernen-zwei","focused":"numbers","open":true,"after":670}
+checks 8 gaps 0 page errors 0

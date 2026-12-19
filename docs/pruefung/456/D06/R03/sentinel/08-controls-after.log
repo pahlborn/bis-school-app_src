@@ -1,0 +1,18 @@
+{"phase":"observed-statuses","states":[{"msg":"Datei wird geprüft …","confirm":false},{"msg":"","confirm":true}]}
+✔ synthetic file restore reaches busy and then preview, and preview changes no title (2863.027844ms)
+{"phase":"initialized-profile","hasTarget":true,"attempts":0}
+{"phase":"cancel-leaving-for-help","route":"#eltern/evaluations","draft":"Synthetic initial evaluation","dialogs":1}
+{"phase":"confirm-leaving-for-help","route":"#eltern/hilfe","draftVisible":false,"dialogs":2}
+✔ regular initial setup enables first evaluation; Help asks before discarding synthetic draft (9659.082208ms)
+✔ D-06 A01-03 de · grants alone are not progress, one actual unsuccessful answer is (1472.2365ms)
+✔ D-06 R02 de · distinguish a valid initialization from cached or invalid names (960.878147ms)
+✔ D-06 A01-03 en · grants alone are not progress, one actual unsuccessful answer is (822.694824ms)
+✔ D-06 R02 en · distinguish a valid initialization from cached or invalid names (968.481625ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18481.474046

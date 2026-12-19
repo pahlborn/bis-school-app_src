@@ -63,9 +63,9 @@ test('grown-ups area: every section has ⓘ with a German explanation; no guide 
   const { ctx, page, fehler } = await appOeffnen(browser, server.url);
   await elternOeffnen(page);
   const infos = async () => page.$$eval('#aboutBody .info-btn', (b) => b.map((x) => x.dataset.help));
-  assert.equal(await page.locator('#pSummary,[data-help="overview"]').count(),0,'approved duplicate summary and its button removed');await page.locator('[data-psubj="maths"]').click();assert.ok(await page.locator('.pbasis').count()>0,'per-Quest basis remains reachable');await page.locator('#pBack').click();
+  assert.equal(await page.locator('#pSummary,[data-help="overview"]').count(),0,'approved duplicate summary and its button removed');await page.locator('[data-psubj="maths"]').click();assert.equal(await page.locator('.pquest [data-part=guide]').count(),await page.locator('.pquest').count(),'per-Quest guidance remains reachable');assert.equal(await page.locator('.pquest .pbasis').count(),0,'no invented data for empty topics');await page.locator('#pBack').click();
   await elternSeite(page, 'support');
-  assert.equal(await page.locator('[data-faq="support"] ol > li').count(),5,'all guidance content moved into the full support answer');assert.match(await page.locator('[data-faq="support"]').innerText(),/Unser Vorschlag[\s\S]*Konkretes zu jedem Thema[\s\S]*So helfen Sie/);const keys = await infos();
+  assert.equal(await page.locator('[data-faq="support"] ol > li').count(),5,'all guidance content moved into the full support answer');assert.match(await page.locator('[data-faq="support"]').innerText(),/Unser Vorschlag[\s\S]*Tipps zum Thema finden Sie in der Quest unter „So können Sie Ihrem Kind helfen“/);const keys = await infos();
   // ? help (B2): the guide
   await elternSeite(page, 'app');
   keys.push(...(await infos()));

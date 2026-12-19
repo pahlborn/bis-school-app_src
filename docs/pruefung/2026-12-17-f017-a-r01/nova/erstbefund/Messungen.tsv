@@ -1,0 +1,45 @@
+Fall	px	Sprache	Modus	Skala	Vorlagenwahl	Maths Guide	Maths alt (Farbcodes)	Maths neu	Zeilen neu	offen neu	zurück Guide	Rasterbreite Guide/alt/neu	Zeilenhöhe Guide/alt/neu	kleinster Schriftkontrast Meter neu	Abweichungen außerhalb dokumentierter Grenzen
+Z01	390	de	light	1	M bestätigt	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M	M	308px/324px/324px	44px/97.4375px/44px	4.67	–
+Z01	390	de	light	1.5	M bestätigt	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M	M	308px/324px/324px	44px/139.141px/44px	4.67	–
+Z01	390	de	dark	1	M bestätigt	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M	M	308px/324px/324px	44px/97.4375px/44px	6.20	–
+Z01	390	de	dark	1.5	M bestätigt	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M	M	308px/324px/324px	44px/139.141px/44px	6.20	–
+Z01	390	en	light	1	M confirmed	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M	M	308px/324px/324px	44px/77.1406px/44px	4.67	–
+Z01	390	en	light	1.5	M confirmed	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M	M	308px/324px/324px	44px/139.141px/44px	4.67	–
+Z01	390	en	dark	1	M confirmed	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M	M	308px/324px/324px	44px/77.1406px/44px	6.20	–
+Z01	390	en	dark	1.5	M confirmed	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M	M	308px/324px/324px	44px/139.141px/44px	6.20	–
+Z01	820	de	light	1	M bestätigt	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M	M	714px/486px/486px	44px/77.1406px/44px	4.67	–
+Z01	820	de	light	1.5	M bestätigt	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M	M	714px/486px/486px	44px/108.703px/44px	4.67	–
+Z01	820	de	dark	1	M bestätigt	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M	M	714px/486px/486px	44px/77.1406px/44px	6.20	–
+Z01	820	de	dark	1.5	M bestätigt	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M	M	714px/486px/486px	44px/108.703px/44px	6.20	–
+Z01	820	en	light	1	M confirmed	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M	M	714px/486px/486px	44px/77.1406px/44px	4.67	–
+Z01	820	en	light	1.5	M confirmed	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M	M	714px/486px/486px	44px/108.703px/44px	4.67	–
+Z01	820	en	dark	1	M confirmed	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M	M	714px/486px/486px	44px/77.1406px/44px	6.20	–
+Z01	820	en	dark	1.5	M confirmed	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M	M	714px/486px/486px	44px/108.703px/44px	6.20	–
+Z01	1280	de	light	1	M bestätigt	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M	M	1174px/786px/786px	44px/44.2969px/44px	4.67	–
+Z01	1280	de	light	1.5	M bestätigt	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M	M	1174px/786px/786px	44px/66.4375px/44px	4.67	–
+Z01	1280	de	dark	1	M bestätigt	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M	M	1174px/786px/786px	44px/44.2969px/44px	6.20	–
+Z01	1280	de	dark	1.5	M bestätigt	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M	M	1174px/786px/786px	44px/66.4375px/44px	6.20	–
+Z01	1280	en	light	1	M confirmed	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M	M	1174px/786px/786px	44px/44.2969px/44px	4.67	–
+Z01	1280	en	light	1.5	M confirmed	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M	M	1174px/786px/786px	44px/66.4375px/44px	4.67	–
+Z01	1280	en	dark	1	M confirmed	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M	M	1174px/786px/786px	44px/44.2969px/44px	6.20	–
+Z01	1280	en	dark	1.5	M confirmed	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M	M	1174px/786px/786px	44px/66.4375px/44px	6.20	–
+Z02	390	de	light	1	Später C	C/E/RS/C/–	C/E/RS/C/–	C/E/RS/C/–	C/E/RS/C/–	C	C	308px/324px/324px	44px/98.1406px/44px	4.67	–
+Z02	1280	en	dark	1	Later C	C/E/RS/C/–	C/E/RS/C/–	C/E/RS/C/–	C/E/RS/C/–	C	C	1174px/786px/786px	44px/44.2969px/44px	6.20	–
+Z03	390	de	light	1	Wieder M	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M	M	308px/324px/324px	44px/97.4375px/44px	4.67	–
+Z03	1280	en	dark	1	Back to M	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M	M	1174px/786px/786px	44px/44.2969px/44px	6.20	–
+Z04	390	de	light	1	Pause · Ziel bestätigt	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M	M	308px/324px/324px	44px/97.4375px/44px	4.67	–
+Z04	1280	en	dark	1	Break · Goal confirmed	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M	M	1174px/786px/786px	44px/44.2969px/44px	6.20	–
+Z05	390	de	light	1	Pause · Ziel offen	C/E/RS/C/–	C/E/RS/C/–	C/E/RS/C/–	C/E/RS/C/–	C	C	308px/324px/324px	44px/98.1406px/44px	4.67	–
+Z05	1280	en	dark	1	Break · Goal open	C/E/RS/C/–	C/E/RS/C/–	C/E/RS/C/–	C/E/RS/C/–	C	C	1174px/786px/786px	44px/44.2969px/44px	6.20	–
+Z07	390	de	light	1	Keine Ergebnisse	–/E/RS/C/–	–/E/RS/C/–	–/E/RS/C/–	–/E/RS/C/–	–	–	308px/324px/324px	44px/97.4375px/44px	4.67	–
+Z07	1280	en	dark	1	No results	–/E/RS/C/–	–/E/RS/C/–	–/E/RS/C/–	–/E/RS/C/–	–	–	1174px/786px/786px	44px/44.2969px/44px	6.20	–
+Z08	390	de	light	1	Erste Übungen	–/E/RS/C/–	–/E/RS/C/–	–/E/RS/C/–	–/E/RS/C/–	–	–	308px/324px/324px	44px/97.4375px/44px	4.67	–
+Z08	1280	en	dark	1	First results	–/E/RS/C/–	–/E/RS/C/–	–/E/RS/C/–	–/E/RS/C/–	–	–	1174px/786px/786px	44px/44.2969px/44px	6.20	–
+Z09	390	de	light	1	Eigener Stand	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M	M	308px/324px/324px	44px/97.4375px/44px	4.67	–
+Z09	1280	en	dark	1	Practice level	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M	M	1174px/786px/786px	44px/44.2969px/44px	6.20	–
+Z10	390	de	light	1	5 Einträge	M*/E/RS/C/–	M*/E/RS/C/–	M*/E/RS/C/–	M*/E/RS/C/–	M*	M	308px/324px/324px	44px/97.4375px/44px	4.67	–
+Z10	1280	en	dark	1	5 entries	M*/E/RS/C/–	M*/E/RS/C/–	M*/E/RS/C/–	M*/E/RS/C/–	M*	M	1174px/786px/786px	44px/44.2969px/44px	6.20	–
+Z11	390	de	light	1	6 Einträge	C/E/RS/C/–	C/E/RS/C/–	C/E/RS/C/–	C/E/RS/C/–	C	C	308px/324px/324px	44px/98.1406px/44px	4.67	–
+Z11	1280	en	dark	1	6 entries	C/E/RS/C/–	C/E/RS/C/–	C/E/RS/C/–	C/E/RS/C/–	C	C	1174px/786px/786px	44px/44.2969px/44px	6.20	–
+Z12	390	de	light	1	Datenlücke	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M	M	308px/324px/324px	44px/97.4375px/44px	4.67	–
+Z12	1280	en	dark	1	Missing data	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M/E/RS/C/–	M	M	1174px/786px/786px	44px/44.2969px/44px	6.20	–

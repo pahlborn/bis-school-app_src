@@ -1,0 +1,28 @@
+{
+  "start": "2026-12-18T12:25:57.191Z",
+  "script": "e300b5f4747650f81348d7d8968257d661279e324ccd45337cf410f0e53d7ec0",
+  "sha": "89899af0eae9b2ad0a4b28cc75f337e0e8116b89",
+  "checks": [
+    {
+      "lang": "de",
+      "name": "Dieses Blatt verwerfen?",
+      "description": "Blatt 1 · 18.12.2026 · DBD2BDBB Es zählt dann einfach nicht.",
+      "axName": "Dieses Blatt verwerfen?",
+      "axDescription": "Blatt 1 · 18.12.2026 · DBD2BDBB Es zählt dann einfach nicht.",
+      "png": "c715942759fecd055b71cb929faf1a3de0677805e74de77d3c42ec387c430101",
+      "earlier": "2a3c3f4010d7740f2ed998186fa24c3148f531c5b7965aeb457f74ce2a257a51"
+    },
+    {
+      "lang": "en-US",
+      "name": "Discard this sheet?",
+      "description": "Sheet 1 · Dec 18, 2026 · DBD2BDBB It simply won’t count.",
+      "axName": "Discard this sheet?",
+      "axDescription": "Sheet 1 · Dec 18, 2026 · DBD2BDBB It simply won’t count.",
+      "png": "44be948af325887a57ee838bb60f3320837144161f81baec74649fbc247aad2d",
+      "earlier": "f0901de94674fc4ba10180ac9fedb8ce02b5485bc62d1226c76735f5f742df04"
+    }
+  ],
+  "chromium": "141.0.7390.37",
+  "complete": true,
+  "end": "2026-12-18T12:26:01.248Z"
+}

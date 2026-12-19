@@ -1,0 +1,147 @@
+TAP version 13
+# Subtest: Teil1 exact parent presentation inverse restores7d4; question, F012, storage/security and neighbor mutations still fail
+ok 1 - Teil1 exact parent presentation inverse restores7d4; question, F012, storage/security and neighbor mutations still fail
+  ---
+  duration_ms: 3250.783102
+  type: 'test'
+  ...
+# Subtest: Teil1 previously protected helpers allow only exact presentation edits; child worksheet markup and adjacent logic remain pinned
+ok 2 - Teil1 previously protected helpers allow only exact presentation edits; child worksheet markup and adjacent logic remain pinned
+  ---
+  duration_ms: 296.906293
+  type: 'test'
+  ...
+# Subtest: Teil1 retains the exact baseline native capability predicate and iPad/Toddle visibility guards
+ok 3 - Teil1 retains the exact baseline native capability predicate and iPad/Toddle visibility guards
+  ---
+  duration_ms: 1.092901
+  type: 'test'
+  ...
+# Subtest: \#467 F-017 · protect the entire source, including neighbours and individual functions
+ok 4 - \#467 F-017 · protect the entire source, including neighbours and individual functions
+  ---
+  duration_ms: 324.512667
+  type: 'test'
+  ...
+# Subtest: \#440 F-018 · protect the entire source, including neighbours and individual functions
+ok 5 - \#440 F-018 · protect the entire source, including neighbours and individual functions
+  ---
+  duration_ms: 234.269554
+  type: 'test'
+  ...
+# Subtest: I01 · beide Quellprüfungen erkennen nur die gemeinsame Fassung nach F-019
+ok 6 - I01 · beide Quellprüfungen erkennen nur die gemeinsame Fassung nach F-019
+  ---
+  duration_ms: 195.827654
+  type: 'test'
+  ...
+# Subtest: I01 · beide Funktionsmengen greifen gemeinsam und schützen auch die Schnittstelle
+ok 7 - I01 · beide Funktionsmengen greifen gemeinsam und schützen auch die Schnittstelle
+  ---
+  duration_ms: 190.655115
+  type: 'test'
+  ...
+# Subtest: \#477 · only exact U01 sources and methods project to the reviewed I01 input
+ok 8 - \#477 · only exact U01 sources and methods project to the reviewed I01 input
+  ---
+  duration_ms: 234.553127
+  type: 'test'
+  ...
+# Subtest: every quest with an assessment has help in German and English (4 parts and a basis)
+ok 9 - every quest with an assessment has help in German and English (4 parts and a basis)
+  ---
+  duration_ms: 333.229096
+  type: 'test'
+  ...
+# Subtest: help sits inside each initially closed quest: closed by default, highlighted where support helps; German and English
+ok 10 - help sits inside each initially closed quest: closed by default, highlighted where support helps; German and English
+  ---
+  duration_ms: 1684.880829
+  type: 'test'
+  ...
+# Subtest: F-020 · a real wrong choice leaves its first answer and solution in storage, only the count in practice details
+ok 11 - F-020 · a real wrong choice leaves its first answer and solution in storage, only the count in practice details
+  ---
+  duration_ms: 1370.810525
+  type: 'test'
+  ...
+# Subtest: a practice sheet on one topic straight from the quest
+ok 12 - a practice sheet on one topic straight from the quest
+  ---
+  duration_ms: 815.933124
+  type: 'test'
+  ...
+# Subtest: activity counts only first answers and never infers requests from later attempts or legacy help flags
+ok 13 - activity counts only first answers and never infers requests from later attempts or legacy help flags
+  ---
+  duration_ms: 776.838298
+  type: 'test'
+  ...
+# ┌─────────┬──────────────┬────────────┬──────────┬─────────┬───────┬──────┬─────────┬──────────┬──────┬──────────┬───────────┐
+# │ (index) │ name         │ rows       │ original │ display │ first │ hint │ example │ solution │ year │ evidence │ simulated │
+# ├─────────┼──────────────┼────────────┼──────────┼─────────┼───────┼──────┼─────────┼──────────┼──────┼──────────┼───────────┤
+# │ 0       │ 'R'          │ '1R'       │ 1        │ 1       │ 1     │ 0    │ 0       │ 0        │ 1    │ [ 2, 1 ] │ 'M'       │
+# │ 1       │ 'FR'         │ '1F 2R'    │ 1        │ 1       │ 1     │ 0    │ 0       │ 0        │ 1    │ [ 2, 0 ] │ 'M'       │
+# │ 2       │ 'TR'         │ '0T 1R'    │ 1        │ 1       │ 1     │ 1    │ 0       │ 0        │ 0    │ [ 1, 1 ] │ 'M'       │
+# │ 3       │ 'TBR'        │ '0T 0B 1R' │ 1        │ 1       │ 1     │ 1    │ 1       │ 0        │ 0    │ [ 1, 1 ] │ 'M'       │
+# │ 4       │ 'TL'         │ '0T 0L'    │ 0        │ 0       │ 0     │ 1    │ 0       │ 1        │ 0    │ [ 1, 0 ] │ 'M'       │
+# │ 5       │ 'FL'         │ '1F 1L'    │ 2        │ 1       │ 1     │ 0    │ 0       │ 1        │ 1    │ [ 2, 0 ] │ 'M'       │
+# │ 6       │ 'FBR'        │ '1F 1B 2R' │ 2        │ 1       │ 1     │ 0    │ 1       │ 0        │ 1    │ [ 2, 0 ] │ 'M'       │
+# │ 7       │ 'FBL'        │ '1F 1B 1L' │ 3        │ 1       │ 1     │ 0    │ 1       │ 1        │ 1    │ [ 2, 0 ] │ 'M'       │
+# │ 8       │ 'TBL'        │ '0T 0B 0L' │ 0        │ 0       │ 0     │ 1    │ 1       │ 1        │ 0    │ [ 1, 0 ] │ 'M'       │
+# │ 9       │ 'FX'         │ '1F 2F 2L' │ 1        │ 1       │ 1     │ 0    │ 0       │ 1        │ 1    │ [ 2, 0 ] │ 'M'       │
+# │ 10      │ 'TF'         │ '0T 1F 1L' │ 2        │ 1       │ 1     │ 1    │ 0       │ 1        │ 0    │ [ 1, 0 ] │ 'M'       │
+# │ 11      │ 'F-2-binary' │ '1F 1L'    │ 2        │ 1       │ 1     │ 0    │ 0       │ 1        │ 1    │ [ 2, 0 ] │ 'M'       │
+# │ 12      │ 'TR-1'       │ '0T 1R'    │ 1        │ 1       │ 1     │ 1    │ 0       │ 0        │ 0    │ [ 1, 1 ] │ 'M'       │
+# └─────────┴──────────────┴────────────┴──────────┴─────────┴───────┴──────┴─────────┴──────────┴──────┴──────────┴───────────┘
+# Subtest: \#438 · 13 actual click sequences, recorded scores and rendered activity
+ok 14 - \#438 · 13 actual click sequences, recorded scores and rendered activity
+  ---
+  duration_ms: 7864.310722
+  type: 'test'
+  ...
+# Subtest: SG-CR-008–010 · confirmed, C, M again, day 21, both breaks, same-size levels and truthful dates
+ok 15 - SG-CR-008–010 · confirmed, C, M again, day 21, both breaks, same-size levels and truthful dates
+  ---
+  duration_ms: 3491.16082
+  type: 'test'
+  ...
+# Subtest: SG-CR-008–010 · window, RS/E, missing data, mixed school sources, uncertain and unmatched confirmation
+ok 16 - SG-CR-008–010 · window, RS/E, missing data, mixed school sources, uncertain and unmatched confirmation
+  ---
+  duration_ms: 2376.792208
+  type: 'test'
+  ...
+# Subtest: \#438 · repeated ID, sample and trend boundaries, no inferred help
+ok 17 - \#438 · repeated ID, sample and trend boundaries, no inferred help
+  ---
+  duration_ms: 2239.409295
+  type: 'test'
+  ...
+# Subtest: \#477 F-020 · practice details count every open review for the selected topic without disclosing examples
+ok 18 - \#477 F-020 · practice details count every open review for the selected topic without disclosing examples
+  ---
+  duration_ms: 3261.012266
+  type: 'test'
+  ...
+# Subtest: \#440 C1 · dated Quest scores survive 199/200 other answers, without inventing log entries
+ok 19 - \#440 C1 · dated Quest scores survive 199/200 other answers, without inventing log entries
+  ---
+  duration_ms: 3354.953572
+  type: 'test'
+  ...
+# Subtest: \#440 C2 · independent closed disclosures, concise explanation and keyboard return in DE and EN-US
+ok 20 - \#440 C2 · independent closed disclosures, concise explanation and keyboard return in DE and EN-US
+  ---
+  duration_ms: 2023.665385
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 28648.942117

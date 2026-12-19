@@ -1,0 +1,26 @@
+{
+  "name": "vor",
+  "sha": "594d8b75a77bbb8c13b5beb51f081e9bdad9e375",
+  "html": "4cae3f4dc16bec8318fb2c0692afd166d38aabaafb18c8f24fcb945092f3f0c2",
+  "synthetic": true,
+  "started": "2026-12-18T11:22:52.394Z",
+  "node": "v22.24.0",
+  "script": "6eb7a544af32e0fa8795ab00eb1be06eb1a4df7b7facc706703701dcbc13ed9e",
+  "errors": [],
+  "images": {
+    "T01-340-en-light-150.png": "40c619f24c8cae33c11912bf2a10f230e455d66201a342ae2b86532915914c33",
+    "T02-340-en-light-150.png": "c135fe05fca5e63f13dc6484fda9c97a29c8f6c100cdda010d1b5e8a30d22bf6",
+    "T03-340-en-light-150.png": "1382bf1f910c60a742e0528f4b76ac82131af860e0959b18ac1bbcdda4a9829f",
+    "T01-320-de-dark-150.png": "28358952266a89115f04d47f50f9281a004d8ab00aab7222dd28f417be04fd0a",
+    "T02-320-de-dark-150.png": "02dff488d10e57343e0b03cd5bb43aeee092c00aca1df3c5696ae8517b28c2ad",
+    "T03-320-de-dark-150.png": "a109eb5d5d9b08a7f35135b152317a9c011d280e4757bd6b4026e750347f6c14"
+  },
+  "assembled": "05393bb2d8b4fc23b3817d003c86a6094c52c4698e6520e5b38d97a2f89df876",
+  "css": "3efdec7043b6cb63ebe1bcb6d81dfc81a859bb92bcb921a5784a63384a3a64c6",
+  "input": "bad058a5612aa5eecd43eead382286c7f5fefb81c701480ebbc64720d4eaeee9",
+  "controls": "e0ada30499ad898fee3dbd48d5bb969e693e0f6115fdf861d76282c008d73274",
+  "chromium": "141.0.7390.37",
+  "complete": true,
+  "ended": "2026-12-18T11:23:22.327Z",
+  "count": 96
+}

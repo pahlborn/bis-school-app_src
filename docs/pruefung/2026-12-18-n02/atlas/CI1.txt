@@ -1,0 +1,141 @@
+BQ:477:N02 R01 · GitHub Actions · erster Stand b189a8e51f0d7e352d37032bd6920dbaf105e973
+Ausschnitte je Fehler, die ersten 28 Zeilen je Eintrag, max. 205 Zeichen je Zeile, ohne GitHub-Zeitpräfixe.
+
+verify (1) · https://github.com/pahlborn/bis-school-app_src/actions/runs/50295261870/job/155135279666
+not ok 201 - echte App: Testbau setzt sich ohne Namenskonflikt zusammen; Live-Bau enthaelt keine Stufe-2-Module (US11.1)
+  ---
+  duration_ms: 384.975286
+  type: 'test'
+  location: '/home/runner/work/bis-school-app_src/bis-school-app_src/tests/module/rahmen.test.mjs:36:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    live: mergeLog
+
+    true !== false
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/runner/work/bis-school-app_src/bis-school-app_src/tests/module/rahmen.test.mjs:44:108)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: Testbau-Module fehlen im Live-Bau
+ok 202 - Testbau-Module fehlen im Live-Bau
+  ---
+# tests 277
+# pass 276
+# fail 1
+# cancelled 0
+# skipped 0
+# duration_ms 318242.747545
+##[error]Process completed with exit code 1.
+
+verify (4) · https://github.com/pahlborn/bis-school-app_src/actions/runs/50295261870/job/155135279704
+not ok 84 - CI repairs preserve tree/star/knowledge modules and exact focus/generator behavior outside the approved causes
+  ---
+  duration_ms: 494.31225
+  type: 'test'
+  location: '/home/runner/work/bis-school-app_src/bis-school-app_src/tests/module/ep05-ci-scope.test.mjs:4:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    showResults
+    + actual - expected
+    ... Skipped lines
+
+      'function showResults(){\n' +
+        '  const n=state.round.length, s=state.stars, k=state.world, name=playerName(),firstPresentation=!state.roundCommitted;\n' +
+        "  const best=store.get('best_'+k,0);\n" +
+        '  if(!state.roundCommitted){if(n)starRewards.finish({day:dayKey(),round:state.starRound,skill:k,correct:s,stars:state.earnedStars||0,count:n});state.roundCommitted=true;}\n' +
+        "  $('#resWorld').textContent=state.sheet?$('#worldChip').textContent:WORLDS[k].name;\n" +
+    ...
+        "  let msg=T.correct(s,n)+' '+T.continue;\n" +
+    +   '  if(state.sheet){ const left=((activeSheet()||{items:[]}).items).filter(i=>!i.res).length;\n' +
+    -   "  if(state.sheet){ const left=((store.get('sheets',[]).find(x=>x.id===state.sheet.id)||{items:[]}).items).filter(i=>!i.res).length;\n" +
+        '    msg=left?T.sheetMore:T.sheetDone; }\n' +
+        '  else if(s>best && best>0) msg+=T.best;\n' +
+        "  $('#resHead').textContent=head; $('#resMsg').textContent=msg;\n" +
+        "  show('results'); renderAfterRound(k); snapshot();\n" +
+        "  if(firstPresentation&&earnedRound()>=6){ beep('win'); confetti(); }\n" +
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+not ok 174 - W1 questions, guidance, Today, held/R2 and tree stay exact; approved EP04 reward/joke deltas preserve common status
+  ---
+  duration_ms: 968.698169
+  type: 'test'
+  location: '/home/runner/work/bis-school-app_src/bis-school-app_src/tests/module/titel.test.mjs:82:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    showResults exact EP04 behavior with only approved EP05 observation
+    + actual - expected
+    ... Skipped lines
+
+      'function showResults(){\n' +
+        '  const n=state.round.length, s=state.stars, k=state.world, name=playerName(),firstPresentation=!state.roundCommitted;\n' +
+        "  const best=store.get('best_'+k,0);\n" +
+        '  if(!state.roundCommitted){if(n)starRewards.finish({day:dayKey(),round:state.starRound,skill:k,correct:s,stars:state.earnedStars||0,count:n});state.roundCommitted=true;}\n' +
+        "  $('#resWorld').textContent=state.sheet?$('#worldChip').textContent:WORLDS[k].name;\n" +
+    ...
+        "  let msg=T.correct(s,n)+' '+T.continue;\n" +
+    +   '  if(state.sheet){ const left=((activeSheet()||{items:[]}).items).filter(i=>!i.res).length;\n' +
+    -   "  if(state.sheet){ const left=((store.get('sheets',[]).find(x=>x.id===state.sheet.id)||{items:[]}).items).filter(i=>!i.res).length;\n" +
+        '    msg=left?T.sheetMore:T.sheetDone; }\n' +
+        '  else if(s>best && best>0) msg+=T.best;\n' +
+        "  $('#resHead').textContent=head; $('#resMsg').textContent=msg;\n" +
+        "  show('results'); renderAfterRound(k); snapshot();\n" +
+        "  if(firstPresentation&&earnedRound()>=6){ beep('win'); confetti(); }\n" +
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+# tests 255
+# pass 253
+# fail 2
+# cancelled 0
+# skipped 0
+# duration_ms 257994.124933
+##[error]Process completed with exit code 1.
+
+verify (3) · https://github.com/pahlborn/bis-school-app_src/actions/runs/50295261870/job/155135279976
+not ok 1 - Testbau = Live-Bau (3b-2a): derselbe Verlauf; was der Live-Bau speichert, liest der Testbau aus den Ereignissen - und derive rechnet es nach
+  ---
+  duration_ms: 9061.485031
+  type: 'test'
+  location: '/home/runner/work/bis-school-app_src/bis-school-app_src/tests/ableitung-vergleich.test.mjs:128:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Testbau aus Ereignissen = Live-Bau gespeichert: attempts
+    + actual - expected
+    ... Skipped lines
+
+      [
+        {
+          attempt: 1,
+          day: '2026-11-02',
+          example: false,
+    ...
+          ok: true,
+    +     sheet: 's-1d1467c5fe4c017efbadf4185e95eecb:0',
+    -     sheet: 's-7650dfd111199fdb3f060528f67cb1d6:0',
+          skill: 'round'
+        },
+        {
+          attempt: 1,
+          day: '2026-11-02',
+    ...
+          ok: true,
+    +     sheet: 's-1d1467c5fe4c017efbadf4185e95eecb:1',
+# tests 287
+# pass 286
+# fail 1
+# cancelled 0
+# skipped 0
+# duration_ms 243712.192242
+##[error]Process completed with exit code 1.

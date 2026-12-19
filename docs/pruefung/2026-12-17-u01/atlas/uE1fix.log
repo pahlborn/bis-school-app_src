@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: E1 real producer: old mixed Nov history0 → fresh rejection1 → later same-area success0; history intact
+ok 1 - E1 real producer: old mixed Nov history0 → fresh rejection1 → later same-area success0; history intact
+  ---
+  duration_ms: 8908.963225
+  type: 'test'
+  ...
+# Subtest: E1 Done hides matching parent header/list, reload keeps receipt, fresh report returns, stale session cannot acknowledge
+ok 2 - E1 Done hides matching parent header/list, reload keeps receipt, fresh report returns, stale session cannot acknowledge
+  ---
+  duration_ms: 9305.100025
+  type: 'test'
+  ...
+# Subtest: E1 historical/technical DOM is Admin-only with unchanged area permissions, including direct routes and role change
+ok 3 - E1 historical/technical DOM is Admin-only with unchanged area permissions, including direct routes and role change
+  ---
+  duration_ms: 12900.079517
+  type: 'test'
+  ...
+# Subtest: E1 browser sync fixture retains its promise under native GC and propagates failure and noncompletion
+ok 4 - E1 browser sync fixture retains its promise under native GC and propagates failure and noncompletion
+  ---
+  duration_ms: 550.561417
+  type: 'test'
+  ...
+# Subtest: E1 retained actual sync promise propagates native cancellation and disposes its one real remote handle
+ok 5 - E1 retained actual sync promise propagates native cancellation and disposes its one real remote handle
+  ---
+  duration_ms: 7505.332729
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 39701.376383

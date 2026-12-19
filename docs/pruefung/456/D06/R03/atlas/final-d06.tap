@@ -1,0 +1,198 @@
+TAP version 13
+# Subtest: \#456 · D-06 exact D-U01 inverse and single-mutation controls
+ok 1 - \#456 · D-06 exact D-U01 inverse and single-mutation controls
+  ---
+  duration_ms: 3758.557236
+  type: 'test'
+  ...
+# Subtest: D-06 A01-01 de · recovery, cancel and confirm header Help
+ok 2 - D-06 A01-01 de · recovery, cancel and confirm header Help
+  ---
+  duration_ms: 5280.65264
+  type: 'test'
+  ...
+# Subtest: D-06 A01-02 de · all query values survive, inaccessible target retains the draft
+ok 3 - D-06 A01-02 de · all query values survive, inaccessible target retains the draft
+  ---
+  duration_ms: 3456.10326
+  type: 'test'
+  ...
+# Subtest: D-06 A01-03 de · grants alone are not progress, one actual unsuccessful answer is
+ok 4 - D-06 A01-03 de · grants alone are not progress, one actual unsuccessful answer is
+  ---
+  duration_ms: 2355.61166
+  type: 'test'
+  ...
+# Subtest: D-06 R02 de · legacy evaluation URL also closes immediately after removal
+ok 5 - D-06 R02 de · legacy evaluation URL also closes immediately after removal
+  ---
+  duration_ms: 2911.547124
+  type: 'test'
+  ...
+# Subtest: D-06 R02 de · distinguish a valid initialization from cached or invalid names
+ok 6 - D-06 R02 de · distinguish a valid initialization from cached or invalid names
+  ---
+  duration_ms: 3655.381927
+  type: 'test'
+  ...
+# Subtest: D-06 A01-04 de · 320 × 650 keyboard ring including offset
+ok 7 - D-06 A01-04 de · 320 × 650 keyboard ring including offset
+  ---
+  duration_ms: 2829.927504
+  type: 'test'
+  ...
+# {"keyboard":true,"pad":5,"space":5.9375}
+# Subtest: D-06 A01-05 de · instructions match actual Back and retry controls
+ok 8 - D-06 A01-05 de · instructions match actual Back and retry controls
+  ---
+  duration_ms: 2998.894707
+  type: 'test'
+  ...
+# Subtest: D-06 A01-01 en · recovery, cancel and confirm header Help
+ok 9 - D-06 A01-01 en · recovery, cancel and confirm header Help
+  ---
+  duration_ms: 4484.42006
+  type: 'test'
+  ...
+# Subtest: D-06 A01-02 en · all query values survive, inaccessible target retains the draft
+ok 10 - D-06 A01-02 en · all query values survive, inaccessible target retains the draft
+  ---
+  duration_ms: 3807.16979
+  type: 'test'
+  ...
+# Subtest: D-06 A01-03 en · grants alone are not progress, one actual unsuccessful answer is
+ok 11 - D-06 A01-03 en · grants alone are not progress, one actual unsuccessful answer is
+  ---
+  duration_ms: 3455.914378
+  type: 'test'
+  ...
+# Subtest: D-06 R02 en · legacy evaluation URL also closes immediately after removal
+ok 12 - D-06 R02 en · legacy evaluation URL also closes immediately after removal
+  ---
+  duration_ms: 3518.91641
+  type: 'test'
+  ...
+# Subtest: D-06 R02 en · distinguish a valid initialization from cached or invalid names
+ok 13 - D-06 R02 en · distinguish a valid initialization from cached or invalid names
+  ---
+  duration_ms: 3408.883927
+  type: 'test'
+  ...
+# Subtest: D-06 A01-04 en · 320 × 650 keyboard ring including offset
+ok 14 - D-06 A01-04 en · 320 × 650 keyboard ring including offset
+  ---
+  duration_ms: 2089.504985
+  type: 'test'
+  ...
+# {"keyboard":true,"pad":5,"space":5.9375}
+# Subtest: D-06 A01-05 en · instructions match actual Back and retry controls
+ok 15 - D-06 A01-05 en · instructions match actual Back and retry controls
+  ---
+  duration_ms: 3782.255956
+  type: 'test'
+  ...
+# Subtest: \#456 · D-06 R03 exact R02 inverse and single-mutation controls
+ok 16 - \#456 · D-06 R03 exact R02 inverse and single-mutation controls
+  ---
+  duration_ms: 3349.207722
+  type: 'test'
+  ...
+# Subtest: D06: reliable cause, unknown if ambiguous or unrelated
+ok 17 - D06: reliable cause, unknown if ambiguous or unrelated
+  ---
+  duration_ms: 40.47158
+  type: 'test'
+  ...
+# Subtest: D06: only authorized first names and localized messages
+ok 18 - D06: only authorized first names and localized messages
+  ---
+  duration_ms: 7.395618
+  type: 'test'
+  ...
+# Subtest: die App enthaelt jedes Live-Modul genau einmal und ohne import/export
+ok 19 - die App enthaelt jedes Live-Modul genau einmal und ohne import/export
+  ---
+  duration_ms: 2713.41579
+  type: 'test'
+  ...
+# Subtest: echte App: Testbau setzt sich ohne Namenskonflikt zusammen; Live-Bau enthaelt keine Stufe-2-Module (US11.1)
+ok 20 - echte App: Testbau setzt sich ohne Namenskonflikt zusammen; Live-Bau enthaelt keine Stufe-2-Module (US11.1)
+  ---
+  duration_ms: 986.406059
+  type: 'test'
+  ...
+# Subtest: Testbau-Module fehlen im Live-Bau
+ok 21 - Testbau-Module fehlen im Live-Bau
+  ---
+  duration_ms: 8.000252
+  type: 'test'
+  ...
+# Subtest: Importe zwischen Modulen fallen weg; CRLF bleibt CRLF; Buffer bleibt Buffer
+ok 22 - Importe zwischen Modulen fallen weg; CRLF bleibt CRLF; Buffer bleibt Buffer
+  ---
+  duration_ms: 0.327846
+  type: 'test'
+  ...
+# Subtest: Regelverstoesse brechen ab
+ok 23 - Regelverstoesse brechen ab
+  ---
+  duration_ms: 1.216509
+  type: 'test'
+  ...
+# Subtest: Kontenmodell v2: Umstellung behaelt Reihenfolge und Startcodes; Admin wird kein Elternteil (B3); Lehrkraft-Zuordnung entfaellt (P4: nur Freigaben)
+ok 24 - Kontenmodell v2: Umstellung behaelt Reihenfolge und Startcodes; Admin wird kein Elternteil (B3); Lehrkraft-Zuordnung entfaellt (P4: nur Freigaben)
+  ---
+  duration_ms: 2543.331547
+  type: 'test'
+  ...
+# Subtest: Bauprüfung v2 bricht ab: doppelter Name, unbekannte Kennung, Lehrkraft als Elternteil, Version 1, Klartext-Code
+ok 25 - Bauprüfung v2 bricht ab: doppelter Name, unbekannte Kennung, Lehrkraft als Elternteil, Version 1, Klartext-Code
+  ---
+  duration_ms: 1.477013
+  type: 'test'
+  ...
+# Subtest: Kennungen: Form p_ + 26 Zeichen, 2 000 ohne Wiederholung; Startlink-Form
+ok 26 - Kennungen: Form p_ + 26 Zeichen, 2 000 ohne Wiederholung; Startlink-Form
+  ---
+  duration_ms: 104.166913
+  type: 'test'
+  ...
+# Subtest: echte konten.json: Version 2, gueltig, Admin ist kein Elternteil, kein Startcode im Klartext
+ok 27 - echte konten.json: Version 2, gueltig, Admin ist kein Elternteil, kein Startcode im Klartext
+  ---
+  duration_ms: 39.013386
+  type: 'test'
+  ...
+# Subtest: Speicherstellen: jede Stelle im Code steht im Verzeichnis (K11)
+ok 28 - Speicherstellen: jede Stelle im Code steht im Verzeichnis (K11)
+  ---
+  duration_ms: 162.422753
+  type: 'test'
+  ...
+# Subtest: Sicherung nimmt genau die Speicherstellen mit "sicherung": true
+ok 29 - Sicherung nimmt genau die Speicherstellen mit "sicherung": true
+  ---
+  duration_ms: 13.21907
+  type: 'test'
+  ...
+# Subtest: Startlink fuellt die Anmeldung einmal aus und entfernt den Code aus der Adresse
+ok 30 - Startlink fuellt die Anmeldung einmal aus und entfernt den Code aus der Adresse
+  ---
+  duration_ms: 2825.875088
+  type: 'test'
+  ...
+# Subtest: Sicherung: nur Eltern des Kindes; Datei vollstaendig ohne Passwoerter; Zurueckspielen auf frischem Geraet gleich; falsche oder veraenderte Datei abgelehnt; Rueckgaengig (K6)
+ok 31 - Sicherung: nur Eltern des Kindes; Datei vollstaendig ohne Passwoerter; Zurueckspielen auf frischem Geraet gleich; falsche oder veraenderte Datei abgelehnt; Rueckgaengig (K6)
+  ---
+  duration_ms: 24153.425734
+  type: 'test'
+  ...
+1..31
+# tests 31
+# suites 0
+# pass 31
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 51526.787478

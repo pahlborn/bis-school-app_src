@@ -1,0 +1,113 @@
+K01 / 594d8b75 / BQ_BAUART=test / unverändert
+testbau.txt
+✖ U01 R01 08.1 en · expired sheet in the same quest (241.275363ms)
+ℹ tests 14
+ℹ pass 13
+ℹ fail 1
+✖ U01 R01 08.1 en · expired sheet in the same quest (241.275363ms)
+  7 !== 8
+      at TestContext.<anonymous> (file:///workspace/work/u01/k01/nach/tests/module/ueh-r01.test.mjs:154:12)
+testbau2.txt
+ℹ tests 14
+ℹ pass 14
+ℹ fail 0
+testbau3.txt
+ℹ tests 14
+ℹ pass 14
+ℹ fail 0
+testbau4.txt
+ℹ tests 14
+ℹ pass 14
+ℹ fail 0
+N01 / 3b911a6b / Node 22.24.0
+>>> 2026-12-18T11:20:25+00:00 test einmal
+T05 {"mode":"einmal","bauart":"test","scenario":13,"ids":["2026-12-18-mxsxrpc0","2026-12-18-mxsxrpc1","2026-12-18-mxsxrpc2","2026-12-18-mxsxrpc2","2026-12-18-mxsxrpc3","2026-12-18-mxsxrpc4","2026-12-18-mxsxrpc5"],"nos":[2,3,4,5,5,6,7],"uniqueIDs":6,"count":7,"original":true,"events":7,"distinctEventIds":7,"at":["2026-12-18T12:00:00.008Z","2026-12-18T12:00:00.009Z","2026-12-18T12:00:00.010Z","2026-12-18T12:00:00.011Z","2026-12-18T12:00:00.012Z","2026-12-18T12:00:00.013Z","2026-12-18T12:00:00.014Z"]}
+✖ U01 R01 08.1 en · expired sheet in the same quest (167.002149ms)
+ℹ tests 14
+ℹ pass 13
+ℹ fail 1
+✖ U01 R01 08.1 en · expired sheet in the same quest (167.002149ms)
+  7 !== 8
+      at TestContext.<anonymous> (file:///workspace/work/u01/n01/argus/lauf/tests/module/ueh-r01.test.mjs:154:12)
+exit 1
+>>> 2026-12-18T11:20:28+00:00 test getrennt
+T05 {"mode":"getrennt","bauart":"test","scenario":13,"ids":["2026-12-18-mxsxrpc0","2026-12-18-mxsxrpc1","2026-12-18-mxsxrpc2","2026-12-18-mxsxrpc3","2026-12-18-mxsxrpc4","2026-12-18-mxsxrpc5","2026-12-18-mxsxrpc6"],"nos":[2,3,4,5,6,7,8],"uniqueIDs":7,"count":8,"original":true,"events":7,"distinctEventIds":7,"at":["2026-12-18T12:00:00.008Z","2026-12-18T12:00:00.009Z","2026-12-18T12:00:00.010Z","2026-12-18T12:00:00.011Z","2026-12-18T12:00:00.012Z","2026-12-18T12:00:00.013Z","2026-12-18T12:00:00.014Z"]}
+ℹ tests 14
+ℹ pass 14
+ℹ fail 0
+exit 0
+>>> 2026-12-18T11:20:31+00:00 test gleich
+T05 {"mode":"gleich","bauart":"test","scenario":13,"ids":["2026-12-18-mxsxrpc0","2026-12-18-mxsxrpc0","2026-12-18-mxsxrpc0","2026-12-18-mxsxrpc0","2026-12-18-mxsxrpc0","2026-12-18-mxsxrpc0","2026-12-18-mxsxrpc0"],"nos":[2,3,3,3,3,3,3],"uniqueIDs":1,"count":2,"original":true,"events":7,"distinctEventIds":7,"at":["2026-12-18T12:00:00.008Z","2026-12-18T12:00:00.009Z","2026-12-18T12:00:00.010Z","2026-12-18T12:00:00.011Z","2026-12-18T12:00:00.012Z","2026-12-18T12:00:00.013Z","2026-12-18T12:00:00.014Z"]}
+✖ U01 R01 08.1 en · expired sheet in the same quest (151.533991ms)
+ℹ tests 14
+ℹ pass 13
+ℹ fail 1
+✖ U01 R01 08.1 en · expired sheet in the same quest (151.533991ms)
+  2 !== 8
+      at TestContext.<anonymous> (file:///workspace/work/u01/n01/argus/lauf/tests/module/ueh-r01.test.mjs:154:12)
+exit 1
+>>> 2026-12-18T11:20:34+00:00 live einmal
+T05 {"mode":"einmal","bauart":"live","scenario":13,"ids":["2026-12-18-mxsxrpc0","2026-12-18-mxsxrpc1","2026-12-18-mxsxrpc2","2026-12-18-mxsxrpc2","2026-12-18-mxsxrpc3","2026-12-18-mxsxrpc4","2026-12-18-mxsxrpc5"],"nos":[1,2,3,4,5,6,7],"uniqueIDs":6,"count":8,"original":true}
+ℹ tests 14
+ℹ pass 14
+ℹ fail 0
+exit 0
+>>> 2026-12-18T11:20:36+00:00 test laufend
+T05 {"mode":"laufend","bauart":"test","scenario":13,"ids":["2026-12-18-mxswd3qp","2026-12-18-mxswd3qq","2026-12-18-mxswd3qr","2026-12-18-mxswd3qs","2026-12-18-mxswd3qu","2026-12-18-mxswd3qv","2026-12-18-mxswd3qx"],"nos":[2,3,4,5,6,7,8],"uniqueIDs":7,"count":8,"original":true,"events":7,"distinctEventIds":7,"at":["2026-12-18T11:20:39.220Z","2026-12-18T11:20:39.221Z","2026-12-18T11:20:39.222Z","2026-12-18T11:20:39.223Z","2026-12-18T11:20:39.224Z","2026-12-18T11:20:39.225Z","2026-12-18T11:20:39.226Z"]}
+✖ U01 R01 08.1 de · expired sheet in another quest (142.48718ms)
+ℹ tests 14
+ℹ pass 13
+ℹ fail 1
+✖ U01 R01 08.1 de · expired sheet in another quest (142.48718ms)
+  7 !== 8
+      at TestContext.<anonymous> (file:///workspace/work/u01/n01/argus/lauf/tests/module/ueh-r01.test.mjs:154:12)
+exit 1
+Weitere Läufe mit Spur für alle vier Verdrängungstests
+>>> 2026-12-18T11:20:52+00:00 test laufend 1
+T05 {"mode":"laufend","bauart":"test","scenario":11,"ids":["2026-12-18-mxswdfg2","2026-12-18-mxswdfg3","2026-12-18-mxswdfg4","2026-12-18-mxswdfg5","2026-12-18-mxswdfg6","2026-12-18-mxswdfg7","2026-12-18-mxswdfg9"],"nos":[2,3,4,5,6,7,8],"uniqueIDs":7,"count":8,"original":true,"events":7,"distinctEventIds":7,"at":["2026-12-18T11:20:54.388Z","2026-12-18T11:20:54.389Z","2026-12-18T11:20:54.390Z","2026-12-18T11:20:54.391Z","2026-12-18T11:20:54.392Z","2026-12-18T11:20:54.393Z","2026-12-18T11:20:54.394Z"]}
+T05 {"mode":"laufend","bauart":"test","scenario":12,"ids":["2026-12-18-mxswdfkd","2026-12-18-mxswdfke","2026-12-18-mxswdfkf","2026-12-18-mxswdfkg","2026-12-18-mxswdfkh","2026-12-18-mxswdfkj","2026-12-18-mxswdfkk"],"nos":[2,3,4,5,6,7,8],"uniqueIDs":7,"count":8,"original":true,"events":7,"distinctEventIds":7,"at":["2026-12-18T11:20:54.545Z","2026-12-18T11:20:54.546Z","2026-12-18T11:20:54.547Z","2026-12-18T11:20:54.548Z","2026-12-18T11:20:54.549Z","2026-12-18T11:20:54.550Z","2026-12-18T11:20:54.551Z"]}
+T05 {"mode":"laufend","bauart":"test","scenario":13,"ids":["2026-12-18-mxswdfoc","2026-12-18-mxswdfoc","2026-12-18-mxswdfod","2026-12-18-mxswdfoe","2026-12-18-mxswdfof","2026-12-18-mxswdfog","2026-12-18-mxswdfoh"],"nos":[2,3,3,4,5,6,7],"uniqueIDs":6,"count":7,"original":true,"events":7,"distinctEventIds":7,"at":["2026-12-18T11:20:54.688Z","2026-12-18T11:20:54.689Z","2026-12-18T11:20:54.690Z","2026-12-18T11:20:54.691Z","2026-12-18T11:20:54.692Z","2026-12-18T11:20:54.693Z","2026-12-18T11:20:54.694Z"]}
+T05 {"mode":"laufend","bauart":"test","scenario":14,"ids":["2026-12-18-mxswdfs7","2026-12-18-mxswdfs8","2026-12-18-mxswdfs9","2026-12-18-mxswdfsa","2026-12-18-mxswdfsb","2026-12-18-mxswdfsd","2026-12-18-mxswdfse"],"nos":[2,3,4,5,6,7,8],"uniqueIDs":7,"count":8,"original":true,"events":7,"distinctEventIds":7,"at":["2026-12-18T11:20:54.826Z","2026-12-18T11:20:54.827Z","2026-12-18T11:20:54.828Z","2026-12-18T11:20:54.829Z","2026-12-18T11:20:54.830Z","2026-12-18T11:20:54.831Z","2026-12-18T11:20:54.832Z"]}
+✖ U01 R01 08.1 en · expired sheet in the same quest (137.150857ms)
+ℹ tests 14
+ℹ pass 13
+ℹ fail 1
+✖ U01 R01 08.1 en · expired sheet in the same quest (137.150857ms)
+  7 !== 8
+      at TestContext.<anonymous> (file:///workspace/work/u01/n01/argus/lauf/tests/module/ueh-r01.test.mjs:154:12)
+exit 1
+>>> 2026-12-18T11:20:54+00:00 test laufend 2
+T05 {"mode":"laufend","bauart":"test","scenario":11,"ids":["2026-12-18-mxswdhat","2026-12-18-mxswdhau","2026-12-18-mxswdhav","2026-12-18-mxswdhaw","2026-12-18-mxswdhax","2026-12-18-mxswdhaz","2026-12-18-mxswdhb0"],"nos":[2,3,4,5,6,7,8],"uniqueIDs":7,"count":8,"original":true,"events":7,"distinctEventIds":7,"at":["2026-12-18T11:20:56.791Z","2026-12-18T11:20:56.792Z","2026-12-18T11:20:56.793Z","2026-12-18T11:20:56.794Z","2026-12-18T11:20:56.795Z","2026-12-18T11:20:56.796Z","2026-12-18T11:20:56.797Z"]}
+T05 {"mode":"laufend","bauart":"test","scenario":12,"ids":["2026-12-18-mxswdheu","2026-12-18-mxswdhev","2026-12-18-mxswdhew","2026-12-18-mxswdhex","2026-12-18-mxswdhey","2026-12-18-mxswdhez","2026-12-18-mxswdhf0"],"nos":[2,3,4,5,6,7,8],"uniqueIDs":7,"count":8,"original":true,"events":7,"distinctEventIds":7,"at":["2026-12-18T11:20:56.937Z","2026-12-18T11:20:56.938Z","2026-12-18T11:20:56.939Z","2026-12-18T11:20:56.940Z","2026-12-18T11:20:56.941Z","2026-12-18T11:20:56.942Z","2026-12-18T11:20:56.943Z"]}
+T05 {"mode":"laufend","bauart":"test","scenario":13,"ids":["2026-12-18-mxswdhih","2026-12-18-mxswdhii","2026-12-18-mxswdhij","2026-12-18-mxswdhik","2026-12-18-mxswdhil","2026-12-18-mxswdhim","2026-12-18-mxswdhin"],"nos":[2,3,4,5,6,7,8],"uniqueIDs":7,"count":8,"original":true,"events":7,"distinctEventIds":7,"at":["2026-12-18T11:20:57.069Z","2026-12-18T11:20:57.070Z","2026-12-18T11:20:57.071Z","2026-12-18T11:20:57.072Z","2026-12-18T11:20:57.073Z","2026-12-18T11:20:57.074Z","2026-12-18T11:20:57.075Z"]}
+T05 {"mode":"laufend","bauart":"test","scenario":14,"ids":["2026-12-18-mxswdhm6","2026-12-18-mxswdhm7","2026-12-18-mxswdhm8","2026-12-18-mxswdhm9","2026-12-18-mxswdhma","2026-12-18-mxswdhmb","2026-12-18-mxswdhmd"],"nos":[2,3,4,5,6,7,8],"uniqueIDs":7,"count":8,"original":true,"events":7,"distinctEventIds":7,"at":["2026-12-18T11:20:57.202Z","2026-12-18T11:20:57.203Z","2026-12-18T11:20:57.204Z","2026-12-18T11:20:57.205Z","2026-12-18T11:20:57.206Z","2026-12-18T11:20:57.207Z","2026-12-18T11:20:57.208Z"]}
+ℹ tests 14
+ℹ pass 14
+ℹ fail 0
+exit 0
+>>> 2026-12-18T11:20:57+00:00 test laufend 3
+T05 {"mode":"laufend","bauart":"test","scenario":11,"ids":["2026-12-18-mxswdj3k","2026-12-18-mxswdj3l","2026-12-18-mxswdj3n","2026-12-18-mxswdj3o","2026-12-18-mxswdj3p","2026-12-18-mxswdj3q","2026-12-18-mxswdj3r"],"nos":[2,3,4,5,6,7,8],"uniqueIDs":7,"count":8,"original":true,"events":7,"distinctEventIds":7,"at":["2026-12-18T11:20:59.122Z","2026-12-18T11:20:59.123Z","2026-12-18T11:20:59.124Z","2026-12-18T11:20:59.125Z","2026-12-18T11:20:59.126Z","2026-12-18T11:20:59.127Z","2026-12-18T11:20:59.128Z"]}
+T05 {"mode":"laufend","bauart":"test","scenario":12,"ids":["2026-12-18-mxswdj7f","2026-12-18-mxswdj7g","2026-12-18-mxswdj7h","2026-12-18-mxswdj7i","2026-12-18-mxswdj7j","2026-12-18-mxswdj7k","2026-12-18-mxswdj7m"],"nos":[2,3,4,5,6,7,8],"uniqueIDs":7,"count":8,"original":true,"events":7,"distinctEventIds":7,"at":["2026-12-18T11:20:59.262Z","2026-12-18T11:20:59.263Z","2026-12-18T11:20:59.264Z","2026-12-18T11:20:59.265Z","2026-12-18T11:20:59.266Z","2026-12-18T11:20:59.267Z","2026-12-18T11:20:59.268Z"]}
+T05 {"mode":"laufend","bauart":"test","scenario":13,"ids":["2026-12-18-mxswdjbc","2026-12-18-mxswdjbd","2026-12-18-mxswdjbd","2026-12-18-mxswdjbf","2026-12-18-mxswdjbg","2026-12-18-mxswdjbh","2026-12-18-mxswdjbi"],"nos":[2,3,4,4,5,6,7],"uniqueIDs":6,"count":7,"original":true,"events":7,"distinctEventIds":7,"at":["2026-12-18T11:20:59.404Z","2026-12-18T11:20:59.405Z","2026-12-18T11:20:59.406Z","2026-12-18T11:20:59.407Z","2026-12-18T11:20:59.408Z","2026-12-18T11:20:59.409Z","2026-12-18T11:20:59.410Z"]}
+T05 {"mode":"laufend","bauart":"test","scenario":14,"ids":["2026-12-18-mxswdjfd","2026-12-18-mxswdjfe","2026-12-18-mxswdjff","2026-12-18-mxswdjfg","2026-12-18-mxswdjfh","2026-12-18-mxswdjfi","2026-12-18-mxswdjfk"],"nos":[2,3,4,5,6,7,8],"uniqueIDs":7,"count":8,"original":true,"events":7,"distinctEventIds":7,"at":["2026-12-18T11:20:59.548Z","2026-12-18T11:20:59.549Z","2026-12-18T11:20:59.550Z","2026-12-18T11:20:59.551Z","2026-12-18T11:20:59.552Z","2026-12-18T11:20:59.553Z","2026-12-18T11:20:59.554Z"]}
+✖ U01 R01 08.1 en · expired sheet in the same quest (135.8365ms)
+ℹ tests 14
+ℹ pass 13
+ℹ fail 1
+✖ U01 R01 08.1 en · expired sheet in the same quest (135.8365ms)
+  7 !== 8
+      at TestContext.<anonymous> (file:///workspace/work/u01/n01/argus/lauf/tests/module/ueh-r01.test.mjs:154:12)
+exit 1
+N01 / 3b911a6b und 851b72a8 / identische Befundzeilen mit 202c2f69 ohne SHA, Zeitstempel
+index.html 4cae3f4dc16bec8318fb2c0692afd166d38aabaafb18c8f24fcb945092f3f0c2
+start 2026-12-18T11:23:38.060Z v22.24.0
+end 2026-12-18T11:23:44.603Z
+63a587d70cbc69a8952cc94aabf294aecf5aca37b4c7be58b8068dedeb10e950  -
+index.html 00772e0c8c38ee016d08073073e14a3c0a08d19c4d87578aee2068a1ca670c75
+start 2026-12-18T11:23:44.694Z v22.24.0
+end 2026-12-18T11:23:51.496Z
+63a587d70cbc69a8952cc94aabf294aecf5aca37b4c7be58b8068dedeb10e950  -
+index.html b0a2c7a0936305be42d33213a5f0f3a9b752a595d674334bb7c33acb1302c206
+start 2026-12-18T11:26:01.292Z v22.24.0
+end 2026-12-18T11:26:07.459Z
+63a587d70cbc69a8952cc94aabf294aecf5aca37b4c7be58b8068dedeb10e950  -

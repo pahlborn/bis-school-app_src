@@ -146,21 +146,61 @@ for(const[lang,width,height]of[['de',768,1024],['en',1024,768],['de',320,568]])t
  if(width>320 && process.env.BQ_EP03_SCREENSHOTS)await page.screenshot({path:`${process.env.BQ_EP03_SCREENSHOTS}/${lang}-${width}.png`});
  await page.locator('#rankClose').tap();assert.equal(await page.locator('#rankDlg[open]').count(),0);assert.deepEqual(fehler,[]);await ctx.close();
 });
+// A pending file operation can show a status before validation completes.
+function fileValidationFinished(previous){
+ const input=document.querySelector('#pRestoreFile');
+ const preview=document.querySelector('#pRestoreGo');
+ const status=document.querySelector('#pBackupMsg');
+ if(!input||input.disabled||status?.hasAttribute('data-bq-work'))return false;
+ if(preview&&!preview.disabled)return true;
+ const message=status?.textContent.trim();
+ return !!message&&message!==previous&&!['Datei wird geprüft …','Checking file…'].includes(message);
+}
+
 test('real parent file restore converts legacy once, preserves a higher earned title, exports checkpoint and blocks new-star promotion after reload',async()=>{
  const source=await restoreFamily('live');
  const{ctx,page,fehler}=await oeffnen(browser,source);await child(page);await grownup(page,'papa');assert.equal(await page.evaluate(()=>window.__titleTest.eventReading),false,'this complete file-restore path belongs to the live build');await elternMenueAktion(page,'#pSettings');await page.waitForSelector('#pSetBack');
  const backup=page.locator('details[data-psec="backup"]');await backup.locator('> summary').click();await page.locator('[data-focus-setting="backup"]').first().click();
- async function restore(data){
-  const previous=await page.locator('#pBackupMsg').textContent();
-  await page.locator('#pRestoreFile').setInputFiles(validRestoreFile(source,data));
-  try{await page.waitForFunction(previous=>!!document.querySelector('#pRestoreGo') || (!!document.querySelector('#pBackupMsg')?.textContent && document.querySelector('#pBackupMsg').textContent!==previous),previous);}
-  catch(error){const diagnostic=await page.evaluate(()=>({message:document.querySelector('#pBackupMsg')?.textContent,preview:document.querySelector('#pRestorePreview')?.textContent,fileCount:document.querySelector('#pRestoreFile')?.files?.length,route:location.hash}));throw new Error('Restore preview absent: '+JSON.stringify(diagnostic),{cause:error});}
-  const diagnostic=await page.evaluate(()=>({message:document.querySelector('#pBackupMsg')?.textContent,preview:!!document.querySelector('#pRestoreGo'),route:location.hash}));
+ const file=page.locator('#pRestoreFile'),status=page.locator('#pBackupMsg');
+ const beforeInvalid=await rawTitle(page,source);
+ const previousStatus=(await status.textContent()).trim();
+ await file.setInputFiles({name:'invalid-title-backup.json',mimeType:'application/json',buffer:Buffer.from('{}')});
+ await page.waitForFunction(fileValidationFinished,previousStatus,{timeout:10000});
+ assert.equal(await status.getAttribute('data-backup-error'),'BQ-5001');
+ assert.equal(await page.locator('#pRestoreGo').count(),0);
+ assert.deepEqual(await rawTitle(page,source),beforeInvalid);
+
+ async function restore(data,holdFileReader=false){
+  const previous=(await status.textContent()).trim();
+  if(holdFileReader)await page.evaluate(()=>{
+   const read=FileReader.prototype.readAsText;
+   FileReader.prototype.readAsText=function(...args){
+    FileReader.prototype.readAsText=read;
+    window.__releaseTitleFile=()=>read.apply(this,args);
+   };
+  });
+  await file.setInputFiles(validRestoreFile(source,data));
+  if(holdFileReader){
+   await page.waitForFunction(()=>typeof window.__releaseTitleFile==='function',{},{timeout:10000});
+   assert.equal(await file.isDisabled(),true);
+   assert.match(await status.textContent(),/^(Datei wird geprüft …|Checking file…)/);
+   assert.equal(await page.locator('#pRestoreGo').count(),0);
+   assert.equal(await page.evaluate(fileValidationFinished,previous),false);
+   assert.deepEqual(await rawTitle(page,source),beforeInvalid);
+   await page.evaluate(()=>{
+    window.__releaseTitleFile();
+    delete window.__releaseTitleFile;
+   });
+  }
+  try{
+   await page.waitForFunction(fileValidationFinished,previous,{timeout:10000});
+  }catch(error){const diagnostic=await page.evaluate(()=>({message:document.querySelector('#pBackupMsg')?.textContent,preview:document.querySelector('#pRestorePreview')?.textContent,fileCount:document.querySelector('#pRestoreFile')?.files?.length,inputDisabled:document.querySelector('#pRestoreFile')?.disabled,route:location.hash}));throw new Error('Restore preview absent: '+JSON.stringify(diagnostic),{cause:error});}
+  const diagnostic=await page.evaluate(()=>({message:document.querySelector('#pBackupMsg')?.textContent,preview:!!document.querySelector('#pRestoreGo:enabled'),route:location.hash}));
   assert.equal(diagnostic.preview,true,'Restore parser rejected the fixture: '+JSON.stringify(diagnostic));
   await page.locator('#pRestoreGo').click();await page.waitForSelector('#pRestoreGo',{state:'detached'});
  }
 
- await restore({total:'130',rankSeen:'"Explorer"'});assert.deepEqual(await rawTitle(page,source),{rankSeen:'"Professor"',rankPolicy:'"knowledge.v1"'});
+ await restore({total:'130',rankSeen:'"Explorer"'},true);assert.deepEqual(await rawTitle(page,source),{rankSeen:'"Professor"',rankPolicy:'"knowledge.v1"'});
  await restore({total:'1000',rankSeen:'"Explorer"',rankPolicy:'"knowledge.v1"'});assert.deepEqual(await rawTitle(page,source),{rankSeen:'"Professor"',rankPolicy:'"knowledge.v1"'});
  const[download]=await Promise.all([page.waitForEvent('download'),page.locator('[data-backup]').click()]);const body=JSON.parse(await readFile(await download.path(),'utf8'));assert.equal(body.data.rankPolicy,'"knowledge.v1"');assert.equal(body.data.rankSeen,'"Professor"');
  assert.equal(await feiern(page),0,'no adult celebration');await page.locator('#pSetBack').click();await elternMenueAktion(page,'#parentClose');await page.reload();await page.waitForSelector('#home:not([hidden])');assert.equal(await page.textContent('#rankName'),'Professor');assert.equal(await page.locator('#rankNote:visible').count(),0);assert.deepEqual(fehler,[]);await ctx.close();

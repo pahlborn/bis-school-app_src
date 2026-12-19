@@ -1,0 +1,22 @@
+index 8f7c77199b5854edc6b1a0afd192ca54918c87af6a469263528506ed81b9253d Chromium 141.0.7390.37
+320 de light 100 numbers OK {"current":"C","kind":"secure","visible":true,"caption":"🍃 sicher seit 29.11.2026","bounded":true,"rootSize":"16px","focusVisible":false}
+320 de light 100 round OK {"current":"C","kind":"extending","visible":true,"caption":"🍎 Extending seit 30.11.2026","bounded":true,"rootSize":"16px","focusVisible":false}
+320 de light 100 combos OK {"current":"C","kind":"secure","visible":true,"caption":"🍃 sicher","bounded":true,"rootSize":"16px","focusVisible":false}
+320 de light 100 wordprob OK {"current":"–","kind":"growing","visible":false,"caption":"🌱 wächst","bounded":true,"rootSize":"16px","focusVisible":false}
+320 de light 100 detective OK {"current":"–","kind":"new","visible":false,"caption":"🆕 Neuland","bounded":true,"rootSize":"16px","focusVisible":false}
+320 en dark 150 numbers OK {"current":"C","kind":"secure","visible":true,"caption":"🍃 secure since Nov 29, 2026","bounded":true,"rootSize":"24px","focusVisible":false}
+320 en dark 150 round OK {"current":"C","kind":"extending","visible":true,"caption":"🍎 Extending since Nov 30, 2026","bounded":true,"rootSize":"24px","focusVisible":false}
+320 en dark 150 combos OK {"current":"C","kind":"secure","visible":true,"caption":"🍃 secure","bounded":true,"rootSize":"24px","focusVisible":false}
+320 en dark 150 wordprob OK {"current":"–","kind":"growing","visible":false,"caption":"🌱 growing","bounded":true,"rootSize":"24px","focusVisible":false}
+320 en dark 150 detective OK {"current":"–","kind":"new","visible":false,"caption":"🆕 New","bounded":true,"rootSize":"24px","focusVisible":false}
+768 de dark 150 numbers OK {"current":"C","kind":"secure","visible":true,"caption":"🍃 sicher seit 29.11.2026","bounded":true,"rootSize":"24px","focusVisible":false}
+768 de dark 150 round OK {"current":"C","kind":"extending","visible":true,"caption":"🍎 Extending seit 30.11.2026","bounded":true,"rootSize":"24px","focusVisible":false}
+768 de dark 150 combos OK {"current":"C","kind":"secure","visible":true,"caption":"🍃 sicher","bounded":true,"rootSize":"24px","focusVisible":false}
+768 de dark 150 wordprob OK {"current":"–","kind":"growing","visible":false,"caption":"🌱 wächst","bounded":true,"rootSize":"24px","focusVisible":false}
+768 de dark 150 detective OK {"current":"–","kind":"new","visible":false,"caption":"🆕 Neuland","bounded":true,"rootSize":"24px","focusVisible":false}
+1280 en light 100 numbers OK {"current":"C","kind":"secure","visible":true,"caption":"🍃 secure since Nov 29, 2026","bounded":true,"rootSize":"16px","focusVisible":false}
+1280 en light 100 round OK {"current":"C","kind":"extending","visible":true,"caption":"🍎 Extending since Nov 30, 2026","bounded":true,"rootSize":"16px","focusVisible":false}
+1280 en light 100 combos OK {"current":"C","kind":"secure","visible":true,"caption":"🍃 secure","bounded":true,"rootSize":"16px","focusVisible":false}
+1280 en light 100 wordprob OK {"current":"–","kind":"growing","visible":false,"caption":"🌱 growing","bounded":true,"rootSize":"16px","focusVisible":false}
+1280 en light 100 detective OK {"current":"–","kind":"new","visible":false,"caption":"🆕 New","bounded":true,"rootSize":"16px","focusVisible":false}
+checks 20 gaps 0

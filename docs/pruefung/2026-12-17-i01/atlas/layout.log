@@ -1,0 +1,67 @@
+TAP version 13
+# 320 [
+#   '16px',
+#   '216px',
+#   [
+#     'pjourney-mini bq-learning-track 216px 216 normal',
+#     'bq-inline-body 222px 222 normal',
+#     'bq-inline-disclosure 222px 222 normal',
+#     'bq-card bq-detail-card pquest-body 254px 252 normal',
+#     'pquest bq-disclosure bq-quest-disclosure 254px 254 inline-size',
+#     'pquests bq-card 284px 282 inline-size',
+#     'about 284px 284 inline-size',
+#     'screen 284px 284 normal',
+#     ' 320px 320 normal',
+#     'bq 320px 320 inline-size',
+#     ' 320px 320 normal'
+#   ]
+# ]
+# 390 [
+#   '16px',
+#   '141px 141px',
+#   [
+#     'pjourney-mini bq-learning-track 286px 286 normal',
+#     'bq-inline-body 292px 292 normal',
+#     'bq-inline-disclosure 292px 292 normal',
+#     'bq-card bq-detail-card pquest-body 324px 322 normal',
+#     'pquest bq-disclosure bq-quest-disclosure 324px 324 inline-size',
+#     'pquests bq-card 354px 352 inline-size',
+#     'about 354px 354 inline-size',
+#     'screen 354px 354 normal',
+#     ' 390px 390 normal',
+#     'bq 390px 390 inline-size',
+#     ' 390px 390 normal'
+#   ]
+# ]
+# 820 [
+#   '16px',
+#   '221.25px 221.25px',
+#   [
+#     'pjourney-mini bq-learning-track 446.5px 447 normal',
+#     'bq-inline-body 452.5px 453 normal',
+#     'bq-inline-disclosure 452.5px 453 normal',
+#     'bq-card bq-detail-card pquest-body 494px 492 normal',
+#     'pquest bq-disclosure bq-quest-disclosure 494px 494 inline-size',
+#     'pquests bq-card 524px 522 inline-size',
+#     'about 524px 524 inline-size',
+#     'screen 524px 524 normal',
+#     ' 560px 560 normal',
+#     'bq 820px 820 inline-size',
+#     ' 820px 820 normal'
+#   ]
+# ]
+# Subtest: Container inspection
+ok 1 - Container inspection
+  ---
+  duration_ms: 9278.882375
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9643.1605

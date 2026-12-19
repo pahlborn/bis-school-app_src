@@ -1,0 +1,14 @@
+HEAD 3967a661cf022ccc6b5e02f78a620fac4f1bfd63 index 8f7c77199b5854edc6b1a0afd192ca54918c87af6a469263528506ed81b9253d Chromium 141.0.7390.37 v22.24.0
+de 390 history-preview GAP {"fromButton":{"y":1222,"focus":true,"focused":"BUTTON","visible":true,"open":true,"kid":"schule-eins"},"toButton":{"y":0,"focus":false,"focused":"BODY","visible":true,"open":true,"kid":"schule-eins"},"dataOpen":true}
+de 390 history-storage OK {"stable":true}
+de 390 history-glance GAP {"fromLink":{"y":24,"focus":true,"focused":"A","visible":true,"open":false,"kid":"schule-eins"},"toLink":{"y":24,"focus":false,"focused":"BODY","visible":true,"open":false,"kid":"schule-eins"}}
+de 390 quit-preview GAP {"fromButton":{"y":1222,"focus":true,"focused":"BUTTON","visible":true,"open":true,"kid":"schule-eins"},"toButton":{"y":0,"focus":false,"focused":"BODY","visible":true,"open":true,"kid":"schule-eins"},"dataOpen":true}
+de 390 quit-storage OK {"stable":true}
+de 390 quit-glance GAP {"fromLink":{"y":24,"focus":true,"focused":"A","visible":true,"open":false,"kid":"schule-eins"},"toLink":{"y":24,"focus":false,"focused":"BODY","visible":true,"open":false,"kid":"schule-eins"}}
+en 1280 history-preview GAP {"fromButton":{"y":949,"focus":true,"focused":"BUTTON","visible":true,"open":true,"kid":"schule-eins"},"toButton":{"y":0,"focus":false,"focused":"BODY","visible":true,"open":true,"kid":"schule-eins"},"dataOpen":true}
+en 1280 history-storage OK {"stable":true}
+en 1280 history-glance GAP {"fromLink":{"y":16,"focus":true,"focused":"A","visible":true,"open":false,"kid":"schule-eins"},"toLink":{"y":16,"focus":false,"focused":"BODY","visible":true,"open":false,"kid":"schule-eins"}}
+en 1280 quit-preview GAP {"fromButton":{"y":949,"focus":true,"focused":"BUTTON","visible":true,"open":true,"kid":"schule-eins"},"toButton":{"y":0,"focus":false,"focused":"BODY","visible":true,"open":true,"kid":"schule-eins"},"dataOpen":true}
+en 1280 quit-storage OK {"stable":true}
+en 1280 quit-glance GAP {"fromLink":{"y":16,"focus":true,"focused":"A","visible":true,"open":false,"kid":"schule-eins"},"toLink":{"y":16,"focus":false,"focused":"BODY","visible":true,"open":false,"kid":"schule-eins"}}
+checks 12 gaps 8 page errors 0

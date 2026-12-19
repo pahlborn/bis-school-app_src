@@ -86,11 +86,19 @@ test('V4 actual adapter preserves authored variants, independent checks and nati
  await p.locator('[data-psubj=maths]').first().click();
  for(const [standard,quest]of[['M-N1','numbers'],['M-N3','round']]){await expand(p,'#parent-quest-'+quest);await expand(p,'#parent-quest-'+quest+' [data-quest-journey]');assert.ok(await p.locator('#parent-quest-'+quest+' [data-journey="'+standard+'"]').isVisible(),'complete evidence in correct Quest '+standard);}
  await expand(p,'#parent-quest-numbers');
- assert.equal(await p.locator('#parent-quest-numbers > .passessment > *').count(),2);
- assert.equal(await p.locator('#parent-quest-numbers > .passessment > .bq-detail-content > .bq-row .bq-rating-outline').count(),1);
- assert.equal(await p.locator('#parent-quest-numbers .pstatus-row > *').count(),2);
- assert.equal(await p.locator('[data-ppreview=numbers]').evaluate(e=>getComputedStyle(e).fontSize),'16px');
- const quietStatus=p.locator('#aboutBody > .pfmode.bq-card .bq-row');assert.equal(await quietStatus.locator(':scope > span > strong').count(),1);assert.equal(await quietStatus.locator(':scope > span > .bq-muted').count(),1);assert.equal((await quietStatus.innerText()).match(/🎯/g)?.length,1);assert.match((await quietStatus.innerText()).replace(/\s+/g,' '),/gilt für alle Fächer · Anpassen unter Evaluations & Aufgabensteuerung/);await capture(p,'p2-quest-source-open');
+ const numbers=p.locator('#parent-quest-numbers[open]');
+ assert.equal(await numbers.locator(':scope > summary .bq-quest-mark').count(),1);
+ const body=numbers.locator(':scope > .pquest-body');
+ assert.ok(await body.isVisible());
+ assert.equal(await body.locator(':scope > [data-part=school] > *').count(),2);
+ const school=body.locator(':scope > .qh-history [data-milestone=school]');
+ assert.equal(await school.locator('.bq-rating-outline').count(),1);
+ assert.equal(await school.locator(':scope > *').count(),2);
+ assert.deepEqual(await p.locator('[data-ppreview=numbers]').evaluate(e=>{
+  const style=getComputedStyle(e);
+  return [style.fontSize,style.fontWeight,style.padding];
+ }),['15px','650','5px 3px'],'#477 · R07.18 topic actions');
+ const quietStatus=p.locator('#aboutBody > .pfmode.bq-card .bq-row');assert.equal(await quietStatus.locator(':scope > span > strong').count(),1);assert.equal(await quietStatus.locator(':scope > span > .bq-muted').count(),1);assert.doesNotMatch(await quietStatus.innerText(),/🎯/);assert.match(await quietStatus.innerText(),/Fokus/);assert.match((await quietStatus.innerText()).replace(/\s+/g,' '),/gilt für alle Fächer · Anpassen unter Evaluations & Aufgabensteuerung/);await capture(p,'p2-quest-source-open');
  await elternSeite(p,'school');const summary=p.locator('[data-psdet]').first();
  assert.equal(await summary.evaluate(e=>e.tagName),'SUMMARY');await summary.focus();await summary.press('Enter');
  await p.locator('[data-psdetrow]').first().waitFor();
@@ -190,7 +198,7 @@ async function r2OriginalGuide(t,browser){
 }
 const r2Containers=e=>{const out=[];for(let p=e.parentElement;p;p=p.parentElement){const s=getComputedStyle(p);if(s.containerType!=='normal')out.push({tag:p.tagName,classes:p.className,width:p.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight),type:s.containerType});}return out;};
 async function r2FooterMeasure(locator){return locator.evaluate(e=>{
- const r=e.getBoundingClientRect(),s=getComputedStyle(e),actions=[...e.querySelectorAll('button,a')].filter(a=>a.checkVisibility()).map(a=>{const q=a.getBoundingClientRect();return{text:a.textContent.replace(/\s+/g,' ').trim(),tag:a.tagName,x:q.x-r.x,y:q.y-r.y,width:q.width,height:q.height};}),containers=[];for(let p=e.parentElement;p;p=p.parentElement){const st=getComputedStyle(p);if(st.containerType!=='normal')containers.push({width:p.clientWidth-parseFloat(st.paddingLeft)-parseFloat(st.paddingRight),classes:p.className});}
+ const r=e.getBoundingClientRect(),s=getComputedStyle(e),actions=[...e.querySelectorAll('button,a')].filter(a=>a.checkVisibility()).map(a=>{const q=a.getBoundingClientRect();return{text:a.textContent.replace(/\s+/g,' ').trim(),tag:a.tagName,x:q.x-r.x,y:q.y-r.y,width:q.width,height:q.height};}),containers=[];for(let p=e.parentElement;p;p=p.parentElement){const st=getComputedStyle(p);if(st.containerType!=='normal')containers.push({width:p.getBoundingClientRect().width-parseFloat(st.borderLeftWidth)-parseFloat(st.borderRightWidth)-parseFloat(st.paddingLeft)-parseFloat(st.paddingRight),classes:p.className});}
  return{width:r.width,height:r.height,display:s.display,actions,containers};
 });}
 function r2CloseGeometry(actual,expected,label){assert.equal(actual.actions.length,expected.actions.length,label+' action count '+actual.actions.length+'/'+expected.actions.length);for(const key of['width','height'])assert.ok(Math.abs(actual[key]-expected[key])<.15,label+' footer '+key+' '+actual[key]+'/'+expected[key]);for(let i=0;i<actual.actions.length;i++){assert.equal(actual.actions[i].text,expected.actions[i].text);for(const key of['x','y','width','height'])assert.ok(Math.abs(actual.actions[i][key]-expected.actions[i][key])<.15,label+' action '+i+' '+key+' '+actual.actions[i][key]+'/'+expected.actions[i][key]);}}
@@ -211,16 +219,62 @@ test('V4 R2 exact original footer nesting and compact arrow paint match equal co
   // The R2 tiles preset forces display:flex. Scope the Stand 7 rules to
   // that preset so their explicit grid wins just as it does under #pWhere.
   const style7=await ref.addStyleTag({content:css7.map(rule=>':root[data-subjects="tiles"] '+rule).join('\n')});
-  const a=await arrow(tile),b=await arrow(tileRef);await style7.evaluate(e=>e.remove());assert.equal(a.tag,'BUTTON');assert.equal(b.tag,'BUTTON');assert.ok(Math.abs(a.tileWidth-b.tileWidth)<.15);assert.ok(Math.abs(a.containers[0].width-b.containers[0].width)<.15,'same relevant arrow query width');assert.equal(a.arrowSize,b.arrowSize);assert.equal(a.alignSelf,b.alignSelf);assert.ok(Math.abs(a.left-b.left)<.15,JSON.stringify({a,b}));assert.equal(a.text,b.text);
+  const b=await arrow(tileRef);await style7.evaluate(e=>e.remove());assert.equal(b.tag,'BUTTON');
+  // F01 supersedes the older full-height arrow column. Compare its alignment
+  // with the actual title and keep the original R2 / Stand 7 negative control.
+  const titleArrow=()=>tile.evaluate(e=>{
+   const icon=e.querySelector('strong svg.pnav-arrow'),a=icon.getBoundingClientRect(),t=e.querySelector('strong').getBoundingClientRect();
+   return [e.tagName,a.width,a.height,Math.abs(a.right-t.right)<.15,Math.abs(a.top+a.height/2-t.top-t.height/2)<.15,getComputedStyle(icon).transform];
+  });
+  const a=await titleArrow();
+  assert.deepEqual(a,['BUTTON',16,16,true,true,'none']);
   if(width===1280&&theme==='light'){
-   const fault=await p.addStyleTag({content:'.psubject>.pnav-arrow{font-size:1.3rem!important;align-self:flex-end!important}'});
-   const bad=await arrow(tile);assert.notEqual(bad.arrowSize,b.arrowSize,'legacy size detected');assert.notEqual(bad.alignSelf,b.alignSelf,'legacy alignment detected');await fault.evaluate(e=>e.remove());
-   assert.notEqual(a.arrowSize,old.arrowSize,'Stand 6 uses a different size');
+   const fault=await p.addStyleTag({content:'.psubject .pnav-arrow{width:24px!important;position:relative;top:12px}'});
+   const bad=await titleArrow();assert.notEqual(bad[1],a[1],'wrong size detected');assert.equal(bad[4],false,'wrong alignment detected');await fault.evaluate(e=>e.remove());
+   assert.notEqual(b.arrowSize,old.arrowSize,'Stand 6 uses a different size');
   }
   await p.locator('[data-psubj="maths"]').click();await expand(p,'[data-parent-quest="numbers"]');
-  const card=p.locator('[data-parent-quest="numbers"]'),footer=card.locator(':scope > .bq-detail-footer'),sourceCard=ref.locator('[data-bq-page="2"] .bq-detail-card').first(),actualWidth=await card.evaluate(e=>e.getBoundingClientRect().width);if(!await sourceCard.evaluate(e=>e.open))await sourceCard.locator(':scope > summary').click();
-  await ref.evaluate(({width,actualWidth})=>{const gallery=document.querySelector('.sg-gallery');gallery.style.maxWidth='none';gallery.style.width=(width+36)+'px';const page=document.querySelector('[data-bq-page="2"]');page.style.maxWidth='none';page.querySelector('.bq-detail-card').style.width=actualWidth+'px';},{width:await p.locator('#aboutBody').evaluate(e=>e.getBoundingClientRect().width),actualWidth});
-  const sourceFooter=sourceCard.locator(':scope > .bq-detail-footer');assert.equal(await footer.locator(':scope > .bq-actions > button').count(),2,'actual retained footer action row');assert.equal(await sourceFooter.locator(':scope > .bq-actions > button').count(),2,'canonical retained footer action row');assert.equal(await sourceFooter.locator(':scope > [data-l4-quest-preview][hidden],:scope > [data-l4-quest-sheet][hidden]').count(),2,'additional canonical demonstration panels remain closed and are not rendered footer geometry');const actual=await r2FooterMeasure(footer),expected=await r2FooterMeasure(sourceFooter);assert.ok(Math.abs(actual.containers[0].width-expected.containers[0].width)<.15,'same relevant footer query width');r2CloseGeometry(actual,expected,width+'/'+theme);
+  const card=p.locator('[data-parent-quest="numbers"] > .pquest-body'),footer=card.locator(':scope > .bq-detail-footer');
+  const sourceCard=ref.locator('[data-bq-page="2"] .bq-detail-card').first();
+  if(!await sourceCard.evaluate(e=>e.open))await sourceCard.locator(':scope > summary').click();
+  await ref.evaluate(width=>{
+    const gallery=document.querySelector('.sg-gallery');gallery.style.maxWidth='none';gallery.style.width=(width+36)+'px';
+    document.querySelector('[data-bq-page="2"]').style.maxWidth='none';
+  },await p.locator('#aboutBody').evaluate(e=>e.getBoundingClientRect().width));
+  // I01: queries use the outer Quest. Its nested card reserves horizontal
+  // padding and borders. Derive both constraints independently of the footer.
+  const sizes=await card.evaluate(e=>{
+    const content=el=>{
+      const s=getComputedStyle(el);
+      return el.getBoundingClientRect().width-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight)
+        -parseFloat(s.borderLeftWidth)-parseFloat(s.borderRightWidth);
+    };
+    return {query:content(e.parentElement),inner:content(e)};
+  });
+  assert.ok(sizes.query>sizes.inner);
+  await sourceCard.evaluate((el,{query,inner})=>{
+    if(!el.parentElement.hasAttribute('data-quest-query')){
+      const outer=document.createElement('div');
+      outer.setAttribute('data-quest-query','');outer.style.containerType='inline-size';
+      el.before(outer);outer.append(el);
+    }
+    el.parentElement.style.width=query+'px';
+    el.style.containerType='normal';el.style.boxSizing='content-box';el.style.width=inner+'px';
+  },sizes);
+  const sourceFooter=sourceCard.locator(':scope > .bq-detail-footer');assert.equal(await footer.locator(':scope > .bq-actions > button').count(),2,'actual retained footer action row');assert.equal(await sourceFooter.locator(':scope > .bq-actions > button').count(),2,'canonical retained footer action row');assert.equal(await sourceFooter.locator(':scope > [data-l4-quest-preview][hidden],:scope > [data-l4-quest-sheet][hidden]').count(),2,'additional canonical demonstration panels remain closed and are not rendered footer geometry');
+  // #477 · preserve V4 nesting, containers and mutation checks. Only the
+  // footer spacing and typography follow the later R07.18 topic reference.
+  await sourceFooter.evaluate(el=>{
+    Object.assign(el.style,{marginTop:'4px',paddingTop:'9px'});
+    const row=el.querySelector(':scope > .bq-actions');
+    row.style.gap='2px 20px';
+    for(const button of row.querySelectorAll('button'))
+      Object.assign(button.style,{padding:'5px 3px',fontSize:'15px',fontWeight:'650'});
+  });
+  const actual=await r2FooterMeasure(footer),expected=await r2FooterMeasure(sourceFooter);
+  assert.ok(Math.abs(actual.width-sizes.inner)<.15,'footer fills the inner card');
+  assert.ok(Math.abs(actual.containers[0].width-sizes.query)<.15,'query uses the outer Quest');
+  assert.ok(Math.abs(actual.containers[0].width-expected.containers[0].width)<.15,'same relevant footer query width');r2CloseGeometry(actual,expected,width+'/'+theme);
   assert.deepEqual(await footer.locator('[data-ppreview],[data-psheetq]').evaluateAll(es=>es.map(e=>[e.tagName,e.dataset.ppreview||e.dataset.psheetq])),[['BUTTON','numbers'],['BUTTON','numbers']],'original actions/hooks remain native buttons');
   if(width===1280&&theme==='light'){
    const inner=await footer.evaluateHandle(e=>e.firstElementChild);

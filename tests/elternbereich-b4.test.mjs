@@ -2,7 +2,7 @@
 //  T4  Hinweise: Datenumzug nur bei Fehler als Warnzeile, „Erneut versuchen“ nur in ⚙; „Neu hier?“ bis zum ersten Öffnen, je Erwachsenem.
 //  T8  Kapitelreihenfolge: So funktioniert · Ihr Kind unterstützen · Einstufungen der Schule · Übungsblätter.
 //  T18 Sicherungs-Hinweis nur nach neuer Übung und wenn die letzte Sicherung fehlt oder älter als 30 Tage ist.
-//  Außerdem: kein „So lesen Sie diese Seite“, Farblegende in einer Zeile.
+//  Außerdem: kein „So lesen Sie diese Seite“, Legende nach F01 mit den vier Stufen und drei Quellenangaben.
 // Echte Klicks.
 //   node --test tests/elternbereich-b4.test.mjs
 
@@ -40,14 +40,21 @@ async function setzen(page, daten) {
 }
 const versuch = (day) => ({ day, skill: 'round', level: 2, attempt: 1, ok: true, help: false });
 
-test('T8 chapter order, no "how to read", colours in one line', async () => {
+test('T8 chapter order, no "how to read", F01 legend separates levels and sources', async () => {
   const { ctx, page, fehler } = await oeffnen(browser, server);
   await kind(page); await erwachsen(page, 'papa');
   assert.deepEqual(await page.$$eval('#aboutBody details.psec', (d) => d.map((x) => x.dataset.psec)), []);
   const t = await page.textContent('#aboutBody');
   assert.ok(!t.includes('So lesen Sie diese Seite') && !t.includes('Was bedeuten die Farben?'));
-  assert.equal(await page.locator('#aboutBody .bq-legend-items').count(), 1);
-  assert.equal(await page.locator('#aboutBody .bq-legend-items > .bq-legend-item').count(), 5);
+  const groups=page.locator('#aboutBody .bq-legend-items');
+  assert.equal(await groups.count(),2);
+  const marks=await groups.evaluateAll(rows=>rows.map(row=>
+    [...row.querySelectorAll(':scope > .bq-legend-item > .bq-quest-mark')].map(mark=>
+      [mark.textContent,mark.classList.contains('bq-quest-mark--outline')])));
+  assert.deepEqual(marks,[
+    [['RS',false],['C',false],['M',false],['E',false]],
+    [['M',true],['M',false],['–',false]]
+  ]);
   assert.deepEqual(fehler, []);
   await ctx.close();
 });

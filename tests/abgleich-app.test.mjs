@@ -416,7 +416,7 @@ test('5 Erwachsene sehen den Abgleich: letzter, kein Netz, Zugang, Limit (warten
   K.S.sichtbarkeit(false);                                     // nur Peter fragt
   P.einstellungen();
   await W.uhr.vor(30000);
-  assert.match(P.zeile(), /Zuletzt geprüft um \d\d:\d\d/);
+  assert.match(P.zeile(), /Zuletzt synchronisiert um (?:[01]\d|2[0-3]):[0-5]\d Uhr/);
   assert.doesNotMatch(P.zeile(), /Kein Netz|Zugang|zu viele|nicht übernommen/);
   // kein Netz: Satz in Alltagssprache, letzter Abgleich zaehlt weiter
   const last=P.zeile();P.netz = false;
@@ -424,7 +424,7 @@ test('5 Erwachsene sehen den Abgleich: letzter, kein Netz, Zugang, Limit (warten
   assert.match(P.S.lauf(()=>P.S.$('#aboutBody').textContent),/Keine Verbindung/);assert.ok(P.zeile().includes(last),'failed sync preserves confirmed time');
   P.netz = true;
   await W.uhr.vor(30000);
-  assert.match(P.zeile(), /^Zuletzt geprüft um \d\d:\d\d/, P.zeile());
+  assert.match(P.zeile(), /^Zuletzt synchronisiert um (?:[01]\d|2[0-3]):[0-5]\d Uhr/, P.zeile());
   // Zugang abgelaufen: Hinweis + neuer Zugangsschluessel - nie der Token, nie ein Code
   const FALSCH = 'github_pat_ABGELAUFEN_' + 'q9'.repeat(20);
   P.S.ablage.set('bqt_gh', FALSCH); P.S.lauf(() => P.S.holen('kontoZug=null'));
@@ -436,7 +436,7 @@ test('5 Erwachsene sehen den Abgleich: letzter, kein Netz, Zugang, Limit (warten
   await P.wartenAuf('#kTokenForm');
   P.tippe('#kTokenNeuWert', '  ' + TOKEN + ' '); P.absenden('#kTokenGo');
   await P.warten(() => !P.da('#kTokenForm'), 'zurueck');
-  assert.match(P.zeile(), /^Zuletzt geprüft um \d\d:\d\d/, P.zeile());
+  assert.match(P.zeile(), /^Zuletzt synchronisiert um (?:[01]\d|2[0-3]):[0-5]\d Uhr/, P.zeile());
   assert.equal(P.S.ablage.get('bqt_gh'), TOKEN);
   // Limit: warten statt wiederholen - auch nicht beim Zurueckkehren; danach geht es von selbst weiter
   W.N.stoerung({ status: 403, header: { 'retry-after': '600' } });
@@ -450,7 +450,7 @@ test('5 Erwachsene sehen den Abgleich: letzter, kein Netz, Zugang, Limit (warten
   assert.equal(P.seit(p0).gesamt, 0, 'waehrend der Wartezeit keine Anfrage');
   await W.uhr.vor(MIN + 1000);
   assert.ok(P.seit(p0).puts.length >= 1, 'danach von selbst weiter (und gesendet)');
-  assert.match(P.zeile(), /^Zuletzt geprüft um \d\d:\d\d/, P.zeile());
+  assert.match(P.zeile(), /^Zuletzt synchronisiert um (?:[01]\d|2[0-3]):[0-5]\d Uhr/, P.zeile());
   // nicht Uebernommenes: ein entferntes Geraet von Kathie schreibt weiter -> Zahl mit ⓘ
   const K2 = geraet(t, W, { name: 'Familien-iPhone', ua: UA.iphone });
   await anmelden(K2, 'student', 'kathie', K.pw);
@@ -469,9 +469,9 @@ test('5 Erwachsene sehen den Abgleich: letzter, kein Netz, Zugang, Limit (warten
   K.S.lauf(()=>K.S.holen('eventHook')('profile_set',{field:'name',value:'Synthetic accepted follow-up'}));await K.sync();
   const fresh=githubSpeicher({repo:REPO,token:TOKEN,basis:W.N.basis}).geraet('d_SyntheticCurrentReport');await fresh.put('person:'+P.kennung,'d_SyntheticCurrentReport',{nr:1,inhalt:{v:0}});const observed=await P.sync();
   assert.ok(observed.runden>=2,'actual accepted input caused real internal follow-up reads');assert.equal(observed.bericht.verworfen.length,1,'the completed outer report retains its actual fresh rejection');
-  const countPattern=/\d+ aktuelle Zurückweisung(?:en)? Details und Lösung › ⓘ$/;
-  for(const sample of['1 aktuelle Zurückweisung Details und Lösung › ⓘ','2 aktuelle Zurückweisungen Details und Lösung › ⓘ'])assert.match(sample,countPattern);assert.doesNotMatch('1 aktuelle Zurückweisunge Details und Lösung › ⓘ',countPattern);
-  assert.match(P.zeile(),countPattern);assert.equal(P.S.lauf(()=>P.S.holen('scopedRejectionCount')()),1,'one actual fresh report, one displayed rejection');
+  const headerCount=()=>P.S.lauf(()=>P.S.$('#aboutBody').querySelector('.phdr .bq-sync-count')?.textContent);
+  assert.equal(headerCount(),'1 Eintrag wurde zurückgewiesen.');
+  assert.equal(P.S.lauf(()=>P.S.holen('scopedRejectionCount')()),1,'one actual fresh report, one displayed rejection');
 
   // ⓘ (im Browser oeffnet ein Klick darauf die Hilfe ueber den Klick-Waechter am Dokument)
   assert.equal(P.S.lauf(() => P.S.$('#aboutBody').querySelector('#kSync .info-btn').dataset.help), 'abgleich');
@@ -480,9 +480,10 @@ test('5 Erwachsene sehen den Abgleich: letzter, kein Netz, Zugang, Limit (warten
   assert.match(P.S.lauf(() => P.S.$('#helpText').textContent), /Nicht übernommen:.*entfernten Gerät/);
   // Englisch
   P.S.lauf(() => P.S.holen('setLang')('en'));
-  assert.match(P.zeile(), /Last checked at \d\d:\d\d · 1 current rejection/,P.zeile());
+  assert.match(P.zeile(), /Last synced at (?:[1-9]|1[0-2]):[0-5]\d(?::[0-5]\d)? (?:AM|PM)/,P.zeile());
+  assert.equal(headerCount(),'1 entry was rejected.');
   P.S.lauf(()=>P.S.holen('navigateParent')('#eltern/hilfe/BQ-3002'));assert.equal(P.S.lauf(()=>P.S.ctx.document.querySelectorAll('[data-sync-current]').length),1,'same completed observation: header1 and list1');
-  const history=P.S.ablage.get('bq_abgleichVerworfen'),later=await P.sync();assert.equal(later.bericht.bereiche['person:'+P.kennung].vollstaendig,true,'next separate real sync completed the same area');assert.equal(later.bericht.verworfen.length,0);assert.doesNotMatch(P.zeile(),/BQ-3002|current rejection/);assert.equal(P.S.lauf(()=>P.S.ctx.document.querySelectorAll('[data-sync-current]').length),0,'only the next separate completed sync clears header and list');assert.equal(P.S.ablage.get('bq_abgleichVerworfen'),history,'separate success preserves actual rejection history');
+  const history=P.S.ablage.get('bq_abgleichVerworfen'),later=await P.sync();assert.equal(later.bericht.bereiche['person:'+P.kennung].vollstaendig,true,'next separate real sync completed the same area');assert.equal(later.bericht.verworfen.length,0);assert.equal(headerCount(),undefined,'the current count is cleared only after separate success');assert.equal(P.S.lauf(()=>P.S.ctx.document.querySelectorAll('[data-sync-current]').length),0,'only the next separate completed sync clears header and list');assert.equal(P.S.ablage.get('bq_abgleichVerworfen'),history,'separate success preserves actual rejection history');
   // das Kind: auch bei Problemen nichts vom Abgleich (offline, Zugang)
   K.S.sichtbarkeit(true); K.netz = false; await W.uhr.vor(MIN);
   K.S.ablage.set('bqt_gh', FALSCH); K.S.lauf(() => K.S.holen('kontoZug=null')); K.netz = true;

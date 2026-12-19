@@ -1,0 +1,47 @@
+{
+  "baseline": "793b95c5291056023b617595c33992253082731e",
+  "beforeSHA256": "c8aa775b87de281b4a584f64d2bc75efa38d0f174fe74c3c1236173577d39ba8",
+  "afterSHA256": "8f7c77199b5854edc6b1a0afd192ca54918c87af6a469263528506ed81b9253d",
+  "functions": {
+    "bindParentTopicLinks": {
+      "afterSHA256": "6ded9ace7cb8196b5e1a5a3befea27af1ae687d93cb3a4ed133eac2c1f9efe8e",
+      "start": 440783,
+      "length": 371
+    },
+    "parentCountsText": {
+      "afterSHA256": "35c21f39a23d1454060bdab939d278767cf9425e2f52af363d036bea16f85e73",
+      "start": 441552,
+      "length": 155
+    },
+    "parentHomeHTML": {
+      "afterSHA256": "d21ed985baa4796b1d64a2fb6dd75581899db614368594daa7783d3c6d6a2193",
+      "start": 441708,
+      "length": 2961
+    },
+    "legendHTML": {
+      "afterSHA256": "ce4583373fa781dc4946c57c9025f4506b9631bf6ea49e064ed5010644201161",
+      "start": 444670,
+      "length": 908
+    },
+    "parentSubjectHTML": {
+      "afterSHA256": "127ff9b69991b61154e9ff0e9f1a8fadcfa87dc5cb07bca96d551720eaa833ed",
+      "start": 454225,
+      "length": 4957
+    },
+    "scrollToRouteSec": {
+      "afterSHA256": "57883dd8f6647052ff86d02ed0c13cf564d056640cfd4bc41d2dbe5611190928",
+      "start": 533961,
+      "length": 1230
+    },
+    "parentHelpBody": {
+      "afterSHA256": "184667e1ac8646171c3f60080c43a7724d8ecde4ae1bbd5424cf899169ef1fcc",
+      "start": 562772,
+      "length": 21335
+    },
+    "parentMark": {
+      "afterSHA256": "b41c1b53af13b5b502c26aed415d8ade6d95d745e8dfe815b8b9c92e6daaf512",
+      "start": 0,
+      "length": 0
+    }
+  }
+}

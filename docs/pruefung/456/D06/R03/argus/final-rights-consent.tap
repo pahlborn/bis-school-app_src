@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: synthetic family and teacher names are replaced locally, criterion and grade retained
+ok 1 - synthetic family and teacher names are replaced locally, criterion and grade retained
+  ---
+  duration_ms: 15.569858
+  type: 'test'
+  ...
+# Subtest: review/edit sends nothing; fresh permission sends exact reviewed text once
+ok 2 - review/edit sends nothing; fresh permission sends exact reviewed text once
+  ---
+  duration_ms: 27.29134
+  type: 'test'
+  ...
+# Subtest: cancel and stale context between native prepare and send suppress the source request
+ok 3 - cancel and stale context between native prepare and send suppress the source request
+  ---
+  duration_ms: 6.301731
+  type: 'test'
+  ...
+# Subtest: normAccounts: Rollen und Kinder aus den Kennungen; Lehrkraft und Admin sind keine Eltern (B3)
+ok 4 - normAccounts: Rollen und Kinder aus den Kennungen; Lehrkraft und Admin sind keine Eltern (B3)
+  ---
+  duration_ms: 50.597964
+  type: 'test'
+  ...
+# Subtest: Freigabe aktiv: erster und letzter Tag zaehlen, beendet nie
+ok 5 - Freigabe aktiv: erster und letzter Tag zaehlen, beendet nie
+  ---
+  duration_ms: 5.254032
+  type: 'test'
+  ...
+# Subtest: activeGrantFor: nur die eigene, nur aktive
+ok 6 - activeGrantFor: nur die eigene, nur aktive
+  ---
+  duration_ms: 1.945681
+  type: 'test'
+  ...
+# Subtest: expireGrants: abgelaufene genau einmal, beendete nie
+ok 7 - expireGrants: abgelaufene genau einmal, beendete nie
+  ---
+  duration_ms: 0.312993
+  type: 'test'
+  ...
+# Subtest: Rechtematrix: wer sieht welches Kind (Eltern eigene, Namensgleiche nicht, Lehrkraft/Admin nur mit Freigabe, Testkind nur Admin)
+ok 8 - Rechtematrix: wer sieht welches Kind (Eltern eigene, Namensgleiche nicht, Lehrkraft/Admin nur mit Freigabe, Testkind nur Admin)
+  ---
+  duration_ms: 0.385984
+  type: 'test'
+  ...
+# Subtest: isParentOf: nur Elternrolle mit Zuordnung
+ok 9 - isParentOf: nur Elternrolle mit Zuordnung
+  ---
+  duration_ms: 0.121284
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 624.450943

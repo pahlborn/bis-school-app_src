@@ -37,7 +37,9 @@ export async function fields(page,selector){return page.locator(selector).evalua
  });}
 export const sceneSelectors={
  'first-steps':['#pFirstSteps .bq-step-row > div'],
- subject:['.pquest .phead > div:first-child','.passessment > .bq-mini-title','.passessment > .bq-detail-content','.pstatus-row > .bq-mini-title','.pstatus-row > .bq-detail-content','.pjourney-mini > span','#pSchool .dt th','#pSchool .dt td'],
+ subject:['.pquest .phead > div:first-child','.qh-history > .qh-kicker','.qh-history > ol',
+  '.pquest [data-part=school] > .bq-inline-body','.pquest [data-part=proof] > .bq-inline-body',
+  '.passessment > .bq-mini-title','.passessment > .bq-detail-content','.pstatus-row > .bq-mini-title','.pstatus-row > .bq-detail-content','.pjourney-mini > span','#pSchool .dt th','#pSchool .dt td'],
  forms:['#pProfileForm .bq-form-grid > .bq-field','#pProfileForm .pf-names > .field','#pSchoolForm .bq-form-grid > .bq-field','#pSchoolForm .bq-form-grid > div'],
  locked:['.ppreview .bq-locked-copy'],
  'child-practice':['#home .bq-practice-copy'],

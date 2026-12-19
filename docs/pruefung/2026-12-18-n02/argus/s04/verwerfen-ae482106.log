@@ -1,0 +1,7 @@
+verwerfen Bestätigung bei vorhandenem dialog per Klick. Testdatenwechsel beim Bestätigen.
+pin ae4821068a2dbf5d3fbf6886173398e76c2f954c 68603a4ac6fab5f04a67eaa74a0e7c707af799a048f0060d78f5995a33d144b5
+pin 0950d3b49ab1875939fa012a6770863e1f69c7dc b0a2c7a0936305be42d33213a5f0f3a9b752a595d674334bb7c33acb1302c206
+start 2026-12-18T12:45:05.941Z v22.24.0 after
+discardAfterRestore {"shift":1,"sameSheetId":false,"payload":["sheet"],"differentEventIds":true,"identicalExceptEventId":false,"lateLeaves":1,"intentionalLeaves":0,"beforeRestoreKnown":false}
+discardAfterRestore {"shift":0,"sameSheetId":true,"payload":["sheet"],"differentEventIds":true,"identicalExceptEventId":null,"lateLeaves":1,"intentionalLeaves":1,"beforeRestoreKnown":true}
+end 2026-12-18T12:45:10.864Z

@@ -1,0 +1,124 @@
+{
+  "start": "2026-12-17T09:11:41.038Z",
+  "node": "v22.24.0",
+  "script": "da28fdfdec76b07a1135e4c3d005dc660b3043b2e8a9becbe8422220262608ca",
+  "before": {
+    "head": "0424d0ea4ae18db1bcba8e50ac3ef53762384f34",
+    "sha": "11cc4b867aa33c871e3a844aaa51920bf563ae4de16b35f148e64ec30593f4b3",
+    "tracked": ""
+  },
+  "rows": [
+    {
+      "id": "A1-de",
+      "day": "2026-12-10",
+      "checks": {
+        "datedOrder": false,
+        "levels": true,
+        "pause": true,
+        "results": true,
+        "closed": true
+      },
+      "seen": {
+        "text": "Time & Numbers Uhrzeit, Zahlenstrahl und Stellenwert bis 9999 LERNVERLAUF Evaluation der Schule 12.12.2026 Consolidating (C) Aktueller Übungsstand Meeting expectations (M) Aufgaben auf Klassenniveau 100 % C 50% M 80% Nola hat 6 von 6 Aufgaben beim ersten Versuch richtig beantwortet. Evaluation der Schule Wie ist der Stand des Lernziels? Details zum aktuellen Übungsstand Wie entsteht der Übungsstand? So können Sie Nola helfen 🎯 Learning goal · wird extra geübt 👀 Aufgaben ansehen 📄 Übungsblatt",
+        "moons": 0,
+        "expanded": 0
+      },
+      "pass": false
+    },
+    {
+      "id": "A2-de",
+      "day": "2026-11-25",
+      "checks": {
+        "datedOrder": false,
+        "levels": true,
+        "pause": true,
+        "results": true,
+        "closed": true
+      },
+      "seen": {
+        "text": "Time & Numbers Uhrzeit, Zahlenstrahl und Stellenwert bis 9999 LERNVERLAUF Evaluation der Schule 12.12.2026 Consolidating (C) Aktueller Übungsstand Meeting expectations (M) Aufgaben auf Klassenniveau 100 % C 50% M 80% Nola hat 6 von 6 Aufgaben beim ersten Versuch richtig beantwortet. Evaluation der Schule Wie ist der Stand des Lernziels? Details zum aktuellen Übungsstand Wie entsteht der Übungsstand? So können Sie Nola helfen 🎯 Learning goal · wird extra geübt 👀 Aufgaben ansehen 📄 Übungsblatt",
+        "moons": 0,
+        "expanded": 0
+      },
+      "pass": false
+    },
+    {
+      "id": "A3-de",
+      "day": "2026-11-24",
+      "checks": {
+        "datedOrder": false,
+        "levels": true,
+        "pause": true,
+        "results": true,
+        "closed": true
+      },
+      "seen": {
+        "text": "Time & Numbers Uhrzeit, Zahlenstrahl und Stellenwert bis 9999 LERNVERLAUF Evaluation der Schule 12.12.2026 Consolidating (C) Letzter Übungsstand 24.11.2026 Meeting expectations (M) Aufgaben auf Klassenniveau 100 % C 50% M 80% Damals hat Nola 6 von 6 Aufgaben beim ersten Versuch richtig beantwortet. Evaluation der Schule Wie ist der Stand des Lernziels? Details zum letzten Übungsstand Wie entsteht der Übungsstand? So können Sie Nola helfen 🎯 Learning goal · wird extra geübt 👀 Aufgaben ansehen 📄 Übungsblatt",
+        "moons": 1,
+        "expanded": 0
+      },
+      "pass": false
+    },
+    {
+      "id": "A1-en",
+      "day": "2026-12-10",
+      "checks": {
+        "datedOrder": false,
+        "levels": true,
+        "pause": true,
+        "results": true,
+        "closed": true
+      },
+      "seen": {
+        "text": "Time & Numbers Time, number lines, and place value up to 9,999 LEARNING JOURNEY School evaluation Dec 12, 2026 Consolidating (C) Current practice level Meeting expectations (M) Grade-level questions 100% C 50% M 80% Nola answered 6 of 6 questions correctly on the first try. School evaluation What is the status of the goal? Current practice details How is the practice level determined? How you can help Nola 🎯 Learning goal · extra practice 👀 View tasks 📄 Practice sheet",
+        "moons": 0,
+        "expanded": 0
+      },
+      "pass": false
+    },
+    {
+      "id": "A2-en",
+      "day": "2026-11-25",
+      "checks": {
+        "datedOrder": false,
+        "levels": true,
+        "pause": true,
+        "results": true,
+        "closed": true
+      },
+      "seen": {
+        "text": "Time & Numbers Time, number lines, and place value up to 9,999 LEARNING JOURNEY School evaluation Dec 12, 2026 Consolidating (C) Current practice level Meeting expectations (M) Grade-level questions 100% C 50% M 80% Nola answered 6 of 6 questions correctly on the first try. School evaluation What is the status of the goal? Current practice details How is the practice level determined? How you can help Nola 🎯 Learning goal · extra practice 👀 View tasks 📄 Practice sheet",
+        "moons": 0,
+        "expanded": 0
+      },
+      "pass": false
+    },
+    {
+      "id": "A3-en",
+      "day": "2026-11-24",
+      "checks": {
+        "datedOrder": false,
+        "levels": true,
+        "pause": true,
+        "results": true,
+        "closed": true
+      },
+      "seen": {
+        "text": "Time & Numbers Time, number lines, and place value up to 9,999 LEARNING JOURNEY School evaluation Dec 12, 2026 Consolidating (C) Last recorded practice level Nov 24, 2026 Meeting expectations (M) Grade-level questions 100% C 50% M 80% Nola answered 6 of 6 questions correctly on the first try. School evaluation What is the status of the goal? Last recorded practice details How is the practice level determined? How you can help Nola 🎯 Learning goal · extra practice 👀 View tasks 📄 Practice sheet",
+        "moons": 1,
+        "expanded": 0
+      },
+      "pass": false
+    }
+  ],
+  "playwright": "1.56.1",
+  "browser": "141.0.7390.37",
+  "errors": 0,
+  "after": {
+    "head": "0424d0ea4ae18db1bcba8e50ac3ef53762384f34",
+    "sha": "11cc4b867aa33c871e3a844aaa51920bf563ae4de16b35f148e64ec30593f4b3",
+    "tracked": ""
+  },
+  "durationMs": 3989,
+  "exit": 1
+}

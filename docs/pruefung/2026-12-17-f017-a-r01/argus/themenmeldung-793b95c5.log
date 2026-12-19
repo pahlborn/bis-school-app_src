@@ -1,0 +1,8 @@
+school home GAP {"notice":"📣 SYNTHETIC meldet: „We did this at school!“ · Times Tables Ansehen ›","href":"#eltern/fach/maths","glance":false,"subjects":7,"topics":0,"open":null,"score":false,"school":false,"mutate":false,"denied":false}
+school subject GAP {"glance":false,"subjects":0,"topics":5,"open":null,"score":true,"school":true,"mutate":false,"denied":false}
+school topic GAP {"glance":false,"subjects":0,"topics":5,"open":"numbers","score":true,"school":true,"mutate":false,"denied":false}
+school locked GAP {"glance":false,"subjects":0,"topics":5,"open":null,"score":true,"school":true,"mutate":false,"denied":false}
+school other GAP {"glance":false,"subjects":0,"topics":3,"open":null,"score":false,"school":false,"mutate":false,"denied":false}
+school extra GAP {"glance":false,"subjects":0,"topics":3,"open":"finish","score":false,"school":false,"mutate":false,"denied":false}
+school invalid OK {"glance":false,"subjects":0,"topics":0,"open":null,"score":false,"school":false,"mutate":false,"denied":true}
+Gaps 7

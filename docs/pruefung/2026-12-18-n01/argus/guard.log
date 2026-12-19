@@ -1,0 +1,33 @@
+2026-12-18T11:28:04+00:00
+0e45acef81f58f6a9053b79b7871b9461e5e6dd4
+b0a2c7a0936305be42d33213a5f0f3a9b752a595d674334bb7c33acb1302c206  index.html
+✔ I01 · beide Quellprüfungen erkennen nur die gemeinsame Fassung nach F-019 (435.303118ms)
+✔ I01 · beide Funktionsmengen greifen gemeinsam und schützen auch die Schnittstelle (243.778327ms)
+✔ #474 · only the approved parent help and its CSS differ from #475 (204.266022ms)
+✔ K01 · #478 plus exactly the two approved #479 regions, in both directions (906.311717ms)
+✔ K01 · mutations to either feature survive the combined function guards (129.644955ms)
+✔ #477 N01 · only the pinned presentation bytes and functions project to K01 (439.486416ms)
+✔ #477 N01 T03 · use verified hands only, including elapsed time and the 12 to 1 boundary (149.145266ms)
+✔ #477 N01 T04 · no stale name, account fallback or markup in quest links (180.428441ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2009.36479
+✔ T17 supporting your child: our suggestion on top, link to the calendar reminder, five rules, no time words (4775.143299ms)
+✔ grown-ups area: every section has ⓘ with a German explanation; no guide jump (would log out) (4793.761298ms)
+✔ #477 F-020 · practice details count every open review for the selected topic without disclosing examples (6483.961611ms)
+✔ #477 K01 · open practice details keep the count and only the help shows the latest two evidenced examples (6492.938671ms)
+✔ #477 N01 T01/T02 · place headings and log values fit together at 320px with 150% text (3914.170409ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17432.328112
+2026-12-18T11:28:24+00:00

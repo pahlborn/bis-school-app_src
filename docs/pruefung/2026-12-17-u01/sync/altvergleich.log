@@ -1,0 +1,117 @@
+TAP version 13
+# Subtest: 1 Takt: Start, Zurueckkehren, alle 30 s solange sichtbar - ohne Neues nur 304; versteckt kein Abgleich
+ok 1 - 1 Takt: Start, Zurueckkehren, alle 30 s solange sichtbar - ohne Neues nur 304; versteckt kein Abgleich
+  ---
+  duration_ms: 29345.669946
+  type: 'test'
+  ...
+# Peters Laptop: BQ_SEED=512075919
+# Kathies iPad: BQ_SEED=512079537
+# Kathies iPad (neu gestartet): BQ_SEED=512099936
+# Subtest: 2 eigene Eintraege: hoechstens alle 30 s gebuendelt gesendet; beim Verlassen der App sofort
+ok 2 - 2 eigene Eintraege: hoechstens alle 30 s gebuendelt gesendet; beim Verlassen der App sofort
+  ---
+  duration_ms: 32380.004614
+  type: 'test'
+  ...
+# Peters Laptop: BQ_SEED=512105306
+# Kathies iPad: BQ_SEED=512110814
+# Sendezeiten (s): 0, 30, 60, 90
+# Subtest: 3 offline: weiterueben, spaeter senden - nichts verloren, nichts doppelt, nichts ueberschrieben, Buendel lueckenlos
+ok 3 - 3 offline: weiterueben, spaeter senden - nichts verloren, nichts doppelt, nichts ueberschrieben, Buendel lueckenlos
+  ---
+  duration_ms: 27280.694531
+  type: 'test'
+  ...
+# Peters Laptop: BQ_SEED=512137435
+# Kathies iPad: BQ_SEED=512142745
+# Subtest: 4 nie mitten in einer Runde: Neues kommt erst nach der Runde; ein eigener Eintrag waehrend des Abgleichs ueberschreibt nichts
+ok 4 - 4 nie mitten in einer Runde: Neues kommt erst nach der Runde; ein eigener Eintrag waehrend des Abgleichs ueberschreibt nichts
+  ---
+  duration_ms: 26103.652203
+  type: 'test'
+  ...
+# Peters Laptop: BQ_SEED=512164766
+# Kathies iPad: BQ_SEED=512168706
+# Subtest: 5 Erwachsene sehen den Abgleich: letzter, kein Netz, Zugang, Limit (warten), nicht Uebernommenes mit ⓘ - ohne Token und Codes; das Kind sieht nichts
+not ok 5 - 5 Erwachsene sehen den Abgleich: letzter, kein Netz, Zugang, Limit (warten), nicht Uebernommenes mit ⓘ - ohne Token und Codes; das Kind sieht nichts
+  ---
+  duration_ms: 14595.082146
+  type: 'test'
+  location: '/workspace/work/u01/f014/tests/abgleich-app.test.mjs:413:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /Zuletzt geprüft um \d\d:\d\d/. Input:
+
+    'Zuletzt synchronisiert um 13:57 Uhr ⓘ'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'Zuletzt synchronisiert um 13:57 Uhr ⓘ'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/work/u01/f014/tests/abgleich-app.test.mjs:419:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Peters Laptop: BQ_SEED=512190768
+# Kathies iPad: BQ_SEED=512194819
+# Subtest: 6 Schluessel woanders erneuert -> Hinweis; entferntes Geraet -> Hinweis, nach neuer Anmeldung neue Geraetekennung (zaehlt wieder); Kind still
+ok 6 - 6 Schluessel woanders erneuert -> Hinweis; entferntes Geraet -> Hinweis, nach neuer Anmeldung neue Geraetekennung (zaehlt wieder); Kind still
+  ---
+  duration_ms: 46629.295958
+  type: 'test'
+  ...
+# Peters Laptop: BQ_SEED=512205440
+# Kathies iPad: BQ_SEED=512210850
+# Peters iPhone: BQ_SEED=512215472
+# Kathies neues iPad: BQ_SEED=512238577
+# Subtest: 6b Erwachsener auf einem entfernten Kindergeraet: Hinweis "Dieses Geraet wurde entfernt"; neue Anmeldung -> neue Kennung, alle anderen dort neu anmelden
+ok 7 - 6b Erwachsener auf einem entfernten Kindergeraet: Hinweis "Dieses Geraet wurde entfernt"; neue Anmeldung -> neue Kennung, alle anderen dort neu anmelden
+  ---
+  duration_ms: 15397.467013
+  type: 'test'
+  ...
+# Peters Laptop: BQ_SEED=512252014
+# Kathies iPad: BQ_SEED=512253652
+# Familien-iPhone: BQ_SEED=512257542
+# Subtest: 7 App mit einem anderen Speicher: gleich bei der Anmeldung eine klare Meldung, kein "Passwort waehlen"
+ok 8 - 7 App mit einem anderen Speicher: gleich bei der Anmeldung eine klare Meldung, kein "Passwort waehlen"
+  ---
+  duration_ms: 6261.339534
+  type: 'test'
+  ...
+# Peters Laptop: BQ_SEED=512267430
+# iPad mit anderer Fassung: BQ_SEED=512270058
+# iPad richtig: BQ_SEED=512272053
+# Subtest: 8 Messung: Anfragen je Stunde - Kind uebt 20 Minuten bei offenem Elterngeraet (30 s / 60 s); ohne Neues
+ok 9 - 8 Messung: Anfragen je Stunde - Kind uebt 20 Minuten bei offenem Elterngeraet (30 s / 60 s); ohne Neues
+  ---
+  duration_ms: 502779.296249
+  type: 'test'
+  ...
+# Peters Laptop: BQ_SEED=512273727
+# Kathies iPad: BQ_SEED=512276484
+# {"takt":"30/30 s (App)","runden":9,"antworten":72,"jeStunde":{"kind":350,"eltern":356,"zusammen":705,"alleFragen":2841,"schreibend":119},"ohneNeues":{"zaehlend":0,"alleFragen":1560}}
+# Peters Laptop: BQ_SEED=512452717
+# Kathies iPad: BQ_SEED=512458524
+# {"takt":"60/30 s","runden":9,"antworten":72,"jeStunde":{"kind":359,"eltern":234,"zusammen":593,"alleFragen":1973,"schreibend":121},"ohneNeues":{"zaehlend":0,"alleFragen":780}}
+# Peters Laptop: BQ_SEED=512628726
+# Kathies iPad: BQ_SEED=512633484
+# {"takt":"60/60 s","runden":9,"antworten":72,"jeStunde":{"kind":172,"eltern":178,"zusammen":350,"alleFragen":1419,"schreibend":59},"ohneNeues":{"zaehlend":0,"alleFragen":780}}
+# Subtest: 9 Kathies App (Live-Bau): kein Abgleich, keine Zeile, keine neuen Namen
+ok 10 - 9 Kathies App (Live-Bau): kein Abgleich, keine Zeile, keine neuen Namen
+  ---
+  duration_ms: 1953.656364
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 9
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 703579.004053

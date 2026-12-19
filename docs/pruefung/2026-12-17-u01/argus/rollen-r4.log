@@ -1,0 +1,16 @@
+HEAD c1f9c37518fe4d9a7ed665f64efb16584de57266 index 944271e66c86bbedd570a79dbd8ccaffc707d0c6f7cf940ea91c534e1cc50f81 Chromium 141.0.7390.37 v22.24.0
+de 390 parent-a OK {"kid":"schule-eins","card":true,"preview":true,"sheet":1,"teacherSheets":5,"play":false}
+Glance [ [ 'pGlance-numbers-0', 'numbers' ] ]
+de 390 teacher-school-a OK {"kid":"schule-eins","card":false,"preview":false,"sheet":0,"teacherSheets":0,"play":false}
+de 390 teacher-school-a-url OK {"kid":"schule-eins","card":false,"preview":false,"sheet":0,"teacherSheets":0,"play":false}
+de 390 teacher-learning-b OK {"kid":"lernen-zwei","card":true,"preview":true,"sheet":0,"teacherSheets":0,"play":false}
+de 390 teacher-learning-b-preview OK {"kid":"lernen-zwei","card":false,"preview":false,"sheet":0,"teacherSheets":0,"play":true}
+de 390 teacher-learning-b-return OK {"kid":"lernen-zwei","card":true,"preview":true,"sheet":0,"teacherSheets":0,"play":false}
+en 1280 parent-a OK {"kid":"schule-eins","card":true,"preview":true,"sheet":1,"teacherSheets":5,"play":false}
+Glance [ [ 'pGlance-numbers-0', 'numbers' ] ]
+en 1280 teacher-school-a OK {"kid":"schule-eins","card":false,"preview":false,"sheet":0,"teacherSheets":0,"play":false}
+en 1280 teacher-school-a-url OK {"kid":"schule-eins","card":false,"preview":false,"sheet":0,"teacherSheets":0,"play":false}
+en 1280 teacher-learning-b OK {"kid":"lernen-zwei","card":true,"preview":true,"sheet":0,"teacherSheets":0,"play":false}
+en 1280 teacher-learning-b-preview OK {"kid":"lernen-zwei","card":false,"preview":false,"sheet":0,"teacherSheets":0,"play":true}
+en 1280 teacher-learning-b-return OK {"kid":"lernen-zwei","card":true,"preview":true,"sheet":0,"teacherSheets":0,"play":false}
+checks 12 gaps 0 page errors 0

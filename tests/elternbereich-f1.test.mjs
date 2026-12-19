@@ -47,7 +47,18 @@ async function pruefen(page, rolle, links, oeffnen = links) {
     const t = await text(page);
     // Paket 3 replaces the short guide with seven steps and thirteen accordion answers.
     // Each individual step/answer stays short; the unchanged teacher guide retains its bound.
-    if(rolle==='teacher'){const base=await page.locator('.phelp-view').evaluate(e=>{const c=e.cloneNode(true);c.querySelector('[data-faq="support"]')?.remove();return c.textContent;});assert.ok(base.length<=2000,`${rolle} ${lang}: original teacher guidance bound without newly relocated support`);assert.equal(await page.locator('[data-faq="support"] ol > li').count(),5);assert.ok((await page.locator('[data-faq="support"]').textContent()).length<=2000,'each relocated support answer keeps its own existing item bound');}
+    if(rolle==='teacher'){
+      const messages=await page.locator('#pMessages [data-issue]').evaluateAll(items=>items.map(item=>[item.dataset.issue,item.textContent.length]));
+      assert.deepEqual(messages.map(([id])=>id).sort(),[2002,2003,2004,2005,2006,2007,3001,3002].map(n=>'BQ-'+n));
+      for(const [id,n] of messages)assert.ok(n>id.length&&n<=2000,id+' individual guidance bound');
+      const base=await page.locator('.phelp-view').evaluate(e=>{
+        const c=e.cloneNode(true);
+        c.querySelector('[data-faq="support"]')?.remove();
+        // Keep the original text budget, including the original BQ-3002.
+        for(const n of [2002,2003,2004,2005,2006,2007,3001])c.querySelector('[data-issue="BQ-'+n+'"]').remove();
+        return c.textContent;
+      });
+      assert.ok(base.length<=2000,`${rolle} ${lang}: original teacher guidance bound without newly relocated support`);assert.equal(await page.locator('[data-faq="support"] ol > li').count(),5);assert.ok((await page.locator('[data-faq="support"]').textContent()).length<=2000,'each relocated support answer keeps its own existing item bound');}
     else for(const length of await page.locator('#pFirstSteps li, .pfaq').evaluateAll(xs=>xs.map(x=>x.textContent.length)))assert.ok(length<=2000,'each help item is short');
     for (const w of STREICHEN) assert.ok(!t.includes(w), `${rolle} ${lang}: struck out: ${w}`);
     const routes=await page.locator('.phelp-view a.pgo, #pFirstSteps [data-help-go]').evaluateAll(xs=>xs.map(x=>x.dataset.pgoto||({backup:'sicherung',grants:'freigaben'}[x.dataset.helpGo])).filter(Boolean));
@@ -74,7 +85,8 @@ test('T5/T7/T12 help per role: short, links into ⚙ that exist and open, no str
   assert.deepEqual(await page.locator('#pFirstSteps ol.bq-step-list > li > div').evaluateAll(xs=>xs.map(e=>{const title=e.querySelector(':scope > b:first-child'),note=title?.nextElementSibling;return [title?.textContent,note?.matches('.bq-muted')?note.textContent:''].filter(Boolean).join(' ');})),punkte);
   assert.equal(await page.locator('.pfaq').count(),12,'native-only iPad question excluded');
   await page.locator('.phelp-view').evaluate(e=>e.querySelectorAll('details').forEach(d=>d.open=true));
-  t=await text(page);assert.match(t,/Startcode/);assert.match(t,/Zugang verloren/);assert.doesNotMatch(t,/BQ-2001/);assert.match(t,/Start-QR-Code/);
+  t=await text(page);assert.match(t,/Startcode/);assert.match(t,/Zugang verloren/);assert.equal(await page.locator('[data-issue="BQ-2001"] > summary').innerText(),'BQ-2001 · Zugang verloren');
+  assert.doesNotMatch(t.replace('BQ-2001 · Zugang verloren',''),/BQ-2001/);assert.match(t,/Start-QR-Code/);
   await pruefen(page, 'parents', ['sicherung', 'freigaben']);
   await hilfe(page, 'frau');
   t = await text(page);

@@ -1,0 +1,895 @@
+{
+  "start": "2026-12-18T12:46:01.942Z",
+  "script": "61e312e8778288517eeda4da5b337bec1e9f426246fe968cd97d95e74ac2c083",
+  "sha": {
+    "mittel": "7f35de65d8d64ca7f614283eef71fc69f88b3221",
+    "ende": "ae4821068a2dbf5d3fbf6886173398e76c2f954c"
+  },
+  "files": {
+    "mittel": {
+      "index.html": "68603a4ac6fab5f04a67eaa74a0e7c707af799a048f0060d78f5995a33d144b5",
+      "src/module/ableitung.mjs": "2b708d6242a733f5a0a0a8390cad69c99f84c74b8aa44b17e7b7e58cfbeb234a",
+      "src/module/lesen.mjs": "d83e4bef0210a5ec903fec9381aed3a792849cf9d290ce2dbec39f3934bf0df8",
+      "src/module/ereignisse.mjs": "2f0ef8fe966b28be973eea04487af24eb5f452427c1508212155cb5986711068",
+      "tests/fixtures/ueh-r02.json": "ea8cf932e476ca704bd78be6b9cd9125f737c13ff0e8e688092ed02ab6a48f52",
+      "styleguide/bausteine.css": "3efdec7043b6cb63ebe1bcb6d81dfc81a859bb92bcb921a5784a63384a3a64c6"
+    },
+    "ende": {
+      "index.html": "68603a4ac6fab5f04a67eaa74a0e7c707af799a048f0060d78f5995a33d144b5",
+      "src/module/ableitung.mjs": "03fa87ffc7bfb6c78bbb30c2a890d1ef26d96e19f5c1ade5bdff9d0e001debeb",
+      "src/module/lesen.mjs": "d83e4bef0210a5ec903fec9381aed3a792849cf9d290ce2dbec39f3934bf0df8",
+      "src/module/ereignisse.mjs": "2f0ef8fe966b28be973eea04487af24eb5f452427c1508212155cb5986711068",
+      "tests/fixtures/ueh-r02.json": "ea8cf932e476ca704bd78be6b9cd9125f737c13ff0e8e688092ed02ab6a48f52",
+      "styleguide/bausteine.css": "3efdec7043b6cb63ebe1bcb6d81dfc81a859bb92bcb921a5784a63384a3a64c6"
+    }
+  },
+  "inputs": {
+    "verworfen-vor": {
+      "count": 2,
+      "digest": "3203a629f37d79cdcc1e50440dd1af1cc20dfdccf5c6f2375a1f83e1308886fa"
+    },
+    "verworfen-nach": {
+      "count": 3,
+      "digest": "db7031662add9a09189239bd16479e85e3a47b21c276dea19a5c20054b6d0b42"
+    },
+    "verworfen-ergebnis": {
+      "count": 3,
+      "digest": "392687ca285fea59e9379c91a0e2c157f8b00c74807e2ac75ce8dafcc520a108"
+    },
+    "verdraengt-vor": {
+      "count": 9,
+      "digest": "5550e8d61023dbee948c97b2049815a9f1b2bd545d10a91027ab4bbbdb627db1"
+    },
+    "verdraengt-nach": {
+      "count": 10,
+      "digest": "36e30f1a52ba724ae6960a849c42353c604390cf556dc1d525f08f817035ab30"
+    },
+    "verdraengt-ergebnis": {
+      "count": 10,
+      "digest": "f450b5883a2bc2d5f9b78aa9e722bd17264b2eec0c1c3fc3a0e24b6bca498fdd"
+    },
+    "eindeutig-vor": {
+      "count": 0,
+      "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "eindeutig-nach": {
+      "count": 1,
+      "digest": "b1cc6c3be8eca254a2e1270c1452386009f7bdab2e949cea3fa3806fd2e454e0"
+    },
+    "eindeutig-ergebnis": {
+      "count": 1,
+      "digest": "cec0a40a528080826bf6aa46f5c6f6f5baa8dfb82d25eeb2fccb8538347b3a6d"
+    }
+  },
+  "checks": [
+    {
+      "rev": "ende",
+      "key": "verworfen-vor",
+      "source": "3203a629f37d79cdcc1e50440dd1af1cc20dfdccf5c6f2375a1f83e1308886fa",
+      "retained": [
+        [
+          1,
+          null
+        ]
+      ],
+      "child": {
+        "target": 0,
+        "others": 0
+      },
+      "parent": {
+        "de": {
+          "actual": {
+            "target": 0,
+            "others": 0
+          },
+          "discard": {
+            "target": 0,
+            "others": 0
+          },
+          "labels": [
+            "Einige Blätter sind ausgeblendet, weil Big Quest sie nicht eindeutig unterscheiden kann. Sie können ein neues Übungsblatt erstellen."
+          ],
+          "over": 0
+        },
+        "en": {
+          "actual": {
+            "target": 0,
+            "others": 0
+          },
+          "discard": {
+            "target": 0,
+            "others": 0
+          },
+          "labels": [
+            "Some sheets are hidden because Big Quest can’t tell them apart. You can create a new practice sheet."
+          ]
+        }
+      },
+      "shortcut": {
+        "target": 0,
+        "others": 0
+      }
+    },
+    {
+      "rev": "mittel",
+      "key": "verworfen-vor",
+      "source": "3203a629f37d79cdcc1e50440dd1af1cc20dfdccf5c6f2375a1f83e1308886fa",
+      "retained": [
+        [
+          1,
+          null
+        ]
+      ],
+      "child": {
+        "target": 1,
+        "others": 0
+      },
+      "parent": {
+        "de": {
+          "actual": {
+            "target": 1,
+            "others": 0
+          },
+          "discard": {
+            "target": 1,
+            "others": 0
+          },
+          "labels": [],
+          "over": 0
+        },
+        "en": {
+          "actual": {
+            "target": 1,
+            "others": 0
+          },
+          "discard": {
+            "target": 1,
+            "others": 0
+          },
+          "labels": []
+        }
+      },
+      "shortcut": {
+        "target": 1,
+        "others": 0
+      }
+    },
+    {
+      "rev": "ende",
+      "key": "verworfen-nach",
+      "source": "db7031662add9a09189239bd16479e85e3a47b21c276dea19a5c20054b6d0b42",
+      "retained": [
+        [
+          1,
+          null
+        ]
+      ],
+      "child": {
+        "target": 0,
+        "others": 0
+      },
+      "parent": {
+        "de": {
+          "actual": {
+            "target": 0,
+            "others": 0
+          },
+          "discard": {
+            "target": 0,
+            "others": 0
+          },
+          "labels": [
+            "Einige Blätter sind ausgeblendet, weil Big Quest sie nicht eindeutig unterscheiden kann. Sie können ein neues Übungsblatt erstellen."
+          ]
+        },
+        "en": {
+          "actual": {
+            "target": 0,
+            "others": 0
+          },
+          "discard": {
+            "target": 0,
+            "others": 0
+          },
+          "labels": [
+            "Some sheets are hidden because Big Quest can’t tell them apart. You can create a new practice sheet."
+          ]
+        }
+      },
+      "shortcut": {
+        "target": 0,
+        "others": 0
+      }
+    },
+    {
+      "rev": "mittel",
+      "key": "verworfen-nach",
+      "source": "db7031662add9a09189239bd16479e85e3a47b21c276dea19a5c20054b6d0b42",
+      "retained": [],
+      "child": {
+        "target": 0,
+        "others": 0
+      },
+      "parent": {
+        "de": {
+          "actual": {
+            "target": 0,
+            "others": 0
+          },
+          "discard": {
+            "target": 0,
+            "others": 0
+          },
+          "labels": []
+        },
+        "en": {
+          "actual": {
+            "target": 0,
+            "others": 0
+          },
+          "discard": {
+            "target": 0,
+            "others": 0
+          },
+          "labels": []
+        }
+      },
+      "shortcut": {
+        "target": 0,
+        "others": 0
+      }
+    },
+    {
+      "rev": "ende",
+      "key": "verworfen-ergebnis",
+      "source": "392687ca285fea59e9379c91a0e2c157f8b00c74807e2ac75ce8dafcc520a108",
+      "retained": [
+        [
+          1,
+          null
+        ]
+      ],
+      "child": {
+        "target": 0,
+        "others": 0
+      },
+      "parent": {
+        "de": {
+          "actual": {
+            "target": 0,
+            "others": 0
+          },
+          "discard": {
+            "target": 0,
+            "others": 0
+          },
+          "labels": [
+            "Einige Blätter sind ausgeblendet, weil Big Quest sie nicht eindeutig unterscheiden kann. Sie können ein neues Übungsblatt erstellen."
+          ]
+        },
+        "en": {
+          "actual": {
+            "target": 0,
+            "others": 0
+          },
+          "discard": {
+            "target": 0,
+            "others": 0
+          },
+          "labels": [
+            "Some sheets are hidden because Big Quest can’t tell them apart. You can create a new practice sheet."
+          ]
+        }
+      },
+      "shortcut": {
+        "target": 0,
+        "others": 0
+      }
+    },
+    {
+      "rev": "mittel",
+      "key": "verworfen-ergebnis",
+      "source": "392687ca285fea59e9379c91a0e2c157f8b00c74807e2ac75ce8dafcc520a108",
+      "retained": [
+        [
+          1,
+          "no"
+        ]
+      ],
+      "child": {
+        "target": 0,
+        "others": 0
+      },
+      "parent": {
+        "de": {
+          "actual": {
+            "target": 1,
+            "others": 0
+          },
+          "discard": {
+            "target": 0,
+            "others": 0
+          },
+          "labels": []
+        },
+        "en": {
+          "actual": {
+            "target": 1,
+            "others": 0
+          },
+          "discard": {
+            "target": 0,
+            "others": 0
+          },
+          "labels": []
+        }
+      },
+      "shortcut": {
+        "target": 0,
+        "others": 0
+      }
+    },
+    {
+      "rev": "mittel",
+      "key": "verdraengt-vor",
+      "source": "5550e8d61023dbee948c97b2049815a9f1b2bd545d10a91027ab4bbbdb627db1",
+      "retained": [
+        [
+          1,
+          null
+        ]
+      ],
+      "child": {
+        "target": 1,
+        "others": 7
+      },
+      "parent": {
+        "de": {
+          "actual": {
+            "target": 1,
+            "others": 7
+          },
+          "discard": {
+            "target": 1,
+            "others": 7
+          },
+          "labels": []
+        },
+        "en": {
+          "actual": {
+            "target": 1,
+            "others": 7
+          },
+          "discard": {
+            "target": 1,
+            "others": 7
+          },
+          "labels": [],
+          "over": 0
+        }
+      },
+      "shortcut": {
+        "target": 1,
+        "others": 0
+      }
+    },
+    {
+      "rev": "ende",
+      "key": "verdraengt-vor",
+      "source": "5550e8d61023dbee948c97b2049815a9f1b2bd545d10a91027ab4bbbdb627db1",
+      "retained": [
+        [
+          1,
+          null
+        ]
+      ],
+      "child": {
+        "target": 0,
+        "others": 7
+      },
+      "parent": {
+        "de": {
+          "actual": {
+            "target": 0,
+            "others": 7
+          },
+          "discard": {
+            "target": 0,
+            "others": 7
+          },
+          "labels": [
+            "Einige Blätter sind ausgeblendet, weil Big Quest sie nicht eindeutig unterscheiden kann. Sie können ein neues Übungsblatt erstellen."
+          ]
+        },
+        "en": {
+          "actual": {
+            "target": 0,
+            "others": 7
+          },
+          "discard": {
+            "target": 0,
+            "others": 7
+          },
+          "labels": [
+            "Some sheets are hidden because Big Quest can’t tell them apart. You can create a new practice sheet."
+          ],
+          "over": 0
+        }
+      },
+      "shortcut": {
+        "target": 0,
+        "others": 1
+      }
+    },
+    {
+      "rev": "ende",
+      "key": "verdraengt-nach",
+      "source": "36e30f1a52ba724ae6960a849c42353c604390cf556dc1d525f08f817035ab30",
+      "retained": [
+        [
+          1,
+          null
+        ]
+      ],
+      "child": {
+        "target": 0,
+        "others": 7
+      },
+      "parent": {
+        "de": {
+          "actual": {
+            "target": 0,
+            "others": 7
+          },
+          "discard": {
+            "target": 0,
+            "others": 7
+          },
+          "labels": [
+            "Einige Blätter sind ausgeblendet, weil Big Quest sie nicht eindeutig unterscheiden kann. Sie können ein neues Übungsblatt erstellen."
+          ]
+        },
+        "en": {
+          "actual": {
+            "target": 0,
+            "others": 7
+          },
+          "discard": {
+            "target": 0,
+            "others": 7
+          },
+          "labels": [
+            "Some sheets are hidden because Big Quest can’t tell them apart. You can create a new practice sheet."
+          ]
+        }
+      },
+      "shortcut": {
+        "target": 0,
+        "others": 1
+      }
+    },
+    {
+      "rev": "mittel",
+      "key": "verdraengt-nach",
+      "source": "36e30f1a52ba724ae6960a849c42353c604390cf556dc1d525f08f817035ab30",
+      "retained": [],
+      "child": {
+        "target": 0,
+        "others": 7
+      },
+      "parent": {
+        "de": {
+          "actual": {
+            "target": 0,
+            "others": 7
+          },
+          "discard": {
+            "target": 0,
+            "others": 7
+          },
+          "labels": []
+        },
+        "en": {
+          "actual": {
+            "target": 0,
+            "others": 7
+          },
+          "discard": {
+            "target": 0,
+            "others": 7
+          },
+          "labels": []
+        }
+      },
+      "shortcut": {
+        "target": 0,
+        "others": 1
+      }
+    },
+    {
+      "rev": "ende",
+      "key": "verdraengt-ergebnis",
+      "source": "f450b5883a2bc2d5f9b78aa9e722bd17264b2eec0c1c3fc3a0e24b6bca498fdd",
+      "retained": [
+        [
+          1,
+          null
+        ]
+      ],
+      "child": {
+        "target": 0,
+        "others": 7
+      },
+      "parent": {
+        "de": {
+          "actual": {
+            "target": 0,
+            "others": 7
+          },
+          "discard": {
+            "target": 0,
+            "others": 7
+          },
+          "labels": [
+            "Einige Blätter sind ausgeblendet, weil Big Quest sie nicht eindeutig unterscheiden kann. Sie können ein neues Übungsblatt erstellen."
+          ]
+        },
+        "en": {
+          "actual": {
+            "target": 0,
+            "others": 7
+          },
+          "discard": {
+            "target": 0,
+            "others": 7
+          },
+          "labels": [
+            "Some sheets are hidden because Big Quest can’t tell them apart. You can create a new practice sheet."
+          ]
+        }
+      },
+      "shortcut": {
+        "target": 0,
+        "others": 1
+      }
+    },
+    {
+      "rev": "mittel",
+      "key": "verdraengt-ergebnis",
+      "source": "f450b5883a2bc2d5f9b78aa9e722bd17264b2eec0c1c3fc3a0e24b6bca498fdd",
+      "retained": [
+        [
+          1,
+          "no"
+        ]
+      ],
+      "child": {
+        "target": 0,
+        "others": 7
+      },
+      "parent": {
+        "de": {
+          "actual": {
+            "target": 1,
+            "others": 7
+          },
+          "discard": {
+            "target": 0,
+            "others": 7
+          },
+          "labels": []
+        },
+        "en": {
+          "actual": {
+            "target": 1,
+            "others": 7
+          },
+          "discard": {
+            "target": 0,
+            "others": 7
+          },
+          "labels": []
+        }
+      },
+      "shortcut": {
+        "target": 0,
+        "others": 1
+      }
+    },
+    {
+      "rev": "ende",
+      "key": "eindeutig-vor",
+      "source": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "retained": [
+        [
+          1,
+          null
+        ]
+      ],
+      "child": {
+        "target": 1,
+        "others": 0
+      },
+      "parent": {
+        "de": {
+          "actual": {
+            "target": 1,
+            "others": 0
+          },
+          "discard": {
+            "target": 1,
+            "others": 0
+          },
+          "labels": []
+        },
+        "en": {
+          "actual": {
+            "target": 1,
+            "others": 0
+          },
+          "discard": {
+            "target": 1,
+            "others": 0
+          },
+          "labels": []
+        }
+      },
+      "shortcut": {
+        "target": 1,
+        "others": 0
+      }
+    },
+    {
+      "rev": "mittel",
+      "key": "eindeutig-vor",
+      "source": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "retained": [
+        [
+          1,
+          null
+        ]
+      ],
+      "child": {
+        "target": 1,
+        "others": 0
+      },
+      "parent": {
+        "de": {
+          "actual": {
+            "target": 1,
+            "others": 0
+          },
+          "discard": {
+            "target": 1,
+            "others": 0
+          },
+          "labels": []
+        },
+        "en": {
+          "actual": {
+            "target": 1,
+            "others": 0
+          },
+          "discard": {
+            "target": 1,
+            "others": 0
+          },
+          "labels": []
+        }
+      },
+      "shortcut": {
+        "target": 1,
+        "others": 0
+      }
+    },
+    {
+      "rev": "ende",
+      "key": "eindeutig-nach",
+      "source": "b1cc6c3be8eca254a2e1270c1452386009f7bdab2e949cea3fa3806fd2e454e0",
+      "retained": [],
+      "child": {
+        "target": 0,
+        "others": 0
+      },
+      "parent": {
+        "de": {
+          "actual": {
+            "target": 0,
+            "others": 0
+          },
+          "discard": {
+            "target": 0,
+            "others": 0
+          },
+          "labels": []
+        },
+        "en": {
+          "actual": {
+            "target": 0,
+            "others": 0
+          },
+          "discard": {
+            "target": 0,
+            "others": 0
+          },
+          "labels": []
+        }
+      },
+      "shortcut": {
+        "target": 0,
+        "others": 0
+      }
+    },
+    {
+      "rev": "mittel",
+      "key": "eindeutig-nach",
+      "source": "b1cc6c3be8eca254a2e1270c1452386009f7bdab2e949cea3fa3806fd2e454e0",
+      "retained": [],
+      "child": {
+        "target": 0,
+        "others": 0
+      },
+      "parent": {
+        "de": {
+          "actual": {
+            "target": 0,
+            "others": 0
+          },
+          "discard": {
+            "target": 0,
+            "others": 0
+          },
+          "labels": []
+        },
+        "en": {
+          "actual": {
+            "target": 0,
+            "others": 0
+          },
+          "discard": {
+            "target": 0,
+            "others": 0
+          },
+          "labels": []
+        }
+      },
+      "shortcut": {
+        "target": 0,
+        "others": 0
+      }
+    },
+    {
+      "rev": "mittel",
+      "key": "eindeutig-ergebnis",
+      "source": "cec0a40a528080826bf6aa46f5c6f6f5baa8dfb82d25eeb2fccb8538347b3a6d",
+      "retained": [
+        [
+          1,
+          "no"
+        ]
+      ],
+      "child": {
+        "target": 0,
+        "others": 0
+      },
+      "parent": {
+        "de": {
+          "actual": {
+            "target": 1,
+            "others": 0
+          },
+          "discard": {
+            "target": 0,
+            "others": 0
+          },
+          "labels": []
+        },
+        "en": {
+          "actual": {
+            "target": 1,
+            "others": 0
+          },
+          "discard": {
+            "target": 0,
+            "others": 0
+          },
+          "labels": []
+        }
+      },
+      "shortcut": {
+        "target": 0,
+        "others": 0
+      }
+    },
+    {
+      "rev": "ende",
+      "key": "eindeutig-ergebnis",
+      "source": "cec0a40a528080826bf6aa46f5c6f6f5baa8dfb82d25eeb2fccb8538347b3a6d",
+      "retained": [
+        [
+          1,
+          "no"
+        ]
+      ],
+      "child": {
+        "target": 0,
+        "others": 0
+      },
+      "parent": {
+        "de": {
+          "actual": {
+            "target": 1,
+            "others": 0
+          },
+          "discard": {
+            "target": 0,
+            "others": 0
+          },
+          "labels": []
+        },
+        "en": {
+          "actual": {
+            "target": 1,
+            "others": 0
+          },
+          "discard": {
+            "target": 0,
+            "others": 0
+          },
+          "labels": []
+        }
+      },
+      "shortcut": {
+        "target": 0,
+        "others": 0
+      }
+    }
+  ],
+  "images": {
+    "mittel-verworfen-de.png": "9f841d0e1420a6e7810c048be1ac2eaadb2c9f40adf27bc99562e7e6956bd72d",
+    "ende-verworfen-de.png": "738a19af2f349339baa530dd88e0dda3c191b81fe96912bd825fc6ffae4a3451",
+    "mittel-verdraengt-en.png": "0f14fca3ecba7b7ac9f3361d6f9f7e2e515f058a50f0429076c2effc8b9c47b2",
+    "ende-verdraengt-en.png": "cdaf503e2cac3999c50c082aadc87e003aa2544809543df5547dbaf959d48587"
+  },
+  "errors": [],
+  "initial": "c6d7158487a439a75c90ad5181b8c779262f7f4305ce56084dd11509e55ee25c",
+  "chromium": "141.0.7390.37",
+  "wiederlesen_ende": [
+    [
+      "vor",
+      [
+        null
+      ]
+    ],
+    [
+      "nach",
+      []
+    ],
+    [
+      "ergebnis",
+      [
+        "no"
+      ]
+    ]
+  ],
+  "wiederlesen_mittel": [
+    [
+      "vor",
+      [
+        null
+      ]
+    ],
+    [
+      "nach",
+      []
+    ],
+    [
+      "ergebnis",
+      [
+        "no"
+      ]
+    ]
+  ],
+  "complete": true,
+  "end": "2026-12-18T12:46:11.171Z"
+}

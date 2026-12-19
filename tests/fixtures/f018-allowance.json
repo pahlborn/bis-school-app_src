@@ -1,0 +1,102 @@
+{
+  "baseline": "227c78e954d4f44bb9a4774f4573ce4f2c462e39",
+  "beforeSHA256": "c8aa775b87de281b4a584f64d2bc75efa38d0f174fe74c3c1236173577d39ba8",
+  "afterSHA256": "8f7c77199b5854edc6b1a0afd192ca54918c87af6a469263528506ed81b9253d",
+  "functions": {
+    "gapJourneyHTML": {
+      "afterSHA256": "cc461679ca71b5f92cd40d8efa9f45681c56fbad42d0bbdb8d9381d64a7651e2",
+      "start": 210909,
+      "length": 3948
+    },
+    "helpHTML": {
+      "afterSHA256": "51ceb89d088c212ffae49843a87b5ca67e364af07b1bf5f58a4a6ecd1fba5fa9",
+      "start": 410704,
+      "length": 1970
+    },
+    "basisHTML": {
+      "afterSHA256": "a30ebdd2efa0757bf8efd31ab35edf8a0135fa17ac57a8df7c93859305877a9a",
+      "start": 412756,
+      "length": 3175
+    },
+    "parentPracticeGuide": {
+      "afterSHA256": "6953e94940f6c9d964e21612b26480ee8e1de3c736b3529e7414a0304fbe165e",
+      "start": 415932,
+      "length": 951
+    },
+    "parentLevel": {
+      "afterSHA256": null,
+      "start": 446852,
+      "length": 130
+    },
+    "parentJourneyRow": {
+      "afterSHA256": "b7753a71d0754d7f7e29dbb4dc49609e269dd710685c4c321c7f04b5cc0f62f2",
+      "start": 446983,
+      "length": 315
+    },
+    "parentQuestJourney": {
+      "afterSHA256": null,
+      "start": 447299,
+      "length": 1217
+    },
+    "parentQuestAssessmentHTML": {
+      "afterSHA256": "545375e3ad9932da920d6430a0501cffbc542af4b027f587385bd42e197cee47",
+      "start": 448517,
+      "length": 1955
+    },
+    "parentPauseMoon": {
+      "afterSHA256": "a76a71b199e816ba8f78d9cc21fa05bf7c6439fc4e0949a51c33102f2d5d5873",
+      "start": 450473,
+      "length": 461
+    },
+    "parentPracticeStatus": {
+      "afterSHA256": null,
+      "start": 450935,
+      "length": 3262
+    },
+    "parentSubjectHTML": {
+      "afterSHA256": "127ff9b69991b61154e9ff0e9f1a8fadcfa87dc5cb07bca96d551720eaa833ed",
+      "start": 454225,
+      "length": 4957
+    },
+    "parentProofText": {
+      "afterSHA256": "57be5c866bd2af3e8de57f1033f29417d319251d3793463d2457e2f339843137",
+      "start": 0,
+      "length": 0
+    },
+    "parentPracticeBeforeSchool": {
+      "afterSHA256": "de4170a377551b71a158e4ab00dab45c38968a1ee323bc4548a256486ac5e991",
+      "start": 0,
+      "length": 0
+    },
+    "parentHasFirstAnswers": {
+      "afterSHA256": "c54ea72cd1f7c6b4e0f687d9a0fd3c0df91fe00d58c663cb164f0d9f15f0e2be",
+      "start": 0,
+      "length": 0
+    },
+    "parentPriorResult": {
+      "afterSHA256": "2a3c1985bae3d890dc32a2c14d6837f37367c6274dd7213dc70ac82191c4bf17",
+      "start": 0,
+      "length": 0
+    },
+    "parentQuestResult": {
+      "afterSHA256": "cb5fdfd5c0a787f93c0e47c22de535fcae47d9b4104f0596467c820176639898",
+      "start": 0,
+      "length": 0
+    },
+    "parentQuestHistory": {
+      "afterSHA256": "b675cfbacbbbe54049aba3e63564257323972f287e96f404e6e802e071f48fee",
+      "start": 0,
+      "length": 0
+    },
+    "parentQuestDetail": {
+      "afterSHA256": "91f26ec304b00543170672acfedb00933e7a4fa27ee8a5e72d574ca9c4bf58bf",
+      "start": 0,
+      "length": 0
+    },
+    "parentQuestProof": {
+      "afterSHA256": "62557272b8efa4afc6c72f8a5e9a28cf58dc4b614c3cd1110eff17327e4bc8d1",
+      "start": 0,
+      "length": 0
+    }
+  }
+}

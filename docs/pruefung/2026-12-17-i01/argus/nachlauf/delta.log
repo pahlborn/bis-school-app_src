@@ -1,0 +1,12 @@
+J 4437790392119dd351434a66d1f3f7288bbbaa0f31e0e1bb2f5461e56a8feb3d
+Korrektur 8f7c77199b5854edc6b1a0afd192ca54918c87af6a469263528506ed81b9253d
+index.html abgesehen von den beiden CSS-Selektoren bytegleich
+Paket 3 unverändert 14418 Bytes 18366ddc985913bbba4f8e66afd4c8f54b29f7b8067c607b3ee5a1a22d1f64b7 zusätzliche Zeilen 36
+tests/fixtures/f017-allowance.json nur afterSHA256 geändert
+tests/fixtures/f018-allowance.json nur afterSHA256 geändert
+geänderte Dateien
+2	1	index.html
+1	1	tests/fixtures/f017-allowance.json
+1	1	tests/fixtures/f018-allowance.json
+3	3	tests/module/i01-guard.test.mjs
+36	0	tests/paket3-schritt1.test.mjs
