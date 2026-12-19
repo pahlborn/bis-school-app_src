@@ -1,0 +1,12 @@
+{"phase":"initialized-profile","hasTarget":true,"attempts":0}
+{"phase":"cancel-leaving-for-help","route":"#eltern/evaluations","draft":"Synthetic initial evaluation","dialogs":1}
+{"phase":"confirm-leaving-for-help","route":"#eltern/hilfe","draftVisible":false,"dialogs":2}
+✔ regular initial setup enables first evaluation; Help asks before discarding synthetic draft (7900.789457ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8465.013

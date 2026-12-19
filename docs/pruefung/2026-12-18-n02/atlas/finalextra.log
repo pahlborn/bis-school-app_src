@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: \#477 N02 · all file and function inverses reject unreviewed changes
+ok 1 - \#477 N02 · all file and function inverses reject unreviewed changes
+  ---
+  duration_ms: 529.83412
+  type: 'test'
+  ...
+# Subtest: \#477 N02 T01/T02 · same millisecond, selected sheet only, live
+ok 2 - \#477 N02 T01/T02 · same millisecond, selected sheet only, live
+  ---
+  duration_ms: 495.654908
+  type: 'test'
+  ...
+# Subtest: \#477 N02 T01/T02 · same millisecond, selected sheet only, test
+ok 3 - \#477 N02 T01/T02 · same millisecond, selected sheet only, test
+  ---
+  duration_ms: 450.015085
+  type: 'test'
+  ...
+# Subtest: \#477 N02 T03 · two offline V1 logs, repeated delivery, both orders, no earlier 346
+ok 4 - \#477 N02 T03 · two offline V1 logs, repeated delivery, both orders, no earlier 346
+  ---
+  duration_ms: 1465.25175
+  type: 'test'
+  ...
+# Subtest: \#477 N02 T04 · ambiguous restorations, corrections and discards never select the first paper
+ok 5 - \#477 N02 T04 · ambiguous restorations, corrections and discards never select the first paper
+  ---
+  duration_ms: 154.193167
+  type: 'test'
+  ...
+# Subtest: \#477 N02 T04/T05 · a reused ID stays ambiguous after the older paper left the list
+ok 6 - \#477 N02 T04/T05 · a reused ID stays ambiguous after the older paper left the list
+  ---
+  duration_ms: 827.677398
+  type: 'test'
+  ...
+# Subtest: \#477 N02 T05 · late result after eviction or collision, later 87 is independently evidenced
+ok 7 - \#477 N02 T05 · late result after eviction or collision, later 87 is independently evidenced
+  ---
+  duration_ms: 1141.415206
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5154.35034

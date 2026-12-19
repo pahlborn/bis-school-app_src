@@ -1,0 +1,49 @@
+{
+  "runs": [
+    {
+      "name": "vor",
+      "start": "2026-12-18T12:22:03.062Z",
+      "end": "2026-12-18T12:24:01.149Z",
+      "gids": [
+        "ee2c81f73c6a5ba2151ae0e5899438439b787b3717ff45e93bb5c42c01193881",
+        "bc1c2cfc15599a3e96a0fb3ee6e2ad3375940d44a4378a9024bde0711d7c4152"
+      ]
+    },
+    {
+      "name": "nach",
+      "start": "2026-12-18T12:22:04.118Z",
+      "end": "2026-12-18T12:23:40.129Z",
+      "gids": [
+        "ee2c81f73c6a5ba2151ae0e5899438439b787b3717ff45e93bb5c42c01193881",
+        "bc1c2cfc15599a3e96a0fb3ee6e2ad3375940d44a4378a9024bde0711d7c4152"
+      ]
+    },
+    {
+      "name": "ende",
+      "start": "2026-12-18T12:24:08.491Z",
+      "end": "2026-12-18T12:25:21.070Z",
+      "gids": [
+        "ee2c81f73c6a5ba2151ae0e5899438439b787b3717ff45e93bb5c42c01193881",
+        "bc1c2cfc15599a3e96a0fb3ee6e2ad3375940d44a4378a9024bde0711d7c4152"
+      ]
+    }
+  ],
+  "images": [
+    "Auswahl-kid-320-dark-150.png",
+    "Auswahl-kid-390-light-100.png",
+    "Export-1.png",
+    "Export-2.png",
+    "Druck-1.png",
+    "Druck-2.png",
+    "Runde-kid-320-dark-150.png",
+    "Runde-kid-390-light-100.png",
+    "Eltern-de-320-dark-150.png",
+    "Eltern-en-390-light-100.png",
+    "Altbestand-de-320-dark-150.png",
+    "Altbestand-en-390-light-100.png",
+    "Hilfe-de.png",
+    "Hilfe-en.png"
+  ],
+  "finalImageCount": 14,
+  "comparison": "Z03 und Z04 identisch für inputs, flow, pdf, geometry, help"
+}

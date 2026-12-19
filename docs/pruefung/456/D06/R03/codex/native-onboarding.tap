@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: B Home-Bildschirm-App ohne Zugangscode: zuerst nur "Geraet verbinden"; QR-Code mit der Kamera IN der App -> das Kind waehlt sein Passwort
+ok 1 - B Home-Bildschirm-App ohne Zugangscode: zuerst nur "Geraet verbinden"; QR-Code mit der Kamera IN der App -> das Kind waehlt sein Passwort
+  ---
+  duration_ms: 3164.378255
+  type: 'test'
+  ...
+# Subtest: Browser: Startlink -> Zugang -> Rolle -> eigenes Passwort -> Wiederherstellungscode (Passwortspeicher, Datei) -> Elternbereich; Schluessel nicht exportierbar; Neuladen bleibt angemeldet; Abmelden
+ok 2 - Browser: Startlink -> Zugang -> Rolle -> eigenes Passwort -> Wiederherstellungscode (Passwortspeicher, Datei) -> Elternbereich; Schluessel nicht exportierbar; Neuladen bleibt angemeldet; Abmelden
+  ---
+  duration_ms: 6768.854303
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10831.024415

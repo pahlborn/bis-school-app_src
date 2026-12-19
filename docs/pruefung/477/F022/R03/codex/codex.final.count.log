@@ -1,0 +1,54 @@
+TAP version 13
+# Subtest: U01 Z01–09 · 1280 · DE/US, 0/1/2, selection, names, keyboard and actions
+not ok 1 - U01 Z01–09 · 1280 · DE/US, 0/1/2, selection, names, keyboard and actions
+  ---
+  duration_ms: 43886.583732
+  type: 'test'
+  location: '/workspace/work/r03/codex.final.count.mjs:149:31'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+
+      {
+    +   count: 2,
+    -   count: 1,
+        ids: [
+          '2026-12-18-mxtdbqde',
+    +     'extra'
+        ],
+        sheetNo: 1
+      }
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    sheetNo: 1
+    count: 1
+    ids:
+      0: '2026-12-18-mxtdbqde'
+  actual:
+    sheetNo: 1
+    count: 2
+    ids:
+      0: '2026-12-18-mxtdbqde'
+      1: 'extra'
+  operator: 'deepStrictEqual'
+  stack: |-
+    returnToOverview (file:///workspace/work/r03/codex.final.count.mjs:140:12)
+    async TestContext.<anonymous> (file:///workspace/work/r03/codex.final.count.mjs:187:7)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# {"width":1280,"lang":"de","n":3,"phase":"before Enter","closed":true,"restored":"pWorksheet-numbers","enterTarget":null,"route":"\#eltern/fach/maths","open":false,"focus":"pBack","sheetNo":1,"count":1,"ids":["2026-12-18-mxtdbqde"]}
+# {"width":1280,"lang":"de","n":3,"phase":"after Enter","closed":true,"restored":"pWorksheet-numbers","enterTarget":"pBack","route":"\#eltern","open":false,"focus":"parent-subject-maths","sheetNo":1,"count":2,"ids":["2026-12-18-mxtdbqde","extra"]}
+# {"width":1280,"lang":"de","n":3,"phase":"failure","closed":true,"restored":"pWorksheet-numbers","enterTarget":"pBack","route":"\#eltern","open":false,"focus":"parent-subject-maths","sheetNo":1,"count":2,"ids":["2026-12-18-mxtdbqde","extra"]}
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 46126.199266

@@ -1,0 +1,11 @@
+--- grades-first.mjs
++++ grades.mjs
+@@ -36,7 +36,7 @@
+     const expected=[['ok',true,false],['help',true,true],['help',true,true],['no',false,false]];
+     record('four-results',sha(after.sheets[0])===sha(first)&&after.attempts.length===4&&expected.every(([res,ok,help],i)=>after.sheets[1].items[i].res===res&&sha(rows[i])===sha([second.id+':'+i,ok,help]))&&after.due.length===1&&after.due[0].q.prompt===q1.prompt,{outcome:states(after),rows:rows.map(r=>r.slice(1)),due:after.due.map(d=>d.q.prompt)});
+     await el('#quitBtn').click();await row.click();
+-    record('resume',/number 5/.test(await el('#qLabel').innerText())&&/300/.test(await letter(1).innerText()),{label:await el('#qLabel').innerText(),question:await el('#qPrompt').innerText()});
++    record('resume',/NUMBER 5/.test(await el('#qLabel').innerText())&&/300/.test(await letter(1).innerText()),{label:await el('#qLabel').innerText(),question:await el('#qPrompt').innerText()});
+   }
+  }else{
+   step('parent');

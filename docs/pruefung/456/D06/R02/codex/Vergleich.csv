@@ -1,0 +1,45 @@
+A01-01,Sprache,Soll,Vorher,Nachher,Zeile 13.jsonl,Zeile 12.jsonl,Gleicher Anfang
+sync,de,"Ausstehend und abgewiesen unverändert, nach Entzug Angaben verdeckt, nach Wiederfreigabe und erneuter Prüfung sichtbar",Bestanden,Bestanden,2,2,ja
+empty,de,Leeres Formular über Hilfe ohne Dialog verlassen,Bestanden,Bestanden,3,3,ja
+blankHash,de,"Leerer Verlaufseintrag, Abbruch erhält Titel, Profil und Fokus",Fehlgeschlagen,Bestanden,4,4,ja
+field,de,"Anderes Profil im Verlauf, Abbruch erhält Freitext und Feldfokus",Fehlgeschlagen,Bestanden,5,5,ja
+lock,de,"Erzwungene Sperre leert Editor, Neuladen ohne Dialog",Bestanden,Bestanden,6,6,ja
+save,de,"Evaluation speichern, genau ein Ereignis mit richtigem Titel, Neuladen ohne Dialog",Bestanden,Bestanden,7,7,ja
+free,de,"Zwei freie Texte und Profil nach abgebrochenem Menüwechsel unverändert, Fokus auf Menüknopf",Fehlgeschlagen,Bestanden,8,8,ja
+history,de,"Verlauf zurück, bei Abbruch gleicher Titel und Profil",Fehlgeschlagen,Bestanden,9,9,ja
+unload,de,"Neuladen fragt nach, Abbruch erhält Eingabe, nach Verwerfen neu laden",Fehlgeschlagen,Bestanden,10,10,ja
+revokeNow,de,"Entzug direkt vor Hilfe, kein verlorener Entwurf, Sperrhinweis fokussiert",Fehlgeschlagen,Bestanden,11,11,ja
+retryAccepted,de,"Erneut prüfen mit Zustimmung öffnet das Ziel, Entwurf verworfen",Bestanden,Bestanden,12,12,ja
+direct,de,"Hilfe, Menü zu Aufgabensteuerung und Über Big Quest jeweils abbrechen, dann Wechsel bestätigen",Fehlgeschlagen,Bestanden,13,13,ja
+back,de,‹ Evaluations abbrechen und bestätigen,Fehlgeschlagen,Bestanden,14,14,ja
+logout,de,"Abmelden abbrechen, bestätigen und ohne weiteren Dialog neu laden",Fehlgeschlagen,Bestanden,15,15,ja
+hash,de,"Gleiche Person im Direktaufruf, Wechsel abbrechen, Eingabe und Fokus erhalten",Fehlgeschlagen,Bestanden,16,16,ja
+cross,de,"Andere Person im Direktaufruf, Wechsel abbrechen, Eingabe und Fokus erhalten",Fehlgeschlagen,Bestanden,17,17,ja
+profile,de,"Gleiche Wahl ohne Dialog, andere Wahl abbrechen und bestätigen, richtiges Profil und Fokus",Bestanden,Bestanden,18,18,ja
+revoke,de,"Sperre, direkte Meldungshilfe, Rückweg und bewusster Wechsel, kein Datenleck",Bestanden,Bestanden,19,19,ja
+retryBlocked,de,"Abbruch bei weiterhin gesperrtem ursprünglichem Profil, keine alte Angabe und kein neues Ergebnis",Fehlgeschlagen,Bestanden,20,20,ja
+language,de,"Sprachwechsel mit erhaltenem Titel, explizit verwerfen ohne Zusatzdialog",Bestanden,Bestanden,21,21,ja
+recovery,de,"Nach Wiederfreigabe und erneuter Prüfung Hilfe öffnen, abbrechen und bestätigen",Fehlgeschlagen,Bestanden,22,22,ja
+retry,de,"Abbruch nach erneuter Prüfung bei anderem Profil, Eingabe und Fokus im Titel, kein Erfolgstext",Fehlgeschlagen,Bestanden,23,23,ja
+sync,en,"Ausstehend und abgewiesen unverändert, nach Entzug Angaben verdeckt, nach Wiederfreigabe und erneuter Prüfung sichtbar",Bestanden,Bestanden,24,24,ja
+empty,en,Leeres Formular über Hilfe ohne Dialog verlassen,Bestanden,Bestanden,25,25,ja
+blankHash,en,"Leerer Verlaufseintrag, Abbruch erhält Titel, Profil und Fokus",Fehlgeschlagen,Bestanden,26,26,ja
+field,en,"Anderes Profil im Verlauf, Abbruch erhält Freitext und Feldfokus",Fehlgeschlagen,Bestanden,27,27,ja
+lock,en,"Erzwungene Sperre leert Editor, Neuladen ohne Dialog",Bestanden,Bestanden,28,28,ja
+save,en,"Evaluation speichern, genau ein Ereignis mit richtigem Titel, Neuladen ohne Dialog",Bestanden,Bestanden,29,29,ja
+free,en,"Zwei freie Texte und Profil nach abgebrochenem Menüwechsel unverändert, Fokus auf Menüknopf",Fehlgeschlagen,Bestanden,30,30,ja
+history,en,"Verlauf zurück, bei Abbruch gleicher Titel und Profil",Fehlgeschlagen,Bestanden,31,31,ja
+unload,en,"Neuladen fragt nach, Abbruch erhält Eingabe, nach Verwerfen neu laden",Fehlgeschlagen,Bestanden,32,32,ja
+revokeNow,en,"Entzug direkt vor Hilfe, kein verlorener Entwurf, Sperrhinweis fokussiert",Fehlgeschlagen,Bestanden,33,33,ja
+retryAccepted,en,"Erneut prüfen mit Zustimmung öffnet das Ziel, Entwurf verworfen",Bestanden,Bestanden,34,34,ja
+direct,en,"Hilfe, Menü zu Aufgabensteuerung und Über Big Quest jeweils abbrechen, dann Wechsel bestätigen",Fehlgeschlagen,Bestanden,35,35,ja
+back,en,‹ Evaluations abbrechen und bestätigen,Fehlgeschlagen,Bestanden,36,36,ja
+logout,en,"Abmelden abbrechen, bestätigen und ohne weiteren Dialog neu laden",Fehlgeschlagen,Bestanden,37,37,ja
+hash,en,"Gleiche Person im Direktaufruf, Wechsel abbrechen, Eingabe und Fokus erhalten",Fehlgeschlagen,Bestanden,38,38,ja
+cross,en,"Andere Person im Direktaufruf, Wechsel abbrechen, Eingabe und Fokus erhalten",Fehlgeschlagen,Bestanden,39,39,ja
+profile,en,"Gleiche Wahl ohne Dialog, andere Wahl abbrechen und bestätigen, richtiges Profil und Fokus",Bestanden,Bestanden,40,40,ja
+revoke,en,"Sperre, direkte Meldungshilfe, Rückweg und bewusster Wechsel, kein Datenleck",Bestanden,Bestanden,41,41,ja
+retryBlocked,en,"Abbruch bei weiterhin gesperrtem ursprünglichem Profil, keine alte Angabe und kein neues Ergebnis",Fehlgeschlagen,Bestanden,42,42,ja
+language,en,"Sprachwechsel mit erhaltenem Titel, explizit verwerfen ohne Zusatzdialog",Bestanden,Bestanden,43,43,ja
+recovery,en,"Nach Wiederfreigabe und erneuter Prüfung Hilfe öffnen, abbrechen und bestätigen",Fehlgeschlagen,Bestanden,44,44,ja
+retry,en,"Abbruch nach erneuter Prüfung bei anderem Profil, Eingabe und Fokus im Titel, kein Erfolgstext",Fehlgeschlagen,Bestanden,45,45,ja

@@ -1,0 +1,10 @@
+Kriterium, Fälle je Stand, N01, S02, S03
+Menüoffen 36 0 36 36
+Menürahmen 36 0 36 36
+Zielgenaueinmal 36 0 36 36
+Fehlerrahmen 36 22 36 36
+Tastenrahmen 36 34 36 36
+Arbeitsrahmen 36 24 36 36
+Abgleichziel 36 0 36 36
+Folgekontur 72 70 64 64
+Themenziel 36 36 36 36

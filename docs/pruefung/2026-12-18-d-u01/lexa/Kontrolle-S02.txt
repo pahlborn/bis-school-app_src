@@ -1,0 +1,26 @@
+Tastatur K01 vs 2026-12-18T17:13:48.110Z 2026-12-18T17:14:09.929Z
+en after ack ['SUMMARY', '', 'BQ-3002', 'Sync entries not accepted'] [6.546875, 50.546875] teilweise
+en after sync ['SUMMARY', '', 'BQ-3002', 'Sync entries not accepted'] [6.953125, 50.953125] bestaetigt
+de after ack ['SUMMARY', '', 'BQ-3002', 'Abgleicheinträge nicht übernommen'] [6.921875, 50.921875] teilweise
+de after sync ['SUMMARY', '', 'BQ-3002', 'Abgleicheinträge nicht übernommen'] [6.328125, 50.328125] bestaetigt
+Zustands- und Textvergleich abgeschlossen Tastatur
+Ablauf A01 vs 2026-12-18T17:14:10.148Z 2026-12-18T17:14:42.514Z
+en retry-confirmed Fokus pMenu → kSync
+en rejection Fokus pMenu → kSync
+en reconfirmed Fokus BODY → SUMMARY
+en 429 Fokus BODY → SUMMARY
+de retry-confirmed Fokus pMenu → kSync
+de rejection Fokus pMenu → kSync
+de reconfirmed Fokus BODY → SUMMARY
+de 429 Fokus BODY → SUMMARY
+Zustands- und Textvergleich abgeschlossen Ablauf
+Hilfe H02 vs 2026-12-18T17:14:42.815Z 2026-12-18T17:15:25.013Z
+Bild S02b-Hilfe-en-abgleich.png bytegleich True
+Bild S02b-Hilfe-en-storycap.png bytegleich True
+Bild S02b-Hilfe-de-abgleich.png bytegleich True
+Bild S02b-Hilfe-de-storycap.png bytegleich True
+Zustands- und Textvergleich abgeschlossen Hilfe
+Varianten V01 vs 2026-12-18T17:15:25.361Z 2026-12-18T17:15:54.887Z
+Zustands- und Textvergleich abgeschlossen Varianten
+Ausgabe I02 vs 2026-12-18T17:15:55.289Z 2026-12-18T17:15:56.439Z
+Identische isolierte Ausgaben 24

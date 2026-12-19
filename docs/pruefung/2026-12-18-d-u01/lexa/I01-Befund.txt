@@ -1,0 +1,12 @@
+Isolierte Ausgabe-R01.mjs, I01.jsonl. Im ersten Aufruf war die Ausgabe der Funktion parentLoadingHelpHTML ohne die Abhängigkeit issueSummary gestartet. Beobachteter Auszug aus stderr, Laufbeginn gemäß I01.jsonl. Dies ist ein Fehler des Prüfskripts. Die Shell-Gesamtmeldung 0 stammte vom Anschlusskommando, das die Ausgabe über cut begrenzte. Kein verwertbares Sprachurteil aus I01.
+
+ReferenceError: issueSummary is not defined
+    at parentLoadingHelpHTML (evalmachine.<anonymous>:63:3)
+    at evalmachine.<anonymous>:73:63
+    at Script.runInContext (node:vm:149:12)
+    at Script.runInNewContext (node:vm:154:17)
+    at runInNewContext (node:vm:310:38)
+    at file:///workspace/work/du01/lexa/abgabe/Ausgabe-R01.mjs:17:13
+Node.js v22.24.0
+
+Gegenprobe I02 ergänzt genau die fehlende Originalfunktion aus index.html. Sonst gleiche Auswertung.

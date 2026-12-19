@@ -1,5 +1,5 @@
 // Modul schnappschuss ohne Browser (S12 P2, Aufgabe 5; US7.6; Konzept 9.3).
-// Erfolgskriterium: Schnappschuss + Rest ergibt immer denselben Stand wie alle Ereignisse ohne Schnappschuss -
+// Erfolgskriterium bei eindeutiger Blattidentität: Schnappschuss + Rest ergibt denselben Stand wie alle Ereignisse ohne Schnappschuss -
 // auch wenn Ereignisse verspaetet, doppelt, gemischt oder mit falscher Uhr eintreffen.
 //   node --test tests/module/schnappschuss.test.mjs
 
@@ -106,10 +106,29 @@ test('Verspaetet: Ereignis mit frueherem Zeitpunkt nach dem Schnappschuss -> "vo
     assert.equal(s2.payload.count, alle.length, 'an old snapshot is not counted');
     assert.equal(s2.payload.upTo, FAM[FAM.length - 1].at, 'and does not move upTo');
     assert.notEqual(s2.payload.idsHash, s.payload.idsHash);
-    const spaeter = familie(77, 200, Date.parse(FAM[FAM.length - 1].at) + 60000);
+    // The generator restarts at s0, reusing the very first sheets of the
+    // 6,000-event history. Keep that input as an explicit loss-of-history
+    // control. Also check full equality with globally distinct sheet IDs.
+    const reused = familie(77, 200, Date.parse(FAM[FAM.length - 1].at) + 60000);
+    const spaeter = structuredClone(reused);
+    for (const e of spaeter) if (e.type.startsWith('sheet_')) e.payload.sheet = 'next-' + e.payload.sheet;
     const soll2 = run([...alle, ...spaeter]);
     assert.deepEqual(await stateFrom([...alle, ...spaeter], s2, { now: NOW + 30 * DAY_MS }), { state: soll2, weg: 'schnappschuss' }, wo + ': old device, new snapshot');
     assert.deepEqual(await stateFrom(spaeter, s2, { now: NOW + 30 * DAY_MS }), { state: soll2, weg: 'schnappschuss' }, wo + ': new device, new snapshot');
+
+    // Same 200 events as before N02. All their original sheet IDs were
+    // created earlier, but none is among the eight retained by V1.
+    const ids = new Set(alle.filter(e => e.type === 'sheet_created').map(e => e.payload.sheet));
+    const later = reused.filter(e => e.type === 'sheet_created').map(e => e.payload.sheet);
+    assert.ok(later.length > 0 && later.every(id => ids.has(id) && !s2.payload.state.sheets.some(sh => sh.id === id)));
+    const blocked = run([...alle, ...reused.filter(e => !['sheet_result','sheet_discarded'].includes(e.type))]);
+    assert.deepEqual(run([...alle, ...reused]), blocked, 'known collisions must never mutate a later sheet');
+    assert.deepEqual(await stateFrom([...alle, ...reused], s2, { now: NOW + 30 * DAY_MS }), { state: blocked, weg: 'schnappschuss' });
+    // An isolated snapshot has no evidence of the original binding. Its
+    // result must match the unambiguous replay in every field and every ID.
+    const isolated = JSON.parse(JSON.stringify(soll2).replaceAll('"next-s','"s'));
+    assert.notDeepEqual(isolated, blocked);
+    assert.deepEqual(await stateFrom(reused, s2, { now: NOW + 30 * DAY_MS }), { state: isolated, weg: 'schnappschuss' });
   }
 });
 

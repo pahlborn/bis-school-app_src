@@ -1,0 +1,87 @@
+Zurückweisung s02-de/lauf.jsonl 0 1 True True
+Zurückweisung s02-en/lauf.jsonl 0 1 True True
+Paare 72
+vor
+ausstehend Counter({('pGlance-round-0', 'ganz', True): 68, ('pGlance-round-0', 'teilweise', True): 4})
+BQ-3001 Counter({('pGlance-round-0', 'außen', True): 22, ('pGlance-round-0', 'ganz', True): 14})
+retry Counter({('BUTTON', 'ganz', True): 36})
+wiederholen Counter({('SPAN', 'ganz', True): 28, ('SPAN', 'außen', True): 6, ('SPAN', 'teilweise', True): 2})
+bestätigt Counter({('pGlance-round-0', 'ganz', True): 36, ('pMenu', 'ganz', True): 26, ('pMenu', 'außen', True): 10})
+storycap voll 4 Pixel 23616 Klicks 508 Fehlpixel 1040
+Verfehlt {52: 20, 0: 52}
+Kontur_Text {3: 16, 6: 20, 0: 32, 8: 4}
+Symbol_Text {0: 72}
+Text_aktiv {0: 72}
+Kontur_Symbol {'': 72}
+Textrechtecke {2: 4, 1: 56, 0: 8, 3: 4}
+Zeichenrechtecke {3: 4, 0: 40, 1: 24, 4: 4}
+Ueberlauf {0: 72}
+Fokus {True: 72}
+Kontur {'rgb(59, 91, 219) solid 3px': 36, 'rgb(176, 192, 255) solid 3px': 36}
+Abstand {'2px': 72}
+Bild_ohne_Kontur_identisch {True: 72}
+Textbild_identisch {True: 72}
+Geometrie_identisch {True: 72}
+Fehler {'rechts': 16, '': 52, 'rechts A01': 4}
+Schalter_unberuehrt {True: 72}
+Beide_Nachbarn {True: 72}
+abgleich voll 24 Pixel 19920 Klicks 504 Fehlpixel 84
+Verfehlt {0: 64, 11: 4, 10: 4}
+Kontur_Text {0: 72}
+Symbol_Text {0: 72}
+Text_aktiv {0: 72}
+Kontur_Symbol {'': 72}
+Textrechtecke {0: 72}
+Zeichenrechtecke {0: 72}
+Ueberlauf {0: 72}
+Fokus {True: 72}
+Kontur {'rgb(59, 91, 219) solid 3px': 36, 'rgb(176, 192, 255) solid 3px': 36}
+Abstand {'2px': 72}
+Bild_ohne_Kontur_identisch {True: 72}
+Textbild_identisch {True: 72}
+Geometrie_identisch {True: 72}
+Fehler {'': 64, 'rechts oben': 4, 'rechts unten': 4}
+Schalter_unberuehrt {True: 72}
+Beide_Nachbarn {True: 72}
+s02
+ausstehend Counter({('pGlance-round-0', 'ganz', True): 68, ('pGlance-round-0', 'teilweise', True): 4})
+BQ-3001 Counter({('pGlance-round-0', 'ganz', True): 36})
+retry Counter({('BUTTON', 'ganz', True): 36})
+wiederholen Counter({('SPAN', 'ganz', True): 36})
+bestätigt Counter({('kSync', 'ganz', True): 36, ('pGlance-round-0', 'ganz', True): 36})
+storycap voll 72 Pixel 23616 Klicks 868 Fehlpixel 0
+Verfehlt {0: 72}
+Kontur_Text {0: 72}
+Symbol_Text {0: 72}
+Text_aktiv {0: 72}
+Kontur_Symbol {0: 72}
+Textrechtecke {2: 4, 1: 56, 0: 8, 3: 4}
+Zeichenrechtecke {3: 4, 0: 40, 1: 24, 4: 4}
+Ueberlauf {0: 72}
+Fokus {True: 72}
+Kontur {'rgb(59, 91, 219) solid 3px': 36, 'rgb(176, 192, 255) solid 3px': 36}
+Abstand {'2px': 72}
+Bild_ohne_Kontur_identisch {True: 72}
+Textbild_identisch {True: 72}
+Geometrie_identisch {True: 72}
+Fehler {'': 72}
+Schalter_unberuehrt {True: 72}
+Beide_Nachbarn {True: 72}
+abgleich voll 24 Pixel 19992 Klicks 504 Fehlpixel 0
+Verfehlt {0: 72}
+Kontur_Text {0: 72}
+Symbol_Text {0: 72}
+Text_aktiv {0: 72}
+Kontur_Symbol {'': 72}
+Textrechtecke {0: 72}
+Zeichenrechtecke {0: 72}
+Ueberlauf {0: 72}
+Fokus {True: 72}
+Kontur {'rgb(59, 91, 219) solid 3px': 36, 'rgb(176, 192, 255) solid 3px': 36}
+Abstand {'2px': 72}
+Bild_ohne_Kontur_identisch {True: 72}
+Textbild_identisch {True: 71, False: 1}
+Geometrie_identisch {True: 72}
+Fehler {'': 72}
+Schalter_unberuehrt {True: 72}
+Beide_Nachbarn {True: 72}

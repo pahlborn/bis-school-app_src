@@ -1,0 +1,13 @@
+{"at":"2026-12-18T12:46:10.313Z","pin":"ae4821068a2dbf5d3fbf6886173398e76c2f954c","digest":"68603a4ac6fab5f04a67eaa74a0e7c707af799a048f0060d78f5995a33d144b5","frozen":"c8f723f4e5f4833f5828377bdeef53261bae1cf3a13ca0e7a8957bd4d5e5ee48","runner":"e4cc5781845c19b9afe43b8cf9aa5c00c600fe26faca1e71a6b90661be8fb3c1","script":"cdeb858be3894624e2a861d9ae69da977fda35b4bcf9131c3693dda151746b39","node":"v22.24.0","browser":"141.0.7390.37","playwright":"1.56.1","bauart":"live","clock":1797422400000,"synthetic":true,"bundle":"c70efdd192aad1e880295d5e5afe93d3b976ef33181735835bcfbd30daee351d"}
+{"test":"A","step":"solution","status":"passed","seed":476,"bad":"843","correct":"842","task":"9a91eeb1a40ba3c29729cb5f614362fbb63e1307fd0eede89d377e57f3f4db46","sheets":[[1,"053653ac6442",["843","841","842","839"],"no"]],"attempts":[["numbers","843",null],["numbers",null,"32826b210001"]],"due":[["843","841","842","839"]],"events":[]}
+{"test":"A","step":"help-en","status":"passed","answers":[],"examples":0,"general":true,"pixels":null}
+{"test":"A","step":"help-de","status":"passed","answers":[],"examples":0,"general":true,"pixels":null}
+{"test":"B","step":"distinct","status":"passed","sameClock":true,"fingerprints":["053653ac6442","f499deec37f1"]}
+{"test":"B","step":"solution","status":"passed","seed":477,"bad":"346","correct":"347","task":"79317b3465f41c7062241e146a20a7fb0526d1a676306349f145115b4bae22de","sheets":[[1,"f499deec37f1",["346","344","347","348"],"no"]],"attempts":[["numbers","346",null],["numbers",null,"9611ae632841"]],"due":[["346","344","347","348"]],"events":[]}
+{"test":"B","step":"help-en","status":"passed","answers":[],"examples":0,"general":true,"pixels":null}
+{"test":"B","step":"help-de","status":"passed","answers":[],"examples":0,"general":true,"pixels":null}
+{"test":"B1","step":"distinct","status":"passed","sameClock":false,"fingerprints":["053653ac6442","fa41d4a8aa8b"]}
+{"test":"B1","step":"solution","status":"passed","seed":477,"bad":"346","correct":"347","task":"79317b3465f41c7062241e146a20a7fb0526d1a676306349f145115b4bae22de","sheets":[[1,"fa41d4a8aa8b",["346","344","347","348"],"no"]],"attempts":[["numbers","346",null],["numbers",null,"9a4fd872b66a"]],"due":[["346","344","347","348"]],"events":[]}
+{"test":"B1","step":"help-en","status":"passed","answers":[],"examples":0,"general":true,"pixels":null}
+{"test":"B1","step":"help-de","status":"passed","answers":[],"examples":0,"general":true,"pixels":null}
+{"at":"2026-12-18T12:46:21.002Z","elapsedMs":12567,"rows":11,"failures":0,"end":"c8f723f4e5f4833f5828377bdeef53261bae1cf3a13ca0e7a8957bd4d5e5ee48","exit":0}

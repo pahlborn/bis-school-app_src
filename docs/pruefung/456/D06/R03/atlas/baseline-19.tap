@@ -1,0 +1,339 @@
+TAP version 13
+# Subtest: teacher sees observations read-only: no focus, settings, profile or sheet entry
+not ok 1 - teacher sees observations read-only: no focus, settings, profile or sheet entry
+  ---
+  duration_ms: 2199.077013
+  type: 'test'
+  location: '/workspace/work/d06r02/app/tests/anmeldung.test.mjs:448:1'
+  failureType: 'testCodeFailure'
+  error: 'teacher sees the help'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: 0
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/work/d06r02/app/tests/anmeldung.test.mjs:463:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: Teil2 consolidated copy preserves real parent requests, source consent and complete editor data against the actual Guide
+not ok 2 - Teil2 consolidated copy preserves real parent requests, source consent and complete editor data against the actual Guide
+  ---
+  duration_ms: 104150.415118
+  type: 'test'
+  location: '/workspace/work/d06r02/app/tests/eltern-styleguide-teil2.test.mjs:88:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.waitForURL: Timeout 90000ms exceeded.
+    =========================== logs ===========================
+    waiting for navigation until "load"
+    ============================================================
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    TestContext.<anonymous> (/workspace/work/d06r02/app/tests/eltern-styleguide-teil2.test.mjs:97:62)
+  ...
+# Subtest: T3 routes: \#eltern/einstellungen/<section> opens ⚙ with that section; browser back and "← back" lead to the overview; ? opens the guide
+not ok 3 - T3 routes: \#eltern/einstellungen/<section> opens ⚙ with that section; browser back and "← back" lead to the overview; ? opens the guide
+  ---
+  duration_ms: 32746.020552
+  type: 'test'
+  location: '/workspace/work/d06r02/app/tests/elternbereich-b1.test.mjs:102:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.waitForSelector: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('#pBack') to be visible
+
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    TestContext.<anonymous> (/workspace/work/d06r02/app/tests/elternbereich-b1.test.mjs:127:74)
+  ...
+# Subtest: T13 teacher: with "learning" only no school data anywhere; with "school data" block, dot and history
+not ok 4 - T13 teacher: with "learning" only no school data anywhere; with "school data" block, dot and history
+  ---
+  duration_ms: 32141.801106
+  type: 'test'
+  location: '/workspace/work/d06r02/app/tests/elternbereich-c1.test.mjs:63:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    page.waitForSelector: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('#pBack') to be visible
+
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    fach (/workspace/work/d06r02/app/tests/elternbereich-c1.test.mjs:42:175)
+    async TestContext.<anonymous> (/workspace/work/d06r02/app/tests/elternbereich-c1.test.mjs:73:3)
+  ...
+# Subtest: F-016 · live · per-child switch, logout, teacher grant and direct manual route
+not ok 5 - F-016 · live · per-child switch, logout, teacher grant and direct manual route
+  ---
+  duration_ms: 34683.385142
+  type: 'test'
+  location: '/workspace/work/d06r02/app/tests/f016.test.mjs:123:37'
+  failureType: 'testCodeFailure'
+  error: |-
+    locator.waitFor: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('#pDailyExplain') to be visible
+
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    checkCard (/workspace/work/d06r02/app/tests/f016.test.mjs:26:14)
+    TestContext.<anonymous> (/workspace/work/d06r02/app/tests/f016.test.mjs:172:9)
+  ...
+# Subtest: F-016 · test · per-child switch, logout, teacher grant and direct manual route
+not ok 6 - F-016 · test · per-child switch, logout, teacher grant and direct manual route
+  ---
+  duration_ms: 32858.233202
+  type: 'test'
+  location: '/workspace/work/d06r02/app/tests/f016.test.mjs:123:37'
+  failureType: 'testCodeFailure'
+  error: |-
+    locator.waitFor: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('#pDailyExplain') to be visible
+
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    checkCard (/workspace/work/d06r02/app/tests/f016.test.mjs:26:14)
+    TestContext.<anonymous> (/workspace/work/d06r02/app/tests/f016.test.mjs:172:9)
+  ...
+# Subtest: frau: a granted adult neither sees private feedback/Explain nor changes it on navigation/reload
+not ok 7 - frau: a granted adult neither sees private feedback/Explain nor changes it on navigation/reload
+  ---
+  duration_ms: 32285.971198
+  type: 'test'
+  location: '/workspace/work/d06r02/app/tests/inhalte.test.mjs:68:34'
+  failureType: 'testCodeFailure'
+  error: |-
+    locator.tap: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('#pBack')
+
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    TestContext.<anonymous> (/workspace/work/d06r02/app/tests/inhalte.test.mjs:77:81)
+  ...
+# Subtest: chef: a granted adult neither sees private feedback/Explain nor changes it on navigation/reload
+not ok 8 - chef: a granted adult neither sees private feedback/Explain nor changes it on navigation/reload
+  ---
+  duration_ms: 32108.04578
+  type: 'test'
+  location: '/workspace/work/d06r02/app/tests/inhalte.test.mjs:68:34'
+  failureType: 'testCodeFailure'
+  error: |-
+    locator.tap: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('#pBack')
+
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    TestContext.<anonymous> (/workspace/work/d06r02/app/tests/inhalte.test.mjs:77:81)
+  ...
+# Subtest: echte App: Testbau setzt sich ohne Namenskonflikt zusammen; Live-Bau enthaelt keine Stufe-2-Module (US11.1)
+not ok 9 - echte App: Testbau setzt sich ohne Namenskonflikt zusammen; Live-Bau enthaelt keine Stufe-2-Module (US11.1)
+  ---
+  duration_ms: 1179.828109
+  type: 'test'
+  location: '/workspace/work/d06r02/app/tests/module/rahmen.test.mjs:36:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    live: mergeLog
+
+    true !== false
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/work/d06r02/app/tests/module/rahmen.test.mjs:44:108)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: U01 Z01–09 · 390 · DE/US, 0/1/2, selection, names, keyboard and actions
+not ok 10 - U01 Z01–09 · 390 · DE/US, 0/1/2, selection, names, keyboard and actions
+  ---
+  duration_ms: 42294.937993
+  type: 'test'
+  location: '/workspace/work/d06r02/app/tests/module/ueh-browser.test.mjs:103:31'
+  failureType: 'testCodeFailure'
+  error: |-
+    locator.focus: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-psubj=maths]')
+
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    activate (/workspace/work/d06r02/app/tests/module/ueh-browser.test.mjs:63:44)
+    TestContext.<anonymous> (/workspace/work/d06r02/app/tests/module/ueh-browser.test.mjs:117:13)
+  ...
+# Subtest: U01 Z01–09 · 1280 · DE/US, 0/1/2, selection, names, keyboard and actions
+not ok 11 - U01 Z01–09 · 1280 · DE/US, 0/1/2, selection, names, keyboard and actions
+  ---
+  duration_ms: 44275.427252
+  type: 'test'
+  location: '/workspace/work/d06r02/app/tests/module/ueh-browser.test.mjs:103:31'
+  failureType: 'testCodeFailure'
+  error: |-
+    locator.focus: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-psubj=maths]')
+
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    activate (/workspace/work/d06r02/app/tests/module/ueh-browser.test.mjs:63:44)
+    TestContext.<anonymous> (/workspace/work/d06r02/app/tests/module/ueh-browser.test.mjs:117:13)
+  ...
+# Subtest: U01 Z08 · 19 open topics, 5 locked, archive excluded, 24 after opt-in
+not ok 12 - U01 Z08 · 19 open topics, 5 locked, archive excluded, 24 after opt-in
+  ---
+  duration_ms: 38143.859976
+  type: 'test'
+  location: '/workspace/work/d06r02/app/tests/module/ueh-browser.test.mjs:187:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    locator.focus: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-psubj="maths"]')
+
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    activate (/workspace/work/d06r02/app/tests/module/ueh-browser.test.mjs:63:44)
+    TestContext.<anonymous> (/workspace/work/d06r02/app/tests/module/ueh-browser.test.mjs:197:13)
+  ...
+# Subtest: C: full app siblings sanitize locally, fresh exact consent, no raw fallback, cancel and manual preview/confirm
+not ok 13 - C: full app siblings sanitize locally, fresh exact consent, no raw fallback, cancel and manual preview/confirm
+  ---
+  duration_ms: 19997.877606
+  type: 'test'
+  location: '/workspace/work/d06r02/app/tests/paket3-schritt2.test.mjs:37:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    true !== false
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/work/d06r02/app/tests/paket3-schritt2.test.mjs:49:603)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: Speicherstellen: jede Stelle im Code steht im Verzeichnis (K11)
+not ok 14 - Speicherstellen: jede Stelle im Code steht im Verzeichnis (K11)
+  ---
+  duration_ms: 1011.734743
+  type: 'test'
+  location: '/workspace/work/d06r02/app/tests/stufe1-p1.test.mjs:86:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+
+      [
+        'k',
+        'key',
+        'langKey(',
+    +   'pwKey(child.acc',
+        'pwKey(u'
+      ]
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'k'
+    1: 'key'
+    2: 'langKey('
+    3: 'pwKey(u'
+  actual:
+    0: 'k'
+    1: 'key'
+    2: 'langKey('
+    3: 'pwKey(child.acc'
+    4: 'pwKey(u'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/work/d06r02/app/tests/stufe1-p1.test.mjs:97:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: UI sanitized editor preserves Enter and literal markup as exact plaintext, with a measured visible field and fresh permission only
+not ok 15 - UI sanitized editor preserves Enter and literal markup as exact plaintext, with a measured visible field and fresh permission only
+  ---
+  duration_ms: 11306.797107
+  type: 'test'
+  location: '/workspace/work/d06r02/app/tests/styleguide-ui-korrektur.test.mjs:104:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    leaving invalidates that previously true authorization
+
+    true !== false
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/work/d06r02/app/tests/styleguide-ui-korrektur.test.mjs:115:43)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: real parent file restore converts legacy once, preserves a higher earned title, exports checkpoint and blocks new-star promotion after reload
+ok 16 - real parent file restore converts legacy once, preserves a higher earned title, exports checkpoint and blocks new-star promotion after reload
+  ---
+  duration_ms: 3836.744052
+  type: 'test'
+  ...
+# Subtest: E6 mit der echten App: ohne Freigabe liest die Lehrkraft nichts, mit Freigabe alles, nach dem Ende (widerrufen oder abgelaufen) nichts Neues
+not ok 17 - E6 mit der echten App: ohne Freigabe liest die Lehrkraft nichts, mit Freigabe alles, nach dem Ende (widerrufen oder abgelaufen) nichts Neues
+  ---
+  duration_ms: 1329.759228
+  type: 'test'
+  location: '/workspace/work/d06r02/app/tests/zwei-geraete.test.mjs:186:1'
+  failureType: 'testCodeFailure'
+  error: 'Freigabe erteilt: '
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    freigeben (file:///workspace/work/d06r02/app/tests/zwei-geraete.test.mjs:171:10)
+    TestContext.<anonymous> (file:///workspace/work/d06r02/app/tests/zwei-geraete.test.mjs:200:14)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Peters Laptop: BQ_SEED=456063
+# Kathies iPad: BQ_SEED=456063
+# Geraet der Lehrkraft: BQ_SEED=456063
+1..17
+# tests 17
+# suites 0
+# pass 1
+# fail 16
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 475964.454655

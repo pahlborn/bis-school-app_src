@@ -83,6 +83,48 @@ function abUndoSheetResult(st, it) {
   return true;                                                                  // (the caller sets the new result and record)
 }
 
+// An old offline discard names only a sheet. The eight-paper projection can
+// lose the first binding after a discard, eviction or restore. Track distinct
+// creation events even if the two papers happen to have identical contents.
+// Keep conflicts in memory only. Do not rewrite V1 or restore deleted content.
+export function abSheetConflicts(events, initial = []) {
+  const papers = new Map(), blocked = new Set(), rejected = new Set();
+  function remember(id, sheet) {
+    if (!Array.isArray(sheet?.items)) return;
+    const paper = JSON.stringify([sheet.day, sheet.no, sheet.writing, sheet.items.map(it => it?.q)]);
+    if (papers.has(id) && papers.get(id) !== paper) blocked.add(id);
+    papers.set(id, paper);
+  }
+  if (Array.isArray(initial)) for (const sh of initial) remember(sh?.id, sh);
+  for (const {id, type, payload: p} of events) {
+    if (type === 'restore_state' && p.field === 'learning')
+      for (const sh of p.state.sheets || []) remember(sh.id, sh);
+    if (type === 'sheet_created') {
+      // Unlike restoring a copy, creating a new sheet is a separate act
+      // even if an old paper had exactly the same questions and number.
+      if (papers.has(p.sheet)) blocked.add(p.sheet);
+      remember(p.sheet, p);
+    }
+    if ((type === 'sheet_discarded' || type === 'sheet_result') && blocked.has(p.sheet)) rejected.add(id);
+  }
+  return {blocked, rejected};
+}
+
+// V1 also accepts opaque legacy keys. When a result carries the full
+// five-part identity from index.html qId, check the stored question before
+// touching evidence (in particular after a restore replaced a sheet).
+function abSheetMatches(q, qid) {
+  if (q.dueId) return q.dueId === qid;
+  if (qid.split('|', 5).length < 5) return true;
+  if (!['mc', 'order', 'type'].includes(q.kind)) return false;
+  const choices = values => values ? values.slice().sort().join('/') : '';
+  try {
+    const answer = q.kind === 'mc' ? q.options[q.answer]
+      : q.kind === 'order' ? q.correct.map(i => q.items[i]).join('/') : q.answer;
+    return [q.prompt || '', q.visual || '', choices(q.options), choices(q.items), String(answer)].join('|') === qid;
+  } catch { return false; }
+}
+
 function abApply(st, ctx, e) {
   const p = e.payload;
   switch (e.type) {
@@ -141,15 +183,21 @@ function abApply(st, ctx, e) {
       break;
     }
     case 'sheet_created': {                                                     // index.html: buildSheet
-      if (st.sheets.some((s) => s.id === p.sheet)) break;
+      // mergeLog already collapsed retransmissions by event ID. Distinct
+      // creations sharing a legacy sheet ID are not retransmissions. Keep
+      // both V1 records as evidence; neither is an addressable target.
       st.sheets.push({ id: p.sheet, day: p.day, no: p.no, items: abClone(p.items), writing: p.writing });
-      st.sheets = st.sheets.slice(-DERIVE_LIMITS.sheets);
+      // A partial eviction must not turn a known collision into a unique ID.
+      const expired = new Set(st.sheets.slice(0, -DERIVE_LIMITS.sheets).map(s => s.id));
+      st.sheets = st.sheets.slice(-DERIVE_LIMITS.sheets).filter(s => !expired.has(s.id));
       st.sheetNo = Math.max(st.sheetNo || 0, p.no);
       break;
     }
     case 'sheet_result': {                                                      // index.html: enterResult
-      const sh = st.sheets.find((s) => s.id === p.sheet), it = sh && sh.items[p.index];
-      if (!it || !it.q || it.res === p.res) break;
+      const matches = st.sheets.filter(s => s.id === p.sheet);
+      if (matches.length !== 1) break;
+      const sh = matches[0], it = sh.items[p.index];
+      if (!it || !it.q || it.res === p.res || !abSheetMatches(it.q, p.qid)) break;
       if (it.res && !abUndoSheetResult(st, it)) break;
       const q = it.q, key = p.sheet + ':' + p.index;
       const row = [p.day, p.res === 'help' ? 1 : (q.assisted ? 1 : abLevel(q)), p.res === 'no' ? 0 : 1, p.res === 'ok' && !q.assisted];
@@ -161,7 +209,10 @@ function abApply(st, ctx, e) {
       if (!sh.principled && sh.items.every((i) => i.res)) sh.principled = true; // once per sheet, also after a correction
       break;
     }
-    case 'sheet_discarded': st.sheets = st.sheets.filter((s) => s.id !== p.sheet); break;
+    case 'sheet_discarded':
+      if (st.sheets.filter(s => s.id === p.sheet).length === 1)
+        st.sheets = st.sheets.filter(s => s.id !== p.sheet);
+      break;
     case 'advent_open': {                                                       // index.html openDoor: the door is added once
       const key = 'advent' + p.year, list = Array.isArray(st[key]) ? st[key] : [];
       if (!list.includes(p.door)) list.push(p.door);
@@ -516,7 +567,12 @@ export function derive(events, options = {}) {
  const {now,base}=options;if(now===undefined||now===null)throw Error('derive: "now" is missing');
  if(base&&Number.isNaN(effectiveTime(base.upTo,now)))throw Error('derive: base.upTo is not a UTC time');
  const known=mergeLog([Array.isArray(events)?events:[]],now).events,knownSchoolEvents=known.filter(e=>e.type==='school_import'||e.type==='school_evaluation');
- const list=known.filter(e=>!base||effectiveTime(e.at,now)>effectiveTime(base.upTo,now));
+ const track=known.some(e=>e.type==='sheet_created'||e.type==='restore_state'&&e.payload.field==='learning');
+ // A snapshot plus its complete input describes the same papers twice.
+ // Seed from the stored sheets only when the older log is absent.
+ const hasHistory=base&&known.some(e=>effectiveTime(e.at,now)<=effectiveTime(base.upTo,now));
+ const conflicts=track?abSheetConflicts(known,hasHistory?[]:base?.state?.sheets):null;
+ const list=known.filter(e=>!conflicts?.rejected.has(e.id)&&(!base||effectiveTime(e.at,now)>effectiveTime(base.upTo,now)));
  let state=base?abClone(base.state):null,pending=[];
  const project=()=>deriveCore(pending,{...options,knownSchoolEvents,base:state?{upTo:'1970-01-01T00:00:00.000Z',state}:undefined});
  for(const e of list){if(e.type!=='restore_state'){pending.push(e);continue;}state=project();pending=[];state=restoreProjection(state,e.payload.state,e.payload.field);}

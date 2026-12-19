@@ -1,0 +1,192 @@
+TAP version 13
+# Subtest: teacher sees observations read-only: no focus, settings, profile or sheet entry
+ok 1 - teacher sees observations read-only: no focus, settings, profile or sheet entry
+  ---
+  duration_ms: 12174.417845
+  type: 'test'
+  ...
+# Subtest: T3 routes: \#eltern/einstellungen/<section> opens ⚙ with that section; browser back and "← back" lead to the overview; ? opens the guide
+ok 2 - T3 routes: \#eltern/einstellungen/<section> opens ⚙ with that section; browser back and "← back" lead to the overview; ? opens the guide
+  ---
+  duration_ms: 14281.609707
+  type: 'test'
+  ...
+# Subtest: T13 teacher: with "learning" only no school data anywhere; with "school data" block, dot and history
+ok 3 - T13 teacher: with "learning" only no school data anywhere; with "school data" block, dot and history
+  ---
+  duration_ms: 15378.510171
+  type: 'test'
+  ...
+# Subtest: B Home-Bildschirm-App ohne Zugangscode: zuerst nur "Geraet verbinden"; QR-Code mit der Kamera IN der App -> das Kind waehlt sein Passwort
+ok 4 - B Home-Bildschirm-App ohne Zugangscode: zuerst nur "Geraet verbinden"; QR-Code mit der Kamera IN der App -> das Kind waehlt sein Passwort
+  ---
+  duration_ms: 16601.068381
+  type: 'test'
+  ...
+# Subtest: F-016 · live · per-child switch, logout, teacher grant and direct manual route
+ok 5 - F-016 · live · per-child switch, logout, teacher grant and direct manual route
+  ---
+  duration_ms: 24112.465575
+  type: 'test'
+  ...
+# Subtest: F-016 · test · per-child switch, logout, teacher grant and direct manual route
+ok 6 - F-016 · test · per-child switch, logout, teacher grant and direct manual route
+  ---
+  duration_ms: 17164.293094
+  type: 'test'
+  ...
+# Subtest: frau: a granted adult neither sees private feedback/Explain nor changes it on navigation/reload
+ok 7 - frau: a granted adult neither sees private feedback/Explain nor changes it on navigation/reload
+  ---
+  duration_ms: 12378.065241
+  type: 'test'
+  ...
+# Subtest: chef: a granted adult neither sees private feedback/Explain nor changes it on navigation/reload
+ok 8 - chef: a granted adult neither sees private feedback/Explain nor changes it on navigation/reload
+  ---
+  duration_ms: 10248.778138
+  type: 'test'
+  ...
+# Subtest: Browser: Startlink -> Zugang -> Rolle -> eigenes Passwort -> Wiederherstellungscode (Passwortspeicher, Datei) -> Elternbereich; Schluessel nicht exportierbar; Neuladen bleibt angemeldet; Abmelden
+ok 9 - Browser: Startlink -> Zugang -> Rolle -> eigenes Passwort -> Wiederherstellungscode (Passwortspeicher, Datei) -> Elternbereich; Schluessel nicht exportierbar; Neuladen bleibt angemeldet; Abmelden
+  ---
+  duration_ms: 24880.323025
+  type: 'test'
+  ...
+# Subtest: D-06 A01-01 de · recovery, cancel and confirm header Help
+ok 10 - D-06 A01-01 de · recovery, cancel and confirm header Help
+  ---
+  duration_ms: 5992.03273
+  type: 'test'
+  ...
+# Subtest: D-06 A01-02 de · all query values survive, inaccessible target retains the draft
+ok 11 - D-06 A01-02 de · all query values survive, inaccessible target retains the draft
+  ---
+  duration_ms: 4043.616639
+  type: 'test'
+  ...
+# Subtest: D-06 A01-03 de · grants alone are not progress, one actual unsuccessful answer is
+ok 12 - D-06 A01-03 de · grants alone are not progress, one actual unsuccessful answer is
+  ---
+  duration_ms: 2700.343848
+  type: 'test'
+  ...
+# Subtest: D-06 R02 de · legacy evaluation URL also closes immediately after removal
+ok 13 - D-06 R02 de · legacy evaluation URL also closes immediately after removal
+  ---
+  duration_ms: 3662.102525
+  type: 'test'
+  ...
+# Subtest: D-06 R02 de · distinguish a valid initialization from cached or invalid names
+ok 14 - D-06 R02 de · distinguish a valid initialization from cached or invalid names
+  ---
+  duration_ms: 2825.370609
+  type: 'test'
+  ...
+# Subtest: D-06 A01-04 de · 320 × 650 keyboard ring including offset
+ok 15 - D-06 A01-04 de · 320 × 650 keyboard ring including offset
+  ---
+  duration_ms: 2992.698779
+  type: 'test'
+  ...
+# {"keyboard":true,"pad":5,"space":5.9375}
+# Subtest: D-06 A01-05 de · instructions match actual Back and retry controls
+ok 16 - D-06 A01-05 de · instructions match actual Back and retry controls
+  ---
+  duration_ms: 2866.573285
+  type: 'test'
+  ...
+# Subtest: D-06 A01-01 en · recovery, cancel and confirm header Help
+ok 17 - D-06 A01-01 en · recovery, cancel and confirm header Help
+  ---
+  duration_ms: 3720.443531
+  type: 'test'
+  ...
+# Subtest: D-06 A01-02 en · all query values survive, inaccessible target retains the draft
+ok 18 - D-06 A01-02 en · all query values survive, inaccessible target retains the draft
+  ---
+  duration_ms: 3084.001393
+  type: 'test'
+  ...
+# Subtest: D-06 A01-03 en · grants alone are not progress, one actual unsuccessful answer is
+ok 19 - D-06 A01-03 en · grants alone are not progress, one actual unsuccessful answer is
+  ---
+  duration_ms: 1637.974827
+  type: 'test'
+  ...
+# Subtest: D-06 R02 en · legacy evaluation URL also closes immediately after removal
+ok 20 - D-06 R02 en · legacy evaluation URL also closes immediately after removal
+  ---
+  duration_ms: 1716.932495
+  type: 'test'
+  ...
+# Subtest: D-06 R02 en · distinguish a valid initialization from cached or invalid names
+ok 21 - D-06 R02 en · distinguish a valid initialization from cached or invalid names
+  ---
+  duration_ms: 2746.401509
+  type: 'test'
+  ...
+# Subtest: D-06 A01-04 en · 320 × 650 keyboard ring including offset
+ok 22 - D-06 A01-04 en · 320 × 650 keyboard ring including offset
+  ---
+  duration_ms: 1093.717331
+  type: 'test'
+  ...
+# {"keyboard":true,"pad":5,"space":5.9375}
+# Subtest: D-06 A01-05 en · instructions match actual Back and retry controls
+ok 23 - D-06 A01-05 en · instructions match actual Back and retry controls
+  ---
+  duration_ms: 1887.767301
+  type: 'test'
+  ...
+# Subtest: die App enthaelt jedes Live-Modul genau einmal und ohne import/export
+ok 24 - die App enthaelt jedes Live-Modul genau einmal und ohne import/export
+  ---
+  duration_ms: 3419.13423
+  type: 'test'
+  ...
+# Subtest: echte App: Testbau setzt sich ohne Namenskonflikt zusammen; Live-Bau enthaelt keine Stufe-2-Module (US11.1)
+ok 25 - echte App: Testbau setzt sich ohne Namenskonflikt zusammen; Live-Bau enthaelt keine Stufe-2-Module (US11.1)
+  ---
+  duration_ms: 745.227758
+  type: 'test'
+  ...
+# Subtest: Testbau-Module fehlen im Live-Bau
+ok 26 - Testbau-Module fehlen im Live-Bau
+  ---
+  duration_ms: 3.722975
+  type: 'test'
+  ...
+# Subtest: U01 Z01–09 · 390 · DE/US, 0/1/2, selection, names, keyboard and actions
+ok 27 - U01 Z01–09 · 390 · DE/US, 0/1/2, selection, names, keyboard and actions
+  ---
+  duration_ms: 24522.112085
+  type: 'test'
+  ...
+# Subtest: U01 Z01–09 · 1280 · DE/US, 0/1/2, selection, names, keyboard and actions
+ok 28 - U01 Z01–09 · 1280 · DE/US, 0/1/2, selection, names, keyboard and actions
+  ---
+  duration_ms: 12611.722154
+  type: 'test'
+  ...
+# Subtest: U01 Z08 · 19 open topics, 5 locked, archive excluded, 24 after opt-in
+ok 29 - U01 Z08 · 19 open topics, 5 locked, archive excluded, 24 after opt-in
+  ---
+  duration_ms: 8875.991352
+  type: 'test'
+  ...
+# Subtest: Speicherstellen: jede Stelle im Code steht im Verzeichnis (K11)
+ok 30 - Speicherstellen: jede Stelle im Code steht im Verzeichnis (K11)
+  ---
+  duration_ms: 2174.811866
+  type: 'test'
+  ...
+1..30
+# tests 30
+# suites 0
+# pass 30
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 139548.898208

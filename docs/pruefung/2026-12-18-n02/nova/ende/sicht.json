@@ -1,0 +1,2240 @@
+{
+  "start": "2026-12-18T12:24:08.491Z",
+  "node": "v22.24.0",
+  "script": "64cc4fe0523bd8606f89762a51d05a3261ee25df4f24ec09d8dc67f283b362af",
+  "sha": "492a1801f14191a1ca708602b54a31200a5239c8",
+  "html": "4eb4c51f2d784a30b25f08fae96edfc626c0c23910b48a4701fd195a7256cdda",
+  "inputs": {
+    "live": [
+      {
+        "day": "2026-12-18",
+        "no": 1,
+        "code": "A20FBC65",
+        "itemsHash": "ee2c81f73c6a5ba2151ae0e5899438439b787b3717ff45e93bb5c42c01193881",
+        "prompt": "Think about odd or even. Which number is <b>even</b>?"
+      },
+      {
+        "day": "2026-12-18",
+        "no": 1,
+        "code": "DBD2BDBB",
+        "itemsHash": "bc1c2cfc15599a3e96a0fb3ee6e2ad3375940d44a4378a9024bde0711d7c4152",
+        "prompt": "Think about odd or even. Which number is <b>odd</b>?"
+      }
+    ],
+    "test": [
+      {
+        "day": "2026-12-18",
+        "no": 1,
+        "code": "A20FBC65",
+        "itemsHash": "ee2c81f73c6a5ba2151ae0e5899438439b787b3717ff45e93bb5c42c01193881",
+        "prompt": "Think about odd or even. Which number is <b>even</b>?"
+      },
+      {
+        "day": "2026-12-18",
+        "no": 1,
+        "code": "DBD2BDBB",
+        "itemsHash": "bc1c2cfc15599a3e96a0fb3ee6e2ad3375940d44a4378a9024bde0711d7c4152",
+        "prompt": "Think about odd or even. Which number is <b>odd</b>?"
+      }
+    ]
+  },
+  "images": {
+    "Auswahl-kid-320-dark-150.png": "46340ee8b962e25884e6fe96d86d5ab6e59e441379990d938c254d8ef57c84e7",
+    "Auswahl-kid-390-light-100.png": "a4c11891cc45b215f8dd7c27a04ab644cc02065c27ae37e3f9790b0972ea98d1",
+    "Export-1.png": "86ef98a511430cae1f5ec551a3e0cc460080cf35e266f9f9fa701e773e23d30a",
+    "Export-2.png": "d12ed8679eb0ab0b643774e921dea0f42c148a5ca3870c0f9e90b6577f75f87c",
+    "Druck-1.png": "90c4b288592e1de95b3daa519abb1764a50316937e0389972b139286b4f5dce4",
+    "Druck-2.png": "d79453ab07b3d570adc7a7f9a19646cea4442557da367d1fd16576a032724746",
+    "Runde-kid-320-dark-150.png": "d66279ae9be7b1c46ffcedf2d22c22e282ec61431c51a70a930985966efd461c",
+    "Runde-kid-390-light-100.png": "faad080086834867038030b357215705c9cc33270fe98ff42f1daee3a05372b2",
+    "Eltern-de-320-dark-150.png": "78779f80c577b9847a0f25143929ac2df7adf844ccae1ef70e965848a3ab13ff",
+    "Eltern-en-390-light-100.png": "8392145505eba73f681aab9d25b4315d951238eeb665b68ecab1a8e07901f632",
+    "Altbestand-de-320-dark-150.png": "bf03d826388391f5b84de6fe84f8c1cba6ddc1d3c7449e83e5d191714f6f9d56",
+    "Altbestand-en-390-light-100.png": "8e6335c228a13ddf920dd2d08899e9b50ad9d629eb0d75b24fe4135720835e06",
+    "Hilfe-de.png": "14981ad7ef3bca546354f82eb4128b9de83a645b13f944ceb7a9e488c82fbde2",
+    "Hilfe-en.png": "592447447ce596838ef2a487cce7d8f6dce6ee8b19c8816f1dfb22bb5e251873"
+  },
+  "flow": [
+    {
+      "bauart": "live",
+      "which": "papier",
+      "labels": [],
+      "rounds": [],
+      "parents": [
+        {
+          "lang": "de",
+          "list": [],
+          "conflict": [
+            "Einige Blätter sind ausgeblendet, weil Big Quest sie nicht eindeutig unterscheiden kann. Sie können ein neues Übungsblatt erstellen."
+          ],
+          "actions": 0
+        },
+        {
+          "lang": "en",
+          "list": [],
+          "conflict": [
+            "Some sheets are hidden because Big Quest can’t tell them apart. You can create a new practice sheet."
+          ],
+          "actions": 0
+        }
+      ],
+      "shortcut": 0
+    },
+    {
+      "bauart": "live",
+      "which": "gleich",
+      "labels": [
+        "📝 Sheet 1 · Dec 18 · DBD2BDBB – enter my answers",
+        "📝 Sheet 1 · Dec 18 · A20FBC65 – enter my answers"
+      ],
+      "rounds": [
+        {
+          "chip": "Sheet 1 · Dec 18 · DBD2BDBB",
+          "prompt": "Think about odd or even. Which number is <b>odd</b>?",
+          "correct": true
+        },
+        {
+          "chip": "Sheet 1 · Dec 18 · A20FBC65",
+          "prompt": "Think about odd or even. Which number is <b>even</b>?",
+          "correct": true
+        }
+      ],
+      "parents": [
+        {
+          "lang": "de",
+          "list": [
+            "Blatt 1 · 18.12.2026 · DBD2BDBB",
+            "Blatt 1 · 18.12.2026 · A20FBC65"
+          ],
+          "conflict": [],
+          "actions": 2
+        },
+        {
+          "lang": "en",
+          "list": [
+            "Sheet 1 · Dec 18, 2026 · DBD2BDBB",
+            "Sheet 1 · Dec 18, 2026 · A20FBC65"
+          ],
+          "conflict": [],
+          "actions": 2
+        }
+      ],
+      "shortcut": 1,
+      "opened": 1,
+      "openedCorrect": true
+    },
+    {
+      "bauart": "live",
+      "which": "plus1",
+      "labels": [
+        "📝 Sheet 1 · Dec 18 · DBD2BDBB – enter my answers",
+        "📝 Sheet 1 · Dec 18 · A20FBC65 – enter my answers"
+      ],
+      "rounds": [
+        {
+          "chip": "Sheet 1 · Dec 18 · DBD2BDBB",
+          "prompt": "Think about odd or even. Which number is <b>odd</b>?",
+          "correct": true
+        },
+        {
+          "chip": "Sheet 1 · Dec 18 · A20FBC65",
+          "prompt": "Think about odd or even. Which number is <b>even</b>?",
+          "correct": true
+        }
+      ],
+      "parents": [
+        {
+          "lang": "de",
+          "list": [
+            "Blatt 1 · 18.12.2026 · DBD2BDBB",
+            "Blatt 1 · 18.12.2026 · A20FBC65"
+          ],
+          "conflict": [],
+          "actions": 2
+        },
+        {
+          "lang": "en",
+          "list": [
+            "Sheet 1 · Dec 18, 2026 · DBD2BDBB",
+            "Sheet 1 · Dec 18, 2026 · A20FBC65"
+          ],
+          "conflict": [],
+          "actions": 2
+        }
+      ],
+      "shortcut": 1,
+      "opened": 1,
+      "openedCorrect": true
+    },
+    {
+      "bauart": "live",
+      "which": "doppelt",
+      "labels": [],
+      "rounds": [],
+      "parents": [
+        {
+          "lang": "de",
+          "list": [],
+          "conflict": [
+            "Einige Blätter sind ausgeblendet, weil Big Quest sie nicht eindeutig unterscheiden kann. Sie können ein neues Übungsblatt erstellen."
+          ],
+          "actions": 0
+        },
+        {
+          "lang": "en",
+          "list": [],
+          "conflict": [
+            "Some sheets are hidden because Big Quest can’t tell them apart. You can create a new practice sheet."
+          ],
+          "actions": 0
+        }
+      ],
+      "shortcut": 0
+    },
+    {
+      "bauart": "live",
+      "which": "einzeln",
+      "labels": [
+        "📝 Sheet 1 · Dec 18 – enter my answers"
+      ],
+      "rounds": [
+        {
+          "chip": "Sheet 1 · Dec 18",
+          "prompt": "Think about odd or even. Which number is <b>even</b>?",
+          "correct": true
+        }
+      ],
+      "parents": [
+        {
+          "lang": "de",
+          "list": [
+            "Blatt 1 · 18.12.2026"
+          ],
+          "conflict": [],
+          "actions": 1
+        },
+        {
+          "lang": "en",
+          "list": [
+            "Sheet 1 · Dec 18, 2026"
+          ],
+          "conflict": [],
+          "actions": 1
+        }
+      ],
+      "shortcut": 1,
+      "opened": 1,
+      "openedCorrect": true
+    },
+    {
+      "bauart": "live",
+      "which": "kurz",
+      "labels": [],
+      "rounds": [],
+      "parents": [
+        {
+          "lang": "de",
+          "list": [],
+          "conflict": [
+            "Einige Blätter sind ausgeblendet, weil Big Quest sie nicht eindeutig unterscheiden kann. Sie können ein neues Übungsblatt erstellen."
+          ],
+          "actions": 0
+        },
+        {
+          "lang": "en",
+          "list": [],
+          "conflict": [
+            "Some sheets are hidden because Big Quest can’t tell them apart. You can create a new practice sheet."
+          ],
+          "actions": 0
+        }
+      ],
+      "shortcut": 0
+    },
+    {
+      "bauart": "test",
+      "which": "papier",
+      "labels": [],
+      "rounds": [],
+      "parents": [
+        {
+          "lang": "de",
+          "list": [],
+          "conflict": [
+            "Einige Blätter sind ausgeblendet, weil Big Quest sie nicht eindeutig unterscheiden kann. Sie können ein neues Übungsblatt erstellen."
+          ],
+          "actions": 0
+        },
+        {
+          "lang": "en",
+          "list": [],
+          "conflict": [
+            "Some sheets are hidden because Big Quest can’t tell them apart. You can create a new practice sheet."
+          ],
+          "actions": 0
+        }
+      ],
+      "shortcut": 0
+    },
+    {
+      "bauart": "test",
+      "which": "gleich",
+      "labels": [
+        "📝 Sheet 1 · Dec 18 · DBD2BDBB – enter my answers",
+        "📝 Sheet 1 · Dec 18 · A20FBC65 – enter my answers"
+      ],
+      "rounds": [
+        {
+          "chip": "Sheet 1 · Dec 18 · DBD2BDBB",
+          "prompt": "Think about odd or even. Which number is <b>odd</b>?",
+          "correct": true
+        },
+        {
+          "chip": "Sheet 1 · Dec 18 · A20FBC65",
+          "prompt": "Think about odd or even. Which number is <b>even</b>?",
+          "correct": true
+        }
+      ],
+      "parents": [
+        {
+          "lang": "de",
+          "list": [
+            "Blatt 1 · 18.12.2026 · DBD2BDBB",
+            "Blatt 1 · 18.12.2026 · A20FBC65"
+          ],
+          "conflict": [],
+          "actions": 2
+        },
+        {
+          "lang": "en",
+          "list": [
+            "Sheet 1 · Dec 18, 2026 · DBD2BDBB",
+            "Sheet 1 · Dec 18, 2026 · A20FBC65"
+          ],
+          "conflict": [],
+          "actions": 2
+        }
+      ],
+      "shortcut": 1,
+      "opened": 1,
+      "openedCorrect": true
+    },
+    {
+      "bauart": "test",
+      "which": "plus1",
+      "labels": [
+        "📝 Sheet 1 · Dec 18 · DBD2BDBB – enter my answers",
+        "📝 Sheet 1 · Dec 18 · A20FBC65 – enter my answers"
+      ],
+      "rounds": [
+        {
+          "chip": "Sheet 1 · Dec 18 · DBD2BDBB",
+          "prompt": "Think about odd or even. Which number is <b>odd</b>?",
+          "correct": true
+        },
+        {
+          "chip": "Sheet 1 · Dec 18 · A20FBC65",
+          "prompt": "Think about odd or even. Which number is <b>even</b>?",
+          "correct": true
+        }
+      ],
+      "parents": [
+        {
+          "lang": "de",
+          "list": [
+            "Blatt 1 · 18.12.2026 · DBD2BDBB",
+            "Blatt 1 · 18.12.2026 · A20FBC65"
+          ],
+          "conflict": [],
+          "actions": 2
+        },
+        {
+          "lang": "en",
+          "list": [
+            "Sheet 1 · Dec 18, 2026 · DBD2BDBB",
+            "Sheet 1 · Dec 18, 2026 · A20FBC65"
+          ],
+          "conflict": [],
+          "actions": 2
+        }
+      ],
+      "shortcut": 1,
+      "opened": 1,
+      "openedCorrect": true
+    },
+    {
+      "bauart": "test",
+      "which": "doppelt",
+      "labels": [],
+      "rounds": [],
+      "parents": [
+        {
+          "lang": "de",
+          "list": [],
+          "conflict": [
+            "Einige Blätter sind ausgeblendet, weil Big Quest sie nicht eindeutig unterscheiden kann. Sie können ein neues Übungsblatt erstellen."
+          ],
+          "actions": 0
+        },
+        {
+          "lang": "en",
+          "list": [],
+          "conflict": [
+            "Some sheets are hidden because Big Quest can’t tell them apart. You can create a new practice sheet."
+          ],
+          "actions": 0
+        }
+      ],
+      "shortcut": 0
+    },
+    {
+      "bauart": "test",
+      "which": "einzeln",
+      "labels": [
+        "📝 Sheet 1 · Dec 18 – enter my answers"
+      ],
+      "rounds": [
+        {
+          "chip": "Sheet 1 · Dec 18",
+          "prompt": "Think about odd or even. Which number is <b>even</b>?",
+          "correct": true
+        }
+      ],
+      "parents": [
+        {
+          "lang": "de",
+          "list": [
+            "Blatt 1 · 18.12.2026"
+          ],
+          "conflict": [],
+          "actions": 1
+        },
+        {
+          "lang": "en",
+          "list": [
+            "Sheet 1 · Dec 18, 2026"
+          ],
+          "conflict": [],
+          "actions": 1
+        }
+      ],
+      "shortcut": 1,
+      "opened": 1,
+      "openedCorrect": true
+    },
+    {
+      "bauart": "test",
+      "which": "kurz",
+      "labels": [],
+      "rounds": [],
+      "parents": [
+        {
+          "lang": "de",
+          "list": [],
+          "conflict": [
+            "Einige Blätter sind ausgeblendet, weil Big Quest sie nicht eindeutig unterscheiden kann. Sie können ein neues Übungsblatt erstellen."
+          ],
+          "actions": 0
+        },
+        {
+          "lang": "en",
+          "list": [],
+          "conflict": [
+            "Some sheets are hidden because Big Quest can’t tell them apart. You can create a new practice sheet."
+          ],
+          "actions": 0
+        }
+      ],
+      "shortcut": 0
+    }
+  ],
+  "geometry": [
+    {
+      "tag": "Auswahl",
+      "lang": "kid",
+      "w": 320,
+      "theme": "light",
+      "size": 100,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ],
+        [
+          "A20FBC65",
+          1
+        ]
+      ],
+      "color": "rgb(27, 35, 51)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Auswahl",
+      "lang": "kid",
+      "w": 320,
+      "theme": "light",
+      "size": 150,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ],
+        [
+          "A20FBC65",
+          1
+        ]
+      ],
+      "color": "rgb(27, 35, 51)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Auswahl",
+      "lang": "kid",
+      "w": 320,
+      "theme": "dark",
+      "size": 100,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ],
+        [
+          "A20FBC65",
+          1
+        ]
+      ],
+      "color": "rgb(238, 243, 250)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Auswahl",
+      "lang": "kid",
+      "w": 320,
+      "theme": "dark",
+      "size": 150,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ],
+        [
+          "A20FBC65",
+          1
+        ]
+      ],
+      "color": "rgb(238, 243, 250)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Auswahl",
+      "lang": "kid",
+      "w": 390,
+      "theme": "light",
+      "size": 100,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ],
+        [
+          "A20FBC65",
+          1
+        ]
+      ],
+      "color": "rgb(27, 35, 51)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Auswahl",
+      "lang": "kid",
+      "w": 390,
+      "theme": "light",
+      "size": 150,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ],
+        [
+          "A20FBC65",
+          1
+        ]
+      ],
+      "color": "rgb(27, 35, 51)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Auswahl",
+      "lang": "kid",
+      "w": 390,
+      "theme": "dark",
+      "size": 100,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ],
+        [
+          "A20FBC65",
+          1
+        ]
+      ],
+      "color": "rgb(238, 243, 250)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Auswahl",
+      "lang": "kid",
+      "w": 390,
+      "theme": "dark",
+      "size": 150,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ],
+        [
+          "A20FBC65",
+          1
+        ]
+      ],
+      "color": "rgb(238, 243, 250)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Auswahl",
+      "lang": "kid",
+      "w": 820,
+      "theme": "light",
+      "size": 100,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ],
+        [
+          "A20FBC65",
+          1
+        ]
+      ],
+      "color": "rgb(27, 35, 51)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Auswahl",
+      "lang": "kid",
+      "w": 820,
+      "theme": "light",
+      "size": 150,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ],
+        [
+          "A20FBC65",
+          1
+        ]
+      ],
+      "color": "rgb(27, 35, 51)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Auswahl",
+      "lang": "kid",
+      "w": 820,
+      "theme": "dark",
+      "size": 100,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ],
+        [
+          "A20FBC65",
+          1
+        ]
+      ],
+      "color": "rgb(238, 243, 250)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Auswahl",
+      "lang": "kid",
+      "w": 820,
+      "theme": "dark",
+      "size": 150,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ],
+        [
+          "A20FBC65",
+          1
+        ]
+      ],
+      "color": "rgb(238, 243, 250)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Auswahl",
+      "lang": "kid",
+      "w": 1280,
+      "theme": "light",
+      "size": 100,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ],
+        [
+          "A20FBC65",
+          1
+        ]
+      ],
+      "color": "rgb(27, 35, 51)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Auswahl",
+      "lang": "kid",
+      "w": 1280,
+      "theme": "light",
+      "size": 150,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ],
+        [
+          "A20FBC65",
+          1
+        ]
+      ],
+      "color": "rgb(27, 35, 51)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Auswahl",
+      "lang": "kid",
+      "w": 1280,
+      "theme": "dark",
+      "size": 100,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ],
+        [
+          "A20FBC65",
+          1
+        ]
+      ],
+      "color": "rgb(238, 243, 250)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Auswahl",
+      "lang": "kid",
+      "w": 1280,
+      "theme": "dark",
+      "size": 150,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ],
+        [
+          "A20FBC65",
+          1
+        ]
+      ],
+      "color": "rgb(238, 243, 250)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Runde",
+      "lang": "kid",
+      "w": 320,
+      "theme": "light",
+      "size": 100,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ]
+      ],
+      "color": "rgb(27, 35, 51)",
+      "chip": [
+        284,
+        284,
+        34
+      ],
+      "documentOver": 0
+    },
+    {
+      "tag": "Runde",
+      "lang": "kid",
+      "w": 320,
+      "theme": "light",
+      "size": 150,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ]
+      ],
+      "color": "rgb(27, 35, 51)",
+      "chip": [
+        284,
+        284,
+        78
+      ],
+      "documentOver": 0
+    },
+    {
+      "tag": "Runde",
+      "lang": "kid",
+      "w": 320,
+      "theme": "dark",
+      "size": 100,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ]
+      ],
+      "color": "rgb(238, 243, 250)",
+      "chip": [
+        284,
+        284,
+        34
+      ],
+      "documentOver": 0
+    },
+    {
+      "tag": "Runde",
+      "lang": "kid",
+      "w": 320,
+      "theme": "dark",
+      "size": 150,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ]
+      ],
+      "color": "rgb(238, 243, 250)",
+      "chip": [
+        284,
+        284,
+        78
+      ],
+      "documentOver": 0
+    },
+    {
+      "tag": "Runde",
+      "lang": "kid",
+      "w": 390,
+      "theme": "light",
+      "size": 100,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ]
+      ],
+      "color": "rgb(27, 35, 51)",
+      "chip": [
+        354,
+        354,
+        34
+      ],
+      "documentOver": 0
+    },
+    {
+      "tag": "Runde",
+      "lang": "kid",
+      "w": 390,
+      "theme": "light",
+      "size": 150,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ]
+      ],
+      "color": "rgb(27, 35, 51)",
+      "chip": [
+        354,
+        354,
+        45
+      ],
+      "documentOver": 0
+    },
+    {
+      "tag": "Runde",
+      "lang": "kid",
+      "w": 390,
+      "theme": "dark",
+      "size": 100,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ]
+      ],
+      "color": "rgb(238, 243, 250)",
+      "chip": [
+        354,
+        354,
+        34
+      ],
+      "documentOver": 0
+    },
+    {
+      "tag": "Runde",
+      "lang": "kid",
+      "w": 390,
+      "theme": "dark",
+      "size": 150,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ]
+      ],
+      "color": "rgb(238, 243, 250)",
+      "chip": [
+        354,
+        354,
+        45
+      ],
+      "documentOver": 0
+    },
+    {
+      "tag": "Runde",
+      "lang": "kid",
+      "w": 820,
+      "theme": "light",
+      "size": 100,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ]
+      ],
+      "color": "rgb(27, 35, 51)",
+      "chip": [
+        213,
+        213,
+        34
+      ],
+      "documentOver": 0
+    },
+    {
+      "tag": "Runde",
+      "lang": "kid",
+      "w": 820,
+      "theme": "light",
+      "size": 150,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ]
+      ],
+      "color": "rgb(27, 35, 51)",
+      "chip": [
+        263,
+        263,
+        78
+      ],
+      "documentOver": 0
+    },
+    {
+      "tag": "Runde",
+      "lang": "kid",
+      "w": 820,
+      "theme": "dark",
+      "size": 100,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ]
+      ],
+      "color": "rgb(238, 243, 250)",
+      "chip": [
+        213,
+        213,
+        34
+      ],
+      "documentOver": 0
+    },
+    {
+      "tag": "Runde",
+      "lang": "kid",
+      "w": 820,
+      "theme": "dark",
+      "size": 150,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ]
+      ],
+      "color": "rgb(238, 243, 250)",
+      "chip": [
+        263,
+        263,
+        78
+      ],
+      "documentOver": 0
+    },
+    {
+      "tag": "Runde",
+      "lang": "kid",
+      "w": 1280,
+      "theme": "light",
+      "size": 100,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ]
+      ],
+      "color": "rgb(27, 35, 51)",
+      "chip": [
+        213,
+        213,
+        34
+      ],
+      "documentOver": 0
+    },
+    {
+      "tag": "Runde",
+      "lang": "kid",
+      "w": 1280,
+      "theme": "light",
+      "size": 150,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ]
+      ],
+      "color": "rgb(27, 35, 51)",
+      "chip": [
+        289,
+        289,
+        78
+      ],
+      "documentOver": 0
+    },
+    {
+      "tag": "Runde",
+      "lang": "kid",
+      "w": 1280,
+      "theme": "dark",
+      "size": 100,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ]
+      ],
+      "color": "rgb(238, 243, 250)",
+      "chip": [
+        213,
+        213,
+        34
+      ],
+      "documentOver": 0
+    },
+    {
+      "tag": "Runde",
+      "lang": "kid",
+      "w": 1280,
+      "theme": "dark",
+      "size": 150,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ]
+      ],
+      "color": "rgb(238, 243, 250)",
+      "chip": [
+        289,
+        289,
+        78
+      ],
+      "documentOver": 0
+    },
+    {
+      "tag": "Eltern",
+      "lang": "de",
+      "w": 320,
+      "theme": "light",
+      "size": 100,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ],
+        [
+          "A20FBC65",
+          1
+        ]
+      ],
+      "color": "rgb(27, 35, 51)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Eltern",
+      "lang": "de",
+      "w": 320,
+      "theme": "light",
+      "size": 150,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ],
+        [
+          "A20FBC65",
+          1
+        ]
+      ],
+      "color": "rgb(27, 35, 51)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Eltern",
+      "lang": "de",
+      "w": 320,
+      "theme": "dark",
+      "size": 100,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ],
+        [
+          "A20FBC65",
+          1
+        ]
+      ],
+      "color": "rgb(238, 243, 250)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Eltern",
+      "lang": "de",
+      "w": 320,
+      "theme": "dark",
+      "size": 150,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ],
+        [
+          "A20FBC65",
+          1
+        ]
+      ],
+      "color": "rgb(238, 243, 250)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Eltern",
+      "lang": "de",
+      "w": 390,
+      "theme": "light",
+      "size": 100,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ],
+        [
+          "A20FBC65",
+          1
+        ]
+      ],
+      "color": "rgb(27, 35, 51)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Eltern",
+      "lang": "de",
+      "w": 390,
+      "theme": "light",
+      "size": 150,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ],
+        [
+          "A20FBC65",
+          1
+        ]
+      ],
+      "color": "rgb(27, 35, 51)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Eltern",
+      "lang": "de",
+      "w": 390,
+      "theme": "dark",
+      "size": 100,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ],
+        [
+          "A20FBC65",
+          1
+        ]
+      ],
+      "color": "rgb(238, 243, 250)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Eltern",
+      "lang": "de",
+      "w": 390,
+      "theme": "dark",
+      "size": 150,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ],
+        [
+          "A20FBC65",
+          1
+        ]
+      ],
+      "color": "rgb(238, 243, 250)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Eltern",
+      "lang": "de",
+      "w": 820,
+      "theme": "light",
+      "size": 100,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ],
+        [
+          "A20FBC65",
+          1
+        ]
+      ],
+      "color": "rgb(27, 35, 51)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Eltern",
+      "lang": "de",
+      "w": 820,
+      "theme": "light",
+      "size": 150,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ],
+        [
+          "A20FBC65",
+          1
+        ]
+      ],
+      "color": "rgb(27, 35, 51)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Eltern",
+      "lang": "de",
+      "w": 820,
+      "theme": "dark",
+      "size": 100,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ],
+        [
+          "A20FBC65",
+          1
+        ]
+      ],
+      "color": "rgb(238, 243, 250)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Eltern",
+      "lang": "de",
+      "w": 820,
+      "theme": "dark",
+      "size": 150,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ],
+        [
+          "A20FBC65",
+          1
+        ]
+      ],
+      "color": "rgb(238, 243, 250)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Eltern",
+      "lang": "de",
+      "w": 1280,
+      "theme": "light",
+      "size": 100,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ],
+        [
+          "A20FBC65",
+          1
+        ]
+      ],
+      "color": "rgb(27, 35, 51)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Eltern",
+      "lang": "de",
+      "w": 1280,
+      "theme": "light",
+      "size": 150,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ],
+        [
+          "A20FBC65",
+          1
+        ]
+      ],
+      "color": "rgb(27, 35, 51)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Eltern",
+      "lang": "de",
+      "w": 1280,
+      "theme": "dark",
+      "size": 100,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ],
+        [
+          "A20FBC65",
+          1
+        ]
+      ],
+      "color": "rgb(238, 243, 250)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Eltern",
+      "lang": "de",
+      "w": 1280,
+      "theme": "dark",
+      "size": 150,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ],
+        [
+          "A20FBC65",
+          1
+        ]
+      ],
+      "color": "rgb(238, 243, 250)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Eltern",
+      "lang": "en",
+      "w": 320,
+      "theme": "light",
+      "size": 100,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ],
+        [
+          "A20FBC65",
+          1
+        ]
+      ],
+      "color": "rgb(27, 35, 51)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Eltern",
+      "lang": "en",
+      "w": 320,
+      "theme": "light",
+      "size": 150,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ],
+        [
+          "A20FBC65",
+          1
+        ]
+      ],
+      "color": "rgb(27, 35, 51)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Eltern",
+      "lang": "en",
+      "w": 320,
+      "theme": "dark",
+      "size": 100,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ],
+        [
+          "A20FBC65",
+          1
+        ]
+      ],
+      "color": "rgb(238, 243, 250)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Eltern",
+      "lang": "en",
+      "w": 320,
+      "theme": "dark",
+      "size": 150,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ],
+        [
+          "A20FBC65",
+          1
+        ]
+      ],
+      "color": "rgb(238, 243, 250)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Eltern",
+      "lang": "en",
+      "w": 390,
+      "theme": "light",
+      "size": 100,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ],
+        [
+          "A20FBC65",
+          1
+        ]
+      ],
+      "color": "rgb(27, 35, 51)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Eltern",
+      "lang": "en",
+      "w": 390,
+      "theme": "light",
+      "size": 150,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ],
+        [
+          "A20FBC65",
+          1
+        ]
+      ],
+      "color": "rgb(27, 35, 51)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Eltern",
+      "lang": "en",
+      "w": 390,
+      "theme": "dark",
+      "size": 100,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ],
+        [
+          "A20FBC65",
+          1
+        ]
+      ],
+      "color": "rgb(238, 243, 250)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Eltern",
+      "lang": "en",
+      "w": 390,
+      "theme": "dark",
+      "size": 150,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ],
+        [
+          "A20FBC65",
+          1
+        ]
+      ],
+      "color": "rgb(238, 243, 250)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Eltern",
+      "lang": "en",
+      "w": 820,
+      "theme": "light",
+      "size": 100,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ],
+        [
+          "A20FBC65",
+          1
+        ]
+      ],
+      "color": "rgb(27, 35, 51)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Eltern",
+      "lang": "en",
+      "w": 820,
+      "theme": "light",
+      "size": 150,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ],
+        [
+          "A20FBC65",
+          1
+        ]
+      ],
+      "color": "rgb(27, 35, 51)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Eltern",
+      "lang": "en",
+      "w": 820,
+      "theme": "dark",
+      "size": 100,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ],
+        [
+          "A20FBC65",
+          1
+        ]
+      ],
+      "color": "rgb(238, 243, 250)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Eltern",
+      "lang": "en",
+      "w": 820,
+      "theme": "dark",
+      "size": 150,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ],
+        [
+          "A20FBC65",
+          1
+        ]
+      ],
+      "color": "rgb(238, 243, 250)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Eltern",
+      "lang": "en",
+      "w": 1280,
+      "theme": "light",
+      "size": 100,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ],
+        [
+          "A20FBC65",
+          1
+        ]
+      ],
+      "color": "rgb(27, 35, 51)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Eltern",
+      "lang": "en",
+      "w": 1280,
+      "theme": "light",
+      "size": 150,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ],
+        [
+          "A20FBC65",
+          1
+        ]
+      ],
+      "color": "rgb(27, 35, 51)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Eltern",
+      "lang": "en",
+      "w": 1280,
+      "theme": "dark",
+      "size": 100,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ],
+        [
+          "A20FBC65",
+          1
+        ]
+      ],
+      "color": "rgb(238, 243, 250)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Eltern",
+      "lang": "en",
+      "w": 1280,
+      "theme": "dark",
+      "size": 150,
+      "over": 0,
+      "codeLines": [
+        [
+          "DBD2BDBB",
+          1
+        ],
+        [
+          "A20FBC65",
+          1
+        ]
+      ],
+      "color": "rgb(238, 243, 250)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Altbestand",
+      "lang": "de",
+      "w": 320,
+      "theme": "light",
+      "size": 100,
+      "over": 0,
+      "codeLines": [],
+      "color": "rgb(27, 35, 51)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Altbestand",
+      "lang": "de",
+      "w": 320,
+      "theme": "light",
+      "size": 150,
+      "over": 0,
+      "codeLines": [],
+      "color": "rgb(27, 35, 51)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Altbestand",
+      "lang": "de",
+      "w": 320,
+      "theme": "dark",
+      "size": 100,
+      "over": 0,
+      "codeLines": [],
+      "color": "rgb(238, 243, 250)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Altbestand",
+      "lang": "de",
+      "w": 320,
+      "theme": "dark",
+      "size": 150,
+      "over": 0,
+      "codeLines": [],
+      "color": "rgb(238, 243, 250)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Altbestand",
+      "lang": "de",
+      "w": 390,
+      "theme": "light",
+      "size": 100,
+      "over": 0,
+      "codeLines": [],
+      "color": "rgb(27, 35, 51)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Altbestand",
+      "lang": "de",
+      "w": 390,
+      "theme": "light",
+      "size": 150,
+      "over": 0,
+      "codeLines": [],
+      "color": "rgb(27, 35, 51)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Altbestand",
+      "lang": "de",
+      "w": 390,
+      "theme": "dark",
+      "size": 100,
+      "over": 0,
+      "codeLines": [],
+      "color": "rgb(238, 243, 250)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Altbestand",
+      "lang": "de",
+      "w": 390,
+      "theme": "dark",
+      "size": 150,
+      "over": 0,
+      "codeLines": [],
+      "color": "rgb(238, 243, 250)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Altbestand",
+      "lang": "de",
+      "w": 820,
+      "theme": "light",
+      "size": 100,
+      "over": 0,
+      "codeLines": [],
+      "color": "rgb(27, 35, 51)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Altbestand",
+      "lang": "de",
+      "w": 820,
+      "theme": "light",
+      "size": 150,
+      "over": 0,
+      "codeLines": [],
+      "color": "rgb(27, 35, 51)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Altbestand",
+      "lang": "de",
+      "w": 820,
+      "theme": "dark",
+      "size": 100,
+      "over": 0,
+      "codeLines": [],
+      "color": "rgb(238, 243, 250)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Altbestand",
+      "lang": "de",
+      "w": 820,
+      "theme": "dark",
+      "size": 150,
+      "over": 0,
+      "codeLines": [],
+      "color": "rgb(238, 243, 250)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Altbestand",
+      "lang": "de",
+      "w": 1280,
+      "theme": "light",
+      "size": 100,
+      "over": 0,
+      "codeLines": [],
+      "color": "rgb(27, 35, 51)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Altbestand",
+      "lang": "de",
+      "w": 1280,
+      "theme": "light",
+      "size": 150,
+      "over": 0,
+      "codeLines": [],
+      "color": "rgb(27, 35, 51)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Altbestand",
+      "lang": "de",
+      "w": 1280,
+      "theme": "dark",
+      "size": 100,
+      "over": 0,
+      "codeLines": [],
+      "color": "rgb(238, 243, 250)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Altbestand",
+      "lang": "de",
+      "w": 1280,
+      "theme": "dark",
+      "size": 150,
+      "over": 0,
+      "codeLines": [],
+      "color": "rgb(238, 243, 250)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Altbestand",
+      "lang": "en",
+      "w": 320,
+      "theme": "light",
+      "size": 100,
+      "over": 0,
+      "codeLines": [],
+      "color": "rgb(27, 35, 51)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Altbestand",
+      "lang": "en",
+      "w": 320,
+      "theme": "light",
+      "size": 150,
+      "over": 0,
+      "codeLines": [],
+      "color": "rgb(27, 35, 51)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Altbestand",
+      "lang": "en",
+      "w": 320,
+      "theme": "dark",
+      "size": 100,
+      "over": 0,
+      "codeLines": [],
+      "color": "rgb(238, 243, 250)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Altbestand",
+      "lang": "en",
+      "w": 320,
+      "theme": "dark",
+      "size": 150,
+      "over": 0,
+      "codeLines": [],
+      "color": "rgb(238, 243, 250)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Altbestand",
+      "lang": "en",
+      "w": 390,
+      "theme": "light",
+      "size": 100,
+      "over": 0,
+      "codeLines": [],
+      "color": "rgb(27, 35, 51)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Altbestand",
+      "lang": "en",
+      "w": 390,
+      "theme": "light",
+      "size": 150,
+      "over": 0,
+      "codeLines": [],
+      "color": "rgb(27, 35, 51)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Altbestand",
+      "lang": "en",
+      "w": 390,
+      "theme": "dark",
+      "size": 100,
+      "over": 0,
+      "codeLines": [],
+      "color": "rgb(238, 243, 250)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Altbestand",
+      "lang": "en",
+      "w": 390,
+      "theme": "dark",
+      "size": 150,
+      "over": 0,
+      "codeLines": [],
+      "color": "rgb(238, 243, 250)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Altbestand",
+      "lang": "en",
+      "w": 820,
+      "theme": "light",
+      "size": 100,
+      "over": 0,
+      "codeLines": [],
+      "color": "rgb(27, 35, 51)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Altbestand",
+      "lang": "en",
+      "w": 820,
+      "theme": "light",
+      "size": 150,
+      "over": 0,
+      "codeLines": [],
+      "color": "rgb(27, 35, 51)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Altbestand",
+      "lang": "en",
+      "w": 820,
+      "theme": "dark",
+      "size": 100,
+      "over": 0,
+      "codeLines": [],
+      "color": "rgb(238, 243, 250)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Altbestand",
+      "lang": "en",
+      "w": 820,
+      "theme": "dark",
+      "size": 150,
+      "over": 0,
+      "codeLines": [],
+      "color": "rgb(238, 243, 250)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Altbestand",
+      "lang": "en",
+      "w": 1280,
+      "theme": "light",
+      "size": 100,
+      "over": 0,
+      "codeLines": [],
+      "color": "rgb(27, 35, 51)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Altbestand",
+      "lang": "en",
+      "w": 1280,
+      "theme": "light",
+      "size": 150,
+      "over": 0,
+      "codeLines": [],
+      "color": "rgb(27, 35, 51)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Altbestand",
+      "lang": "en",
+      "w": 1280,
+      "theme": "dark",
+      "size": 100,
+      "over": 0,
+      "codeLines": [],
+      "color": "rgb(238, 243, 250)",
+      "documentOver": 0
+    },
+    {
+      "tag": "Altbestand",
+      "lang": "en",
+      "w": 1280,
+      "theme": "dark",
+      "size": 150,
+      "over": 0,
+      "codeLines": [],
+      "color": "rgb(238, 243, 250)",
+      "documentOver": 0
+    }
+  ],
+  "pdf": [
+    {
+      "index": 0,
+      "type": "Export",
+      "code": "A20FBC65",
+      "file": "Practice sheet 1 2026-12-18 A20FBC65.pdf",
+      "pages": 3,
+      "codePages": 2,
+      "labels": [
+        {
+          "page": 1,
+          "header": "My Practice Sheet Name: Mia Sheet 1 - Date: 2026-12-18 · A20FBC65 Be curious. Be brave. Keep growing. 1. Think about odd or even. Which number is even?"
+        },
+        {
+          "page": 3,
+          "header": "Answers – for grown-ups Sheet 1 of 2026-12-18 · A20FBC65. Your child enters the answers in Big Quest: Practice sheet > My sheets. 1. C – 842"
+        }
+      ]
+    },
+    {
+      "index": 0,
+      "type": "Druck",
+      "code": "A20FBC65",
+      "pages": 3,
+      "codePages": 2,
+      "labels": [
+        {
+          "page": 1,
+          "header": "My Practice Sheet Name: Mia Sheet 1 · Date: 2026-12-18 · A20FBC65 Be curious. Be brave. Keep growing. 1. Think about odd or even. Which number is even?"
+        },
+        {
+          "page": 3,
+          "header": "Answers – for grown-ups Sheet 1 · 2026-12-18 · A20FBC65 Your child enters the answers: Practice sheet → My sheets 1. C – 842"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "type": "Export",
+      "code": "DBD2BDBB",
+      "file": "Practice sheet 1 2026-12-18 DBD2BDBB.pdf",
+      "pages": 3,
+      "codePages": 2,
+      "labels": [
+        {
+          "page": 1,
+          "header": "My Practice Sheet Name: Mia Sheet 1 - Date: 2026-12-18 · DBD2BDBB Be curious. Be brave. Keep growing. 1. Think about odd or even. Which number is odd?"
+        },
+        {
+          "page": 3,
+          "header": "Answers – for grown-ups Sheet 1 of 2026-12-18 · DBD2BDBB. Your child enters the answers in Big Quest: Practice sheet > My sheets. 1. C – 347"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "type": "Druck",
+      "code": "DBD2BDBB",
+      "pages": 3,
+      "codePages": 2,
+      "labels": [
+        {
+          "page": 1,
+          "header": "My Practice Sheet Name: Mia Sheet 1 · Date: 2026-12-18 · DBD2BDBB Be curious. Be brave. Keep growing. 1. Think about odd or even. Which number is odd?"
+        },
+        {
+          "page": 3,
+          "header": "Answers – for grown-ups Sheet 1 · 2026-12-18 · DBD2BDBB Your child enters the answers: Practice sheet → My sheets 1. C – 347"
+        }
+      ]
+    }
+  ],
+  "help": [
+    {
+      "order": "AB",
+      "lang": "de",
+      "events": 14,
+      "counts": [
+        4,
+        2,
+        2
+      ],
+      "answers": [],
+      "status": "In Entwicklung",
+      "home": [
+        "💡 IDEEN FÜR ZU HAUSE\nSchreiben Sie 4.006 und 4.060 nebeneinander. Fragen Sie: „Welche Zahl ist größer? An welcher Stelle erkennst du das?“\nLesen Sie gemeinsam die Uhrzeit ab. Fragen Sie: „Wie spät ist es in 8 Minuten?“"
+      ]
+    },
+    {
+      "order": "AB",
+      "lang": "en",
+      "events": 14,
+      "counts": [
+        4,
+        2,
+        2
+      ],
+      "answers": [],
+      "status": "In development",
+      "home": [
+        "💡 IDEAS FOR HOME\nWrite 4,006 and 4,060 side by side. Ask, “Which number is greater? Which place tells you that?”\nRead the time on a clock together. Ask, “What time will it be in 8 minutes?”"
+      ]
+    },
+    {
+      "order": "BA",
+      "lang": "de",
+      "events": 14,
+      "counts": [
+        4,
+        2,
+        2
+      ],
+      "answers": [],
+      "status": "In Entwicklung",
+      "home": [
+        "💡 IDEEN FÜR ZU HAUSE\nSchreiben Sie 4.006 und 4.060 nebeneinander. Fragen Sie: „Welche Zahl ist größer? An welcher Stelle erkennst du das?“\nLesen Sie gemeinsam die Uhrzeit ab. Fragen Sie: „Wie spät ist es in 8 Minuten?“"
+      ]
+    },
+    {
+      "order": "BA",
+      "lang": "en",
+      "events": 14,
+      "counts": [
+        4,
+        2,
+        2
+      ],
+      "answers": [],
+      "status": "In development",
+      "home": [
+        "💡 IDEAS FOR HOME\nWrite 4,006 and 4,060 side by side. Ask, “Which number is greater? Which place tells you that?”\nRead the time on a clock together. Ask, “What time will it be in 8 minutes?”"
+      ]
+    }
+  ],
+  "findings": [],
+  "errors": [],
+  "chromium": "141.0.7390.37",
+  "complete": true,
+  "end": "2026-12-18T12:25:21.070Z"
+}

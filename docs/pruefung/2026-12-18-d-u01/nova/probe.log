@@ -1,0 +1,78 @@
+{
+  stored: 35,
+  done: 2,
+  seq: 13,
+  rejected: 0,
+  now: '2026-12-18T22:00:00.000Z',
+  title: 'Last synced at 10:00 PM\nⓘ',
+  child: 'A',
+  forecast: true
+}
+{
+  stored: 35,
+  done: 2,
+  seq: 13,
+  rejected: 0,
+  now: '2026-12-18T22:00:00.000Z',
+  title: 'Saved on this device. We’ll try again later. · Last synced at 10:00 PM\nⓘ',
+  child: 'A',
+  forecast: false
+}
+[
+  '<button type="button" class="info-btn bq-button bq-button--icon bq-button--text" data-help="abglei',
+  0,
+  '30.8px'
+]
+[
+  '<button type="button" class="bq-button btn small bq-button--small bq-button--secondary" data-pfirs',
+  0,
+  '28px'
+]
+[
+  '<button type="button" class="bq-button btn small bq-button--primary" data-backup="">Back up now</b',
+  554,
+  '32px'
+]
+[ '<a class="pquest-link bq-inline-link" ', 1020, '32px' ]
+{
+  stored: 35,
+  done: 2,
+  seq: 14,
+  rejected: 0,
+  now: '2026-12-18T22:00:00.000Z',
+  title: 'Last synced at 10:00 PM\nⓘ',
+  child: 'A',
+  forecast: true
+}
+tabs 2 [
+  0,
+  {
+    x: 313,
+    y: 341.484375,
+    width: 44,
+    height: 59.734375,
+    top: 341.484375,
+    right: 357,
+    bottom: 401.21875,
+    left: 313
+  },
+  '30.8px',
+  'rgb(59, 91, 219) solid 3px',
+  '2px'
+]
+tabs 2 [
+  485,
+  {
+    x: 144,
+    y: 390.65625,
+    width: 44,
+    height: 63.03125,
+    top: 390.65625,
+    right: 188,
+    bottom: 453.6875,
+    left: 144
+  },
+  '35.2px',
+  'rgb(59, 91, 219) solid 3px',
+  '2px'
+]

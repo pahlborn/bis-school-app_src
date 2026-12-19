@@ -38,7 +38,7 @@ test('overview: same subjects as the child, summary in words, colours explained,
   const kinderFaecher = await page.$$eval('#subjects button.subject .name', (n) => n.map((x) => x.textContent));
   await mitDaten(page, SERIEN);
   await elternOeffnen(page);
-  assert.deepEqual(await page.$$eval('#aboutBody [data-psubj]', (n) => n.map((x) => x.querySelector('strong')?.textContent||x.textContent)), kinderFaecher);
+  assert.deepEqual(await page.$$eval('#aboutBody [data-psubj]', (n) => n.map((x) => (x.querySelector('strong')?.textContent||x.textContent).trim())), kinderFaecher);
   assert.equal(await page.locator('#pSummary').count(),0,'approved duplicate removed');
   assert.match(await page.locator('#pGlance').innerText(),/⭐\s+Zuletzt geübte Themen mit sicherem Übungsstand\s+Rounding Road[^]*Capital Letters & Full Stops/);
   await page.locator('[data-psubj="science"]').click();await page.locator('[data-parent-quest="units"] > summary').click();assert.match(await page.locator('[data-parent-quest="units"]').innerText(),/Requires support \(RS\)|Consolidating \(C\)/);assert.ok((await page.locator('[data-parent-quest="units"]').textContent()).includes('Wie viel wiegen beide zusammen in Kilogramm?'));await page.locator('#pBack').click();

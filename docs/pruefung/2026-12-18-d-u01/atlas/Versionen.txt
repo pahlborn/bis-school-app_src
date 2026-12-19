@@ -1,0 +1,10 @@
+AGENTS.md acd21d40ebab9173514d4ab2be585a03a3fd50cb https://github.com/pahlborn/agentarium/blob/6b321cdfbfd12bd53513593101fe8397f84bbdff/AGENTS.md
+ATLAS-EL-R03.md 9126a53ee09e8408920bccd8742e7ffeb24906f2 https://github.com/pahlborn/agentarium/blob/6b321cdfbfd12bd53513593101fe8397f84bbdff/ATLAS-ENTWICKLUNGSLEITFADEN.md
+BQ-AGENTS.md 7099b795d65afa54355be021da6be4e968b5216a https://github.com/pahlborn/bis-school-app_src/blob/236c22d5eae27daf47ad4c161163e3b600901eb1/AGENTS.md
+BQ-REGISTER.md cd23425cc20707b1fe7289428a3df98f87318f49 https://github.com/pahlborn/bis-school-app_src/blob/236c22d5eae27daf47ad4c161163e3b600901eb1/docs/kompetenzen/REGISTER.md
+BQ-textleitlinie.md 09b7640df6b8aa047786568fdb76a333e38a0379 https://github.com/pahlborn/bis-school-app_src/blob/236c22d5eae27daf47ad4c161163e3b600901eb1/docs/konzept/textleitlinie.md
+R03.md e210ddea09ce72109d3e6d73d67fc96dcd18263e https://github.com/pahlborn/bis-school-app_src/blob/2e5af3d1442f42890b132bea399b055ca586a355/docs/konzept/entscheidungen/459/R03.md
+R07.30.html 5a4694218412a4b1110d5c859c7346ea6e696680 https://github.com/pahlborn/bis-school-app_src/blob/bab4dd58e0b95371cc9b6c62252e0dc566e3abb7/docs/styleguide/stand-8/Big-Quest-Styleguide-8-Doku-R07.30.html
+Rollen-R01a.md e0d09e8ee852d9883426321587dc30772f3e176f https://github.com/pahlborn/bis-school-app_src/blob/a53a87970b83823be88b6f9bf255c033a8c36d72/docs/konzept/atlas-rollen-auftragsvorlage-R01.md
+process.md 43d5255577ff77fc27f997fafee21a51a4561769 https://github.com/pahlborn/agentarium/blob/6b321cdfbfd12bd53513593101fe8397f84bbdff/governance/agentarium-process-v1.4.md
+rulebook.md 19c1d630760ea67408394dd63ce65b6ce2877876 https://github.com/pahlborn/agentarium/blob/6b321cdfbfd12bd53513593101fe8397f84bbdff/governance/agentarium-rulebook-v1.4.md

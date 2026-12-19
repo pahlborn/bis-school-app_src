@@ -1,0 +1,24 @@
+de-390-16-light-during-keyboard-delta failed menu,focus,once 2026-12-18T17:05:50.437Z
+de-390-16-light-during-keyboard-steady passed  2026-12-18T17:05:59.342Z
+de-390-16-light-during-mouse-delta failed menu,once 2026-12-18T17:06:09.619Z
+de-390-16-light-during-mouse-steady failed menu 2026-12-18T17:06:17.966Z
+de-390-16-light-during-touch-delta failed menu,once 2026-12-18T17:06:27.245Z
+de-390-16-light-during-touch-steady passed  2026-12-18T17:06:34.704Z
+de-390-16-light-during-none-delta failed menu 2026-12-18T17:06:43.219Z
+de-390-16-light-during-none-steady passed  2026-12-18T17:06:51.841Z
+de-390-16-light-before-keyboard-delta failed menu,focus,once 2026-12-18T17:07:01.820Z
+de-390-16-light-before-keyboard-steady passed  2026-12-18T17:07:11.936Z
+de-390-16-light-before-mouse-delta failed menu,once 2026-12-18T17:07:26.511Z
+de-390-16-light-before-mouse-steady invalid locator.waitFor: Timeout 7500ms exceeded. 2026-12-18T17:07:37.289Z
+de-390-16-light-before-touch-delta failed menu,once 2026-12-18T17:07:50.359Z
+de-390-16-light-before-touch-steady passed  2026-12-18T17:08:02.342Z
+de-390-16-light-before-none-delta failed menu 2026-12-18T17:08:14.619Z
+de-390-16-light-before-none-steady passed  2026-12-18T17:08:25.867Z
+de-390-16-light-after-keyboard-delta passed  2026-12-18T17:08:38.965Z
+de-390-16-light-after-keyboard-steady passed  2026-12-18T17:08:52.026Z
+de-390-16-light-after-mouse-delta failed menu 2026-12-18T17:09:05.230Z
+de-390-16-light-after-mouse-steady failed menu 2026-12-18T17:09:18.533Z
+de-390-16-light-after-touch-delta passed  2026-12-18T17:09:32.608Z
+de-390-16-light-after-touch-steady passed  2026-12-18T17:09:44.297Z
+de-390-16-light-after-none-delta passed  2026-12-18T17:09:57.124Z
+de-390-16-light-after-none-steady passed  2026-12-18T17:10:07.917Z

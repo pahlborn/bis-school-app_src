@@ -1,0 +1,40 @@
+Gruppe,GitHub-Job,Logzeile G01,Quelle G01,Prüfung,Ursache,Gegenprobe,Protokoll,Zeile
+verify (2),155371053201,1040,tests/elternbereich-f1.test.mjs:67:1,"T5/T7/T12 help per role: short, links into ⚙ that exist and open, no struck-out sentences",K1,ok,g02local.log,79
+verify (2),155371053201,1823,tests/lieferung6-hinweisfarben.test.mjs:10:1,L6 Hinweisfarben exact approved source/CSS inverses reject paint and behavior counterexamples,Q1,ok,g02local.log,109
+verify (2),155371053201,1970,tests/module/eltern-styleguide-teil2-guard.test.mjs:11:1,Teil2 exact additive presentation inverse retains every original pin and rejects every changed hunk and security neighbor,Q1,ok,g01five.log,49
+verify (2),155371053201,23220,tests/module/f017-guard.test.mjs:7:1,"#467 F-017 · protect the entire source, including neighbours and individual functions",Q1,ok,g02local.log,259
+verify (2),155371053201,23250,tests/module/glance-guard.test.mjs:8:1,"#446 · exact overview changes, preserving every historical source guard",Q1,ok,g02local.log,271
+verify (2),155371053201,23330,tests/module/lieferung6-e1.test.mjs:33:1,E1 exact inverse rejects role/count/completion counterfaults; admission and validation sources stay byte-identical,Q1,ok,g02local.log,289
+verify (2),155371053201,23560,tests/module/stand7-guard.test.mjs:8:1,"#440 · exact Stand 7 changes, preserving every historical source guard",Q1,ok,g02local.log,325
+verify (2),155371053201,23665,tests/paket-s-teil3-schritt1.test.mjs:77:1,HISTORICAL 0.164 to merged 0.165: retained words/numbers/fields outside fully checked STEP2 components; original paint counterproof remains,X,ok,g02local.log,349
+verify (4),155371053214,1021,tests/module/d-u01.test.mjs:14:1,"#456 · D-U01 exact N01 inverse, including negative controls",Q2,ok,g02local.log,139
+verify (4),155371053214,1170,tests/module/f018-guard.test.mjs:7:1,"#440 F-018 · protect the entire source, including neighbours and individual functions",Q1,ok,g02local.log,265
+verify (1),155371053303,842,tests/eltern-styleguide-teil1.test.mjs:177:1,"Teil1 exact inverse restores every baseline byte and rejects parent, child and neighboring mutations",Q1,ok,g02local.log,35
+verify (1),155371053303,21942,tests/eltern-styleguide-teil1.test.mjs:220:1,"11 December addendum: exact scoped inverse restores a072 and rejects text, deletion-neighbor and protected mutations",Q1,ok,g02local.log,41
+verify (1),155371053303,43359,tests/module/bq-sync-001-guard.test.mjs:8:1,"SYNC-001 · exact technical changes, preserving every historical source guard",Q1,ok,g02local.log,127
+verify (1),155371053303,43379,tests/module/eltern-styleguide-teil1-guard.test.mjs:6:1,"Teil1 exact parent presentation inverse restores7d4; question, F012, storage/security and neighbor mutations still fail",Q1,ok,g01five.log,43
+verify (1),155371053303,64849,tests/module/i01-guard.test.mjs:16:1,I01 · beide Quellprüfungen erkennen nur die gemeinsame Fassung nach F-019,Q1,ok,g02local.log,277
+verify (1),155371053303,64887,tests/module/i01-guard.test.mjs:86:1,"K01 · #478 plus exactly the two approved #479 regions, in both directions",Q1,ok,g02local.log,283
+verify (1),155371053303,64976,tests/module/nacharbeit-433-guard.test.mjs:8:1,"#433 · exact correction changes, preserving every historical source guard",Q1,ok,g02local.log,301
+verify (5),155371053334,821,tests/evaluation-eltern-browser.test.mjs:941:1,EV4 child guard: changing the actual child selection invalidates capture and a pending native reply,E4,ok,g02local.log,91
+verify (5),155371053334,973,tests/evaluation-eltern-browser.test.mjs:1309:1,EV6 child switch: notice and remap preview of the first child do not carry over to the second child,E6,ok,g02local.log,97
+verify (5),155371053334,1261,tests/module/anzeigenamen-guard.test.mjs:8:1,Display-name source delta is exact; every changed hunk and every security neighbor remains guarded,Q1,ok,g02local.log,121
+verify (5),155371053334,1436,tests/module/f011.test.mjs:43:1,"F011 exact inverse restores every original source byte and rejects deadline, write-authority and body-timeout counterfaults",Q1,ok,g02local.log,253
+verify (5),155371053334,1900,tests/module/settings-guard.test.mjs:10:1,"#451 · exact settings and help changes, preserving every historical source guard",Q1,ok,g02local.log,313
+verify (5),155371053334,1920,tests/module/settings-guard.test.mjs:36:1,#451 + #453 · removing the menu preserves the confirmed forecast until the overview is reversed,Q1,ok,g02local.log,319
+verify (5),155371053334,2104,tests/module/ui-010.test.mjs:11:1,#456 · only the seven disclosure selectors and the teacher icon differ from #454 on main,Q1,ok,g02local.log,337
+verify (3),155371053408,695,tests/eltern-styleguide-teil3.test.mjs:76:1,"Teil3 exact additive inverse restores baseline and rejects old combined structure, changed permission sinks and protected neighbors",Q1,ok,g01two.log,9
+verify (3),155371053408,22038,tests/lieferung6-nachtrag.test.mjs:9:1,L6 addendum exact approved inverses and no-container transforms retain fault sensitivity,Q1,ok,g02local.log,115
+verify (3),155371053408,22312,tests/module/bq-sync-002-guard.test.mjs:8:1,"SYNC-002 · exact presentation changes, preserving every historical source guard",Q1,ok,g02local.log,133
+verify (3),155371053408,23869,tests/paket-s-teil3-schritt2.test.mjs:97:1,"STEP2 restored full selected-child name and original version explanation retain canonical roles, content and fault sensitivity",X,ok,g02local.log,356
+verify (3),155371053408,23904,tests/paket-s-teil3-schritt2.test.mjs:146:1,STEP2 Settings root keeps the exact child scope with a child and no invented child after completed last-child deletion,X,ok,g02local.log,362
+verify (3),155371053408,24268,tests/ui-korrektur-erhalt.test.mjs:16:1,"HISTORICAL through Stand 6 · UI 0.165 to 0.165.1: retained rendered facts, actions and logical fields with only ID-scoped approved projections",Q1,ok,g01five.log,55
+verify (6),155371053480,571,tests/advent.test.mjs:62:1,original question objects and approved artwork retain their exact provenance,Q1,ok,g02local.log,3
+verify (6),155371053480,599,tests/advent.test.mjs:78:1,STEP1/STEP2 complete style baseline rejects neighbor/title/link/canonical changes and keeps Advent provenance,Q1,ok,g02local.log,9
+verify (6),155371053480,715,tests/eltern-styleguide-c20.test.mjs:13:1,C20 exact source and guide bounds preserve prior guards and reject legacy fallback and unauthorized guide neighbors,Q1,ok,g01two.log,3
+verify (6),155371053480,21957,tests/elternbereich-e2.test.mjs:64:1,"E2a maths: shortened ""How to help"" in the parts of 5.11, German and English",M,ok,g02local.log,73
+verify (6),155371053480,22837,tests/module/n01.test.mjs:13:1,#477 N01 · only the pinned presentation bytes and functions project to K01,Q1,ok,g02local.log,295
+verify (6),155371053480,22875,tests/module/profilkonflikt-436-guard.test.mjs:8:1,"#436 · exact profile conflict changes, preserving every historical source guard",Q1,ok,g02local.log,307
+verify (6),155371053480,23088,tests/module/u01-guard.test.mjs:10:1,#477 · only exact U01 sources and methods project to the reviewed I01 input,Q1,ok,g02local.log,331
+verify (6),155371053480,23114,tests/module/ui-011-guard.test.mjs:7:1,"#457 · protect the entire source, including neighbours and individual functions",Q1,ok,g02local.log,343
+verify (6),155371053480,23162,tests/paket3-schritt1.test.mjs:35:1,"parent overview, fixed quest order, unlock/undo, focus transition and available concept destinations",K2,ok,g02local.log,368

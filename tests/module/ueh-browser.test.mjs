@@ -63,7 +63,7 @@ async function setup(t,width){
 const activate=async target=>{await target.focus();await target.press('Enter');};
 const data=(name,rows)=>({name,due:rows.map(r=>r.entry),attempts:rows.map(r=>r.row),
   ev:{numbers:rows.map(r=>[r.row.day,2,0,false])}});
-async function verify(p,lang,name,expected){
+async function verify(p,lang,name,expected,reviewCount=expected.length){
   const de=lang==='de',help=p.locator(card+' details.phelpq'),summary=help.locator(':scope > summary');
   const status=summary.locator('[data-ueh-status]');
   assert.equal(await help.evaluate(e=>e.open),false);
@@ -78,6 +78,22 @@ async function verify(p,lang,name,expected){
   await activate(summary);
   assert.ok(await help.evaluate(e=>e.open&&e.scrollWidth<=e.clientWidth+1));
   assert.ok(await summary.evaluate(e=>document.activeElement===e));
+  // F-020 compares both sections at once. The practice details keep the
+  // complete review count, and only the help displays concrete examples.
+  const practice=p.locator(card+' details.pbasis');
+  if(reviewCount){
+    await activate(practice.locator(':scope > summary'));
+    assert.ok(await practice.evaluate(e=>e.open));
+    assert.ok(await help.evaluate(e=>e.open));
+    const text=de?`Wiederholungen · ${reviewCount} Wiederholung${reviewCount===1?'':'en'} offen`:
+      `Reviews · ${reviewCount} review${reviewCount===1?'':'s'} open`;
+    assert.equal(await practice.getByText(text,{exact:true}).count(),1);
+    assert.equal(await practice.locator('[data-ueh-example],[data-ueh-first],[data-ueh-answer]').count(),0);
+    await activate(practice.locator(':scope > summary'));
+    await summary.focus();
+  }else{
+    assert.doesNotMatch((await practice.allTextContents()).join(''),/Wiederholungen ·|Reviews ·/);
+  }
   await checkStatus();
   assert.equal(await help.locator('[data-ueh-intro]').count(),Number(expected.length>0));
   assert.equal(await help.locator('aside[data-ueh-example]').count(),expected.length);
@@ -100,6 +116,52 @@ async function verify(p,lang,name,expected){
   await checkStatus();
 }
 
+async function returnToOverview(t,p,read,baseline,{width,lang,n}){
+  // The dialog loses [open] before the app's native close listener restores focus.
+  const state=await p.locator('#sheetDlg').evaluateHandle((dialog,withSheet)=>{
+    const result={closed:false,restored:null,enterTarget:null};
+    if(withSheet)dialog.addEventListener('close',event=>{
+      result.closed=event.isTrusted;
+      result.restored=document.activeElement.id;
+    },{once:true});
+    return result;
+  },n===3);
+  const sheets=({sheetNo,sheets})=>({sheetNo,count:sheets?.length||0,ids:(sheets||[]).map(sheet=>sheet.id)});
+  const expected=sheets(baseline);
+  const snapshot=async phase=>{
+    const actual=sheets(await read(a));
+    const ui=await state.evaluate(result=>({...result,route:location.hash.split('?')[0],
+      open:document.querySelector('#sheetDlg').open,focus:document.activeElement.id||document.activeElement.tagName}));
+    t.diagnostic(JSON.stringify({width,lang,n,phase,...ui,...actual}));
+    return {ui,actual};
+  };
+  try{
+    if(n===3){
+      await activate(p.locator('#sheetClose'));
+      await p.waitForFunction(result=>result.closed&&!document.querySelector('#sheetDlg').open&&
+        document.activeElement.matches('[data-psheetq=numbers]'),state,{timeout:5000});
+    }
+    await p.locator('#pBack').focus({timeout:5000});
+    const beforeEnter=await snapshot('before Enter');
+    assert.deepEqual(beforeEnter.actual,expected);
+    assert.equal(beforeEnter.ui.focus,'pBack');
+    await state.evaluate(result=>document.addEventListener('keydown',event=>{
+      if(event.key==='Enter')result.enterTarget=event.target.id;
+    },{capture:true,once:true}));
+    await p.keyboard.press('Enter');
+    await p.locator('[data-psubj=maths]').waitFor({timeout:5000});
+    const returned=await snapshot('after Enter');
+    assert.equal(returned.ui.enterTarget,'pBack');
+    assert.equal(returned.ui.open,false);
+    assert.deepEqual(returned.actual,expected);
+  }catch(error){
+    await snapshot('failure').catch(e=>t.diagnostic('Snapshot failed '+e.message));
+    throw error;
+  }finally{
+    await state.dispose().catch(e=>t.diagnostic('Handle disposal failed '+e.message));
+  }
+}
+
 for(const width of [390,1280])test('U01 Z01–09 · '+width+' · DE/US, 0/1/2, selection, names, keyboard and actions',async t=>{
   const {p,fehler,set,read,login}=await setup(t,width);
   const x=examples();
@@ -116,7 +178,8 @@ for(const width of [390,1280])test('U01 Z01–09 · '+width+' · DE/US, 0/1/2, s
       const before=await read(a);
       await activate(p.locator('[data-psubj=maths]'));
       await activate(p.locator(card+' > summary'));
-      await verify(p,lang,name,x.slice(0,n).slice(-2));
+      await verify(p,lang,name,x.slice(0,n).slice(-2),n);
+      let baseline=before;
       if(n===3){
         await p.keyboard.press('Tab');
         assert.ok(await p.locator('[data-ppreview=numbers]').evaluate(e=>e===document.activeElement));
@@ -135,10 +198,9 @@ for(const width of [390,1280])test('U01 Z01–09 · '+width+' · DE/US, 0/1/2, s
         assert.equal(sheet.items.length,6);
         assert.ok(sheet.items.every(item=>item.q.world==='numbers'&&item.res===null));
         assert.deepEqual(after,{...before,sheetNo:after.sheetNo,sheets:after.sheets});
-        await activate(p.locator('#sheetClose'));
+        baseline=after;
       }else assert.deepEqual(await read(a),before);
-      await activate(p.locator('#pBack'));
-      await p.locator('[data-psubj=maths]').waitFor();
+      await returnToOverview(t,p,read,baseline,{width,lang,n});
     }
     await elternKindWaehlen(p,b);
     await activate(p.locator('[data-psubj=maths]'));
@@ -168,7 +230,7 @@ test('U01 Z03–05 · later success, unmatched evidence and teacher access',asyn
     if(user===school)assert.equal(await p.locator('[data-parent-quest],.phelpq,[data-ueh-example]').count(),0);
     else{
       await p.locator(card+'[open]').waitFor();
-      await verify(p,'de','Alpha',[x[0]]);
+      await verify(p,'de','Alpha',[x[0]],seed.due.length);
       assert.equal(await p.locator('[data-psheetq]').count(),0);
       assert.ok(await p.locator('[data-ppreview=numbers]').isVisible());
     }

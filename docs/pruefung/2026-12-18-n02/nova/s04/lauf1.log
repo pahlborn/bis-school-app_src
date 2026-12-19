@@ -1,0 +1,18 @@
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ '03fa87ffc7bfb6c78bbb30c2a890d1ef26d96e19f5c1ade5bdff9d0e001debeb'
+- '2b708d6242a733f5a0a0a8390cad69c99f84c74b8aa44b17e7b7e58cfbeb234a'
+
+    at check (file:///workspace/work/u01/n02/nova/s04/t04.mjs:17:10)
+    at probe (file:///workspace/work/u01/n02/nova/s04/t04.mjs:117:20)
+    at async Promise.all (index 1)
+    at async file:///workspace/work/u01/n02/nova/s04/t04.mjs:121:2 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '03fa87ffc7bfb6c78bbb30c2a890d1ef26d96e19f5c1ade5bdff9d0e001debeb',
+  expected: '2b708d6242a733f5a0a0a8390cad69c99f84c74b8aa44b17e7b7e58cfbeb234a',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+undefined 24 2026-12-18T12:44:37.856Z

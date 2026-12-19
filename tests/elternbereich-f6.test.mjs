@@ -91,13 +91,16 @@ test('T5/T12/T17 final pass over all grown-ups texts (DE/EN); activity summary o
     for (const w of NUR_DATENSCHUTZ) assert.ok(!alles.includes(w), `${lang}: only in privacy: ${w}`);
     assert.ok(NUR_DATENSCHUTZ.some((w) => datenschutz.includes(w)), `${lang}: … and there it is`);
     // T5: find the quoted destinations, including the quest help heading without an icon.
-    const orte = [...(hilfe + '\n' + infos.join('\n')).matchAll(/[„“]((?:📖|⚙️|💡|🎯|🔐|💾|🤝|🏫|👧|🛠|ℹ️|📄|So können Sie |How you can help )[^“”„]*?)(?:\s→[^“”]*)?[“”]/g)].map((m) => m[1].trim());
+    const orte = [...(hilfe + '\n' + infos.join('\n')).matchAll(/[„“]((?:📖|⚙️|💡|🎯|🔐|💾|🤝|🏫|👧|🛠|ℹ️|📄|So können Sie |How you can help |Aufgabensteuerung|Practice settings)[^“”„]*?)(?:\s→[^“”]*)?[“”]/g)].map((m) => m[1].trim());
     // #477 N01-04: require a real title from a quest, not just another match in the help page itself.
     const expected = lang === 'de' ? 'So können Sie Ihrem Kind helfen' : 'How you can help your child';
     assert.deepEqual([...hilfetitel], [expected]);
     assert.ok(hilfe.includes(lang === 'de' ? '„' + expected + '“' : '“' + expected + '”'));
     assert.doesNotMatch(hilfe, /💡 (So helfen Sie|How you can help)/);
     assert.ok(orte.includes(expected));
+    const settings=lang==='de'?'Aufgabensteuerung':'Practice settings';
+    assert.ok(orte.includes(settings));
+    assert.ok(!orte.includes('🎯 '+settings));
     assert.ok(orte.length >= 3, `${lang}: places found in help/ⓘ: ${orte.join(' | ')}`);
     for (const o of new Set(orte)) assert.ok(seiten.includes(o), `${lang}: place named in help/ⓘ exists: „${o}“; actual start: ${seiten.slice(0,800)}`);
   }

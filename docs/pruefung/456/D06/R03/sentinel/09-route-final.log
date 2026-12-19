@@ -1,0 +1,9 @@
+{"date":"2026-12-19T08:36:21.690Z","app":"/workspace/work/d06r03/work","expectedHead":"fe222c9047286450541a7308538de87206e24dff","expectedIndex":"b676ac3ba0b13b6afb396ba8cf82991c92e63272fc1018c038cf7e6b758c0b6d","node":"v22.24.0"}
+{"practice":false,"phase":"overview-before","path":"#eltern","rightChild":false,"active":"","notice":null,"back":false,"target":true,"openTopicHelp":false,"numbers":false,"attempts":0}
+{"practice":false,"phase":"subject-after-tap","path":"#eltern/fach/maths","rightChild":true,"active":"","notice":null,"back":true,"target":false,"openTopicHelp":false,"numbers":true,"attempts":0}
+{"practice":false,"phase":"authorized-topic-help","path":"#eltern/fach/maths","rightChild":true,"active":"","notice":null,"back":true,"target":false,"openTopicHelp":true,"numbers":true,"attempts":0}
+{"practice":false,"phase":"overview-after-child-selection","path":"#eltern","rightChild":true,"active":"pKidTrigger","notice":null,"back":false,"target":true,"openTopicHelp":false,"numbers":false,"attempts":0}
+{"practice":true,"phase":"overview-before","path":"#eltern","rightChild":false,"active":"","notice":null,"back":false,"target":true,"openTopicHelp":false,"numbers":false,"attempts":1}
+{"practice":true,"phase":"subject-after-tap","path":"#eltern/fach/maths","rightChild":true,"active":"","notice":null,"back":true,"target":false,"openTopicHelp":false,"numbers":true,"attempts":1}
+{"practice":true,"phase":"authorized-topic-help","path":"#eltern/fach/maths","rightChild":true,"active":"","notice":null,"back":true,"target":false,"openTopicHelp":true,"numbers":true,"attempts":1}
+{"practice":true,"phase":"overview-after-child-selection","path":"#eltern","rightChild":true,"active":"pKidTrigger","notice":null,"back":false,"target":true,"openTopicHelp":false,"numbers":false,"attempts":1}

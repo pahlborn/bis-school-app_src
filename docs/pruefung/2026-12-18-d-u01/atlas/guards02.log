@@ -1,0 +1,160 @@
+TAP version 13
+# Subtest: Display-name source delta is exact; every changed hunk and every security neighbor remains guarded
+ok 1 - Display-name source delta is exact; every changed hunk and every security neighbor remains guarded
+  ---
+  duration_ms: 882.223963
+  type: 'test'
+  ...
+# Subtest: SYNC-001 · exact technical changes, preserving every historical source guard
+ok 2 - SYNC-001 · exact technical changes, preserving every historical source guard
+  ---
+  duration_ms: 1565.150591
+  type: 'test'
+  ...
+# Subtest: SYNC-002 · exact presentation changes, preserving every historical source guard
+ok 3 - SYNC-002 · exact presentation changes, preserving every historical source guard
+  ---
+  duration_ms: 8167.668875
+  type: 'test'
+  ...
+# Subtest: Teil1 exact parent presentation inverse restores7d4; question, F012, storage/security and neighbor mutations still fail
+ok 4 - Teil1 exact parent presentation inverse restores7d4; question, F012, storage/security and neighbor mutations still fail
+  ---
+  duration_ms: 11268.003653
+  type: 'test'
+  ...
+# Subtest: Teil1 previously protected helpers allow only exact presentation edits; child worksheet markup and adjacent logic remain pinned
+ok 5 - Teil1 previously protected helpers allow only exact presentation edits; child worksheet markup and adjacent logic remain pinned
+  ---
+  duration_ms: 763.117934
+  type: 'test'
+  ...
+# Subtest: Teil1 retains the exact baseline native capability predicate and iPad/Toddle visibility guards
+ok 6 - Teil1 retains the exact baseline native capability predicate and iPad/Toddle visibility guards
+  ---
+  duration_ms: 4.22456
+  type: 'test'
+  ...
+# Subtest: Teil2 exact additive presentation inverse retains every original pin and rejects every changed hunk and security neighbor
+ok 7 - Teil2 exact additive presentation inverse retains every original pin and rejects every changed hunk and security neighbor
+  ---
+  duration_ms: 14809.254872
+  type: 'test'
+  ...
+# Subtest: \#467 F-017 · protect the entire source, including neighbours and individual functions
+ok 8 - \#467 F-017 · protect the entire source, including neighbours and individual functions
+  ---
+  duration_ms: 729.122444
+  type: 'test'
+  ...
+# Subtest: \#440 F-018 · protect the entire source, including neighbours and individual functions
+ok 9 - \#440 F-018 · protect the entire source, including neighbours and individual functions
+  ---
+  duration_ms: 526.286641
+  type: 'test'
+  ...
+# Subtest: \#446 · exact overview changes, preserving every historical source guard
+ok 10 - \#446 · exact overview changes, preserving every historical source guard
+  ---
+  duration_ms: 950.051508
+  type: 'test'
+  ...
+# Subtest: I01 · beide Quellprüfungen erkennen nur die gemeinsame Fassung nach F-019
+ok 11 - I01 · beide Quellprüfungen erkennen nur die gemeinsame Fassung nach F-019
+  ---
+  duration_ms: 1095.419263
+  type: 'test'
+  ...
+# Subtest: I01 · beide Funktionsmengen greifen gemeinsam und schützen auch die Schnittstelle
+ok 12 - I01 · beide Funktionsmengen greifen gemeinsam und schützen auch die Schnittstelle
+  ---
+  duration_ms: 765.79485
+  type: 'test'
+  ...
+# Subtest: \#474 · only the approved parent help and its CSS differ from \#475
+ok 13 - \#474 · only the approved parent help and its CSS differ from \#475
+  ---
+  duration_ms: 369.375476
+  type: 'test'
+  ...
+# Subtest: K01 · \#478 plus exactly the two approved \#479 regions, in both directions
+ok 14 - K01 · \#478 plus exactly the two approved \#479 regions, in both directions
+  ---
+  duration_ms: 1954.298063
+  type: 'test'
+  ...
+# Subtest: K01 · mutations to either feature survive the combined function guards
+ok 15 - K01 · mutations to either feature survive the combined function guards
+  ---
+  duration_ms: 348.100978
+  type: 'test'
+  ...
+# Subtest: \#477 N01 · only the pinned presentation bytes and functions project to K01
+ok 16 - \#477 N01 · only the pinned presentation bytes and functions project to K01
+  ---
+  duration_ms: 867.558833
+  type: 'test'
+  ...
+# Subtest: \#477 N01 T03 · use verified hands only, including elapsed time and the 12 to 1 boundary
+ok 17 - \#477 N01 T03 · use verified hands only, including elapsed time and the 12 to 1 boundary
+  ---
+  duration_ms: 266.344415
+  type: 'test'
+  ...
+# Subtest: \#477 N01 T04 · no stale name, account fallback or markup in quest links
+ok 18 - \#477 N01 T04 · no stale name, account fallback or markup in quest links
+  ---
+  duration_ms: 325.005293
+  type: 'test'
+  ...
+# Subtest: \#433 · exact correction changes, preserving every historical source guard
+ok 19 - \#433 · exact correction changes, preserving every historical source guard
+  ---
+  duration_ms: 1403.364495
+  type: 'test'
+  ...
+# Subtest: \#436 · exact profile conflict changes, preserving every historical source guard
+ok 20 - \#436 · exact profile conflict changes, preserving every historical source guard
+  ---
+  duration_ms: 807.840582
+  type: 'test'
+  ...
+# Subtest: \#451 · exact settings and help changes, preserving every historical source guard
+ok 21 - \#451 · exact settings and help changes, preserving every historical source guard
+  ---
+  duration_ms: 4713.292589
+  type: 'test'
+  ...
+# Subtest: \#451 + \#453 · removing the menu preserves the confirmed forecast until the overview is reversed
+ok 22 - \#451 + \#453 · removing the menu preserves the confirmed forecast until the overview is reversed
+  ---
+  duration_ms: 405.529382
+  type: 'test'
+  ...
+# Subtest: \#440 · exact Stand 7 changes, preserving every historical source guard
+ok 23 - \#440 · exact Stand 7 changes, preserving every historical source guard
+  ---
+  duration_ms: 2596.115912
+  type: 'test'
+  ...
+# Subtest: \#477 · only exact U01 sources and methods project to the reviewed I01 input
+ok 24 - \#477 · only exact U01 sources and methods project to the reviewed I01 input
+  ---
+  duration_ms: 950.556267
+  type: 'test'
+  ...
+# Subtest: \#457 · protect the entire source, including neighbours and individual functions
+ok 25 - \#457 · protect the entire source, including neighbours and individual functions
+  ---
+  duration_ms: 803.792535
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 60257.476694

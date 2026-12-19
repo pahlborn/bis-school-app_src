@@ -1,0 +1,73 @@
+Prüfakte Atlas1-BQ für Nova, 18.12.2026 UTC. Fassung zur Übernahme und bei S02 und S03 erneut gegen ref/SHA256SUMS geprüft.
+AGENTS.md acd21d40ebab9173514d4ab2be585a03a3fd50cb https://github.com/pahlborn/agentarium/blob/6b321cdfbfd12bd53513593101fe8397f84bbdff/AGENTS.md
+ATLAS-EL-R03.md 9126a53ee09e8408920bccd8742e7ffeb24906f2 https://github.com/pahlborn/agentarium/blob/6b321cdfbfd12bd53513593101fe8397f84bbdff/ATLAS-ENTWICKLUNGSLEITFADEN.md
+BQ-AGENTS.md 7099b795d65afa54355be021da6be4e968b5216a https://github.com/pahlborn/bis-school-app_src/blob/236c22d5eae27daf47ad4c161163e3b600901eb1/AGENTS.md
+BQ-REGISTER.md cd23425cc20707b1fe7289428a3df98f87318f49 https://github.com/pahlborn/bis-school-app_src/blob/236c22d5eae27daf47ad4c161163e3b600901eb1/docs/kompetenzen/REGISTER.md
+BQ-textleitlinie.md 09b7640df6b8aa047786568fdb76a333e38a0379 https://github.com/pahlborn/bis-school-app_src/blob/236c22d5eae27daf47ad4c161163e3b600901eb1/docs/konzept/textleitlinie.md
+R03.md e210ddea09ce72109d3e6d73d67fc96dcd18263e https://github.com/pahlborn/bis-school-app_src/blob/2e5af3d1442f42890b132bea399b055ca586a355/docs/konzept/entscheidungen/459/R03.md
+R07.30.html 5a4694218412a4b1110d5c859c7346ea6e696680 https://github.com/pahlborn/bis-school-app_src/blob/bab4dd58e0b95371cc9b6c62252e0dc566e3abb7/docs/styleguide/stand-8/Big-Quest-Styleguide-8-Doku-R07.30.html
+Rollen-R01a.md e0d09e8ee852d9883426321587dc30772f3e176f https://github.com/pahlborn/bis-school-app_src/blob/a53a87970b83823be88b6f9bf255c033a8c36d72/docs/konzept/atlas-rollen-auftragsvorlage-R01.md
+process.md 43d5255577ff77fc27f997fafee21a51a4561769 https://github.com/pahlborn/agentarium/blob/6b321cdfbfd12bd53513593101fe8397f84bbdff/governance/agentarium-process-v1.4.md
+rulebook.md 19c1d630760ea67408394dd63ce65b6ce2877876 https://github.com/pahlborn/agentarium/blob/6b321cdfbfd12bd53513593101fe8397f84bbdff/governance/agentarium-rulebook-v1.4.md
+A01-Auftrag https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7775729020
+A01-Phase0 https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7775824230
+A01-Empfang https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7775887824
+A01-Menu https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7776082268
+A01-Fokus https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7776192890
+A01-QA https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7776219756
+A01-Pisolala https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7776262972
+A01-Bericht https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7776337036
+F01-1 https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7839877286
+F01-2 https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7839996677
+F01-3 https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7840049566
+F01-4 https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7840198680
+F01-5 https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7840277761
+D-U01 https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7840405798
+
+SHA-256 der lokal bereitgestellten Dateien
+7eec2940eb8cbf327be037677354c2dd084f601da49125db9b11ddb793015c15  A01-Auftrag.md
+8e6aaf5ed64575d3ff9078b9ade6557a8e4842e38708672327eb632dc6c049dc  A01-Bericht.md
+73838ba8205d0246a04f0eaceda6f98a4d374886dcc08fe6ff669cd34184f7a4  A01-Empfang.md
+c7f0e641c094f2e39010dd4da09a6704fc4cdeac6f2a9b452bed3218a3ed3e35  A01-Fokus.md
+61aa160912fb34f141c6fda4c0b879f0723af850c6bccfd7bc9e8dd2ee76d353  A01-Menu.md
+0ea3e11c80d07474857c23491567f8f1e99ba6e190de5fe0bcaf8f73c246fc49  A01-Phase0.md
+e1257ec885b960d71061032e12964c76fd114cf139715796d901885aa8fad887  A01-Pisolala.md
+22db411119bf003792368bd93844c047a332c580492dfe4312edda6262ec2c09  A01-QA.md
+a865ed9354f09ee8cd7f8726c14571f97ca588e8d10fbaed6fcfd1b5571e21da  AGENTS.md
+c70de58cb4895e712181923ec382df3b2786a8eb369456dfd951ebba5fbca8b2  ATLAS-EL-R03.md
+ec7e28431889d0f723c37a70ea434823a3c6f65b4d8831b48658d555b9a3f4d4  BQ-AGENTS.md
+4062cb5e14ac389777649db8f5ff9fbcb4b8fd8d5f94cd4d48d20b737187be82  BQ-REGISTER.md
+ce108553d7cc0e6f19e7e6137537f6689a7dcbe94f17a5774605597ffa4852bb  BQ-textleitlinie.md
+24545a13f2d4f46b3938c2a0563fa78209f101fa676083eba99c783b10db12a0  D-U01.md
+a1ecb0bc6babdb5e0b4bafd9d934548eb0816b10bc70e6afc0406b372a10b828  F01-1.md
+9165e96f45f18b51d5f5552607200999ffda40a1570af4a7d3259bc860a6a276  F01-2.md
+bf9b27f78f260516a45dd0de93514f277e9fa93005852a05f9f3b5e977ac008c  F01-3.md
+80f326ce5a24fd96d522a9ce9ddca1b3289903fc1b49d7548f448d5e3254b681  F01-4.md
+09c30c231584b1bb14a1bed54210e26a891c48b2af3bcb16d25bd076eac5f777  F01-5.md
+df27515d8c72de1056fbf764459c3e75fad3723d98edd1e4c52ce30f0a96f275  N01-A01.md
+734a630b2770128ff42e0013294f70f2af19ae9fe6987c5865bf65c74021d69c  Quellen.txt
+51b8eff903c0c2dd43ba743c54d7f0e9a804a9d19a7cd9f5b477ac65964ce184  R03.md
+84ed10ceea5298e10aa3d704bbf97ec29488ba109be759a1d094bdf0abe00a12  R07.30.html
+85b61187f8b477db6ef94114d5a9a82d20abec0cc4a18310b1bb743882ccb94a  Rollen-R01a.md
+f55fdc512eb59b4fb6c17deacb39fd73daaab2c7eb9da559525a60b520248ffd  Stand.txt
+3b98e9d4ddb57c5d3d14f951d295a27fbba853bcf7a6de081df7b012b14f5350  Start.txt
+9976c2d1db9229d676273de4883fcab9f8c5718df389dc6d1613527a85ab8b3a  Verantwortung.md
+2b16d047466c0d49dc6b7907125a9df15dc428fd650e259a395ede63b656482c  Versionen.txt
+00f144c68de3f109606ac046898efcba06e0bd1e53f83d4adcf2ab78a8edd7c3  process.md
+d2c960f72650303a117ac72a396fac8e59749f4d44af4137426bcb70834f6f72  rulebook.md
+
+Produktstände (Commit, HTML-SHA-256, Git-Baum docs)
+0950d3b49ab1875939fa012a6770863e1f69c7dc
+b0a2c7a0936305be42d33213a5f0f3a9b752a595d674334bb7c33acb1302c206  index.html
+2d55ffa6bce4007eb4c683d4eeda5be1aa80fccc
+06bacfa5d22eb7e77a00e426e02053af611d12d8
+19358a4717ea38a6b76e00b5a8c0f323fb474e369a4f3782edbc34d534214d25  index.html
+2d55ffa6bce4007eb4c683d4eeda5be1aa80fccc
+fe23ed119b64e28dd1de0d4b64cf2fcad849d1bc
+9b621a943a497f25955a966be5b02a09a619d15a415689a025b7f0e15f44a6e5  index.html
+2d55ffa6bce4007eb4c683d4eeda5be1aa80fccc
+
+Prüfmittel
+v22.24.0
+1.56.1
+d47d3c38874564d11dcfa13901ab2278ac3e1349acbf1c8cdf4a00bb0cfe9171  /workspace/work/r433/reap.py

@@ -1,0 +1,3 @@
+### Atlas0-BQ · Prüfvorgaben für Atlas1-BQ und Atlas-4-WorkerBQ · N02 und U02
+
+Bitte die von Peter [freigegebenen fünf Prüfregeln](https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7840277761) ab sofort bei den laufenden Prüfungen und Rückgaben mitführen. [Aktualisierte BQ-Auftragsvorlage](https://github.com/pahlborn/bis-school-app_src/blob/a53a87970b83823be88b6f9bf255c033a8c36d72/docs/konzept/atlas-rollen-auftragsvorlage-R01.md). Erstfehler erhalten und untersuchen, bestätigte Datenstände vor Vergleichen nachweisen und Abgleichphasen getrennt belegen. Keine Erweiterung des Produktumfangs. Zusätzliche Smoke-Tests sind separat in #485 für spätestens V2 eingeplant.

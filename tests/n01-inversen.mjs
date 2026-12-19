@@ -3,6 +3,10 @@
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import assert from 'node:assert/strict';
+import {withoutF022} from './f022-inversen.mjs';
+import {withoutN02} from './n02-inversen.mjs';
+import {withoutDU01} from './d-u01-inversen.mjs';
+import {invertI02Functions,projectI02} from './i02-inversen.mjs';
 
 export const k01SHA256='4cae3f4dc16bec8318fb2c0692afd166d38aabaafb18c8f24fcb945092f3f0c2';
 export const n01SHA256='b0a2c7a0936305be42d33213a5f0f3a9b752a595d674334bb7c33acb1302c206';
@@ -19,7 +23,12 @@ export function reviewedK01(){
 }
 
 export function withoutN01(file,source){
+  source=withoutI02(file,source);
   return file==='index.html'&&sha(source)===n01SHA256?reviewedK01():source;
+}
+
+export function withoutI02(file,source){
+  return withoutF022(file,withoutN02(file,withoutDU01(file,projectI02(file,source,499))));
 }
 
 export const n01Functions={
@@ -32,6 +41,7 @@ export const n01Functions={
 };
 
 export function invertN01Functions(actual){
+  actual=invertI02Functions(actual);
   const result={...actual};
   for(const [name,digest] of Object.entries(n01Functions)){
     if(typeof actual[name]!=='string'||sha(actual[name])!==digest)continue;

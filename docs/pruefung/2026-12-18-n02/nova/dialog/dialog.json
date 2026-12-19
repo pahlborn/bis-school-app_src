@@ -1,0 +1,1069 @@
+{
+  "start": "2026-12-18T12:24:03.487Z",
+  "script": "62f2250c0b0323e8fc495b321158c5c15cdba0ab918017791d0fbe61561cd189",
+  "sha": "153e918ff99ae3b8e1a2752ac1da6b0c8be80a8e",
+  "measure": [
+    {
+      "lang": "de",
+      "w": 820,
+      "size": 100,
+      "theme": "light",
+      "box": [
+        265,
+        456,
+        290,
+        188
+      ],
+      "colors": [
+        "rgb(255, 252, 241)",
+        "rgb(27, 35, 51)"
+      ],
+      "controls": [
+        [
+          "Abbrechen",
+          [
+            284,
+            581,
+            112,
+            44
+          ],
+          "16px"
+        ],
+        [
+          "Verwerfen",
+          [
+            402,
+            581,
+            110,
+            44
+          ],
+          "16px"
+        ]
+      ],
+      "over": 0,
+      "vertical": 0,
+      "inside": true,
+      "codeLines": 1,
+      "modal": true
+    },
+    {
+      "lang": "de",
+      "w": 820,
+      "size": 150,
+      "theme": "light",
+      "box": [
+        211,
+        434,
+        398,
+        232
+      ],
+      "colors": [
+        "rgb(255, 252, 241)",
+        "rgb(27, 35, 51)"
+      ],
+      "controls": [
+        [
+          "Abbrechen",
+          [
+            230,
+            594,
+            150,
+            53
+          ],
+          "24px"
+        ],
+        [
+          "Verwerfen",
+          [
+            386,
+            595,
+            148,
+            51
+          ],
+          "24px"
+        ]
+      ],
+      "over": 0,
+      "vertical": 0,
+      "inside": true,
+      "codeLines": 1,
+      "modal": true
+    },
+    {
+      "lang": "de",
+      "w": 820,
+      "size": 100,
+      "theme": "dark",
+      "box": [
+        265,
+        456,
+        290,
+        188
+      ],
+      "colors": [
+        "rgb(26, 35, 56)",
+        "rgb(238, 243, 250)"
+      ],
+      "controls": [
+        [
+          "Abbrechen",
+          [
+            284,
+            581,
+            112,
+            44
+          ],
+          "16px"
+        ],
+        [
+          "Verwerfen",
+          [
+            402,
+            581,
+            110,
+            44
+          ],
+          "16px"
+        ]
+      ],
+      "over": 0,
+      "vertical": 0,
+      "inside": true,
+      "codeLines": 1,
+      "modal": true
+    },
+    {
+      "lang": "de",
+      "w": 820,
+      "size": 150,
+      "theme": "dark",
+      "box": [
+        211,
+        434,
+        398,
+        232
+      ],
+      "colors": [
+        "rgb(26, 35, 56)",
+        "rgb(238, 243, 250)"
+      ],
+      "controls": [
+        [
+          "Abbrechen",
+          [
+            230,
+            594,
+            150,
+            53
+          ],
+          "24px"
+        ],
+        [
+          "Verwerfen",
+          [
+            386,
+            595,
+            148,
+            51
+          ],
+          "24px"
+        ]
+      ],
+      "over": 0,
+      "vertical": 0,
+      "inside": true,
+      "codeLines": 1,
+      "modal": true
+    },
+    {
+      "lang": "de",
+      "w": 390,
+      "size": 100,
+      "theme": "light",
+      "box": [
+        50,
+        256,
+        290,
+        188
+      ],
+      "colors": [
+        "rgb(255, 252, 241)",
+        "rgb(27, 35, 51)"
+      ],
+      "controls": [
+        [
+          "Abbrechen",
+          [
+            69,
+            381,
+            112,
+            44
+          ],
+          "16px"
+        ],
+        [
+          "Verwerfen",
+          [
+            187,
+            381,
+            110,
+            44
+          ],
+          "16px"
+        ]
+      ],
+      "over": 0,
+      "vertical": 0,
+      "inside": true,
+      "codeLines": 1,
+      "modal": true
+    },
+    {
+      "lang": "de",
+      "w": 390,
+      "size": 150,
+      "theme": "light",
+      "box": [
+        27,
+        170,
+        336,
+        360
+      ],
+      "colors": [
+        "rgb(255, 252, 241)",
+        "rgb(27, 35, 51)"
+      ],
+      "controls": [
+        [
+          "Abbrechen",
+          [
+            46,
+            401,
+            150,
+            53
+          ],
+          "24px"
+        ],
+        [
+          "Verwerfen",
+          [
+            46,
+            460,
+            148,
+            51
+          ],
+          "24px"
+        ]
+      ],
+      "over": 0,
+      "vertical": 0,
+      "inside": true,
+      "codeLines": 1,
+      "modal": true
+    },
+    {
+      "lang": "de",
+      "w": 390,
+      "size": 100,
+      "theme": "dark",
+      "box": [
+        50,
+        256,
+        290,
+        188
+      ],
+      "colors": [
+        "rgb(26, 35, 56)",
+        "rgb(238, 243, 250)"
+      ],
+      "controls": [
+        [
+          "Abbrechen",
+          [
+            69,
+            381,
+            112,
+            44
+          ],
+          "16px"
+        ],
+        [
+          "Verwerfen",
+          [
+            187,
+            381,
+            110,
+            44
+          ],
+          "16px"
+        ]
+      ],
+      "over": 0,
+      "vertical": 0,
+      "inside": true,
+      "codeLines": 1,
+      "modal": true
+    },
+    {
+      "lang": "de",
+      "w": 390,
+      "size": 150,
+      "theme": "dark",
+      "box": [
+        27,
+        170,
+        336,
+        360
+      ],
+      "colors": [
+        "rgb(26, 35, 56)",
+        "rgb(238, 243, 250)"
+      ],
+      "controls": [
+        [
+          "Abbrechen",
+          [
+            46,
+            401,
+            150,
+            53
+          ],
+          "24px"
+        ],
+        [
+          "Verwerfen",
+          [
+            46,
+            460,
+            148,
+            51
+          ],
+          "24px"
+        ]
+      ],
+      "over": 0,
+      "vertical": 0,
+      "inside": true,
+      "codeLines": 1,
+      "modal": true
+    },
+    {
+      "lang": "de",
+      "w": 320,
+      "size": 100,
+      "theme": "light",
+      "box": [
+        19,
+        244,
+        282,
+        212
+      ],
+      "colors": [
+        "rgb(255, 252, 241)",
+        "rgb(27, 35, 51)"
+      ],
+      "controls": [
+        [
+          "Abbrechen",
+          [
+            38,
+            393,
+            112,
+            44
+          ],
+          "16px"
+        ],
+        [
+          "Verwerfen",
+          [
+            156,
+            393,
+            110,
+            44
+          ],
+          "16px"
+        ]
+      ],
+      "over": 0,
+      "vertical": 0,
+      "inside": true,
+      "codeLines": 1,
+      "modal": true
+    },
+    {
+      "lang": "de",
+      "w": 320,
+      "size": 150,
+      "theme": "light",
+      "box": [
+        27,
+        153,
+        266,
+        395
+      ],
+      "colors": [
+        "rgb(255, 252, 241)",
+        "rgb(27, 35, 51)"
+      ],
+      "controls": [
+        [
+          "Abbrechen",
+          [
+            46,
+            419,
+            150,
+            53
+          ],
+          "24px"
+        ],
+        [
+          "Verwerfen",
+          [
+            46,
+            478,
+            148,
+            51
+          ],
+          "24px"
+        ]
+      ],
+      "over": 0,
+      "vertical": 0,
+      "inside": true,
+      "codeLines": 1,
+      "modal": true
+    },
+    {
+      "lang": "de",
+      "w": 320,
+      "size": 100,
+      "theme": "dark",
+      "box": [
+        19,
+        244,
+        282,
+        212
+      ],
+      "colors": [
+        "rgb(26, 35, 56)",
+        "rgb(238, 243, 250)"
+      ],
+      "controls": [
+        [
+          "Abbrechen",
+          [
+            38,
+            393,
+            112,
+            44
+          ],
+          "16px"
+        ],
+        [
+          "Verwerfen",
+          [
+            156,
+            393,
+            110,
+            44
+          ],
+          "16px"
+        ]
+      ],
+      "over": 0,
+      "vertical": 0,
+      "inside": true,
+      "codeLines": 1,
+      "modal": true
+    },
+    {
+      "lang": "de",
+      "w": 320,
+      "size": 150,
+      "theme": "dark",
+      "box": [
+        27,
+        153,
+        266,
+        395
+      ],
+      "colors": [
+        "rgb(26, 35, 56)",
+        "rgb(238, 243, 250)"
+      ],
+      "controls": [
+        [
+          "Abbrechen",
+          [
+            46,
+            419,
+            150,
+            53
+          ],
+          "24px"
+        ],
+        [
+          "Verwerfen",
+          [
+            46,
+            478,
+            148,
+            51
+          ],
+          "24px"
+        ]
+      ],
+      "over": 0,
+      "vertical": 0,
+      "inside": true,
+      "codeLines": 1,
+      "modal": true
+    },
+    {
+      "lang": "en",
+      "w": 820,
+      "size": 100,
+      "theme": "light",
+      "box": [
+        256,
+        456,
+        309,
+        188
+      ],
+      "colors": [
+        "rgb(255, 252, 241)",
+        "rgb(27, 35, 51)"
+      ],
+      "controls": [
+        [
+          "Cancel",
+          [
+            275,
+            581,
+            81,
+            44
+          ],
+          "16px"
+        ],
+        [
+          "Discard sheet",
+          [
+            362,
+            581,
+            132,
+            44
+          ],
+          "16px"
+        ]
+      ],
+      "over": 0,
+      "vertical": 0,
+      "inside": true,
+      "codeLines": 1,
+      "modal": true
+    },
+    {
+      "lang": "en",
+      "w": 820,
+      "size": 150,
+      "theme": "light",
+      "box": [
+        195,
+        434,
+        430,
+        232
+      ],
+      "colors": [
+        "rgb(255, 252, 241)",
+        "rgb(27, 35, 51)"
+      ],
+      "controls": [
+        [
+          "Cancel",
+          [
+            214,
+            594,
+            105,
+            53
+          ],
+          "24px"
+        ],
+        [
+          "Discard sheet",
+          [
+            325,
+            595,
+            183,
+            51
+          ],
+          "24px"
+        ]
+      ],
+      "over": 0,
+      "vertical": 0,
+      "inside": true,
+      "codeLines": 1,
+      "modal": true
+    },
+    {
+      "lang": "en",
+      "w": 820,
+      "size": 100,
+      "theme": "dark",
+      "box": [
+        256,
+        456,
+        309,
+        188
+      ],
+      "colors": [
+        "rgb(26, 35, 56)",
+        "rgb(238, 243, 250)"
+      ],
+      "controls": [
+        [
+          "Cancel",
+          [
+            275,
+            581,
+            81,
+            44
+          ],
+          "16px"
+        ],
+        [
+          "Discard sheet",
+          [
+            362,
+            581,
+            132,
+            44
+          ],
+          "16px"
+        ]
+      ],
+      "over": 0,
+      "vertical": 0,
+      "inside": true,
+      "codeLines": 1,
+      "modal": true
+    },
+    {
+      "lang": "en",
+      "w": 820,
+      "size": 150,
+      "theme": "dark",
+      "box": [
+        195,
+        434,
+        430,
+        232
+      ],
+      "colors": [
+        "rgb(26, 35, 56)",
+        "rgb(238, 243, 250)"
+      ],
+      "controls": [
+        [
+          "Cancel",
+          [
+            214,
+            594,
+            105,
+            53
+          ],
+          "24px"
+        ],
+        [
+          "Discard sheet",
+          [
+            325,
+            595,
+            183,
+            51
+          ],
+          "24px"
+        ]
+      ],
+      "over": 0,
+      "vertical": 0,
+      "inside": true,
+      "codeLines": 1,
+      "modal": true
+    },
+    {
+      "lang": "en",
+      "w": 390,
+      "size": 100,
+      "theme": "light",
+      "box": [
+        41,
+        256,
+        309,
+        188
+      ],
+      "colors": [
+        "rgb(255, 252, 241)",
+        "rgb(27, 35, 51)"
+      ],
+      "controls": [
+        [
+          "Cancel",
+          [
+            60,
+            381,
+            81,
+            44
+          ],
+          "16px"
+        ],
+        [
+          "Discard sheet",
+          [
+            147,
+            381,
+            132,
+            44
+          ],
+          "16px"
+        ]
+      ],
+      "over": 0,
+      "vertical": 0,
+      "inside": true,
+      "codeLines": 1,
+      "modal": true
+    },
+    {
+      "lang": "en",
+      "w": 390,
+      "size": 150,
+      "theme": "light",
+      "box": [
+        27,
+        216,
+        336,
+        267
+      ],
+      "colors": [
+        "rgb(255, 252, 241)",
+        "rgb(27, 35, 51)"
+      ],
+      "controls": [
+        [
+          "Cancel",
+          [
+            46,
+            412,
+            105,
+            53
+          ],
+          "24px"
+        ],
+        [
+          "Discard sheet",
+          [
+            157,
+            413,
+            183,
+            51
+          ],
+          "24px"
+        ]
+      ],
+      "over": 0,
+      "vertical": 0,
+      "inside": true,
+      "codeLines": 1,
+      "modal": true
+    },
+    {
+      "lang": "en",
+      "w": 390,
+      "size": 100,
+      "theme": "dark",
+      "box": [
+        41,
+        256,
+        309,
+        188
+      ],
+      "colors": [
+        "rgb(26, 35, 56)",
+        "rgb(238, 243, 250)"
+      ],
+      "controls": [
+        [
+          "Cancel",
+          [
+            60,
+            381,
+            81,
+            44
+          ],
+          "16px"
+        ],
+        [
+          "Discard sheet",
+          [
+            147,
+            381,
+            132,
+            44
+          ],
+          "16px"
+        ]
+      ],
+      "over": 0,
+      "vertical": 0,
+      "inside": true,
+      "codeLines": 1,
+      "modal": true
+    },
+    {
+      "lang": "en",
+      "w": 390,
+      "size": 150,
+      "theme": "dark",
+      "box": [
+        27,
+        216,
+        336,
+        267
+      ],
+      "colors": [
+        "rgb(26, 35, 56)",
+        "rgb(238, 243, 250)"
+      ],
+      "controls": [
+        [
+          "Cancel",
+          [
+            46,
+            412,
+            105,
+            53
+          ],
+          "24px"
+        ],
+        [
+          "Discard sheet",
+          [
+            157,
+            413,
+            183,
+            51
+          ],
+          "24px"
+        ]
+      ],
+      "over": 0,
+      "vertical": 0,
+      "inside": true,
+      "codeLines": 1,
+      "modal": true
+    },
+    {
+      "lang": "en",
+      "w": 320,
+      "size": 100,
+      "theme": "light",
+      "box": [
+        19,
+        244,
+        282,
+        212
+      ],
+      "colors": [
+        "rgb(255, 252, 241)",
+        "rgb(27, 35, 51)"
+      ],
+      "controls": [
+        [
+          "Cancel",
+          [
+            38,
+            393,
+            81,
+            44
+          ],
+          "16px"
+        ],
+        [
+          "Discard sheet",
+          [
+            125,
+            393,
+            132,
+            44
+          ],
+          "16px"
+        ]
+      ],
+      "over": 0,
+      "vertical": 0,
+      "inside": true,
+      "codeLines": 1,
+      "modal": true
+    },
+    {
+      "lang": "en",
+      "w": 320,
+      "size": 150,
+      "theme": "light",
+      "box": [
+        27,
+        170,
+        266,
+        360
+      ],
+      "colors": [
+        "rgb(255, 252, 241)",
+        "rgb(27, 35, 51)"
+      ],
+      "controls": [
+        [
+          "Cancel",
+          [
+            46,
+            401,
+            105,
+            53
+          ],
+          "24px"
+        ],
+        [
+          "Discard sheet",
+          [
+            46,
+            460,
+            183,
+            51
+          ],
+          "24px"
+        ]
+      ],
+      "over": 0,
+      "vertical": 0,
+      "inside": true,
+      "codeLines": 1,
+      "modal": true
+    },
+    {
+      "lang": "en",
+      "w": 320,
+      "size": 100,
+      "theme": "dark",
+      "box": [
+        19,
+        244,
+        282,
+        212
+      ],
+      "colors": [
+        "rgb(26, 35, 56)",
+        "rgb(238, 243, 250)"
+      ],
+      "controls": [
+        [
+          "Cancel",
+          [
+            38,
+            393,
+            81,
+            44
+          ],
+          "16px"
+        ],
+        [
+          "Discard sheet",
+          [
+            125,
+            393,
+            132,
+            44
+          ],
+          "16px"
+        ]
+      ],
+      "over": 0,
+      "vertical": 0,
+      "inside": true,
+      "codeLines": 1,
+      "modal": true
+    },
+    {
+      "lang": "en",
+      "w": 320,
+      "size": 150,
+      "theme": "dark",
+      "box": [
+        27,
+        170,
+        266,
+        360
+      ],
+      "colors": [
+        "rgb(26, 35, 56)",
+        "rgb(238, 243, 250)"
+      ],
+      "controls": [
+        [
+          "Cancel",
+          [
+            46,
+            401,
+            105,
+            53
+          ],
+          "24px"
+        ],
+        [
+          "Discard sheet",
+          [
+            46,
+            460,
+            183,
+            51
+          ],
+          "24px"
+        ]
+      ],
+      "over": 0,
+      "vertical": 0,
+      "inside": true,
+      "codeLines": 1,
+      "modal": true
+    }
+  ],
+  "actions": [
+    {
+      "lang": "de",
+      "first": "cancel",
+      "tab": "confirm",
+      "back": "cancel",
+      "escape": "trigger",
+      "cancel": "trigger",
+      "confirm": "heading"
+    },
+    {
+      "lang": "en",
+      "first": "cancel",
+      "tab": "confirm",
+      "back": "cancel",
+      "escape": "trigger",
+      "cancel": "trigger",
+      "confirm": "heading"
+    }
+  ],
+  "images": {
+    "de-820-100-light.png": "6b9010642f3a4f730374f74df6d69fb4c1c908ab5ba2596302fe3e5ea3d682a6",
+    "de-390-100-light.png": "2a3c3f4010d7740f2ed998186fa24c3148f531c5b7965aeb457f74ce2a257a51",
+    "de-320-150-dark.png": "dd3d32a3c922e99c74b819e1587d9f9f875fe7c8dd45a4b443a049a181c035ab",
+    "en-390-100-light.png": "f0901de94674fc4ba10180ac9fedb8ce02b5485bc62d1226c76735f5f742df04",
+    "en-320-150-dark.png": "be1147e3ac599e71d5d881824a3e18369f57166d85731cf036836be0b208c676"
+  },
+  "chromium": "141.0.7390.37",
+  "complete": true,
+  "end": "2026-12-18T12:24:26.226Z"
+}

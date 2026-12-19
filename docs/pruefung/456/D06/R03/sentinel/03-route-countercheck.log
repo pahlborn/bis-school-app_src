@@ -1,0 +1,11 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+browserType.launch: ENOSPC: no space left on device, mkdtemp '/tmp/playwright-artifacts-mSHs1j'
+    at browserStarten (/workspace/work/d06r02/app/tests/app-hilfen.mjs:46:34)
+    at /workspace/work/d06r03/sentinel/route-countercheck.mjs:15:23 {
+  name: 'Error'
+}
+
+Node.js v22.24.0

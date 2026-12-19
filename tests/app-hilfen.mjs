@@ -279,3 +279,24 @@ export async function profilBearbeiten(page,kind='profile'){
  if(await action.count()){await action.click();await page.locator('#'+id).waitFor();return;}
  await detailsOeffnen(page,old);await page.locator('#'+id).waitFor();
 }
+
+// D-06 · explicitly exercise a single voluntary discard, only around the named action.
+export function entwurfVerwerfen(page,action,wechsel=false){
+  return entscheideEntwurf(page,action,true,wechsel);
+}
+
+export async function entscheideEntwurf(page,action,verwerfen,wechsel=false){
+  const dialogs=[];
+  const accept=async d=>{
+    dialogs.push([d.type(),d.message()]);
+    await (verwerfen ? d.accept() : d.dismiss());
+  };
+  page.on('dialog',accept);
+  try{await action();}finally{page.off('dialog',accept);}
+  assert.equal(dialogs.length,1,JSON.stringify(dialogs));
+  assert.equal(dialogs[0][0],'confirm');
+  const expected=wechsel?
+    ['Ungespeicherte Eingaben zur Evaluation verwerfen und die Ansicht wechseln?','Discard unsaved evaluation changes and switch views?']:
+    ['Ungespeicherte Eingaben zur Evaluation verwerfen?','Discard unsaved evaluation changes?'];
+  assert.ok(expected.includes(dialogs[0][1]),dialogs[0][1]);
+}

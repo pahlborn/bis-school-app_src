@@ -1,0 +1,46 @@
+{
+  "baseline": "03049abe7029518dd2a8ded8fade35686468b18e",
+  "before": "a555cea465220eb0dd64adb93c274d827c9b95ad4998f05e61550b3b92f5c7fc",
+  "after": "b676ac3ba0b13b6afb396ba8cf82991c92e63272fc1018c038cf7e6b758c0b6d",
+  "functions": {
+    "parentTaskAccess": {
+      "after": "d2a8f2cf5af7ceb4dd090c7dc6229fee58f1640105002fc20bb5e85e9f363d36",
+      "range": [
+        258731,
+        259303
+      ]
+    },
+    "legacyChildOnDevice": {
+      "after": "f28a872562d587f5a9f7fd63340098ba8fb7e4f4dc504ce6d441c1349f665287",
+      "range": null
+    },
+    "parentKidForView": {
+      "after": "8db61141e03ff4c2b9c8942bd31b6c9b4117a72824836aea0f8e9c7d54ed7d7f",
+      "range": [
+        649932,
+        650315
+      ]
+    },
+    "renderSheets": {
+      "after": "638e1bf1f4a0c3e435feb542334106eab63c622e04274f71155d466a1e2ce0d3",
+      "range": [
+        735466,
+        750447
+      ]
+    },
+    "kidHasData": {
+      "after": "c6bc825913298a1913fdf53df67dc1196649939ecd55358d295ba14881f380d6",
+      "range": [
+        780713,
+        782621
+      ]
+    },
+    "kidChoices": {
+      "after": "0bc55fc1235ad24b6593d0a0710834d55ba55b9e5ade7be90fae655347fa0a85",
+      "range": [
+        782859,
+        783065
+      ]
+    }
+  }
+}

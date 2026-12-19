@@ -1,0 +1,54 @@
+TAP version 13
+# Subtest: Teil2 remapping notice/preview/edit/cancel are no-write; confirming adds one revision and retains every original criterion, grade and source evidence
+not ok 1 - Teil2 remapping notice/preview/edit/cancel are no-write; confirming adds one revision and retains every original criterion, grade and source evidence
+  ---
+  duration_ms: 79215.511873
+  type: 'test'
+  location: '/workspace/work/d06r02/app/tests/eltern-styleguide-teil2.test.mjs:59:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    locator.waitFor: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for locator('[data-practice-panel]') to be visible
+
+  code: 'ERR_TEST_FAILURE'
+  name: 'TimeoutError'
+  stack: |-
+    TestContext.<anonymous> (/workspace/work/d06r02/app/tests/eltern-styleguide-teil2.test.mjs:65:1061)
+  ...
+# Subtest: E4 mit der echten App: Kind uebt offline auf zwei Geraeten, Eltern aendern offline den Fokus -> nach dem Abgleich derselbe Stand auf allen, nichts verloren, nichts doppelt
+not ok 2 - E4 mit der echten App: Kind uebt offline auf zwei Geraeten, Eltern aendern offline den Fokus -> nach dem Abgleich derselbe Stand auf allen, nichts verloren, nichts doppelt
+  ---
+  duration_ms: 6893.653288
+  type: 'test'
+  location: '/workspace/work/d06r02/app/tests/zwei-geraete.test.mjs:107:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Peter sieht Kathies Daten
+    + actual - expected
+
+    + '__none__'
+    - 'kathie'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'kathie'
+  actual: '__none__'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/work/d06r02/app/tests/zwei-geraete.test.mjs:114:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Peters Laptop: BQ_SEED=456063
+# Kathies iPad: BQ_SEED=456063
+# Familien-Laptop (Kathie): BQ_SEED=456063
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 81207.08813

@@ -1,0 +1,17 @@
+rights03pre.jsonl cfa0795eebd07a9cb08d419e08b826fd7c568fd9 86d8214802fb010c7e7661388025954104868bb5de269407ab4bdef5f9a35d54
+rights03.jsonl 0b8fa22085c4766b6ff4ecb954c382c50b093059 9ba344e82411e7749c4463a52eb0779540d5187159111deea908143fd401e46a
+valid profile True
+unavailable profile True
+valid-after profile True
+pending-emoji-0 old-menu True new-menu True top 292.859375 292.859375 #eltern/einstellungen -> #eltern/einstellungen history 1
+pending-name-1 old-menu False new-menu True top 292.859375 292.859375 #eltern -> #eltern/einstellungen history 1
+pending-name-2 old-menu False new-menu True top 192.859375 192.859375 #eltern -> #eltern/einstellungen/profil history 1
+pending-name-3 old-menu False new-menu True top 392.859375 392.859375 #eltern -> #eltern/ueber history 1
+pending-name-4 old-menu False new-menu True top 190.859375 190.859375 #eltern -> #eltern history 0
+pending-name-5 old-menu False new-menu True top 292.859375 292.859375 #eltern -> #eltern/einstellungen history 1
+different-authorization unavailable OK
+top-edge-rounding 1 1 -> 0
+top-edge-rounding 2 2 -> 0
+top-edge-rounding 3 3 -> 0
+top-edge-rounding 4 4 -> 0
+top-edge-rounding 5 5 -> 0
