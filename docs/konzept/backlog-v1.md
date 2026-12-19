@@ -1,14 +1,16 @@
 # Big Quest · Konsolidierter Backlog und V1
 
-Stand 19.12.2026 · Atlas0-BQ · R10 · 8 Initiativen · 30 Epics · 21 nummerierte Styleguide-Seiten und weitere Wege.
+Stand 19.12.2026 · Atlas0-BQ · R11 · 8 Initiativen · 30 Epics · 21 nummerierte Styleguide-Seiten und weitere Wege.
 
-## Produktziel · von Peter am 19.12.2026 klargestellt
+## Verbindliche Grundlage und Auftrag von Atlas0-BQ
 
-**Big Quest soll eine Lernhilfe für Tausende von Kindern werden.** Der Test in der eigenen Familie ist ein erster Praxistest. Er begrenzt weder die Zielgruppe noch den Produktumfang.
+[Leitbild Big Quest · Peters Entscheidung vom 28.11.2026](https://github.com/pahlborn/bis-school-app_src/blob/793b95c5291056023b617595c33992253082731e/docs/konzept/leitbild.md#L22-L45) · [Grundidee](https://github.com/pahlborn/bis-school-app_src/blob/793b95c5291056023b617595c33992253082731e/docs/konzept/leitbild.md#L71) · [Fahrplan und Paketregeln](https://github.com/pahlborn/bis-school-app_src/blob/793b95c5291056023b617595c33992253082731e/docs/konzept/fahrplan.md#L5-L14)
 
-Für die Priorisierung aller acht PIs zählt, was Kindern beim selbstständigen, freiwilligen Lernen hilft. Eltern sollen die Entwicklung nachvollziehen können. Der erste Maßstab für PI 04 und PI 05 ist, ob Kinder mit unterschiedlichen Lernvoraussetzungen passende Aufgaben erhalten, bei Schwierigkeiten weiterkommen und aus der Rückmeldung lernen können. Für die spätere breite Nutzung sind auch der Einstieg neuer Familien, die Trennung ihrer Daten und der zuverlässige Betrieb zu berücksichtigen. Ein erfolgreicher Familientest allein belegt diese Eignung nicht.
+> Üben soll Freude machen, Neugier wecken und Selbstvertrauen stärken … Gewürdigt werden Ausdauer, Mut und Wachstum.
 
-TEST ist zuletzt mit 0.166.12-beta, Build 414, belegt. TEST-Repository 1adb86cd, main 793b95c5. Die neueren Entwicklungszweige sind darin nicht als gemeinsamer Stand ausgeliefert. Keine neue Gesamt- oder Nutzerfreigabe. [TEST](https://github.com/pahlborn/bis-school-app_src/issues/457#issuecomment-7769363939) · [TEST-Repository](https://github.com/big-quest-test/big-quest-test.github.io/commit/1adb86cd1eae86ce828c9f7cd346d203dda8bee1)
+**Projektauftrag** (17.12., Reichweite von Peter am 19.12. bekräftigt, sinngemäß) · Big Quest vom Prototyp zu einer pädagogisch fundierten, veröffentlichungsreifen Lernhilfe für Tausende von Grundschulkindern im Apple App Store führen. Kinder üben freiwillig und selbstständig. Fortschritte werden sichtbar. Eltern können begleiten. Die schulische Bewertung bleibt bei der Schule. Unterricht, Hausaufgaben und Familienleben haben Vorrang.
+
+**Steuerung** · Vor Priorisierung und Übergabe den berührten Grundsatz, den vorhandenen Stand und die verbleibende Lücke zur Veröffentlichung abgleichen. Bereits entschiedene Punkte bleiben entschieden. Kleine Korrekturen bündeln. Der Familienpilot ist eine Erprobungsstufe. Er definiert weder das Produktziel noch den Umfang der ersten Veröffentlichung.
 
 ## V1-Umfang und Erprobung
 
