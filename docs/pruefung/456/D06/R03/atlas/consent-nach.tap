@@ -1,0 +1,60 @@
+TAP version 13
+# Subtest: Teil2 remapping notice/preview/edit/cancel are no-write; confirming adds one revision and retains every original criterion, grade and source evidence
+not ok 1 - Teil2 remapping notice/preview/edit/cancel are no-write; confirming adds one revision and retains every original criterion, grade and source evidence
+  ---
+  duration_ms: 15288.048901
+  type: 'test'
+  location: '/workspace/work/d06r03/work/tests/eltern-styleguide-teil2.test.mjs:59:1'
+  failureType: 'testCodeFailure'
+  error: 'Ungespeicherte Eingaben zur Evaluation verwerfen und die Ansicht wechseln?'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    entscheideEntwurf (file:///workspace/work/d06r03/work/tests/app-hilfen.mjs:301:10)
+    async TestContext.<anonymous> (file:///workspace/work/d06r03/work/tests/eltern-styleguide-teil2.test.mjs:65:960)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: Teil2 consolidated copy preserves real parent requests, source consent and complete editor data against the actual Guide
+not ok 2 - Teil2 consolidated copy preserves real parent requests, source consent and complete editor data against the actual Guide
+  ---
+  duration_ms: 13937.060476
+  type: 'test'
+  location: '/workspace/work/d06r03/work/tests/eltern-styleguide-teil2.test.mjs:88:1'
+  failureType: 'testCodeFailure'
+  error: 'Discard unsaved evaluation changes and switch views?'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    entscheideEntwurf (file:///workspace/work/d06r03/work/tests/app-hilfen.mjs:301:10)
+    async TestContext.<anonymous> (file:///workspace/work/d06r03/work/tests/eltern-styleguide-teil2.test.mjs:97:2)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: C: full app siblings sanitize locally, fresh exact consent, no raw fallback, cancel and manual preview/confirm
+ok 3 - C: full app siblings sanitize locally, fresh exact consent, no raw fallback, cancel and manual preview/confirm
+  ---
+  duration_ms: 15904.789935
+  type: 'test'
+  ...
+# Subtest: UI sanitized editor preserves Enter and literal markup as exact plaintext, with a measured visible field and fresh permission only
+ok 4 - UI sanitized editor preserves Enter and literal markup as exact plaintext, with a measured visible field and fresh permission only
+  ---
+  duration_ms: 8368.93017
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 2
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 54678.220666

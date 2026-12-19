@@ -1,0 +1,26 @@
+TAP version 13
+# Subtest: Teil2 remapping notice/preview/edit/cancel are no-write; confirming adds one revision and retains every original criterion, grade and source evidence
+ok 1 - Teil2 remapping notice/preview/edit/cancel are no-write; confirming adds one revision and retains every original criterion, grade and source evidence
+  ---
+  duration_ms: 67012.131054
+  type: 'test'
+  ...
+# Subtest: E4 mit der echten App: Kind uebt offline auf zwei Geraeten, Eltern aendern offline den Fokus -> nach dem Abgleich derselbe Stand auf allen, nichts verloren, nichts doppelt
+ok 2 - E4 mit der echten App: Kind uebt offline auf zwei Geraeten, Eltern aendern offline den Fokus -> nach dem Abgleich derselbe Stand auf allen, nichts verloren, nichts doppelt
+  ---
+  duration_ms: 62214.273142
+  type: 'test'
+  ...
+# Peters Laptop: BQ_SEED=456063
+# Kathies iPad: BQ_SEED=456063
+# Familien-Laptop (Kathie): BQ_SEED=456063
+# Peters Handy: BQ_SEED=456063
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 69712.601567

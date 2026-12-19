@@ -1,0 +1,10 @@
+{"phase":"observed-statuses","states":[{"msg":"Datei wird geprüft …","confirm":false},{"msg":"","confirm":true}]}
+✔ synthetic file restore reaches busy and then preview, and preview changes no title (2353.805047ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2817.915273
