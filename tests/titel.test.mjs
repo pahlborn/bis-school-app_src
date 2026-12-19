@@ -151,9 +151,15 @@ test('real parent file restore converts legacy once, preserves a higher earned t
  const{ctx,page,fehler}=await oeffnen(browser,source);await child(page);await grownup(page,'papa');assert.equal(await page.evaluate(()=>window.__titleTest.eventReading),false,'this complete file-restore path belongs to the live build');await elternMenueAktion(page,'#pSettings');await page.waitForSelector('#pSetBack');
  const backup=page.locator('details[data-psec="backup"]');await backup.locator('> summary').click();await page.locator('[data-focus-setting="backup"]').first().click();
  async function restore(data){
-  const previous=await page.locator('#pBackupMsg').textContent();
-  await page.locator('#pRestoreFile').setInputFiles(validRestoreFile(source,data));
-  try{await page.waitForFunction(previous=>!!document.querySelector('#pRestoreGo') || (!!document.querySelector('#pBackupMsg')?.textContent && document.querySelector('#pBackupMsg').textContent!==previous),previous);}
+  const file=page.locator('#pRestoreFile');
+  await file.setInputFiles(validRestoreFile(source,data));
+  // File validation can emit a busy status before rendering the preview.
+  // Wait for either the enabled preview or a terminal validation message.
+  try{await page.waitForFunction(()=>{
+    const input=document.querySelector('#pRestoreFile'),preview=document.querySelector('#pRestoreGo');
+    const status=document.querySelector('#pBackupMsg');
+    return !!input&&!input.disabled&&((!!preview&&!preview.disabled)||!!status?.textContent.trim());
+  });}
   catch(error){const diagnostic=await page.evaluate(()=>({message:document.querySelector('#pBackupMsg')?.textContent,preview:document.querySelector('#pRestorePreview')?.textContent,fileCount:document.querySelector('#pRestoreFile')?.files?.length,route:location.hash}));throw new Error('Restore preview absent: '+JSON.stringify(diagnostic),{cause:error});}
   const diagnostic=await page.evaluate(()=>({message:document.querySelector('#pBackupMsg')?.textContent,preview:!!document.querySelector('#pRestoreGo'),route:location.hash}));
   assert.equal(diagnostic.preview,true,'Restore parser rejected the fixture: '+JSON.stringify(diagnostic));

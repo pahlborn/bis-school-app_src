@@ -1,4 +1,4 @@
-import {evaluationsListeNachBestaetigung} from './app-hilfen.mjs';
+import {entwurfVerwerfen,entscheideEntwurf,evaluationsListeNachBestaetigung} from './app-hilfen.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -112,7 +112,14 @@ test('UI sanitized editor preserves Enter and literal markup as exact plaintext,
  const original=await correctionSnapshot(p);await editor.evaluate(e=>e.hidden=true);const hidden=await correctionSnapshot(p);assert.throws(()=>assertCorrectionRetention(original,hidden,'missing visible editor despite unchanged hidden sink'));await editor.evaluate(e=>e.hidden=false);
  await p.locator('[data-eval-action="source-back"]').click();assert.equal(await p.evaluate(()=>window.__step2.consent()),false);assert.equal((await p.evaluate(()=>window.__messages)).filter(x=>x.action==='prepare'||x.action==='send').length,0);
  await p.locator('[data-eval-action="review"]').click();await p.locator('[data-source-review]').waitFor();assert.equal(await p.locator('[name="source"]').inputValue(),exact);await p.locator('[data-eval-action="ai"]').click();await p.waitForFunction(()=>window.__messages.some(x=>x.action==='prepare'));assert.equal(await p.locator('[data-source-review]').getAttribute('contenteditable'),'false','permitted text cannot be edited during a pending send');const prepared=await p.evaluate(()=>window.__messages.find(x=>x.action==='prepare'));assert.equal(prepared.source,exact);assert.equal(await p.evaluate(m=>window.bigQuestEvaluationForm.authorized(m.context,m.evaluation,m.source),prepared),true,'positive authorization is bound to the exact pending text');
- await p.locator('#pHelp').click();assert.equal(await p.evaluate(m=>window.bigQuestEvaluationForm.authorized(m.context,m.evaluation,m.source),prepared),false,'leaving invalidates that previously true authorization');await p.evaluate(()=>window.__releasePrepare({ticket:'synthetic-editor-once'}));assert.equal((await p.evaluate(()=>window.__messages)).filter(x=>x.action==='send').length,0);assert.deepEqual(f.errors,[]);
+ const openHelp=()=>p.locator('#pHelp').click();
+ await entscheideEntwurf(p,openHelp,false);
+ assert.equal(await editor.innerText(),exact,'cancel keeps the pending draft text');
+ assert.equal(await p.evaluate(m=>window.bigQuestEvaluationForm.authorized(m.context,m.evaluation,m.source),prepared),true,'cancel leaves the existing context intact');
+ assert.equal((await p.evaluate(()=>window.__messages)).filter(x=>x.action==='send').length,0);
+ await entwurfVerwerfen(p,openHelp);
+ await p.locator('#pHelpBack').waitFor();
+ assert.equal(await p.evaluate(m=>window.bigQuestEvaluationForm.authorized(m.context,m.evaluation,m.source),prepared),false,'leaving invalidates that previously true authorization');await p.evaluate(()=>window.__releasePrepare({ticket:'synthetic-editor-once'}));assert.equal((await p.evaluate(()=>window.__messages)).filter(x=>x.action==='send').length,0);assert.deepEqual(f.errors,[]);
 });
 
 test('UI evaluation effect retains completed/parent-held status in Manual and does not invent teacher development provenance',async t=>{

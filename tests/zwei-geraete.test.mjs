@@ -50,9 +50,20 @@ const mapAblage = (m) => ({ getItem: (k) => (m.has(k) ? m.get(k) : null), setIte
 
 /* ein Geraet: wer (angemeldete Person, deren Schluessel hier liegen), kinder (deren Daten hier liegen).
    Einrichten vor dem Start der App, dann die App starten (eigener localStorage). */
-async function geraet(t, welt, fam, { name, wer, kinder = [], verzeichnis = fam.verzeichnis, app = true }) {
+async function geraet(t, welt, fam, { name, wer, kinder = [], verzeichnis = fam.verzeichnis, app = true, startName = null }) {
   const p = fam.P[wer], d = newDeviceId(), vor = new Map([['bq2_evDevice', JSON.stringify(d)]]);
   vor.set(p.role === 'child' ? 'bq2_session' : 'bq2_adultSession', JSON.stringify({ user: p.user, id: p.id }));
+  if (startName) {
+    assert.equal(p.role, 'child');
+    assert.ok(kinder.includes(wer));
+    // The test bootstrap bypasses invitation redemption. Include the same
+    // initial learning-area record so no practice is needed to select the child.
+    const event = newEvent({
+      type: 'profile_set', payload: { field: 'name', value: startName },
+      author: p.id, device: d, at: new Date().toISOString(),
+    });
+    vor.set(fam.kind(wer).pre + 'events', JSON.stringify([event]));
+  }
   const zugang = welt.geraet(d);
   const G = { name, d, p, zugang, kinder: kinder.map((k) => fam.kind(k)), S: null };
   G.opts = (extra = {}) => ({ zugang, personen: { [p.id]: { role: p.role, keys: p.keys, pub: p.pub } }, kinder: G.kinder, verzeichnis, now: Date.now(), heute: tag(), ...extra });
@@ -107,10 +118,12 @@ async function familieMeier() { return familie({ kathie: 'student', peter: 'pare
 test('E4 mit der echten App: Kind uebt offline auf zwei Geraeten, Eltern aendern offline den Fokus -> nach dem Abgleich derselbe Stand auf allen, nichts verloren, nichts doppelt', async (t) => {
   const welt = lokalerSpeicher(), fam = await familieMeier();
   const B = await geraet(t, welt, fam, { name: 'Peters Laptop', wer: 'peter', kinder: ['kathie'] });
-  const A = await geraet(t, welt, fam, { name: 'Kathies iPad', wer: 'kathie', kinder: ['kathie'] });
+  const A = await geraet(t, welt, fam, { name: 'Kathies iPad', wer: 'kathie', kinder: ['kathie'], startName: 'Kathie' });
   const A2 = await geraet(t, welt, fam, { name: 'Familien-Laptop (Kathie)', wer: 'kathie', kinder: ['kathie'] });
   for (const G of [A, A2, B]) { const r = await G.abgleichen(); assert.deepEqual(r.verworfen, [], G.name); }
-  assert.ok(B.log('kathie').length > 0, 'Peters Laptop kennt Kathie nach dem ersten Abgleich');
+  assert.ok(B.log('kathie').some(e=>e.type==='profile_set'&&e.payload.field==='name'&&e.payload.value==='Kathie'),
+    'the parent received the initial profile event');
+  assert.equal(antworten(B.log('kathie')).length,0,'no practice before the first offline round');
   assert.equal(B.S.holen('viewUser'), 'kathie', 'Peter sieht Kathies Daten');
 
   // alle offline: Kathie uebt auf beiden Geraeten je 7 Runden (56 Antworten), Peter waehlt ein Fokus-Thema
@@ -186,11 +199,15 @@ const lern = (G, kid) => G.r && G.r.bereiche[bereichName('kind:lern', G.kinder.f
 test('E6 mit der echten App: ohne Freigabe liest die Lehrkraft nichts, mit Freigabe alles, nach dem Ende (widerrufen oder abgelaufen) nichts Neues', async (t) => {
   const welt = lokalerSpeicher(), fam = await familieMeier(), K = fam.P.kathie.id;
   const B = await geraet(t, welt, fam, { name: 'Peters Laptop', wer: 'peter', kinder: ['kathie'] });
-  const A = await geraet(t, welt, fam, { name: 'Kathies iPad', wer: 'kathie', kinder: ['kathie'] });
+  const A = await geraet(t, welt, fam, { name: 'Kathies iPad', wer: 'kathie', kinder: ['kathie'], startName: 'Kathie' });
   const C = await geraet(t, welt, fam, { name: 'Geraet der Lehrkraft', wer: 'lehrer', kinder: ['kathie'] });
   const sync = async (...gs) => { for (const G of gs) { G.r = await G.abgleichen(); assert.deepEqual(G.r.verworfen, [], G.name); } };
   const ueben = async (n) => { for (let i = 0; i < n; i++) runde(A.S, ['round', 'numbers', 'units'][i % 3]); await sync(A); };
-  await sync(A, B); await ueben(2);
+  await sync(A, B);
+  assert.ok(B.log('kathie').some(e=>e.type==='profile_set'&&e.payload.field==='name'&&e.payload.value==='Kathie'),
+    'the parent received the initial profile event');
+  assert.equal(antworten(B.log('kathie')).length,0,'the parent has not received practice');
+  await ueben(2);
   // ohne Freigabe: kein Schluessel, nichts auf dem Geraet der Lehrkraft
   await sync(C);
   assert.deepEqual(beiLehrkraft(C, 'kathie'), [], 'ohne Freigabe: nichts');

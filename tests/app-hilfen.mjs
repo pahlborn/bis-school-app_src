@@ -281,11 +281,15 @@ export async function profilBearbeiten(page,kind='profile'){
 }
 
 // D-06 · explicitly exercise a single voluntary discard, only around the named action.
-export async function entwurfVerwerfen(page,action,wechsel=false){
+export function entwurfVerwerfen(page,action,wechsel=false){
+  return entscheideEntwurf(page,action,true,wechsel);
+}
+
+export async function entscheideEntwurf(page,action,verwerfen,wechsel=false){
   const dialogs=[];
   const accept=async d=>{
     dialogs.push([d.type(),d.message()]);
-    await d.accept();
+    await (verwerfen ? d.accept() : d.dismiss());
   };
   page.on('dialog',accept);
   try{await action();}finally{page.off('dialog',accept);}

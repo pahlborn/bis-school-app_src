@@ -3243,7 +3243,7 @@ function parentTaskAccess(kid){
   // A legacy URL may omit ?kind. After revocation viewedKid() can fall
   // back to a sibling while the visible card and the store still refer to A.
   const child=parentKidAccess(kid);
-  return !!(child&&parentKidContentAvailable(child)&&child.user===viewedKid()&&
+  return !!(child&&parentKidForView(child,null)&&child.user===viewedKid()&&
     child.user===(viewUser||studentSession()?.user)&&childNs()===(ID_STORAGE?kid:legacyNs(child.acc))&&
     (child.owner||child.acc.test||child.grant?.scope.includes('learning')));
 }
@@ -7102,13 +7102,20 @@ function parentKidAccess(id){
   const grant=activeGrantFor(kidRead(acc,'grants',[]),me.id,dayKey());return grant?{id,user:acc.user,acc,owner:false,grant}:null;
 }
 function parentKidContentAvailable(child){return !!(child?.acc&&(child.acc.test||kidHasData(child.acc)));}
-// A parent can set up a first evaluation or manage an existing legacy account
-// before any practice. This does not make the child a recovery alternative.
-function parentKidForView(child){
+function legacyChildOnDevice(u){
+  if(KONTO_UI)return false;
+  if(studentSession()?.id===u.id)return true;
+  const saved=store.get(pwKey(u),null);
+  return Array.isArray(saved?.salt)&&saved.salt.length===16&&saved.salt.every(byte=>Number.isInteger(byte)&&byte>=0&&byte<=255)
+    &&typeof saved.hash==='string'&&/^[0-9a-f]{64}$/.test(saved.hash);
+}
+// The local-account build opens the regular child views after setup, before
+// practice starts. Recovery alternatives still need a current learning record.
+function parentKidForView(child,view=state.pview){
   if(parentKidContentAvailable(child))return true;
-  if(!child?.acc||!child.owner)return false;
-  if(!KONTO_UI&&state.pview&&(studentSession()?.user===child.user||store.get(pwKey(child.acc),null)))return true;
-  if(state.pview!=='evaluations')return false;
+  if(!child?.acc)return false;
+  if((child.owner||child.grant?.scope?.includes('learning'))&&legacyChildOnDevice(child.acc))return true;
+  if(!child.owner||view!=='evaluations')return false;
   const name=kidRead(child.acc,'name','');
   return typeof name==='string'&&!!name.trim();
 }
@@ -8047,7 +8054,7 @@ function renderSheets(){
   const secHTML = list => (state.pview==='settings'?'':'<div class="psecs">')+list.map(([id,title,b])=>`<details class="psec bq-disclosure--flush" data-psec="${id}"${open.includes(id)?' open':''}><summary><span><span class="psection-title">${title.replace(/\((freiwillig|optional)\)/g,'<span class="bq-muted">($1)</span>')}</span>${parentSectionSubtitle(id)?`<small class="bq-muted">${parentSectionSubtitle(id)}</small>`:''}</span></summary><div class="psec-body"${state.pview==='settings'?' data-settings-body':''}>${id==='extras'?b.replace(/^<h2>[^<]*<\/h2>/,''):b}</div></details>`).join('')+(state.pview==='settings'?'':'</div>');
   let html=parentHeaderHTML();
   if(KONTO_UI) html+=kontoCodeHinweisHTML();
-  const routeChild=state.routeKidId&&parentKidAccess(state.routeKidId),missingContent=!!(routeChild&&!parentKidContentAvailable(routeChild));
+  const routeChild=state.routeKidId&&parentKidAccess(state.routeKidId),missingContent=!!(routeChild&&!parentKidForView(routeChild));
   if(state.routeIssueHelp)html+=`<div class="bq-flow-nav"><button type="button" class="bq-button bq-button--secondary bq-back" id="pHelpBack">${de?'‹ Zurück':'‹ Back'}</button></div><div class="phelp-view"><details class="phelp-section" open><summary>${de?'Meldungen und Lösungen':'Messages and solutions'}</summary>${d06Issues(de)}</details></div>`;
   else if(state.routeKidUnavailable)html+=d06Notice(d06Cause(parentRoute()),de);
   else if(KONTO_UI && kontoBlatt) html+=kontoBlattHTML();   // a step of family/devices (task "Einladungen - Oberflaeche")
@@ -8357,7 +8364,7 @@ function kidHasData(u){
   // Invitations initialise the child's kind:lern record with profile_set/name.
   // Keep the first evaluation reachable before the first practice session.
   const name=logged&&read('name');
-  if(typeof name==='string'&&name.trim()&&has(mergeLog([evKindLog('bq2_'+u.id+'__').liste()],Date.now()).events,
+  if(typeof name==='string'&&name.trim()&&has(anmKindEreignisseVereinen(evKindLog('bq2_'+u.id+'__').liste(),[],Date.now()),
       e=>e.type==='profile_set'&&e.payload.field==='name'&&e.payload.value===name))return true;
   if(KONTO_UI?!logged:!SCHOOL_DATA[u.id])return false;
   const me=adultUser&&accByRef({user:adultUser.user});
@@ -8367,7 +8374,7 @@ function kidHasData(u){
 }
 /* Concept 5.2 (B5): test children (only visible in the admin account, see visibleKids) are always offered, even without
    data on this device, so a new test child can be chosen at once; they come last. Real children need data here. */
-function kidChoices(){ return myKids().filter(u=>u.test || kidHasData(u) || (!KONTO_UI&&(studentSession()?.user===u.user||store.get(pwKey(u),null)))).sort((a,b)=>(a.test?1:0)-(b.test?1:0)).map(u=>u.user); }
+function kidChoices(){ return myKids().filter(u=>u.test || kidHasData(u) || legacyChildOnDevice(u)).sort((a,b)=>(a.test?1:0)-(b.test?1:0)).map(u=>u.user); }
 /* whose data: for grown-ups the child chosen here, else the child logged in on this device if it is one of
    theirs, else their first child with data here; for children their own login */
 const viewedKid = () => {
