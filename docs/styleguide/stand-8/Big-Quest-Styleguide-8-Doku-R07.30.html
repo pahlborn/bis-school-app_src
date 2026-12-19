@@ -1056,9 +1056,74 @@ const data=[{"id": "BQ-PI01", "name": "Zugang und Konten", "children": ["BQ-PI01
 const el=x=>document.getElementById('pi'+x),doc=el('Doc'),rows=el('Rows'),q=el('Query'),info=el('Info'),detail=el('Detail'),by=id=>data.find(x=>x.id===id),pis=data.filter(x=>x.children),eps=data.filter(x=>x.parent);
 const git='https://github.com/pahlborn/bis-school-app_src/',blob=git+'blob/',std='/docs/styleguide/stand-8/',dec='/docs/konzept/entscheidungen/',r03=blob+'466b3a73f5a292b681e748148f5fc5ea5b560772'+dec+'459/R03.md',r02=blob+'ed4372031f962ae00507e34935c0c628d8a5dc07'+dec+'457/R02.md',s2=blob+'61703ebb4e0625c5d55e4d7c3eeeeeec3d513d86'+std+'Quest-Karte-Teststeuerung-R01.md',overview='BQ-PI03-E01',subject='BQ-PI03-E03';
 const log=[['R07 · Entwurf · 16.12.2026 · PI & Ziele, Suche, Zielstände und Sprünge zur Gestaltung',git+'pull/460'],['R06.4 · Ziel der PI 03 und Abgleich mit der Hilfe',blob+'49b2aefca1a540c97b0c8f1ce6c21cb6c6ac419d'+std+'Big-Quest-Styleguide-8-Doku-R06.4.html'],['R06.3 · Kennzeichnung der Teststeuerung',blob+'31d07271763da193238470bbd7fdfaa088643fa5'+std+'Big-Quest-Styleguide-8-Doku-R06.3.html'],['R06.2 · Gestaltung der Quest-Karte wiederhergestellt',blob+'de96ded0f4c54cbec0ba788de44bcd174e7d44c4'+dec+'457/R06.2.md'],['R06.1 · Gestaltungsfreigabe „Auf einen Blick“',blob+'13b3e27611febba8238406a283edadc376b4db53'+dec+'457/R06.1-F01.md']];
+const z01={
+ "goal": "Eltern können Big Quest jederzeit ohne Unterbrechung nutzen. Während im Hintergrund Daten aktualisiert werden, bleiben ihre aktuelle Ansicht, ihre Auswahl, ihre Leseposition und begonnene Eingaben erhalten.",
+ "les": "Positionsänderungen innerhalb einer Karte sind zulässig, wenn aktualisierte Inhalte mehr oder weniger Platz benötigen, etwa durch andere Zeilenumbrüche oder eine ergänzte Prognose. Unbeabsichtigte Seitensprünge bleiben unzulässig. Bewusste Scrollbewegungen und Navigation werden gewahrt. Der aktive Tastaturfokus hat Vorrang. Es gilt keine pauschale Pixeltoleranz.",
+ "stories": [
+  {
+   "id": "D-US01",
+   "title": "Tastaturfokus und Bedienposition",
+   "source": "7839877286",
+   "tests": [
+    "D-01-T01",
+    "D-01-T02",
+    "D-01-T03",
+    "D-01-T04"
+   ]
+  },
+  {
+   "id": "D-US02",
+   "title": "Einstellungsmenü und Auswahl",
+   "source": "7839996677",
+   "tests": [
+    "MENÜ-T01",
+    "MENÜ-T02",
+    "MENÜ-T03"
+   ]
+  },
+  {
+   "id": "D-US03",
+   "title": "Leseposition",
+   "source": "7840049566",
+   "tests": [
+    "LES-T01",
+    "LES-T02",
+    "LES-T03"
+   ]
+  },
+  {
+   "id": "D-US04",
+   "title": "Pisolala-Hilfe unter Einstellungen › Extras",
+   "source": "7840198680",
+   "tests": [
+    "D-02-T01",
+    "D-02-T02",
+    "D-02-T03"
+   ]
+  },
+  {
+   "id": "D-US05",
+   "title": "Verlässliche Prüfungen",
+   "source": "7840277761",
+   "tests": [
+    "QA-T01",
+    "QA-T02",
+    "QA-T03",
+    "QA-T04",
+    "QA-T05"
+   ]
+  }
+ ]
+};
+const z01Epic="BQ-PI07-E01", z01Link=id=>git+"issues/456#issuecomment-"+id;
 const status=x=>x.draft24?"Ziel R01 · Entwurf zur Freigabe":x.id==='BQ-PI03-E05'?'Ziel R04 · Gestaltung R07.18 freigegeben · In Entwicklung':x.recorded?'Ziel R01 · aus Beschlüssen abgeleitet':x.id==='BQ-PI08-E01'?'F-014 · Zielrevision 4 · freigegeben':!x.goal?'Ziel vor Änderung dokumentieren':'Zielrevision 1 · freigegeben';
 for(const x of data){
  x.stories=[];x.tests=[];x.history=[['#459 · Gliederung bestätigt · 8 Initiativen und 30 Epic-Arbeitstitel',git+'issues/459#issuecomment-7763793876']];x.sources=[['#459 R03 · Zuordnung und Prüffälle',r03]];
+ if(x.id==='BQ-PI07'||x.id===z01Epic){
+  x.z01=z01;
+  x.history.push(['Z01 · Teilziel freigegeben',z01Link(7850844007)]);
+ }
+ if(x.id===z01Epic)x.sources.push(['D-U01 · Auftrag und Zuordnung der Testfälle',z01Link(7840405798)]);
  for(const n of (x.ref||'').match(/#[0-9]+/g)||[])x.sources.push([n+' · GitHub',git+'issues/'+n.slice(1)]);
  if(x.id==='BQ-PI03')x.sources.unshift(['PI 03 mit beiden Kapitelzielen', 'https://github.com/pahlborn/bis-school-app_src/blob/9ba500b3be092ebcd0468f916b275dd1358c2b6f/docs/styleguide/stand-8/PI-03-Ziel-R01.md']);
  if(['BQ-PI03-E04','BQ-PI03-E05'].includes(x.id)){
@@ -1277,7 +1342,7 @@ doc.addEventListener('click',ev=>{
  const target='#'+a.dataset.fund20;
  if(location.hash===target)render();else location.hash=target;
 });
-const norm=t=>t.toLowerCase().replace(/[^a-z0-9äöüß]/g,''),matches=(x,t)=>norm([x.id,...related20(x.id).flatMap(a=>[a[0],a[2]]),x.name,x.desc,x.place,x.ref,x.goal,status(x),...x.stories.concat(x.tests,x.history).map(a=>a[0])].join(' ')).includes(t);
+const norm=t=>t.toLowerCase().replace(/[^a-z0-9äöüß]/g,''),matches=(x,t)=>norm([x.id,...related20(x.id).flatMap(a=>[a[0],a[2]]),x.name,x.desc,x.place,x.ref,x.goal,x.z01?.goal,...(x.id===z01Epic?z01.stories.flatMap(a=>[a.id,a.title,...a.tests]):[]),status(x),...x.stories.concat(x.tests,x.history).map(a=>a[0])].join(' ')).includes(t);
 function list(){
  const t=norm(q.value),hit=here(),sel=by(active);let count=0,groups=0,html='',found=[];
  el('All').setAttribute('aria-pressed',!scope);el('Here').setAttribute('aria-pressed',scope);el('Here').disabled=!hit.length;
@@ -1301,6 +1366,29 @@ function jump(v){
  const role=change(v),name=({tagesfrage:'Tagesfrage',quest:'Quest-Karte',warten:'Wartehinweise',handbuch:'Anwenderhandbuch'})[v]||v+' · '+labels[Number(v)-1];
  return '<button data-jump="'+v+'">'+name+(role?' · zur '+(role==='admin'?'Admin':'Eltern')+'ansicht wechseln':'')+' ›</button>';
 }
+function z01Goal(x){
+ if(!x.z01)return '';
+ const child=x.id===z01Epic;
+ return '<h3>Teilziel Z01 · Nutzung während der Aktualisierung</h3><span class="piTag approved">✓ Freigegeben</span>'+
+  '<p class="piGoal" data-z01-goal>'+z01.goal+'</p>'+url(['Freigabe durch Peter',z01Link(7850844007)])+
+  url(['PI-Dokumentation · Z01','../../konzept/entscheidungen/459/PI-07-Ziel-Z01.md'])+
+  (child?'':'<p><button data-entry="'+z01Epic+'">BQ-PI07-E01 · Navigation ›</button></p>');
+}
+function z01Cases(x){
+ const ref=(id,label=id)=>'<button data-z01-target="'+id+'">'+label+'</button>';
+ const label=(id,name)=>'<h3 tabindex="-1" data-z01-id="'+id+'">'+name+'</h3>';
+ const stories=z01.stories.map(a=>'<section aria-label="'+a.id+'">'+label(a.id,a.id+' · '+a.title)+
+  url(['Freigabe und Prüfkriterien',z01Link(a.source)])+
+  (a.id==='D-US03'?'<p>'+z01.les+'</p>'+url(['Gestaltungsentscheidung zur Leseposition',z01Link(7863134425)]):'')+
+  (a.id==='D-US04'?url(['Gestaltungsfreigabe der Fokuskontur',z01Link(7850110705)]):'')+
+  '<p>Abnahmetests</p><div class="piJumps">'+a.tests.map(t=>ref(t)).join('')+'</div></section>').join('');
+ const tests=z01.stories.flatMap(a=>a.tests.map(t=>'<section aria-label="'+t+'">'+label(t,t)+
+  url(['Prüfkriterien',z01Link(a.id==='D-US05'?7840405798:a.source)])+
+  ref(a.id,'‹ Zurück zu '+a.id)+'</section>')).join('');
+ const groupZ=(name,prior,added,count)=>'<details><summary>'+name+' · '+(prior.length+count)+'</summary>'+links(prior)+added+'</details>';
+ return groupZ('User Stories',x.stories,stories,z01.stories.length)+
+  groupZ('Testfälle',x.tests,tests,z01.stories.reduce((sum,a)=>sum+a.tests.length,0));
+}
 function show(id,focus=true){
  active=id;storedTop=rows.scrollTop;list();const x=by(id);
  if(!x)detail.innerHTML='<h2 id="piTitle" tabindex="-1">Versionsverlauf</h2><p>Big Quest · Styleguide 8</p>'+links(log)+'<button data-jump="aenderungen">Änderungen gegenüber Stand 7 ›</button>'+note;
@@ -1308,11 +1396,12 @@ function show(id,focus=true){
  const p=by(x.parent),title=p?'<button data-entry="'+p.id+'">‹ '+p.id+' · '+p.name+'</button>':'';
  detail.innerHTML=title+'<small>'+x.id+'</small><h2 id="piTitle" tabindex="-1">'+x.name+'</h2>'+(x.desc?'<p>'+x.desc+'</p>':'')+'<h3>Ziel '+(id==='BQ-PI08-E01'?'für F-014 im Epic':p?'des Epics':'der Initiative')+'</h3><span class="piTag '+(!x.goal||x.recorded?'':'approved')+'">'+(x.goal&&!x.recorded?'✓ ':'')+status(x)+'</span>'+
  (x.goal?'<p class="piGoal">'+x.goal+'</p>'+url([x.draft24?'Zielentwurf, Prozess und Prüfkriterien':x.recorded?'Ziel, Entscheidung und Prüfkriterien':'Freigabe durch Peter · 16.12.2026',id===subject?'https://github.com/pahlborn/bis-school-app_src/blob/1a7bb27080eebc00d695cd6ead9f6378835421e5/docs/konzept/entscheidungen/440/F-018-Ziel-R01.md':x.url]):'')+
+ z01Goal(x)+
  (x.ref?'<p><small>Im Gesamtstyleguide</small>'+x.place+'</p><p><small>Bisherige Bezüge</small>'+x.ref+'</p>':'')+
  (id===subject?'<p><b>Nur für den Test im Styleguide</b><br>Die fünf Schalter für Pause und Lernverlauf gehören ausschließlich zur Prüfung. Sie werden in der App nicht umgesetzt.</p>':'')+
  (!p?'<h3>Epics dieser Initiative</h3>'+x.children.map(by).map(e=>'<button class="piChild" data-entry="'+e.id+'">'+e.id+' · '+e.name+' ›<small>'+status(e)+'</small></button>').join(''):'')+
  targets20(id)+'<h3>Zur Gestaltung</h3>'+(x.views.length?'<div class="piJumps">'+x.views.map(jump).join('')+'</div>':'<p>Keine eigene Ansicht im Styleguide.</p>')+
- (p?group('User Stories',x.stories,id===overview?'<p>#457 R02 · Entwurf</p>':'')+group('Testfälle',x.tests,id===overview?'<p>#457 R02 · Entwurf. Z prüft das Ziel, S die Gestaltung.</p>':''):'')+group('Freigaben und Änderungen',x.history)+group('Quellen',x.sources)+note;
+ (id===z01Epic?z01Cases(x):p?group('User Stories',x.stories,id===overview?'<p>#457 R02 · Entwurf</p>':'')+group('Testfälle',x.tests,id===overview?'<p>#457 R02 · Entwurf. Z prüft das Ziel, S die Gestaltung.</p>':''):'')+group('Freigaben und Änderungen',x.history)+group('Quellen',x.sources)+note;
  }
  info.scrollTop=0;
  if(focus){doc.classList.add('showInfo');el('Title').focus({preventScroll:true})}
@@ -1335,6 +1424,15 @@ function filter(){
 q.oninput=()=>{if(/^f[0-9]{3}$/.test(norm(q.value)))scope=false;filter()};q.onkeydown=e=>{if(e.key==='Enter'){const items=rows.querySelectorAll('[data-fund20]');if(items.length===1){e.preventDefault();items[0].click()}}};el('All').onclick=()=>{scope=false;filter()};el('Here').onclick=()=>{scope=true;filter()};
 doc.addEventListener('click',e=>{
  const btn=e.target.closest('button');if(!btn)return;
+ if(btn.dataset.z01Target){
+  const target=[...detail.querySelectorAll('[data-z01-id]')].find(a=>a.dataset.z01Id===btn.dataset.z01Target);
+  if(target){
+   target.closest('details').open=true;
+   target.focus({preventScroll:true});
+   target.scrollIntoView({block:'nearest'});
+  }
+  return;
+ }
  if(btn.id==='piClear'){q.value='';filter();q.focus()}
  if(btn.dataset.entry){if(!rows.querySelector('[data-entry="'+btn.dataset.entry+'"]')){q.value='';scope=false}show(btn.dataset.entry)}
  const v=btn.dataset.jump;if(!v)return;
