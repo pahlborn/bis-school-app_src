@@ -1429,7 +1429,7 @@ doc.addEventListener('click',e=>{
   if(target){
    target.closest('details').open=true;
    target.focus({preventScroll:true});
-   target.scrollIntoView({block:'nearest'});
+   target.scrollIntoView({block:'center'});
   }
   return;
  }
