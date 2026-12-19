@@ -1,0 +1,12 @@
+✔ F-014-Z01/S01 · DE/US · confirmed times, passive status, Info and handbook (12630.304845ms)
+✔ F-014-Z02/S02 · de · failed first sync, keyboard retry, deadline and recovery (8813.135895ms)
+✔ F-014-Z02/S02 · en · failed first sync, keyboard retry, deadline and recovery (9025.355108ms)
+✔ F-014-Z03/S03 · background interval, rate limit, failed automatic retry and recovery (8160.930939ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 39336.780195

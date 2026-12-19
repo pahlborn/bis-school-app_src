@@ -1,0 +1,90 @@
+✖ F-014-Z01/S01 · DE/US · confirmed times, passive status, Info and handbook (878.426635ms)
+✖ F-014-Z02/S02 · de · failed first sync, keyboard retry, deadline and recovery (731.85351ms)
+✖ F-014-Z02/S02 · en · failed first sync, keyboard retry, deadline and recovery (760.852506ms)
+✖ F-014-Z03/S03 · background interval, rate limit, failed automatic retry and recovery (734.99287ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3665.354651
+
+✖ failing tests:
+
+test at tests/module/f014.test.mjs:39:1
+✖ F-014-Z01/S01 · DE/US · confirmed times, passive status, Info and handbook (878.426635ms)
+  browserType.launch: Executable doesn't exist at /home/agent/.cache/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-linux64/chrome-headless-shell
+  ╔════════════════════════════════════════════════════════════╗
+  ║ Looks like Playwright was just installed or updated.       ║
+  ║ Please run the following command to download new browsers: ║
+  ║                                                            ║
+  ║     npx playwright install                                 ║
+  ║                                                            ║
+  ║ <3 Playwright Team                                         ║
+  ╚════════════════════════════════════════════════════════════╝
+      at browserStarten (/workspace/work/ui010d/tests/app-hilfen.mjs:46:34)
+      at modern (/workspace/work/ui010d/tests/paket3-schritt2-hilfen.mjs:33:22)
+      at async setup (/workspace/work/ui010d/tests/module/f014.test.mjs:33:11)
+      at async TestContext.<anonymous> (/workspace/work/ui010d/tests/module/f014.test.mjs:40:27) {
+    name: 'Error',
+    log: []
+  }
+
+test at tests/module/f014.test.mjs:100:49
+✖ F-014-Z02/S02 · de · failed first sync, keyboard retry, deadline and recovery (731.85351ms)
+  browserType.launch: Executable doesn't exist at /home/agent/.cache/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-linux64/chrome-headless-shell
+  ╔════════════════════════════════════════════════════════════╗
+  ║ Looks like Playwright was just installed or updated.       ║
+  ║ Please run the following command to download new browsers: ║
+  ║                                                            ║
+  ║     npx playwright install                                 ║
+  ║                                                            ║
+  ║ <3 Playwright Team                                         ║
+  ╚════════════════════════════════════════════════════════════╝
+      at browserStarten (/workspace/work/ui010d/tests/app-hilfen.mjs:46:34)
+      at modern (/workspace/work/ui010d/tests/paket3-schritt2-hilfen.mjs:33:22)
+      at async setup (/workspace/work/ui010d/tests/module/f014.test.mjs:33:11)
+      at async TestContext.<anonymous> (/workspace/work/ui010d/tests/module/f014.test.mjs:101:33) {
+    name: 'Error',
+    log: []
+  }
+
+test at tests/module/f014.test.mjs:100:49
+✖ F-014-Z02/S02 · en · failed first sync, keyboard retry, deadline and recovery (760.852506ms)
+  browserType.launch: Executable doesn't exist at /home/agent/.cache/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-linux64/chrome-headless-shell
+  ╔════════════════════════════════════════════════════════════╗
+  ║ Looks like Playwright was just installed or updated.       ║
+  ║ Please run the following command to download new browsers: ║
+  ║                                                            ║
+  ║     npx playwright install                                 ║
+  ║                                                            ║
+  ║ <3 Playwright Team                                         ║
+  ╚════════════════════════════════════════════════════════════╝
+      at browserStarten (/workspace/work/ui010d/tests/app-hilfen.mjs:46:34)
+      at modern (/workspace/work/ui010d/tests/paket3-schritt2-hilfen.mjs:33:22)
+      at async setup (/workspace/work/ui010d/tests/module/f014.test.mjs:33:11)
+      at async TestContext.<anonymous> (/workspace/work/ui010d/tests/module/f014.test.mjs:101:33) {
+    name: 'Error',
+    log: []
+  }
+
+test at tests/module/f014.test.mjs:153:1
+✖ F-014-Z03/S03 · background interval, rate limit, failed automatic retry and recovery (734.99287ms)
+  browserType.launch: Executable doesn't exist at /home/agent/.cache/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-linux64/chrome-headless-shell
+  ╔════════════════════════════════════════════════════════════╗
+  ║ Looks like Playwright was just installed or updated.       ║
+  ║ Please run the following command to download new browsers: ║
+  ║                                                            ║
+  ║     npx playwright install                                 ║
+  ║                                                            ║
+  ║ <3 Playwright Team                                         ║
+  ╚════════════════════════════════════════════════════════════╝
+      at browserStarten (/workspace/work/ui010d/tests/app-hilfen.mjs:46:34)
+      at modern (/workspace/work/ui010d/tests/paket3-schritt2-hilfen.mjs:33:22)
+      at async setup (/workspace/work/ui010d/tests/module/f014.test.mjs:33:11)
+      at async TestContext.<anonymous> (/workspace/work/ui010d/tests/module/f014.test.mjs:154:33) {
+    name: 'Error',
+    log: []
+  }

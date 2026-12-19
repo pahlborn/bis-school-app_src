@@ -1,0 +1,15 @@
+DE UTC · Start / zuletzt bestätigt
+ok 2 bestaetigt 2026-12-18T19:44:22.660+00:00 2026-12-18T19:44:22.826+00:00 -166 []
+offline 3 teilweise 2026-12-18T19:44:23.276+00:00 2026-12-18T19:44:22.826+00:00 450 []
+recovered 4 bestaetigt 2026-12-18T19:44:23.893+00:00 2026-12-18T19:44:24.506+00:00 -613 []
+both 5 teilweise 2026-12-18T19:44:24.862+00:00 2026-12-18T19:44:24.506+00:00 356 ['entschluesseln']
+wait 5 laeuft 2026-12-18T19:44:25.739+00:00 2026-12-18T19:44:24.506+00:00 1233 ['entschluesseln']
+final 6 bestaetigt 2026-12-18T19:44:25.739+00:00 2026-12-18T19:44:26.152+00:00 -413 []
+EN UTC · Start / zuletzt bestätigt
+ok 2 bestaetigt 2026-12-18T19:44:22.642+00:00 2026-12-18T19:44:22.826+00:00 -184 []
+offline 3 teilweise 2026-12-18T19:44:23.277+00:00 2026-12-18T19:44:22.826+00:00 451 []
+recovered 4 bestaetigt 2026-12-18T19:44:23.875+00:00 2026-12-18T19:44:24.453+00:00 -578 []
+both 5 teilweise 2026-12-18T19:44:24.863+00:00 2026-12-18T19:44:24.453+00:00 410 ['entschluesseln']
+wait 5 laeuft 2026-12-18T19:44:25.751+00:00 2026-12-18T19:44:24.453+00:00 1298 ['entschluesseln']
+final 6 bestaetigt 2026-12-18T19:44:25.751+00:00 2026-12-18T19:44:26.164+00:00 -413 []
+12/12 Quellenfälle geprüft. Fixtures aus V02-N01, keine neuen Laufmessungen.

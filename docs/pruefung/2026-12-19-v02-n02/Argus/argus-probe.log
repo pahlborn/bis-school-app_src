@@ -1,0 +1,9 @@
+{"name":"First success: start and confirmation belong to one run","versuch":1797623040000,"letzter":1797623040166,"stand":"bestaetigt","calls":1}
+{"name":"A later failure records start, preserves success, and exposes no failure time","versuch":1797623040356,"letzter":1797623040000,"syntheticObservedAt":1797623042100,"reason":"offline"}
+{"name":"Account change & preflight: stale timestamp remains while reported error is new","currentActor":"B","versuch":1797623040000,"letzter":0,"reason":"zugang","calls":1}
+{"name":"Wait limit does not start another pass","versuch":1797623040356,"letzter":1797623040000,"retryNotBefore":1797623100356,"calls":2}
+{"name":"Ordinary cancellation after start does not publish an outcome","versuch":1797623040356,"letzter":1797623040000,"stand":"laeuft","reason":null}
+{"name":"An overlapping notification joins ongoing work without a new start","versuch":1797623040000,"letzter":1797623040356,"calls":1}
+{"name":"A second pass in a single controller operation overwrites raw attempt","versuch":1797623040356,"letzter":1797623040920,"calls":2,"controllerOperations":1}
+{"name":"Wall clock reversal does not reverse causal order","versuch":1797623039000,"letzter":1797623040000,"reason":"offline","calls":2}
+{"name":"Exact same millisecond can belong to two separate runs","versuch":1797623040000,"letzter":1797623040000,"reason":"offline","calls":2}
