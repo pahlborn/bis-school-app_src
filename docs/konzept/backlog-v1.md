@@ -1,19 +1,25 @@
 # Big Quest · Konsolidierter Backlog und V1
 
-Stand 19.12.2026 · Atlas0-BQ · R09 · 8 Initiativen · 30 Epics · 21 nummerierte Styleguide-Seiten und weitere Wege. Ziel ist eine geprüfte erste Version für freiwilliges Üben, in der Eltern die Entwicklung nachvollziehen können.
+Stand 19.12.2026 · Atlas0-BQ · R10 · 8 Initiativen · 30 Epics · 21 nummerierte Styleguide-Seiten und weitere Wege.
+
+## Produktziel · von Peter am 19.12.2026 klargestellt
+
+**Big Quest soll eine Lernhilfe für Tausende von Kindern werden.** Der Test in der eigenen Familie ist ein erster Praxistest. Er begrenzt weder die Zielgruppe noch den Produktumfang.
+
+Für die Priorisierung aller acht PIs zählt, was Kindern beim selbstständigen, freiwilligen Lernen hilft. Eltern sollen die Entwicklung nachvollziehen können. Der erste Maßstab für PI 04 und PI 05 ist, ob Kinder mit unterschiedlichen Lernvoraussetzungen passende Aufgaben erhalten, bei Schwierigkeiten weiterkommen und aus der Rückmeldung lernen können. Für die spätere breite Nutzung sind auch der Einstieg neuer Familien, die Trennung ihrer Daten und der zuverlässige Betrieb zu berücksichtigen. Ein erfolgreicher Familientest allein belegt diese Eignung nicht.
 
 TEST ist zuletzt mit 0.166.12-beta, Build 414, belegt. TEST-Repository 1adb86cd, main 793b95c5. Die neueren Entwicklungszweige sind darin nicht als gemeinsamer Stand ausgeliefert. Keine neue Gesamt- oder Nutzerfreigabe. [TEST](https://github.com/pahlborn/bis-school-app_src/issues/457#issuecomment-7769363939) · [TEST-Repository](https://github.com/big-quest-test/big-quest-test.github.io/commit/1adb86cd1eae86ce828c9f7cd346d203dda8bee1)
 
-## Entscheidung mit Peter
+## V1-Umfang und Erprobung
 
-Die V1-Grenze ist im Backlog noch offen. Arbeitsbasis ist die Familien-Webversion einschließlich Paket 4 gemäß Fahrplan. Interner und externer TestFlight sowie App Store sind gesondert ausgewiesen. Offene Umfangsfragen sind keine Entwicklungsfreigaben. [Fahrplan](https://github.com/pahlborn/bis-school-app_src/blob/793b95c5291056023b617595c33992253082731e/docs/konzept/fahrplan.md) · [Backlog R04](https://github.com/pahlborn/bis-school-app_src/blob/a53a87970b83823be88b6f9bf255c033a8c36d72/docs/konzept/backlog-v1.md)
+Der genaue Leistungsumfang von V1 ist offen. Die Webversion einschließlich Paket 4 ist die bisherige Arbeitsbasis für den ersten Piloten. Dieser Zwischenstand legt den Umfang von V1 nicht fest. Interner und externer TestFlight sowie App Store sind gesondert ausgewiesen. Offene Umfangsfragen sind keine Entwicklungsfreigaben. [Fahrplan](https://github.com/pahlborn/bis-school-app_src/blob/793b95c5291056023b617595c33992253082731e/docs/konzept/fahrplan.md) · [Backlog R04](https://github.com/pahlborn/bis-school-app_src/blob/a53a87970b83823be88b6f9bf255c033a8c36d72/docs/konzept/backlog-v1.md)
 
 ## Steuerung und Rückgaben
 
 - **Prüfung vor Integration** – D-06 R03 ist auf #499 (2b9339de) zurückgegeben. Atlas1-BQ ordnet alle 19 Fehler aus G02 zu und meldet positive Gegenproben. Auf #496 waren 1.859 von 1.878 Tests erfolgreich. Das war der Vorgänger. Für #499 fehlen die vollständige Regression und die unabhängige Abnahme durch Atlas-4-Test-BQ. [R03](https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7864040335) · [A02](https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7851810232) · [#499](https://github.com/pahlborn/bis-school-app_src/pull/499)
 - **Gestaltung der Synchronisierung** – [Peter wählt links](https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7864264148) im [Vergleich V02-N02](https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7864014226). Kapitel 19 bleibt kompakt. Oben steht die letzte erfolgreiche Synchronisierung, im roten Hinweis die Startzeit des unvollständigen Versuchs. V02-N03 wegen gleicher Uhrzeiten zurückgestellt. [V02-N04 · Codebefund](https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7864528272) · regulär 30 s ab Versuchsbeginn. 356 ms im lokalen Prüfbeispiel sind kein Intervall. Bei gleicher Anzeigeminute beide Zeiten sekundengenau, sofern damit unterscheidbar. [Entwurf V02-N04](https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7864622589) mit Beispielzeiten 19:44:12 und 19:44:40 [gestalterisch freigegeben](https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7864686779). Übernahme in die gemeinsame Referenz, Umsetzung und unabhängige Prüfung offen.
 - **Gemeinsamer Stand** – I01 (#475) enthält #469 und #462. U01 (#478) baut darauf auf und enthält #479. #482, #486 und der D-Zweig ab #492 bis #499 sind vor einer gemeinsamen Freigabe zusammenzuführen. #481 nicht nochmals übernehmen. #494, #497 und #498 sind Prüf- bzw. Dokumentationsstände. [I01](https://github.com/pahlborn/bis-school-app_src/issues/467#issuecomment-7806157204) · [K01](https://github.com/pahlborn/bis-school-app_src/issues/477#issuecomment-7838564286) · [N02](https://github.com/pahlborn/bis-school-app_src/issues/477#issuecomment-7847452417) · [Teilabnahme](https://github.com/pahlborn/bis-school-app_src/issues/477#issuecomment-7863950227)
-- **Freigabe für die Familie** – Nach Zusammenführung die betroffenen Wege und die gesamte Regression auf demselben Stand prüfen. #483 erst nach Umsetzung des Styleguides und gesondertem Start. Freigabe für Kinder setzt Peters Anwenderabnahme und eine nachgewiesene Wiederherstellung aus einer echten älteren Sicherung einschließlich Lernfortschritt voraus. [#483](https://github.com/pahlborn/bis-school-app_src/issues/483) · [Fahrplan](https://github.com/pahlborn/bis-school-app_src/blob/793b95c5291056023b617595c33992253082731e/docs/konzept/fahrplan.md) · [#485](https://github.com/pahlborn/bis-school-app_src/issues/485)
+- **Erster Familientest** – Nach Zusammenführung die betroffenen Wege und die gesamte Regression auf demselben Stand prüfen. #483 erst nach Umsetzung des Styleguides und gesondertem Start. Die Nutzung durch Kinder im Familienpiloten setzt Peters Anwenderabnahme und eine nachgewiesene Wiederherstellung aus einer echten älteren Sicherung einschließlich Lernfortschritt voraus. [#483](https://github.com/pahlborn/bis-school-app_src/issues/483) · [Fahrplan](https://github.com/pahlborn/bis-school-app_src/blob/793b95c5291056023b617595c33992253082731e/docs/konzept/fahrplan.md) · [#485](https://github.com/pahlborn/bis-school-app_src/issues/485)
 
 ## Arbeitsübersicht
 
@@ -126,7 +132,7 @@ IDs folgen [#459](https://github.com/pahlborn/bis-school-app_src/issues/459) · 
 
 | Zeitpunkt laut Projektplanung | Inhalt |
 |---|---|
-| Vor Nutzung durch die Kinder | Anwenderabnahme und dokumentierte Wiederherstellung aus einer echten älteren Sicherung einschließlich Lernfortschritt. |
+| Vor dem ersten Familientest mit Kindern | Anwenderabnahme und dokumentierte Wiederherstellung aus einer echten älteren Sicherung einschließlich Lernfortschritt. |
 | Interner TestFlight-Stand | Paket 6. A9 und A13 in der Prüfliste. Der Fahrplan zieht A2 und A3 für das lokale App-Paket und Updates bereits hier vor, die ältere Prüfliste nennt extern. Diese Differenz bei der Terminierung klären. |
 | Vor externen Familien | Paket 5, fachliche Durchsicht und Datenschutz. A1, A5, A6, A8, A14, A17 einschließlich Elternschutz, Toddle, KI und Rollenbestätigung. A10–A12 als Bestand erneut prüfen. |
 | App Store | A4 Speicher, A7 Marken, A15 freiwillige Beiträge, A16 bisherige Produktentscheidung zur Kostenfreiheit. Vor Umsetzung die geltenden Anforderungen neu prüfen. |
