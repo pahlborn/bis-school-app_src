@@ -1,0 +1,19 @@
+{"version":"141.0.7390.37","sha":"8ec21b151c78f97efc11c3ae1d6451ab7874ec24"}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+false !== true
+
+    at file:///workspace/work/z01/verify.mjs:68:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.24.0

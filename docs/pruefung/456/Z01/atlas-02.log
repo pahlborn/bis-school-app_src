@@ -1,0 +1,11 @@
+{"version":"141.0.7390.37","sha":"8ec21b151c78f97efc11c3ae1d6451ab7874ec24"}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.waitForFunction: Timeout 4500ms exceeded.
+    at /workspace/work/z01/verify.mjs:69:11 {
+  name: 'TimeoutError'
+}
+
+Node.js v22.24.0

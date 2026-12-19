@@ -1,0 +1,19 @@
+Counterexample baseline: no Z01 goal and no case targets in original entries
+D-US01 D-01-T01 functional trace passed
+D-US01 D-01-T02 functional trace passed
+D-US01 D-01-T03 functional trace passed
+D-US01 D-01-T04 functional trace passed
+D-US02 MENÜ-T01 functional trace passed
+D-US02 MENÜ-T02 functional trace passed
+D-US02 MENÜ-T03 functional trace passed
+D-US03 LES-T01 functional trace passed
+D-US03 LES-T02 functional trace passed
+D-US03 LES-T03 functional trace passed
+D-US04 D-02-T01 functional trace passed
+D-US04 D-02-T02 functional trace passed
+D-US04 D-02-T03 functional trace passed
+D-US05 QA-T01 functional trace passed
+D-US05 QA-T02 functional trace passed
+D-US05 QA-T03 functional trace passed
+D-US05 QA-T04 functional trace passed
+D-US05 QA-T05 functional trace passed

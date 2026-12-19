@@ -1,0 +1,134 @@
+[
+  {
+    "label": "open keyboard",
+    "focus": {
+      "tag": "BUTTON",
+      "id": "piAll",
+      "text": "Alle"
+    },
+    "title": "Fach und Lernverlauf",
+    "count": "8 Initiativen · 30 Epics",
+    "rows": "BQ-PI01 · 4 Epics\nZugang und Konten\nBQ-PI02 · 4 Epics\nFamilie und Zusammenarbeit\nBQ-PI03 · 5 Epics\nLernentwicklung verstehen\nBQ-PI03-E01\nAuf einen Blick\nBQ-PI03-E02\nWo steht das Kind?\nBQ-PI03-E03\nFach und Lernverlauf\nBQ-PI03-E04\nInteressen des Kindes\nBQ-PI03-E05\nLerngespräch\nBQ-PI04 · 4 Epics\nSchule und Aufgabensteuerung\nBQ-PI05 · 4 Epics\nÜben und Lernen\nBQ-PI06 · 3 Epics\nMotivation und Entdecken\nBQ-PI07 · 3 Epics\nOrientierung und Hilfe\nBQ-PI08 · 3 Epics\nBetrieb und Daten",
+    "dialog": true
+  },
+  {
+    "label": "search BQ-PI07",
+    "focus": {
+      "tag": "INPUT",
+      "id": "piQuery",
+      "text": ""
+    },
+    "title": "Orientierung und Hilfe",
+    "count": "4 Treffer",
+    "rows": "BQ-PI07\nOrientierung und Hilfe\nBQ-PI07-E01\nNavigation\nBQ-PI07-E02\nHilfe und Handbuch\nBQ-PI07-E03\nKonzept und Produktinformation",
+    "dialog": true
+  },
+  {
+    "label": "search Eltern können Big Quest jederzeit ohne Unterbrechung nutzen",
+    "focus": {
+      "tag": "INPUT",
+      "id": "piQuery",
+      "text": ""
+    },
+    "title": "Orientierung und Hilfe",
+    "count": "2 Treffer",
+    "rows": "BQ-PI07\nOrientierung und Hilfe\nBQ-PI07-E01\nNavigation",
+    "dialog": true
+  },
+  {
+    "label": "search D-US01",
+    "focus": {
+      "tag": "INPUT",
+      "id": "piQuery",
+      "text": ""
+    },
+    "title": "Navigation",
+    "count": "1 Treffer",
+    "rows": "BQ-PI07\nOrientierung und Hilfe\nBQ-PI07-E01\nNavigation",
+    "dialog": true
+  },
+  {
+    "label": "search D-01-T01",
+    "focus": {
+      "tag": "INPUT",
+      "id": "piQuery",
+      "text": ""
+    },
+    "title": "Navigation",
+    "count": "1 Treffer",
+    "rows": "BQ-PI07\nOrientierung und Hilfe\nBQ-PI07-E01\nNavigation",
+    "dialog": true
+  },
+  {
+    "label": "search unmöglicherSuchbegriff",
+    "focus": {
+      "tag": "INPUT",
+      "id": "piQuery",
+      "text": ""
+    },
+    "title": "",
+    "count": "0 Treffer",
+    "rows": "Keine Treffer gefunden.\n\nSuche löschen",
+    "dialog": true
+  },
+  {
+    "label": "open epic",
+    "focus": {
+      "tag": "H2",
+      "id": "piTitle",
+      "text": "Navigation"
+    },
+    "title": "Navigation",
+    "count": "1 Treffer",
+    "rows": "BQ-PI07Orientierung und HilfeBQ-PI07-E01Navigation",
+    "dialog": true
+  },
+  {
+    "label": "story to test",
+    "focus": {
+      "tag": "H3",
+      "id": "",
+      "text": "D-01-T01"
+    },
+    "title": "Navigation",
+    "count": "1 Treffer",
+    "rows": "BQ-PI07Orientierung und HilfeBQ-PI07-E01Navigation",
+    "dialog": true
+  },
+  {
+    "label": "test to story",
+    "focus": {
+      "tag": "H3",
+      "id": "",
+      "text": "D-US01 · Tastaturfokus und Bedienposition"
+    },
+    "title": "Navigation",
+    "count": "1 Treffer",
+    "rows": "BQ-PI07Orientierung und HilfeBQ-PI07-E01Navigation",
+    "dialog": true
+  },
+  {
+    "label": "epic to parent",
+    "focus": {
+      "tag": "H2",
+      "id": "piTitle",
+      "text": "Orientierung und Hilfe"
+    },
+    "title": "Orientierung und Hilfe",
+    "count": "1 Treffer",
+    "rows": "BQ-PI07Orientierung und HilfeBQ-PI07-E01Navigation",
+    "dialog": true
+  },
+  {
+    "label": "close keyboard",
+    "focus": {
+      "tag": "BUTTON",
+      "id": "piOpen",
+      "text": "PI & Ziele8 Initiativen · 30 Epics · R07.30"
+    },
+    "title": "Orientierung und Hilfe",
+    "count": "1 Treffer",
+    "rows": "BQ-PI07Orientierung und HilfeBQ-PI07-E01Navigation",
+    "dialog": false
+  }
+]

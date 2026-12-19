@@ -1,0 +1,19 @@
+Story	F01	Test	Primärquelle des Testfalls	Unterscheidende Erwartung
+D-US01	7839877286	D-01-T01	7839877286	Sichtbares Tastaturziel und Rahmen bei stabilem Kontext, Vorrang vor Leseposition
+D-US01	7839877286	D-01-T02	7839877286	Nach Wegfall nächstes sinnvolles sichtbares Ziel im selben Kapitel
+D-US01	7839877286	D-01-T03	7839877286	Keine automatische Rückkehr nach absichtlicher Navigation oder Scrollen
+D-US01	7839877286	D-01-T04	7839877286	Alte Auswahl bei Kind-, Rollen- oder Rechtewechsel verwerfen
+D-US02	7839996677	MENÜ-T01	7839996677	Menü bei stabilem Kontext offen, aktive Zeile während Abgleich sichtbar
+D-US02	7839996677	MENÜ-T02	7839996677	Maus/Touch/Tastatur genau eine erlaubte Navigation nach Abschluss, ohne Abschluss null
+D-US02	7839996677	MENÜ-T03	7839996677	Kontextwechsel schließt Menü und verwirft Eingabe aus vorherigem Kontext
+D-US03	7840049566	LES-T01	7840049566	Status und Seitenhöhe, Scrollgrenzen, automatische Ausgleichsbedingung
+D-US03	7840049566	LES-T02	7840049566	Bewusste Bewegung respektieren, aktives Tastaturziel und Menüregel beachten
+D-US03	7840049566	LES-T03	7840049566	Anfang/gescrollt, mit/ohne Bewegung, Messungen, 43-px-Einzelfall separat
+D-US04	7840198680	D-02-T01	7840198680	44 × 44 CSS-px nutzbar, Symbolmitte und Kante öffnen richtige Hilfe
+D-US04	7840198680	D-02-T02	7840198680	Nachbarn unabhängig, Tastatur/Schließen/Rückfokus, Fokusdetail gemäß 7850110705
+D-US04	7840198680	D-02-T03	7840198680	72 Ausgangsfälle inkl. EN 390 px/hohe Schrift, kein Übertrag auf andere Symbole
+D-US05	7840277761	QA-T01	7840405798	Kindbestätigung
+D-US05	7840277761	QA-T02	7840405798	Gerätezeit derselben Revision
+D-US05	7840277761	QA-T03	7840405798	Menü
+D-US05	7840277761	QA-T04	7840405798	Einstellungen mit Elementwechsel und Fehlerhinweisen
+D-US05	7840277761	QA-T05	7840405798	Abgleich vor/während/nach Bestätigung und bei echter Zurückweisung
