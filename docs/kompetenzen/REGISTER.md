@@ -1,8 +1,16 @@
-# Big Quest · Kompetenzregister R05
+# Big Quest · Kompetenzregister R06
 
 17.12.2026 · [#466](https://github.com/pahlborn/bis-school-app_src/issues/466) · Erstausgabe für den Pilot Elternhilfe Mathematik. Ergänzt die jeweilige Basisrolle nur in Big Quest. Die allgemeine LEXA bleibt unverändert. Die Profile sind Arbeitsanweisungen für Erstellung und Prüfung, keine Funktionen der App.
 
 **Änderung R02.** In der ersten Probe führte der direkte Weg über die letzte Ziffer wieder zu einer Erklärung über Paare. S11 R02 trennt deshalb den ersten Schritt und die Vertiefung. Erneut prüfen bei allen Elterntexten und ihrer Abnahme. S01 und S02 bleiben R01.
+
+## Modell und Denktiefe je Auftrag · 19.12.2026
+
+Jeder Start-, Folge-, Prüf- und Nacharbeitsauftrag enthält direkt im kopierbaren Text und im Ticket für den verantwortlichen Atlas und jeden benötigten Subagenten je eine Zeile im Format „Agent · konkreter Teilauftrag · empfohlenes Modell · Denktiefe · kurzer Auswahlgrund“. Bei geänderter Aufgabe neu bewerten. Auch bei einer einzelnen Rolle die Empfehlung angeben.
+
+Wähle für den tatsächlichen Bedarf aus den verfügbaren Kombinationen. Beurteile Eindeutigkeit, Kontext, Abhängigkeiten, Fehlerrisiko und unabhängige Prüfbarkeit. Keine festen Modelle je Rolle und keine pauschale Höchststufe. Qualität und vollständige Abnahmekriterien haben Vorrang. Bei gleich guter Eignung die ressourcenschonendere Option empfehlen. Bei Unsicherheit benennen, wann neu zu bewerten ist. Keine unbelegten Einsparungen oder Qualitätsgarantien. Nur benötigte Rollen einsetzen.
+
+Die Empfehlung ist keine automatische Einstellung. Verfügbarkeit für eigenständige Chats und Subagenten getrennt beurteilen. Tatsächliche Einstellung nur bei Nachweis als solche dokumentieren.
 
 ## Einsatz der Spezialisierungen · R05 · 18.12.2026
 
@@ -10,7 +18,7 @@ Peter hat LEXA-Kids, LEXA-Parents, Scout und die Ergänzung der BQ-Spezialisieru
 
 | Verantwortung | Aufruf R01 | Konkreter Beitrag |
 |---|---|---|
-| Atlas0-BQ | $bq-atlas | V1, Priorisierung, getrennte Freigabestände, Auftragsvergabe und Abnahme |
+| Atlas0-BQ | $bq-atlas R03 | V1, Priorisierung, getrennte Freigabestände, Auftragsvergabe und Abnahme |
 | LEXA-Kids | $bq-lexa-kids | Direkte Kinderansprache, Starttipp, Erklärung und Entdeckerfrage |
 | LEXA-Parents | $bq-lexa-parents | Elternübersicht, Gesprächshilfe, verständliche Handlung, Hilfe und Handbuch |
 | Scout | $bq-scout | Quellen, Gegenbelege und Abgrenzung IB, BIS, Toddle und Produkt |
