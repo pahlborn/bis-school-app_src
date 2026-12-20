@@ -59,3 +59,31 @@ Kleinere Folgen:
 - **Atlas' Prüfskripte** (`pruefen.mjs`, `auswahl12-pruefen.mjs`, `r2-teil-b-pruefen.mjs` u. a.) wählen Aufgaben über die Auswahllisten `#type-choice` / `#example-choice`. Diese gibt es nicht mehr; die Skripte müssen auf `.ll2-task-item[data-type]` und `#example-<n>` umgestellt werden. Ich habe sie nicht geändert und nicht laufen lassen.
 - `lernlabor2.html` und `build-manifest.json` sind gebaut. Jede weitere Änderung an PR #484, etwa für G-1, erzeugt dort einen Konflikt. Der wird gelöst, indem man neu baut, nicht von Hand.
 - Nicht angefasst, weil es in den Familien-Renderern liegt: die große Leerfläche über dem Zahlenstrahl bei „Ausgleichen / Eigene Sprünge“ (etwa 200 px) und die Aufgaben-Inhalte selbst.
+
+## Muster „Zahlen lesen“ (20.12.)
+
+Auf Peters Wunsch gibt es jetzt an einer einzigen Aufgabenart ein Muster für zwei Dinge: Hinweise für Erwachsene und ein schnell verständliches Werkzeug ([Material, 1180](belege/claude-lernlabor2-gestaltung/muster-zahlen-lesen-material-1180.png) · [Tafel, 390](belege/claude-lernlabor2-gestaltung/muster-zahlen-lesen-tafel-390.png)).
+
+**„Kurz für Erwachsene“**: eine gelbe Klappbox unter dem Titel, anfangs geschlossen. Einmal geöffnet, bleibt sie auch bei anderen Aufgaben offen. Inhalt:
+- Worum es geht.
+- Was das Kind auf jedem Weg tut; der gerade gewählte Weg ist fett.
+- Die Lösung.
+- Worauf man achten sollte, ausdrücklich als eigene Ergänzung markiert.
+- Was die Quellen sagen.
+
+Die Zahlen werden aus dem jeweiligen Beispiel eingesetzt, also 607 bzw. 805. Die Daten stehen in `lehrkraft-hinweise.mjs`; jede weitere Aufgabenart bekommt dort einen eigenen Eintrag. Die Quellen sind in eigenen Worten wiedergegeben, mit Seitenangabe, nichts ist wörtlich übernommen.
+- [Sicher] Ontario B1.1 „Teacher supports“ (Teil 1, PDF S. 75–76) enthält Key concepts und Notes; daraus stammt der Inhalt.
+- [Sicher] Oxford Unit 1 Topic 1 (S. 3) ist eine ähnliche Übung. Die Lösungsseite S. 144 nennt nur Zahlen, keine Notiz für Lehrkräfte. Das Oxford-Lehrerbuch liegt nicht im Repo.
+
+**Werkzeug** (nur `G3-NUM-READ`, Wege Material und Tafel; Umsetzung in `auswahl12.mjs`):
+- Die Schritte sind nummeriert: ① Legen bzw. Eintragen, ② Zahl schreiben, ③ Prüfen.
+- Material: je Spalte nur noch „+ 1 Hunderter/Zehner/Einer“ und die Anzahl groß. „1 wegnehmen“ erscheint erst ab 1, „10 bündeln“ erst ab 10; „entbündeln“ gibt es hier nicht, weil Lesen keinen Tausch braucht.
+- Tafel: drei große Ziffernfelder.
+- Modell, Prüfregeln und Rückmeldungen sind unverändert.
+
+Geprüft [Sicher], Chromium, 1180 und 390 px, DE und EN:
+- 6 Hunderter und 7 Einer gelegt, Antwort 67 ergibt „Vergleiche jede Stelle deiner Zahl mit dem Zahlwort.“, Antwort 607 ergibt „passen zusammen“. „Schritt zurück“ nimmt einen Einer weg.
+- Tafel 6 | 0 | 7 mit 607 ergibt „passen zusammen“.
+- Beispiel 2 setzt 805 ein; Englisch umschaltbar.
+- Kein Überlauf, 0 Meldungen.
+- Regression an 9 Arten × 2 Beispielen sowie an den drei Studios ohne Befund.
