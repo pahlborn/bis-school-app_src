@@ -87,3 +87,19 @@ Geprüft [Sicher], Chromium, 1180 und 390 px, DE und EN:
 - Beispiel 2 setzt 805 ein; Englisch umschaltbar.
 - Kein Überlauf, 0 Meldungen.
 - Regression an 9 Arten × 2 Beispielen sowie an den drei Studios ohne Befund.
+
+## Nachtrag 20.12.: vierter Weg „Als Plusaufgabe“ und Wege-Hinweis
+
+Auf Peters Wunsch, nach Abgleich mit Ontario B1.1 (Teil 1, PDF S. 74–76) und Oxford U1 T1 (S. 2–3 / PDF S. 5–6) ([Plusaufgabe, 1180](belege/claude-lernlabor2-gestaltung/muster-zahlen-lesen-plusaufgabe-1180.png) · [390](belege/claude-lernlabor2-gestaltung/muster-zahlen-lesen-plusaufgabe-390.png)):
+- **Beschriftung** über den Wegen: „So könntest du arbeiten:“ (EN „You could work like this:“) statt „So kannst du arbeiten:“. Das gilt für alle Aufgabenarten und macht deutlich: Das Kind wählt einen Weg.
+- **Vierter Weg bei `G3-NUM-READ`: „Als Plusaufgabe“** (erweiterte Form, Ontario nennt sie ausdrücklich). ① Hunderter + Zehner + Einer als Werte eintragen, ② Zahl schreiben, ③ Prüfen. Das ist ein zweiter Denkweg: Teile addieren statt Stellen füllen. Nur in `auswahl12.mjs` (Route wie `clock-drag` per Adapter ergänzt); die Artdaten bleiben unverändert.
+  - Rückmeldungen: Ziffer statt Wert (6 statt 600) ergibt „Wie viel sind 6 Hunderter? …“; fehlender Teil ergibt „Ergänze den Teil für die …“; aneinandergehängt (6007) ergibt „Du hast die Teile aneinandergehängt. Rechne sie zusammen: 600 + 7.“; der Zehner-Teil darf leer bleiben.
+- **Auftrag** nennt alle drei prüfbaren Wege.
+- **„Kurz für Erwachsene“**: neuer Abschnitt „Wege“ (ein Weg genügt; zwei Denkwege; Papierweg prüft ein Erwachsener), Zeile zur Plusaufgabe, Lösung als 607 = 600 + 0 + 7, „Worauf achten“ um das Aneinanderhängen ergänzt. Die Quellenzeilen sind präzisiert: Ontario ohne Rangfolge der Darstellungen; Oxford übt erst Umbenennen, dann Zahl → Wort, Tafel und Material.
+
+Geprüft [Sicher], Chromium, 1180 und 390 px:
+- Leer, 6 _ 7, 600 _ _, 600 _ 7 ohne Zahl, 6007, 67, 600 + 0 + 7 = 607 und 600 + _ + 7 = 607 ergeben jeweils die oben genannte Rückmeldung bzw. „passen zusammen“.
+- „Wege vergleichen“ zeigt alle vier Wege; Beispiel 2 setzt 800 + 0 + 5 ein; Englisch umschaltbar; kein Überlauf, 0 Meldungen.
+- Die drei Studios und die Regression an allen verfügbaren Katalogeinträgen sind im PR-Text mit Ergebnis vermerkt.
+
+Nicht geprüft: iPad, Finger, Safari/WKWebView, Testerin. Atlas' Prüfskripte kennen den vierten Weg nicht.
