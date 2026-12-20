@@ -38,6 +38,27 @@ Jede Änderung an Texten, Belohnungen oder Abläufen wird an der Spalte **Kernge
 | 11 | „caring … community“ | unterstützen, die Entscheidung bleibt bei der Familie | **Big Quest unterstützt Familien beim Üben. Die Entscheidungen bleiben bei Schule, Eltern und Kindern.** | Textleitlinie Regel 8; Empfehlungen als Angebot („Sie können …“); Hinweis „Die Anzeigen in Big Quest sind lediglich Hinweise …“ |
 | 12 | „assume responsibility“ · „caring community“ | Vertrauen durch Offenheit | **Alles, was Big Quest tut, ist nachvollziehbar.** In der App kurz beantwortet, im Anwenderhandbuch ausführlich: Steuerung, Belohnungen, Evaluations, Daten. Auf jede Nachfrage gibt es eine Antwort. | Hilfe in drei Stufen (Kurz beantwortet · Anwenderhandbuch · Leitgedanken von Big Quest); Fahrplan-Regel „Jedes Paket ergänzt das Handbuch“ |
 
+## Leitgedanken zu Belohnungen und Karriere
+
+Stand 09.12.2026 · Peters Entscheidung. Gilt für Sterne, Abzeichen, Wissensbaum, Titel, Feiern und Glow über den ganzen Schulweg (Primary und Secondary). Die Regeln der einzelnen Systeme werden an diesen Leitgedanken gemessen.
+
+**In einem Absatz:** Big Quest belohnt das Tun, nicht die Begabung. Jede gelungene Aufgabe zählt, keine Runde endet mit leeren Händen, und was einmal erreicht ist, bleibt. Jede Belohnung sagt in einem Satz, was das Kind getan hat. Mut, Neugier, Ausdauer und das Zurückschauen auf das eigene Lernen zählen genauso wie richtige Antworten, und Hilfe ist kein Makel. Extras kommen als Überraschung nach dem Tun, nie als Köder davor. Das Kind misst sich nur an sich selbst: Es sieht, wohin es geht, wo es steht und was der nächste Schritt ist, und es entscheidet mit, was es übt und wofür es sich anstrengt. Belohnungen bleiben wenige, klar und ruhig, denn sie sollen die Freude am Lernen stützen, nicht ersetzen.
+
+| Nr. | Leitgedanke | Befund | Folge für Big Quest | Quelle |
+| --- | --- | --- | --- | --- |
+| L1 | Jede gelungene Aufgabe zählt sichtbar | Belohnungen, die nur einen Teil des Möglichen geben, schaden der eigenen Motivation am stärksten (d = −0,88 freie Wahl); wer das Maximum bekommt, verliert kaum (d = −0,15); bei Kindern stärker als bei Studierenden | keine leeren Plätze, keine „0 Sterne“, kein „5 von 8“ | [Deci, Koestner & Ryan 1999](https://depts.washington.edu/techdocs/papers/deciExtrinsicRewardsAndIntrinsicMotivation99.pdf) |
+| L2 | Sagen, was gelungen ist | Rückmeldung zur Aufgabe und zum Vorgehen wirkt, Lob der Person am wenigsten; positive Rückmeldung stärkt die Motivation (d = +0,33), bei Kindern schwächer belegt | jede Belohnung kommt mit einem Satz zum Tun | [Hattie & Timperley 2007](https://www.uky.edu/~gmswan3/575/Hattie_Timperly_2007.pdf), [Deci et al. 1999](https://depts.washington.edu/techdocs/papers/deciExtrinsicRewardsAndIntrinsicMotivation99.pdf) |
+| L3 | Überraschen statt ankündigen | Kinder, denen eine Auszeichnung vorher versprochen wurde, malten danach nur noch halb so viel aus eigenem Antrieb; unerwartete Auszeichnung ohne Rückgang | Extras erscheinen nach dem Tun, nicht als Köder davor | [Lepper, Greene & Nisbett 1973](https://doi.org/10.1037/h0035519) |
+| L4 | Das Tun loben, nicht die Begabung | Lob für Intelligenz führte zu leichteren Aufgaben, schlechterer Leistung nach Misserfolg und dem Glauben, Können sei fest (Laborstudien, 5. Klasse) | Abzeichen und Texte beschreiben eine Handlung | [Mueller & Dweck 1998](https://www.columbia.edu/cu/psychology/courses/3615/Readings/Mueller_Dweck.pdf) |
+| L5 | Eigener Weg, kein Vergleich | Anerkennung von persönlichem Fortschritt und Anstrengung fördert Lernziele; Vergleich lenkt auf „wie stehe ich da“ | keine Rangliste, kein Vergleich mit anderen Kindern | [Ames 1992](https://doi.org/10.1037/0022-0663.84.3.261), Grundsatz 1 |
+| L6 | Ziel, Stand und nächster Schritt | gute Rückmeldung beantwortet: Wohin gehe ich? Wo stehe ich? Was kommt als Nächstes? | jedes Fortschrittssystem zeigt den nächsten konkreten Schritt | [Hattie & Timperley 2007](https://www.uky.edu/~gmswan3/575/Hattie_Timperly_2007.pdf) |
+| L7 | Selbst wählen dürfen | eigene Motivation braucht Autonomie, Kompetenzerleben und Zugehörigkeit | das Kind wählt Quest, Herausforderung, Belohnung und Jahresziel | [Ryan & Deci 2000](https://pubmed.ncbi.nlm.nih.gov/11392867/), Grundsatz 4 |
+| L8 | Wenig, klar, ruhig | Spielelemente wirken auf Lernen (g = 0,49) und Motivation (g = 0,36), aber weniger stabil; wenige Studien in der Grundschule | jedes System hat genau eine Aussage, höchstens eine große Feier je Runde | [Sailer & Homner 2020](https://doi.org/10.1007/s10648-019-09498-w) |
+| L9 | Mut und Zurückschauen zählen | Vorbild Learner Profile (risk-takers, reflective) und Glows & Grows; eigene Wirkungsstudie nicht geprüft | Anerkennung auch bei falscher Antwort; Hilfe ist kein Makel | [IB Learner Profile](https://ibo.org/benefits/learner-profile/), Grundsätze 2 und 7 |
+| L10 | Erreichtes bleibt | Wegnehmen wäre die stärkste Form von „weniger als möglich“ (Schlussfolgerung aus L1) | auch beim Schuljahreswechsel und beim Zurückspielen bleibt alles | Grundsatz 1 |
+
+Lernstand und Belohnung bleiben getrennt: Der Übungsstand zählt nur die erste Antwort ohne Hilfe (Grundsatz 5), Belohnungen dürfen großzügig sein. Die Regeln je System (Konzept „Belohnungen und Karriere“) stehen noch zur Entscheidung; beschlossene Regeln kommen in den Backlog, Paket 4.
+
 ## Regeln für Texte und Code
 
 1. **In der App** nur Big-Quest-Worte. Ein Gedanke aus der Schule oder der IB wird über seinen Grundsatz übernommen, nicht über das Zitat.
