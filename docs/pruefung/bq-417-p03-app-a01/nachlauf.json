@@ -1,0 +1,104 @@
+{
+  "files": [
+    "app34/before.html",
+    "app34/index.html"
+  ],
+  "hashes": [
+    "291639716046a11a9e39a662d1ffb01a85f789c3",
+    "a7112d17506662231cb34dd772fca31a37127daf"
+  ],
+  "clock": "2026-12-16T12:00:00Z",
+  "cases": {
+    "de-390": {
+      "before": {
+        "key": "de-390-vorher",
+        "errors": [],
+        "outbound": [],
+        "error": "page.evaluate: ReferenceError: anmGeraetEntfernt is not defined\n    at kontoNeuAnmelden (http://localhost/index.html:12743:3)\n    at kontoZeileHTML (http://localhost/index.html:12773:13)\n    at parentHeaderHTML (http://localhost/index.html:11652:105)\n    at qaRender (http://localhost/index.html:15636:22)\n    at window.qaStart (http://localhost/index.html:15658:7)\n    at eval (eval at evaluate (:311:30), <anonymous>:1:14)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at stage (/workspace/scratch/6674608d8134/qa34/p03.mjs:78:16)\n    at async file:///workspace/scratch/6674608d8134/qa34/p03.mjs:131:11"
+      },
+      "after": {
+        "key": "de-390-nachher",
+        "errors": [],
+        "outbound": [],
+        "error": "page.evaluate: ReferenceError: anmGeraetEntfernt is not defined\n    at kontoNeuAnmelden (http://localhost/index.html:12743:3)\n    at kontoZeileHTML (http://localhost/index.html:12773:13)\n    at parentHeaderHTML (http://localhost/index.html:11652:105)\n    at qaRender (http://localhost/index.html:15636:22)\n    at window.qaStart (http://localhost/index.html:15658:7)\n    at eval (eval at evaluate (:311:30), <anonymous>:1:14)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at stage (/workspace/scratch/6674608d8134/qa34/p03.mjs:78:16)\n    at async file:///workspace/scratch/6674608d8134/qa34/p03.mjs:131:39"
+      }
+    },
+    "de-1024": {
+      "before": {
+        "key": "de-1024-vorher",
+        "errors": [],
+        "outbound": [],
+        "error": "page.evaluate: ReferenceError: anmGeraetEntfernt is not defined\n    at kontoNeuAnmelden (http://localhost/index.html:12743:3)\n    at kontoZeileHTML (http://localhost/index.html:12773:13)\n    at parentHeaderHTML (http://localhost/index.html:11652:105)\n    at qaRender (http://localhost/index.html:15636:22)\n    at window.qaStart (http://localhost/index.html:15658:7)\n    at eval (eval at evaluate (:311:30), <anonymous>:1:14)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at stage (/workspace/scratch/6674608d8134/qa34/p03.mjs:78:16)\n    at async file:///workspace/scratch/6674608d8134/qa34/p03.mjs:131:11"
+      },
+      "after": {
+        "key": "de-1024-nachher",
+        "errors": [],
+        "outbound": [],
+        "error": "page.evaluate: ReferenceError: anmGeraetEntfernt is not defined\n    at kontoNeuAnmelden (http://localhost/index.html:12743:3)\n    at kontoZeileHTML (http://localhost/index.html:12773:13)\n    at parentHeaderHTML (http://localhost/index.html:11652:105)\n    at qaRender (http://localhost/index.html:15636:22)\n    at window.qaStart (http://localhost/index.html:15658:7)\n    at eval (eval at evaluate (:311:30), <anonymous>:1:14)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at stage (/workspace/scratch/6674608d8134/qa34/p03.mjs:78:16)\n    at async file:///workspace/scratch/6674608d8134/qa34/p03.mjs:131:39"
+      }
+    },
+    "en-390": {
+      "before": {
+        "key": "en-390-vorher",
+        "errors": [],
+        "outbound": [],
+        "error": "page.evaluate: ReferenceError: anmGeraetEntfernt is not defined\n    at kontoNeuAnmelden (http://localhost/index.html:12743:3)\n    at kontoZeileHTML (http://localhost/index.html:12773:13)\n    at parentHeaderHTML (http://localhost/index.html:11652:105)\n    at qaRender (http://localhost/index.html:15636:22)\n    at window.qaStart (http://localhost/index.html:15658:7)\n    at eval (eval at evaluate (:311:30), <anonymous>:1:14)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at stage (/workspace/scratch/6674608d8134/qa34/p03.mjs:78:16)\n    at async file:///workspace/scratch/6674608d8134/qa34/p03.mjs:131:11"
+      },
+      "after": {
+        "key": "en-390-nachher",
+        "errors": [],
+        "outbound": [],
+        "error": "page.evaluate: ReferenceError: anmGeraetEntfernt is not defined\n    at kontoNeuAnmelden (http://localhost/index.html:12743:3)\n    at kontoZeileHTML (http://localhost/index.html:12773:13)\n    at parentHeaderHTML (http://localhost/index.html:11652:105)\n    at qaRender (http://localhost/index.html:15636:22)\n    at window.qaStart (http://localhost/index.html:15658:7)\n    at eval (eval at evaluate (:311:30), <anonymous>:1:14)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at stage (/workspace/scratch/6674608d8134/qa34/p03.mjs:78:16)\n    at async file:///workspace/scratch/6674608d8134/qa34/p03.mjs:131:39"
+      }
+    },
+    "en-1024": {
+      "before": {
+        "key": "en-1024-vorher",
+        "errors": [],
+        "outbound": [],
+        "error": "page.evaluate: ReferenceError: anmGeraetEntfernt is not defined\n    at kontoNeuAnmelden (http://localhost/index.html:12743:3)\n    at kontoZeileHTML (http://localhost/index.html:12773:13)\n    at parentHeaderHTML (http://localhost/index.html:11652:105)\n    at qaRender (http://localhost/index.html:15636:22)\n    at window.qaStart (http://localhost/index.html:15658:7)\n    at eval (eval at evaluate (:311:30), <anonymous>:1:14)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at stage (/workspace/scratch/6674608d8134/qa34/p03.mjs:78:16)\n    at async file:///workspace/scratch/6674608d8134/qa34/p03.mjs:131:11"
+      },
+      "after": {
+        "key": "en-1024-nachher",
+        "errors": [],
+        "outbound": [],
+        "error": "page.evaluate: ReferenceError: anmGeraetEntfernt is not defined\n    at kontoNeuAnmelden (http://localhost/index.html:12743:3)\n    at kontoZeileHTML (http://localhost/index.html:12773:13)\n    at parentHeaderHTML (http://localhost/index.html:11652:105)\n    at qaRender (http://localhost/index.html:15636:22)\n    at window.qaStart (http://localhost/index.html:15658:7)\n    at eval (eval at evaluate (:311:30), <anonymous>:1:14)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at stage (/workspace/scratch/6674608d8134/qa34/p03.mjs:78:16)\n    at async file:///workspace/scratch/6674608d8134/qa34/p03.mjs:131:39"
+      }
+    }
+  },
+  "errors": [
+    {
+      "key": "de-390-vorher",
+      "error": "page.evaluate: ReferenceError: anmGeraetEntfernt is not defined\n    at kontoNeuAnmelden (http://localhost/index.html:12743:3)\n    at kontoZeileHTML (http://localhost/index.html:12773:13)\n    at parentHeaderHTML (http://localhost/index.html:11652:105)\n    at qaRender (http://localhost/index.html:15636:22)\n    at window.qaStart (http://localhost/index.html:15658:7)\n    at eval (eval at evaluate (:311:30), <anonymous>:1:14)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at stage (/workspace/scratch/6674608d8134/qa34/p03.mjs:78:16)\n    at async file:///workspace/scratch/6674608d8134/qa34/p03.mjs:131:11"
+    },
+    {
+      "key": "de-390-nachher",
+      "error": "page.evaluate: ReferenceError: anmGeraetEntfernt is not defined\n    at kontoNeuAnmelden (http://localhost/index.html:12743:3)\n    at kontoZeileHTML (http://localhost/index.html:12773:13)\n    at parentHeaderHTML (http://localhost/index.html:11652:105)\n    at qaRender (http://localhost/index.html:15636:22)\n    at window.qaStart (http://localhost/index.html:15658:7)\n    at eval (eval at evaluate (:311:30), <anonymous>:1:14)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at stage (/workspace/scratch/6674608d8134/qa34/p03.mjs:78:16)\n    at async file:///workspace/scratch/6674608d8134/qa34/p03.mjs:131:39"
+    },
+    {
+      "key": "de-1024-vorher",
+      "error": "page.evaluate: ReferenceError: anmGeraetEntfernt is not defined\n    at kontoNeuAnmelden (http://localhost/index.html:12743:3)\n    at kontoZeileHTML (http://localhost/index.html:12773:13)\n    at parentHeaderHTML (http://localhost/index.html:11652:105)\n    at qaRender (http://localhost/index.html:15636:22)\n    at window.qaStart (http://localhost/index.html:15658:7)\n    at eval (eval at evaluate (:311:30), <anonymous>:1:14)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at stage (/workspace/scratch/6674608d8134/qa34/p03.mjs:78:16)\n    at async file:///workspace/scratch/6674608d8134/qa34/p03.mjs:131:11"
+    },
+    {
+      "key": "de-1024-nachher",
+      "error": "page.evaluate: ReferenceError: anmGeraetEntfernt is not defined\n    at kontoNeuAnmelden (http://localhost/index.html:12743:3)\n    at kontoZeileHTML (http://localhost/index.html:12773:13)\n    at parentHeaderHTML (http://localhost/index.html:11652:105)\n    at qaRender (http://localhost/index.html:15636:22)\n    at window.qaStart (http://localhost/index.html:15658:7)\n    at eval (eval at evaluate (:311:30), <anonymous>:1:14)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at stage (/workspace/scratch/6674608d8134/qa34/p03.mjs:78:16)\n    at async file:///workspace/scratch/6674608d8134/qa34/p03.mjs:131:39"
+    },
+    {
+      "key": "en-390-vorher",
+      "error": "page.evaluate: ReferenceError: anmGeraetEntfernt is not defined\n    at kontoNeuAnmelden (http://localhost/index.html:12743:3)\n    at kontoZeileHTML (http://localhost/index.html:12773:13)\n    at parentHeaderHTML (http://localhost/index.html:11652:105)\n    at qaRender (http://localhost/index.html:15636:22)\n    at window.qaStart (http://localhost/index.html:15658:7)\n    at eval (eval at evaluate (:311:30), <anonymous>:1:14)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at stage (/workspace/scratch/6674608d8134/qa34/p03.mjs:78:16)\n    at async file:///workspace/scratch/6674608d8134/qa34/p03.mjs:131:11"
+    },
+    {
+      "key": "en-390-nachher",
+      "error": "page.evaluate: ReferenceError: anmGeraetEntfernt is not defined\n    at kontoNeuAnmelden (http://localhost/index.html:12743:3)\n    at kontoZeileHTML (http://localhost/index.html:12773:13)\n    at parentHeaderHTML (http://localhost/index.html:11652:105)\n    at qaRender (http://localhost/index.html:15636:22)\n    at window.qaStart (http://localhost/index.html:15658:7)\n    at eval (eval at evaluate (:311:30), <anonymous>:1:14)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at stage (/workspace/scratch/6674608d8134/qa34/p03.mjs:78:16)\n    at async file:///workspace/scratch/6674608d8134/qa34/p03.mjs:131:39"
+    },
+    {
+      "key": "en-1024-vorher",
+      "error": "page.evaluate: ReferenceError: anmGeraetEntfernt is not defined\n    at kontoNeuAnmelden (http://localhost/index.html:12743:3)\n    at kontoZeileHTML (http://localhost/index.html:12773:13)\n    at parentHeaderHTML (http://localhost/index.html:11652:105)\n    at qaRender (http://localhost/index.html:15636:22)\n    at window.qaStart (http://localhost/index.html:15658:7)\n    at eval (eval at evaluate (:311:30), <anonymous>:1:14)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at stage (/workspace/scratch/6674608d8134/qa34/p03.mjs:78:16)\n    at async file:///workspace/scratch/6674608d8134/qa34/p03.mjs:131:11"
+    },
+    {
+      "key": "en-1024-nachher",
+      "error": "page.evaluate: ReferenceError: anmGeraetEntfernt is not defined\n    at kontoNeuAnmelden (http://localhost/index.html:12743:3)\n    at kontoZeileHTML (http://localhost/index.html:12773:13)\n    at parentHeaderHTML (http://localhost/index.html:11652:105)\n    at qaRender (http://localhost/index.html:15636:22)\n    at window.qaStart (http://localhost/index.html:15658:7)\n    at eval (eval at evaluate (:311:30), <anonymous>:1:14)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at stage (/workspace/scratch/6674608d8134/qa34/p03.mjs:78:16)\n    at async file:///workspace/scratch/6674608d8134/qa34/p03.mjs:131:39"
+    }
+  ],
+  "browser": "153.0.8010.0"
+}

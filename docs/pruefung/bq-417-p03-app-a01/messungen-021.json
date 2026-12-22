@@ -1,0 +1,125 @@
+{
+  "source": "nachlauf-2.json",
+  "cases": {
+    "de-390": {
+      "before": {
+        "key": "de-390-vorher",
+        "errors": [],
+        "outbound": [],
+        "name": "Anna (anna)",
+        "kid": "Mia",
+        "menu": "- navigation \"Elternmenü\":\n  - link \"Evaluations & Aufgabensteuerung\":\n    - /url: \"#eltern/steuerung?kind=qa_mia\"\n  - link \"Über Big Quest\":\n    - /url: \"#eltern/ueber?kind=qa_mia\"",
+        "b2": "qa34/p03/b2-de-390-vorher.png",
+        "menuFocus": true,
+        "kids": "- group \"Kind auswählen\":\n  - button \"Mia\" [pressed]\n  - button \"Leo\"",
+        "b3": "qa34/p03/b3-de-390-vorher.png",
+        "switched": "Leo",
+        "teacher": "Anna (anna)"
+      },
+      "after": {
+        "key": "de-390-nachher",
+        "errors": [],
+        "outbound": [],
+        "name": null,
+        "kid": "Mia",
+        "menu": "- navigation \"Elternmenü\":\n  - link \"Evaluations & Aufgabensteuerung\":\n    - /url: \"#eltern/steuerung?kind=qa_mia\"\n  - link \"Über Big Quest\":\n    - /url: \"#eltern/ueber?kind=qa_mia\"",
+        "b2": "qa34/p03/b2-de-390-nachher.png",
+        "menuFocus": true,
+        "kids": "- group \"Kind auswählen\":\n  - button \"Mia\" [pressed]\n  - button \"Leo\"",
+        "b3": "qa34/p03/b3-de-390-nachher.png",
+        "switched": "Leo",
+        "teacher": "Anna (anna)"
+      }
+    },
+    "de-1024": {
+      "before": {
+        "key": "de-1024-vorher",
+        "errors": [],
+        "outbound": [],
+        "name": "Anna (anna)",
+        "kid": "Mia",
+        "menu": "- navigation \"Elternmenü\":\n  - link \"Evaluations & Aufgabensteuerung\":\n    - /url: \"#eltern/steuerung?kind=qa_mia\"\n  - link \"Über Big Quest\":\n    - /url: \"#eltern/ueber?kind=qa_mia\"",
+        "b2": "qa34/p03/b2-de-1024-vorher.png",
+        "menuFocus": true,
+        "kids": "- group \"Kind auswählen\":\n  - button \"Mia\" [pressed]\n  - button \"Leo\"",
+        "b3": "qa34/p03/b3-de-1024-vorher.png",
+        "switched": "Leo",
+        "teacher": "Anna (anna)"
+      },
+      "after": {
+        "key": "de-1024-nachher",
+        "errors": [],
+        "outbound": [],
+        "name": null,
+        "kid": "Mia",
+        "menu": "- navigation \"Elternmenü\":\n  - link \"Evaluations & Aufgabensteuerung\":\n    - /url: \"#eltern/steuerung?kind=qa_mia\"\n  - link \"Über Big Quest\":\n    - /url: \"#eltern/ueber?kind=qa_mia\"",
+        "b2": "qa34/p03/b2-de-1024-nachher.png",
+        "menuFocus": true,
+        "kids": "- group \"Kind auswählen\":\n  - button \"Mia\" [pressed]\n  - button \"Leo\"",
+        "b3": "qa34/p03/b3-de-1024-nachher.png",
+        "switched": "Leo",
+        "teacher": "Anna (anna)"
+      }
+    },
+    "en-390": {
+      "before": {
+        "key": "en-390-vorher",
+        "errors": [],
+        "outbound": [],
+        "name": "Anna (anna)",
+        "kid": "Mia",
+        "menu": "- navigation \"Grown-ups menu\":\n  - link \"Evaluations & Practice Settings\":\n    - /url: \"#eltern/steuerung?kind=qa_mia\"\n  - link \"About Big Quest\":\n    - /url: \"#eltern/ueber?kind=qa_mia\"",
+        "b2": "qa34/p03/b2-en-390-vorher.png",
+        "menuFocus": true,
+        "kids": "- group \"Choose a child\":\n  - button \"Mia\" [pressed]\n  - button \"Leo\"",
+        "b3": "qa34/p03/b3-en-390-vorher.png",
+        "switched": "Leo",
+        "teacher": "Anna (anna)"
+      },
+      "after": {
+        "key": "en-390-nachher",
+        "errors": [],
+        "outbound": [],
+        "name": null,
+        "kid": "Mia",
+        "menu": "- navigation \"Grown-ups menu\":\n  - link \"Evaluations & Practice Settings\":\n    - /url: \"#eltern/steuerung?kind=qa_mia\"\n  - link \"About Big Quest\":\n    - /url: \"#eltern/ueber?kind=qa_mia\"",
+        "b2": "qa34/p03/b2-en-390-nachher.png",
+        "menuFocus": true,
+        "kids": "- group \"Choose a child\":\n  - button \"Mia\" [pressed]\n  - button \"Leo\"",
+        "b3": "qa34/p03/b3-en-390-nachher.png",
+        "switched": "Leo",
+        "teacher": "Anna (anna)"
+      }
+    },
+    "en-1024": {
+      "before": {
+        "key": "en-1024-vorher",
+        "errors": [],
+        "outbound": [],
+        "name": "Anna (anna)",
+        "kid": "Mia",
+        "menu": "- navigation \"Grown-ups menu\":\n  - link \"Evaluations & Practice Settings\":\n    - /url: \"#eltern/steuerung?kind=qa_mia\"\n  - link \"About Big Quest\":\n    - /url: \"#eltern/ueber?kind=qa_mia\"",
+        "b2": "qa34/p03/b2-en-1024-vorher.png",
+        "menuFocus": true,
+        "kids": "- group \"Choose a child\":\n  - button \"Mia\" [pressed]\n  - button \"Leo\"",
+        "b3": "qa34/p03/b3-en-1024-vorher.png",
+        "switched": "Leo",
+        "teacher": "Anna (anna)"
+      },
+      "after": {
+        "key": "en-1024-nachher",
+        "errors": [],
+        "outbound": [],
+        "name": null,
+        "kid": "Mia",
+        "menu": "- navigation \"Grown-ups menu\":\n  - link \"Evaluations & Practice Settings\":\n    - /url: \"#eltern/steuerung?kind=qa_mia\"\n  - link \"About Big Quest\":\n    - /url: \"#eltern/ueber?kind=qa_mia\"",
+        "b2": "qa34/p03/b2-en-1024-nachher.png",
+        "menuFocus": true,
+        "kids": "- group \"Choose a child\":\n  - button \"Mia\" [pressed]\n  - button \"Leo\"",
+        "b3": "qa34/p03/b3-en-1024-nachher.png",
+        "switched": "Leo",
+        "teacher": "Anna (anna)"
+      }
+    }
+  }
+}

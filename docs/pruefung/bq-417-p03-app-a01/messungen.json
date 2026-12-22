@@ -1,0 +1,183 @@
+{
+  "files": [
+    "app34/before.html",
+    "app34/index.html"
+  ],
+  "hashes": [
+    "291639716046a11a9e39a662d1ffb01a85f789c3",
+    "a7112d17506662231cb34dd772fca31a37127daf"
+  ],
+  "clock": "2026-12-16T12:00:00Z",
+  "cases": {
+    "de-1024": {
+      "before": {
+        "key": "de-1024-vorher",
+        "errors": [],
+        "outbound": [],
+        "ar3": "qa34/p03/ar3-de-1024-vorher.png",
+        "explanation": "„iPad · Safari“ von Mia entfernen? Nach dem Abgleich nimmt Big Quest in den betroffenen Bereichen keine neuen Einträge über diese Geräteverbindung mehr an.",
+        "paragraphs": [
+          "„iPad · Safari“ von Mia entfernen? Nach dem Abgleich nimmt Big Quest in den betroffenen Bereichen keine neuen Einträge über diese Geräteverbindung mehr an.",
+          "Wer dieselbe Gerätekennung im betroffenen Bereich nutzt, muss sich möglicherweise ebenfalls neu anmelden. Bereits gespeicherte Daten werden auf dem Gerät nicht aus der Ferne gelöscht.",
+          "Der Lernstand bleibt erhalten. Das entfernte Gerät kann weiterhin neue Daten lesen, bis mit einem neuen Startcode ein neues Passwort gewählt wurde und der Abgleich abgeschlossen ist. Wählen Sie bei einem verlorenen, verkauften oder unbekannten Gerät einen neuen Startcode und lassen Sie damit ein neues Passwort festlegen.",
+          ""
+        ],
+        "head": "Gerät entfernen",
+        "button": "- button \"Entfernen\"",
+        "class": "bq-button btn primary bq-button--primary",
+        "enabled": true,
+        "action": {
+          "type": "device-action",
+          "selector": "#kWegJa",
+          "kind": "access",
+          "target": "",
+          "callback": "function"
+        },
+        "back": {
+          "type": "close"
+        }
+      },
+      "after": {
+        "key": "de-1024-nachher",
+        "errors": [],
+        "outbound": [],
+        "ar3": "qa34/p03/ar3-de-1024-nachher.png",
+        "explanation": "„iPad · Safari“ von Mia entfernen? Nach dem Abgleich nimmt Big Quest in den betroffenen Bereichen keine neuen Einträge über diese Geräteverbindung mehr an.",
+        "paragraphs": [
+          "„iPad · Safari“ von Mia entfernen? Nach dem Abgleich nimmt Big Quest in den betroffenen Bereichen keine neuen Einträge über diese Geräteverbindung mehr an.",
+          "Wer dieselbe Gerätekennung im betroffenen Bereich nutzt, muss sich möglicherweise ebenfalls neu anmelden. Bereits gespeicherte Daten werden auf dem Gerät nicht aus der Ferne gelöscht.",
+          "Der Lernstand bleibt erhalten. Das entfernte Gerät kann weiterhin neue Daten lesen, bis mit einem neuen Startcode ein neues Passwort gewählt wurde und der Abgleich abgeschlossen ist. Wählen Sie bei einem verlorenen, verkauften oder unbekannten Gerät einen neuen Startcode und lassen Sie damit ein neues Passwort festlegen.",
+          ""
+        ],
+        "head": "Gerät entfernen",
+        "button": "- button \"Entfernen\"",
+        "class": "bq-button bq-button--secondary",
+        "enabled": true,
+        "action": {
+          "type": "device-action",
+          "selector": "#kWegJa",
+          "kind": "access",
+          "target": "",
+          "callback": "function"
+        },
+        "back": {
+          "type": "close"
+        }
+      }
+    },
+    "en-390": {
+      "before": {
+        "key": "en-390-vorher",
+        "errors": [],
+        "outbound": [],
+        "ar3": "qa34/p03/ar3-en-390-vorher.png",
+        "explanation": "Remove “iPad · Safari” from Mia’s account? After the sync, Big Quest no longer accepts new entries from this connection in the affected areas.",
+        "paragraphs": [
+          "Remove “iPad · Safari” from Mia’s account? After the sync, Big Quest no longer accepts new entries from this connection in the affected areas.",
+          "Other people who use the same device ID in this area may also need to sign in again. Data already stored on the device is not erased remotely.",
+          "Learning progress is kept. The removed device may still read new data until a new password has been set using a new start code and the sync has completed. If the device is lost, sold, or unfamiliar, choose a new start code and use it to set a new password.",
+          ""
+        ],
+        "head": "Remove device",
+        "button": "- button \"Remove\"",
+        "class": "bq-button btn primary bq-button--primary",
+        "enabled": true,
+        "action": {
+          "type": "device-action",
+          "selector": "#kWegJa",
+          "kind": "access",
+          "target": "",
+          "callback": "function"
+        },
+        "back": {
+          "type": "close"
+        }
+      },
+      "after": {
+        "key": "en-390-nachher",
+        "errors": [],
+        "outbound": [],
+        "ar3": "qa34/p03/ar3-en-390-nachher.png",
+        "explanation": "Remove “iPad · Safari” from Mia’s account? After the sync, Big Quest no longer accepts new entries from this connection in the affected areas.",
+        "paragraphs": [
+          "Remove “iPad · Safari” from Mia’s account? After the sync, Big Quest no longer accepts new entries from this connection in the affected areas.",
+          "Other people who use the same device ID in this area may also need to sign in again. Data already stored on the device is not erased remotely.",
+          "Learning progress is kept. The removed device may still read new data until a new password has been set using a new start code and the sync has completed. If the device is lost, sold, or unfamiliar, choose a new start code and use it to set a new password.",
+          ""
+        ],
+        "head": "Remove device",
+        "button": "- button \"Remove\"",
+        "class": "bq-button bq-button--secondary",
+        "enabled": true,
+        "action": {
+          "type": "device-action",
+          "selector": "#kWegJa",
+          "kind": "access",
+          "target": "",
+          "callback": "function"
+        },
+        "back": {
+          "type": "close"
+        }
+      }
+    },
+    "en-1024": {
+      "before": {
+        "key": "en-1024-vorher",
+        "errors": [],
+        "outbound": [],
+        "ar3": "qa34/p03/ar3-en-1024-vorher.png",
+        "explanation": "Remove “iPad · Safari” from Mia’s account? After the sync, Big Quest no longer accepts new entries from this connection in the affected areas.",
+        "paragraphs": [
+          "Remove “iPad · Safari” from Mia’s account? After the sync, Big Quest no longer accepts new entries from this connection in the affected areas.",
+          "Other people who use the same device ID in this area may also need to sign in again. Data already stored on the device is not erased remotely.",
+          "Learning progress is kept. The removed device may still read new data until a new password has been set using a new start code and the sync has completed. If the device is lost, sold, or unfamiliar, choose a new start code and use it to set a new password.",
+          ""
+        ],
+        "head": "Remove device",
+        "button": "- button \"Remove\"",
+        "class": "bq-button btn primary bq-button--primary",
+        "enabled": true,
+        "action": {
+          "type": "device-action",
+          "selector": "#kWegJa",
+          "kind": "access",
+          "target": "",
+          "callback": "function"
+        },
+        "back": {
+          "type": "close"
+        }
+      },
+      "after": {
+        "key": "en-1024-nachher",
+        "errors": [],
+        "outbound": [],
+        "ar3": "qa34/p03/ar3-en-1024-nachher.png",
+        "explanation": "Remove “iPad · Safari” from Mia’s account? After the sync, Big Quest no longer accepts new entries from this connection in the affected areas.",
+        "paragraphs": [
+          "Remove “iPad · Safari” from Mia’s account? After the sync, Big Quest no longer accepts new entries from this connection in the affected areas.",
+          "Other people who use the same device ID in this area may also need to sign in again. Data already stored on the device is not erased remotely.",
+          "Learning progress is kept. The removed device may still read new data until a new password has been set using a new start code and the sync has completed. If the device is lost, sold, or unfamiliar, choose a new start code and use it to set a new password.",
+          ""
+        ],
+        "head": "Remove device",
+        "button": "- button \"Remove\"",
+        "class": "bq-button bq-button--secondary",
+        "enabled": true,
+        "action": {
+          "type": "device-action",
+          "selector": "#kWegJa",
+          "kind": "access",
+          "target": "",
+          "callback": "function"
+        },
+        "back": {
+          "type": "close"
+        }
+      }
+    }
+  },
+  "errors": [],
+  "browser": "153.0.8010.0"
+}

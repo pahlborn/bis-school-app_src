@@ -1,0 +1,71 @@
+{
+  "files": [
+    "app34/before.html",
+    "app34/index.html"
+  ],
+  "hashes": [
+    "291639716046a11a9e39a662d1ffb01a85f789c3",
+    "a7112d17506662231cb34dd772fca31a37127daf"
+  ],
+  "clock": "2026-12-16T12:00:00Z",
+  "cases": {
+    "de-390": {
+      "before": {
+        "key": "de-390-vorher",
+        "errors": [],
+        "outbound": [],
+        "ar3": "qa34/p03/ar3-de-390-vorher.png",
+        "explanation": "„iPad · Safari“ von Mia entfernen? Nach dem Abgleich nimmt Big Quest in den betroffenen Bereichen keine neuen Einträge über diese Geräteverbindung mehr an.",
+        "paragraphs": [
+          "„iPad · Safari“ von Mia entfernen? Nach dem Abgleich nimmt Big Quest in den betroffenen Bereichen keine neuen Einträge über diese Geräteverbindung mehr an.",
+          "Wer dieselbe Gerätekennung im betroffenen Bereich nutzt, muss sich möglicherweise ebenfalls neu anmelden. Bereits gespeicherte Daten werden auf dem Gerät nicht aus der Ferne gelöscht.",
+          "Der Lernstand bleibt erhalten. Das entfernte Gerät kann weiterhin neue Daten lesen, bis mit einem neuen Startcode ein neues Passwort gewählt wurde und der Abgleich abgeschlossen ist. Wählen Sie bei einem verlorenen, verkauften oder unbekannten Gerät einen neuen Startcode und lassen Sie damit ein neues Passwort festlegen.",
+          ""
+        ],
+        "head": "Gerät entfernen",
+        "button": "- button \"Entfernen\"",
+        "class": "bq-button btn primary bq-button--primary",
+        "enabled": true,
+        "action": {
+          "type": "device-action",
+          "selector": "#kWegJa",
+          "kind": "access",
+          "target": "",
+          "callback": "function"
+        },
+        "back": {
+          "type": "close"
+        }
+      },
+      "after": {
+        "key": "de-390-nachher",
+        "errors": [],
+        "outbound": [],
+        "ar3": "qa34/p03/ar3-de-390-nachher.png",
+        "explanation": "„iPad · Safari“ von Mia entfernen? Nach dem Abgleich nimmt Big Quest in den betroffenen Bereichen keine neuen Einträge über diese Geräteverbindung mehr an.",
+        "paragraphs": [
+          "„iPad · Safari“ von Mia entfernen? Nach dem Abgleich nimmt Big Quest in den betroffenen Bereichen keine neuen Einträge über diese Geräteverbindung mehr an.",
+          "Wer dieselbe Gerätekennung im betroffenen Bereich nutzt, muss sich möglicherweise ebenfalls neu anmelden. Bereits gespeicherte Daten werden auf dem Gerät nicht aus der Ferne gelöscht.",
+          "Der Lernstand bleibt erhalten. Das entfernte Gerät kann weiterhin neue Daten lesen, bis mit einem neuen Startcode ein neues Passwort gewählt wurde und der Abgleich abgeschlossen ist. Wählen Sie bei einem verlorenen, verkauften oder unbekannten Gerät einen neuen Startcode und lassen Sie damit ein neues Passwort festlegen.",
+          ""
+        ],
+        "head": "Gerät entfernen",
+        "button": "- button \"Entfernen\"",
+        "class": "bq-button bq-button--secondary",
+        "enabled": true,
+        "action": {
+          "type": "device-action",
+          "selector": "#kWegJa",
+          "kind": "access",
+          "target": "",
+          "callback": "function"
+        },
+        "back": {
+          "type": "close"
+        }
+      }
+    }
+  },
+  "errors": [],
+  "browser": "153.0.8010.0"
+}

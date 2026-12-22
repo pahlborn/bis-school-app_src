@@ -1,0 +1,192 @@
+{
+  "files": [
+    "app34/before.html",
+    "app34/index.html"
+  ],
+  "hashes": [
+    "291639716046a11a9e39a662d1ffb01a85f789c3",
+    "a7112d17506662231cb34dd772fca31a37127daf"
+  ],
+  "clock": "2026-12-16T12:00:00Z",
+  "cases": {
+    "de-390": {
+      "before": {
+        "key": "de-390-vorher",
+        "errors": [],
+        "outbound": [],
+        "name": "Anna (anna)",
+        "kid": "Mia",
+        "menu": "- navigation \"Elternmenü\":\n  - link \"Evaluations & Aufgabensteuerung\":\n    - /url: \"#eltern/steuerung?kind=qa_mia\"\n  - link \"Über Big Quest\":\n    - /url: \"#eltern/ueber?kind=qa_mia\"",
+        "b2": "qa34/p03/b2-de-390-vorher.png",
+        "menuFocus": true,
+        "kids": "- group \"Kind auswählen\":\n  - button \"Mia\" [pressed]\n  - button \"Leo\"",
+        "b3": "qa34/p03/b3-de-390-vorher.png",
+        "switched": "Leo",
+        "teacher": "Anna (anna)",
+        "ar3": "qa34/p03/ar3-de-390-vorher.png",
+        "explanation": "„iPad · Safari“ von Mia entfernen? Nach dem Abgleich nimmt Big Quest in den betroffenen Bereichen keine neuen Einträge über diese Geräteverbindung mehr an.",
+        "error": "locator.innerText: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#aboutBody [data-account-panel]').getByRole('heading')\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/p03.mjs:112:48)\n    at async file:///workspace/scratch/6674608d8134/qa34/p03.mjs:132:11"
+      },
+      "after": {
+        "key": "de-390-nachher",
+        "errors": [],
+        "outbound": [],
+        "name": null,
+        "kid": "Mia",
+        "menu": "- navigation \"Elternmenü\":\n  - link \"Evaluations & Aufgabensteuerung\":\n    - /url: \"#eltern/steuerung?kind=qa_mia\"\n  - link \"Über Big Quest\":\n    - /url: \"#eltern/ueber?kind=qa_mia\"",
+        "b2": "qa34/p03/b2-de-390-nachher.png",
+        "menuFocus": true,
+        "kids": "- group \"Kind auswählen\":\n  - button \"Mia\" [pressed]\n  - button \"Leo\"",
+        "b3": "qa34/p03/b3-de-390-nachher.png",
+        "switched": "Leo",
+        "teacher": "Anna (anna)",
+        "ar3": "qa34/p03/ar3-de-390-nachher.png",
+        "explanation": "„iPad · Safari“ von Mia entfernen? Nach dem Abgleich nimmt Big Quest in den betroffenen Bereichen keine neuen Einträge über diese Geräteverbindung mehr an.",
+        "error": "locator.innerText: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#aboutBody [data-account-panel]').getByRole('heading')\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/p03.mjs:112:48)\n    at async file:///workspace/scratch/6674608d8134/qa34/p03.mjs:132:39"
+      }
+    },
+    "de-1024": {
+      "before": {
+        "key": "de-1024-vorher",
+        "errors": [],
+        "outbound": [],
+        "name": "Anna (anna)",
+        "kid": "Mia",
+        "menu": "- navigation \"Elternmenü\":\n  - link \"Evaluations & Aufgabensteuerung\":\n    - /url: \"#eltern/steuerung?kind=qa_mia\"\n  - link \"Über Big Quest\":\n    - /url: \"#eltern/ueber?kind=qa_mia\"",
+        "b2": "qa34/p03/b2-de-1024-vorher.png",
+        "menuFocus": true,
+        "kids": "- group \"Kind auswählen\":\n  - button \"Mia\" [pressed]\n  - button \"Leo\"",
+        "b3": "qa34/p03/b3-de-1024-vorher.png",
+        "switched": "Leo",
+        "teacher": "Anna (anna)",
+        "ar3": "qa34/p03/ar3-de-1024-vorher.png",
+        "explanation": "„iPad · Safari“ von Mia entfernen? Nach dem Abgleich nimmt Big Quest in den betroffenen Bereichen keine neuen Einträge über diese Geräteverbindung mehr an.",
+        "error": "locator.innerText: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#aboutBody [data-account-panel]').getByRole('heading')\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/p03.mjs:112:48)\n    at async file:///workspace/scratch/6674608d8134/qa34/p03.mjs:132:11"
+      },
+      "after": {
+        "key": "de-1024-nachher",
+        "errors": [],
+        "outbound": [],
+        "name": null,
+        "kid": "Mia",
+        "menu": "- navigation \"Elternmenü\":\n  - link \"Evaluations & Aufgabensteuerung\":\n    - /url: \"#eltern/steuerung?kind=qa_mia\"\n  - link \"Über Big Quest\":\n    - /url: \"#eltern/ueber?kind=qa_mia\"",
+        "b2": "qa34/p03/b2-de-1024-nachher.png",
+        "menuFocus": true,
+        "kids": "- group \"Kind auswählen\":\n  - button \"Mia\" [pressed]\n  - button \"Leo\"",
+        "b3": "qa34/p03/b3-de-1024-nachher.png",
+        "switched": "Leo",
+        "teacher": "Anna (anna)",
+        "ar3": "qa34/p03/ar3-de-1024-nachher.png",
+        "explanation": "„iPad · Safari“ von Mia entfernen? Nach dem Abgleich nimmt Big Quest in den betroffenen Bereichen keine neuen Einträge über diese Geräteverbindung mehr an.",
+        "error": "locator.innerText: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#aboutBody [data-account-panel]').getByRole('heading')\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/p03.mjs:112:48)\n    at async file:///workspace/scratch/6674608d8134/qa34/p03.mjs:132:39"
+      }
+    },
+    "en-390": {
+      "before": {
+        "key": "en-390-vorher",
+        "errors": [],
+        "outbound": [],
+        "name": "Anna (anna)",
+        "kid": "Mia",
+        "menu": "- navigation \"Grown-ups menu\":\n  - link \"Evaluations & Practice Settings\":\n    - /url: \"#eltern/steuerung?kind=qa_mia\"\n  - link \"About Big Quest\":\n    - /url: \"#eltern/ueber?kind=qa_mia\"",
+        "b2": "qa34/p03/b2-en-390-vorher.png",
+        "menuFocus": true,
+        "kids": "- group \"Choose a child\":\n  - button \"Mia\" [pressed]\n  - button \"Leo\"",
+        "b3": "qa34/p03/b3-en-390-vorher.png",
+        "switched": "Leo",
+        "teacher": "Anna (anna)",
+        "ar3": "qa34/p03/ar3-en-390-vorher.png",
+        "explanation": "Remove “iPad · Safari” from Mia’s account? After the sync, Big Quest no longer accepts new entries from this connection in the affected areas.",
+        "error": "locator.innerText: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#aboutBody [data-account-panel]').getByRole('heading')\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/p03.mjs:112:48)\n    at async file:///workspace/scratch/6674608d8134/qa34/p03.mjs:132:11"
+      },
+      "after": {
+        "key": "en-390-nachher",
+        "errors": [],
+        "outbound": [],
+        "name": null,
+        "kid": "Mia",
+        "menu": "- navigation \"Grown-ups menu\":\n  - link \"Evaluations & Practice Settings\":\n    - /url: \"#eltern/steuerung?kind=qa_mia\"\n  - link \"About Big Quest\":\n    - /url: \"#eltern/ueber?kind=qa_mia\"",
+        "b2": "qa34/p03/b2-en-390-nachher.png",
+        "menuFocus": true,
+        "kids": "- group \"Choose a child\":\n  - button \"Mia\" [pressed]\n  - button \"Leo\"",
+        "b3": "qa34/p03/b3-en-390-nachher.png",
+        "switched": "Leo",
+        "teacher": "Anna (anna)",
+        "ar3": "qa34/p03/ar3-en-390-nachher.png",
+        "explanation": "Remove “iPad · Safari” from Mia’s account? After the sync, Big Quest no longer accepts new entries from this connection in the affected areas.",
+        "error": "locator.innerText: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#aboutBody [data-account-panel]').getByRole('heading')\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/p03.mjs:112:48)\n    at async file:///workspace/scratch/6674608d8134/qa34/p03.mjs:132:39"
+      }
+    },
+    "en-1024": {
+      "before": {
+        "key": "en-1024-vorher",
+        "errors": [],
+        "outbound": [],
+        "name": "Anna (anna)",
+        "kid": "Mia",
+        "menu": "- navigation \"Grown-ups menu\":\n  - link \"Evaluations & Practice Settings\":\n    - /url: \"#eltern/steuerung?kind=qa_mia\"\n  - link \"About Big Quest\":\n    - /url: \"#eltern/ueber?kind=qa_mia\"",
+        "b2": "qa34/p03/b2-en-1024-vorher.png",
+        "menuFocus": true,
+        "kids": "- group \"Choose a child\":\n  - button \"Mia\" [pressed]\n  - button \"Leo\"",
+        "b3": "qa34/p03/b3-en-1024-vorher.png",
+        "switched": "Leo",
+        "teacher": "Anna (anna)",
+        "ar3": "qa34/p03/ar3-en-1024-vorher.png",
+        "explanation": "Remove “iPad · Safari” from Mia’s account? After the sync, Big Quest no longer accepts new entries from this connection in the affected areas.",
+        "error": "locator.innerText: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#aboutBody [data-account-panel]').getByRole('heading')\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/p03.mjs:112:48)\n    at async file:///workspace/scratch/6674608d8134/qa34/p03.mjs:132:11"
+      },
+      "after": {
+        "key": "en-1024-nachher",
+        "errors": [],
+        "outbound": [],
+        "name": null,
+        "kid": "Mia",
+        "menu": "- navigation \"Grown-ups menu\":\n  - link \"Evaluations & Practice Settings\":\n    - /url: \"#eltern/steuerung?kind=qa_mia\"\n  - link \"About Big Quest\":\n    - /url: \"#eltern/ueber?kind=qa_mia\"",
+        "b2": "qa34/p03/b2-en-1024-nachher.png",
+        "menuFocus": true,
+        "kids": "- group \"Choose a child\":\n  - button \"Mia\" [pressed]\n  - button \"Leo\"",
+        "b3": "qa34/p03/b3-en-1024-nachher.png",
+        "switched": "Leo",
+        "teacher": "Anna (anna)",
+        "ar3": "qa34/p03/ar3-en-1024-nachher.png",
+        "explanation": "Remove “iPad · Safari” from Mia’s account? After the sync, Big Quest no longer accepts new entries from this connection in the affected areas.",
+        "error": "locator.innerText: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#aboutBody [data-account-panel]').getByRole('heading')\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/p03.mjs:112:48)\n    at async file:///workspace/scratch/6674608d8134/qa34/p03.mjs:132:39"
+      }
+    }
+  },
+  "errors": [
+    {
+      "key": "de-390-vorher",
+      "error": "locator.innerText: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#aboutBody [data-account-panel]').getByRole('heading')\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/p03.mjs:112:48)\n    at async file:///workspace/scratch/6674608d8134/qa34/p03.mjs:132:11"
+    },
+    {
+      "key": "de-390-nachher",
+      "error": "locator.innerText: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#aboutBody [data-account-panel]').getByRole('heading')\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/p03.mjs:112:48)\n    at async file:///workspace/scratch/6674608d8134/qa34/p03.mjs:132:39"
+    },
+    {
+      "key": "de-1024-vorher",
+      "error": "locator.innerText: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#aboutBody [data-account-panel]').getByRole('heading')\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/p03.mjs:112:48)\n    at async file:///workspace/scratch/6674608d8134/qa34/p03.mjs:132:11"
+    },
+    {
+      "key": "de-1024-nachher",
+      "error": "locator.innerText: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#aboutBody [data-account-panel]').getByRole('heading')\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/p03.mjs:112:48)\n    at async file:///workspace/scratch/6674608d8134/qa34/p03.mjs:132:39"
+    },
+    {
+      "key": "en-390-vorher",
+      "error": "locator.innerText: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#aboutBody [data-account-panel]').getByRole('heading')\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/p03.mjs:112:48)\n    at async file:///workspace/scratch/6674608d8134/qa34/p03.mjs:132:11"
+    },
+    {
+      "key": "en-390-nachher",
+      "error": "locator.innerText: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#aboutBody [data-account-panel]').getByRole('heading')\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/p03.mjs:112:48)\n    at async file:///workspace/scratch/6674608d8134/qa34/p03.mjs:132:39"
+    },
+    {
+      "key": "en-1024-vorher",
+      "error": "locator.innerText: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#aboutBody [data-account-panel]').getByRole('heading')\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/p03.mjs:112:48)\n    at async file:///workspace/scratch/6674608d8134/qa34/p03.mjs:132:11"
+    },
+    {
+      "key": "en-1024-nachher",
+      "error": "locator.innerText: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#aboutBody [data-account-panel]').getByRole('heading')\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/p03.mjs:112:48)\n    at async file:///workspace/scratch/6674608d8134/qa34/p03.mjs:132:39"
+    }
+  ],
+  "browser": "153.0.8010.0"
+}

@@ -1,0 +1,28 @@
+de-390-vorher ReferenceError: capture is not defined
+    at stage (file:///workspace/scratch/6674608d8134/qa34/p03.mjs:112:14)
+    at async file:///workspace/scratch/6674608d8134/qa34/p03.mjs:134:11
+de-390-nachher ReferenceError: capture is not defined
+    at stage (file:///workspace/scratch/6674608d8134/qa34/p03.mjs:112:14)
+    at async file:///workspace/scratch/6674608d8134/qa34/p03.mjs:134:39
+de-390 false
+de-1024-vorher ReferenceError: capture is not defined
+    at stage (file:///workspace/scratch/6674608d8134/qa34/p03.mjs:112:14)
+    at async file:///workspace/scratch/6674608d8134/qa34/p03.mjs:134:11
+de-1024-nachher ReferenceError: capture is not defined
+    at stage (file:///workspace/scratch/6674608d8134/qa34/p03.mjs:112:14)
+    at async file:///workspace/scratch/6674608d8134/qa34/p03.mjs:134:39
+de-1024 false
+en-390-vorher ReferenceError: capture is not defined
+    at stage (file:///workspace/scratch/6674608d8134/qa34/p03.mjs:112:14)
+    at async file:///workspace/scratch/6674608d8134/qa34/p03.mjs:134:11
+en-390-nachher ReferenceError: capture is not defined
+    at stage (file:///workspace/scratch/6674608d8134/qa34/p03.mjs:112:14)
+    at async file:///workspace/scratch/6674608d8134/qa34/p03.mjs:134:39
+en-390 false
+en-1024-vorher ReferenceError: capture is not defined
+    at stage (file:///workspace/scratch/6674608d8134/qa34/p03.mjs:112:14)
+    at async file:///workspace/scratch/6674608d8134/qa34/p03.mjs:134:11
+en-1024-nachher ReferenceError: capture is not defined
+    at stage (file:///workspace/scratch/6674608d8134/qa34/p03.mjs:112:14)
+    at async file:///workspace/scratch/6674608d8134/qa34/p03.mjs:134:39
+en-1024 false
