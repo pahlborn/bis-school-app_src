@@ -1,0 +1,14 @@
+Chromium 153.0.8010.0
+udark2 · 390px · Text, Links und Bedienprobe
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(await after.page.locator('.sg-preview').getByText('Hilfe', { exact: true }).isVisible())
+
+    at vergleich-068.cjs:96:18 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

@@ -1,0 +1,8 @@
+Chromium 153.0.8010.0
+udark2 · 390px · Text, Links und Bedienprobe
+ustandard6 · 390px · Text, Links und Bedienprobe
+ustandard21 · 390px · Text, Links und Bedienprobe
+udark2 · 1024px · Text, Links und Bedienprobe
+ustandard6 · 1024px · Text, Links und Bedienprobe
+ustandard21 · 1024px · Text, Links und Bedienprobe
+8 Gegenproben mit identischem Vorschautext
