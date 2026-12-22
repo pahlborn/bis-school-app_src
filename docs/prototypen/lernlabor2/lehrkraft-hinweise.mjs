@@ -9,13 +9,13 @@ export const TEACHER_NOTES = {
    aboutLabel: 'Worum es geht:',
    about: 'Ein Zahlwort in Ziffern übersetzen und die Zahl nach Stellenwerten zeigen. In {number} stecken {h} Hunderter, {z} Zehner und {e} Einer. Die Null hält die leere Stelle frei.',
    waysLabel: 'Wege:',
-   ways: 'Das Kind wählt einen Weg; alle führen zur selben Zahl. Danach schreibt es die Zahl in Ziffern. Wer mag, zeigt sie noch auf einem zweiten Weg. Dahinter stecken zwei Denkwege: Stellen füllen (Material, Tafel, Papier) oder Teile zusammenrechnen (Plusaufgabe). Die Plusaufgabe ist der schwierigste Weg; bei Oxford kommt sie erst zum Schluss. Material, Tafel und Plusaufgabe prüft die App. Den Papierweg prüft ein Erwachsener.',
+   ways: 'Das Kind wählt einen Weg; alle führen zur selben Zahl. Danach schreibt es die Zahl in Ziffern. Wer mag, zeigt sie noch auf einem zweiten Weg. Dahinter stecken zwei Denkwege: Stellen füllen (Material, Tafel) oder Teile zusammenrechnen (Plusaufgabe). Die Plusaufgabe ist der schwierigste Weg; bei Oxford kommt sie erst zum Schluss. Jeden Weg kann das Kind auch auf Papier oder mit echtem Material gehen. Die Eingaben am Bildschirm prüft die App; was auf Papier entsteht, prüft ein Erwachsener.',
    childLabel: 'Was das Kind tut:',
    child: {
     material: 'Mit Stellenwertmaterial: {h} Hunderter, {z} Zehner und {e} Einer legen, dann {number} aufschreiben.',
     chart: 'Stellenwerttafel: {h} | {z} | {e} eintragen, dann {number} aufschreiben.',
     expanded: 'Als Plusaufgabe (erweiterte Form): {hv} + {zv} + {e} aufschreiben, dann zusammenrechnen: {number}. Der Zehner-Teil darf leer bleiben.',
-    paper: 'Auf Papier: Tafel zeichnen, Material einzeichnen, Zahl darunter schreiben und die leere Stelle erklären.'
+    paperAll: 'Auf Papier, zu jedem Weg: Spalten oder Tafel zeichnen oder die Plusaufgabe aufschreiben, die Zahl darunter schreiben und die leere Stelle erklären.'
    },
    solutionLabel: 'Lösung:',
    solution: '{number} = {hv} + {zv} + {e}',
@@ -33,13 +33,13 @@ export const TEACHER_NOTES = {
    aboutLabel: 'What it is about:',
    about: 'Turn a number word into digits and show the number by place value. {number} has {h} hundreds, {z} tens and {e} ones. The zero keeps the empty place.',
    waysLabel: 'Ways:',
-   ways: 'The child picks one way; all lead to the same number. Then the child writes the number in digits. If they like, they show it a second way too. Behind them are two ways of thinking: filling places (materials, chart, paper) or adding parts (addition). The addition is the hardest way; Oxford brings it in last. The app checks materials, chart and addition. An adult checks the paper way.',
+   ways: 'The child picks one way; all lead to the same number. Then the child writes the number in digits. If they like, they show it a second way too. Behind them are two ways of thinking: filling places (materials, chart) or adding parts (addition). The addition is the hardest way; Oxford brings it in last. The child can also do each way on paper or with real materials. The app checks what is entered on screen; an adult checks what is done on paper.',
    childLabel: 'What the child does:',
    child: {
     material: 'With place-value materials: place {h} hundreds, {z} tens and {e} ones, then write {number}.',
     chart: 'Place-value chart: enter {h} | {z} | {e}, then write {number}.',
     expanded: 'As an addition (expanded form): write {hv} + {zv} + {e}, then add: {number}. The tens part may stay empty.',
-    paper: 'On paper: draw the chart, draw the materials, write the number below and explain the empty place.'
+    paperAll: 'On paper, for any way: draw the columns or the chart, or write the addition, write the number below and explain the empty place.'
    },
    solutionLabel: 'Answer:',
    solution: '{number} = {hv} + {zv} + {e}',

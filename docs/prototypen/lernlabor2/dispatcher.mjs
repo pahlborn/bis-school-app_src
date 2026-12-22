@@ -26,7 +26,7 @@ export function createFamilyDispatcher(DATA,specs,makeHelpers,materials){
   return {
    given:(task,...args)=>call('given',task,...args)||'',route:(task,...args)=>call('route',task,...args)||'',worked:(task,...args)=>call('worked',task,...args)||'',
    hint:(task,index,route,state)=>call('hint',task,index,route,state)||'',hintCount:task=>call('hintCount',task)||0,
-   paper:task=>call('paper',task)||task.paper?.[language]||task.paper||'',
+   paper:(task,...args)=>call('paper',task,...args)||task.paper?.[language]||task.paper||'',
    prompt:(task,...args)=>call('prompt',task,...args)||task.prompt?.[language]||task.prompt||view(task.typeId,language).C.types?.[task.typeId]?.prompt||meta.get(task.typeId)?.syntheticSeed?.prompt?.[language]||'',
    text:(id)=>view(id,language).C,helpers:(id)=>view(id,language).H,
    routeLabel:(task,route)=>{const tc=view(task.typeId,language).C;return tc.routes?.[route]||tc.types?.[task.typeId]?.routes?.[route]||route;}

@@ -133,5 +133,7 @@ html{overflow-anchor:none}
 .ll2-sum{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:6px}
 .ll2-sum-plus{font-family:var(--bq-heading);font-size:28px;font-weight:800;padding-bottom:18px}
 .ll2-sum-tip{margin:0;font-size:14px}
+.ll2-paper-hint{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-top:6px;padding-top:10px;border-top:1px dashed var(--bq-border,#c9c2b4)}
+.ll2-paper-hint p{margin:0;flex:1 1 240px;font-size:14px}
 .ll2-sum .ll2-sum-part{font-size:28px}
 @media(max-width:460px){.ll2-pv{gap:5px}.ll2-pv-col{padding:8px 5px}.ll2-pv-head{flex-direction:column;align-items:start}.ll2-pv-col .bq-button{font-size:13px;padding-inline:4px}}

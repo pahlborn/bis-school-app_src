@@ -143,3 +143,19 @@ Umsetzung von Abschnitt 8, Punkte 1–3 des [Leitfadens „Wege“](../konzept/l
 - **Oxford-Quelle:** Die Stufen des Buchs sind genannt (Umbenennen, dann Wort/Tafel/Material, zuletzt Plusaufgabe), Seiten S. 2–5 (PDF S. 5–8). Der Lösungsteil S. 144 nennt Zahlen und bei der schwersten Stufe die erweiterte Form; vorher stand „nur Zahlen“.
 - **Geprüft** (Chromium offline, 1180 und 390 px): Box-Text DE/EN vollständig ausgelesen, kein Überlauf, keine Konsolenfehler. Start ohne Vorauswahl unverändert. iPad, Touch und Testerin: nicht geprüft.
 
+## Nachtrag 22.12.: „Zahlen lesen“ – Papier ist kein eigener Weg mehr
+
+Umsetzung von Abschnitt 8, Punkt 4 des [Leitfadens „Wege“](../konzept/lernlabor2-wege-leitfaden.md): Papier ist der Ort der Tätigkeit, kein eigener Denkweg (Ontario S. 247: Kopfrechnen mit oder ohne Papier).
+
+- **Wegauswahl:** Nur noch Material, Tafel und Plusaufgabe. „Auf Papier“ ist keine vierte Wahl mehr.
+- **Unter jedem Weg** steht ein Satz, wie das Kind diesen Weg auf Papier geht, und der Knopf „Auf Papier / mit echtem Material“. Er öffnet den bekannten Papierbereich mit Notiz, Häkchen und Download. Dessen Schritte passen jetzt zum gewählten Weg (Material: drei Spalten zeichnen; Tafel: H, Z, E; Plusaufgabe: Teile mit ganzem Wert aufschreiben).
+- **Werkzeugleiste:** Der allgemeine Papierknopf entfällt bei dieser Art, damit es ihn nicht doppelt gibt.
+- **Erwachsenen-Box:** Papier steht als eigene Zeile „zu jedem Weg“; der Wege-Text sagt, was die App prüft und was ein Erwachsener.
+- **Technik:** Neue Kennzeichnung `paperInWays` nur bei `G3-NUM-READ`. Der Papiertext bekommt jetzt den gewählten Weg mitgegeben (`runtime.mjs`, `dispatcher.mjs`, `r2-teil-b.mjs` reichen ihn nur durch). Alle anderen Arten sind unverändert.
+- **Geprüft** (Chromium offline):
+  - „Zahlen lesen“ bei 1180 und 390 px: drei Wege, je ein Papierhinweis, auch im Vergleich; Papierbereich passend zum Weg; nach dem Schließen Fokus zurück auf den Knopf, Lage ±0 px; Notiz und Häkchen im Export; deutsch und englisch; kein Überlauf, keine Konsolenfehler.
+  - Regression 575 Fälle bei 1180 px: unverändert, nur die bekannten Prüfskript- und Uhr-SVG-Meldungen.
+  - Lage beim Bedienen: 236 Schritte je Breite, unverändert bis auf den bekannten Neubeginn am Seitenende bei 390 px (jetzt 42 px).
+  - Atlas' Modellprüfung `auswahl12-modell-pruefen.mjs`: PASS; 68 statt 70 Leerfälle, weil die zwei Papierwege von „Zahlen lesen“ entfallen.
+- **Nicht geprüft:** iPad, Touch, Testerin, Atlas' Browserskripte. Skripte, die bei `G3-NUM-READ` den Knopf `#route-switch-paper` suchen, finden ihn nicht mehr.
+
