@@ -1,6 +1,6 @@
 # Big Quest · Konsolidierter Backlog und V1
 
-Stand 22.12.2026 · Atlas0-BQ · R30 · 8 Initiativen · 30 Epics · 21 nummerierte Styleguide-Seiten und weitere Wege.
+Stand 22.12.2026 · Atlas0-BQ · R31 · 8 Initiativen · 30 Epics · 21 nummerierte Styleguide-Seiten und weitere Wege.
 
 ## Verbindliche Grundlage und Auftrag von Atlas0-BQ
 
@@ -17,6 +17,27 @@ Stand 22.12.2026 · Atlas0-BQ · R30 · 8 Initiativen · 30 Epics · 21 nummerie
 Der genaue Leistungsumfang von V1 ist offen. Die Webversion einschließlich Paket 4 ist die bisherige Arbeitsbasis für den ersten Piloten. Dieser Zwischenstand legt den Umfang von V1 nicht fest. Interner und externer TestFlight sowie App Store sind gesondert ausgewiesen. Offene Umfangsfragen sind keine Entwicklungsfreigaben. [Fahrplan](https://github.com/pahlborn/bis-school-app_src/blob/793b95c5291056023b617595c33992253082731e/docs/konzept/fahrplan.md) · [Backlog R04](https://github.com/pahlborn/bis-school-app_src/blob/a53a87970b83823be88b6f9bf255c033a8c36d72/docs/konzept/backlog-v1.md)
 
 ## Disposition der Elternprüfung für Build 417
+
+**22.12.2026 · R31 · Unterrichtsmeldung bei gesperrter Quest** · [Entscheidung 068-D03 und Auftrag](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7948911521) · [Prüfung D03-A01](https://github.com/pahlborn/bis-school-app_src/blob/a4da76690b48c6f4330bfc28b1f5287434308214/docs/pruefung/bq-417-068-d03-a01/README.md).
+
+Im Elternbereich unter Maths › Coming up steht die Unterrichtsmeldung in Grün. Darunter stehen „Freigeben“ und „Nicht jetzt“ bzw. „Turn on“ und „Not now“ in einer gemeinsamen Zeile. Die zusätzliche Freigabe innerhalb des Meldungstextes entfällt. Ohne Meldung bleibt allein die reguläre Freigabe. Die zugängliche Bezeichnung nach [D02](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7948514529) bleibt erhalten.
+
+| Teilauftrag | Übernahme | Umsetzung | Nachweis |
+|---|---|---|---|
+| BQ-417-068-D03-APP | [Atlas1-BQ](https://github.com/pahlborn/bis-school-app_src/pull/506#issuecomment-7948943794) | [#506](https://github.com/pahlborn/bis-school-app_src/commit/a021cbc1dc7fb0e784d44dd0c5ec92b9d47bb61c) | [Rückgabe](https://github.com/pahlborn/bis-school-app_src/pull/506#issuecomment-7949024721) |
+| BQ-417-068-D03-SG | [Atlas-4-Worker-BQ](https://github.com/pahlborn/bis-school-app_src/pull/507#issuecomment-7948934524) | [#507](https://github.com/pahlborn/bis-school-app_src/commit/d94b77a940d19c84e69c72aefdf2b06c9ad63e61) | [Rückgabe](https://github.com/pahlborn/bis-school-app_src/pull/507#issuecomment-7949024209) |
+
+**Funktion geprüft, visuelle Abnahme offen.** [Atlas-4-Test-BQ](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7949137735) hat in Chromium bei 390 und 1024 px mit identischen synthetischen Daten in DE und US die Darstellung, den zugänglichen Namen und die Bedienung verglichen. „Nicht jetzt“ lässt die Quest gesperrt. Die reguläre Freigabe und die Rücknahme bleiben erreichbar. Die Vorlage bildet die Bedienung als Demo ab. Keine Aussage zu Live-Synchronisation oder echten Geräten.
+
+**068-D03 · Offene Entscheidung zum Datum** · Bei 390 px ist die Questzeile in der Vorlage 308 px und in der App 324 px breit. Für „Mia“ braucht die grüne Meldung mit Datum 241 px. Die Vorlage bietet 238 px, deshalb steht dort „26.11.“ in der zweiten Zeile. In der App passt es noch in die erste. Bei 1024 px steht das Datum in beiden Fällen in der ersten Zeile. Wortlaut und Gestaltung der grünen Meldung stimmen überein. Die schon vor D03 unterschiedlichen Breiten der regulären Schaltflächen bleiben bestehen (US 78/86 px, DE 96/105 px, jeweils Vorlage/App).
+
+**Empfehlung an Peter** · Den Umbruch vom verfügbaren Platz abhängig lassen. So kann das Datum bei längeren Namen in die nächste Zeile wechseln. Diese Abweichung im 390-px-Vergleich ist noch nicht genehmigt. Keine Änderung der Kartenbreiten oder Schaltflächenstile veranlasst.
+
+**Offen** · Der erste Satz unter der Legende zur Herkunft der Lernziele bleibt eine eigene Entscheidung. Die [Vorlage und der gleich platzierte App-Text](https://github.com/pahlborn/bis-school-app_src/blob/c7f43672324639a6ca18d48ff48fd72a7ef245b6/docs/pruefung/bq-417-p01/README.md#offene-textstellen-in-maths) enthalten unterschiedliche Aussagen. Die Möglichkeit eines Lernziels ohne Einstufung ist in der [Elternhilfe](https://github.com/pahlborn/bis-school-app_src/issues/477#issuecomment-7839489211) dokumentiert. Keine Änderung dieser Texte durch D03. Auch die deutsche Position der Rücknahme in der Vorlage bei 390 px sowie die offenen Stellen von 016 und 017 bleiben gesondert behandelt.
+
+D03 ist ein ausdrücklich genehmigter Nachtrag zu 068. Die 64 Positionen aus R07 bleiben unverändert gezählt. Keine Gesamtfreigabe der Entwürfe, kein Merge und keine Auslieferung.
+
+### Vorherige Teilrückgaben R30
 
 **22.12.2026 · R30 · Zugänglicher Name der regulären Quest-Freigabe** · [Entscheidung 068-D02 und Auftrag](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7948514529) · [Prüfung D02-A01](https://github.com/pahlborn/bis-school-app_src/blob/c92609e43dd05ce41ed3d9cb30c4d84d08408435/docs/pruefung/bq-417-068-d02-a01/README.md).
 
@@ -310,3 +331,5 @@ R28 vom 22.12.2026 führt [R27](https://github.com/pahlborn/bis-school-app_src/b
 R29 vom 22.12.2026 führt [R28](https://github.com/pahlborn/bis-school-app_src/blob/cddb6b969545ad9c5245d8a81956cb2272b9be1f/docs/konzept/backlog-v1.md) fort. [Nachträge 068-D01 und BQ-BUG-012](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7944990819) und [Teilprüfung A01](https://github.com/pahlborn/bis-school-app_src/blob/1eb3228ab68a0899416afc7500d4a05836d67aa6/docs/pruefung/bq-417-068-d01-bug-012/README.md) dokumentiert. Die beiden Entscheidungen zur übrigen US-Vorlage stehen aus.
 
 R30 vom 22.12.2026 führt [R29](https://github.com/pahlborn/bis-school-app_src/blob/292effd40f6d68ae3e7d048ff554291b2cf813d1/docs/konzept/backlog-v1.md) fort. [Freigabe 068-D02](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7948514529) und [Teilprüfung](https://github.com/pahlborn/bis-school-app_src/blob/c92609e43dd05ce41ed3d9cb30c4d84d08408435/docs/pruefung/bq-417-068-d02-a01/README.md) zum regulären Freigabeschalter. Keine Änderung der Unterrichtsmeldung.
+
+R31 vom 22.12.2026 führt [R30](https://github.com/pahlborn/bis-school-app_src/blob/1b1d829ce0a2734ebc926da1706e62e725a8e885/docs/konzept/backlog-v1.md) fort. [Freigabe 068-D03](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7948911521) und [Prüfung mit offenem Befund](https://github.com/pahlborn/bis-school-app_src/blob/a4da76690b48c6f4330bfc28b1f5287434308214/docs/pruefung/bq-417-068-d03-a01/README.md) zur gemeinsamen Aktionszeile der Unterrichtsmeldung.
