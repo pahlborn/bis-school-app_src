@@ -373,7 +373,7 @@ fieldset.bq-fieldset { min-width: 0; margin: 0; padding: 10px; border: var(--bq-
 
 /* On wide component surfaces the recipe aligns the meaningful columns;
    narrow catalog cards and phone previews retain their wrapping rows. */
-.bq-focus-group,.bq-card:has(> .bq-sheet-row) { container-type: inline-size; }
+.bq-focus-group,.bq-card:has(> .bq-sheet-row, > [data-sheet046]) { container-type: inline-size; }
 @container (min-width: 540px) {
   .bq-focus-row { display: grid; grid-template-columns: minmax(0,29%) minmax(0,1fr) auto; }
   .bq-sheet-row { display: grid; grid-template-columns: minmax(0,41%) 130px minmax(0,1fr); }
@@ -838,10 +838,13 @@ iframe[data-seven] {display:block;border:0;width:100%;height:520px}
 .bq .bq-subject-row {display:grid;grid-template-columns:minmax(0,1fr) auto; gap:4px 12px}
 .bq .bq-subject-row > :last-child {grid-area:1/2/3/3;align-self:center;font-size:1.25rem}
 .bq .bq-subject-row > :nth-child(2) {grid-column:1;width:100%}
-.bq .bq-card:has([data-l4-id="4.3"]) > .bq-sheet-row::after { color:var(--bq-muted); pointer-events:none }
-.bq .bq-card:has([data-l4-id="4.3"]) > .bq-sheet-row,
+.bq [data-sheet046] > summary {display:block;cursor:pointer;list-style:none}
+.bq [data-sheet046] > summary::-webkit-details-marker {display:none}
+.bq [data-sheet046][open] > summary > .bq-sheet-row::after {transform:translateY(-65%) rotate(45deg)}
+.bq [data-sheet046] > summary > .bq-sheet-row::after { color:var(--bq-muted); pointer-events:none }
+.bq [data-sheet046] > summary > .bq-sheet-row,
 .bq :is(.bq-inline-disclosure,.bq-card-disclosure,.bq-plain-disclosure,.bq-disclosure)>summary {position:relative;padding-inline-end:30px}
-.bq .bq-card:has([data-l4-id="4.3"]) > .bq-sheet-row::after,
+.bq [data-sheet046] > summary > .bq-sheet-row::after,
 .bq :is(.bq-inline-disclosure,.bq-card-disclosure,.bq-plain-disclosure,.bq-disclosure)>summary::after {content:"";position:absolute;right:10px;top:50%;width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-50%) rotate(-45deg)}
 .bq :is(.bq-inline-disclosure,.bq-card-disclosure,.bq-plain-disclosure,.bq-disclosure)[open]>summary::after {transform:translateY(-65%) rotate(45deg)}
 .s7-spin {display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;margin-right:8px;animation:s7-turn .9s linear infinite}.supportHeading0710{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 9px;min-width:0;max-width:100%;overflow-wrap:anywhere}.supportHeading0710>.supportDev0710{font:600 13px/1.35 Nunito,system-ui,sans-serif;letter-spacing:normal;color:var(--bq-muted);background:var(--bq-soft);border:1px solid var(--bq-line);border-radius:1em;padding:2px 8px;max-width:100%;text-align:left}
@@ -3785,6 +3788,90 @@ const focusRow=(name,subject,details,actions='')=>'<div class="bq-focus-row"><di
 const focusGroup=(title,subtitle,rows)=>'<section class="bq-focus-group"><div class="bq-focus-heading"><h3 class="bq-mini-title">'+title+'</h3>'+(subtitle?'<span class="bq-muted">'+subtitle+'</span>':'')+'</div>'+rows+'</section>';
 const evaluation=(date,code)=>'<span class="bq-muted">Evaluation '+date+' · '+assessment(code)+'</span>';
 const sheetRow=(name,subject,value,status,kind,action='')=>'<div class="bq-sheet-row"><div><strong>'+name+'</strong><p class="bq-muted">'+subject+'</p></div><div class="bq-sheet-progress"><progress value="'+value+'" max="6" aria-label="'+name+' · beantwortete Aufgaben"></progress><span class="bq-muted">'+value+' von 6</span></div><div class="bq-sheet-status">'+focusBadge(status,kind)+action+'</div></div>';
+// 046 · Build 417, separate November examples ACC168A7 and BB5470A7.
+const sheetExamples046={
+ "3": [
+  [
+   "1. How many kilometres are left? Type your answer.",
+   "○ noch offen",
+   "○ still open",
+   "sres bq-badge bq-badge--info"
+  ],
+  [
+   "2. How many glass beads are there? Type your answer.",
+   "○ noch offen",
+   "○ still open",
+   "sres bq-badge bq-badge--info"
+  ],
+  [
+   "3. Which calculation finds how many stickers Omar has now?",
+   "○ noch offen",
+   "○ still open",
+   "sres bq-badge bq-badge--info"
+  ],
+  [
+   "4. Round each number to the nearest ten, then add: 84 + 62 + 129 ≈ ?",
+   "○ noch offen",
+   "○ still open",
+   "sres bq-badge bq-badge--info"
+  ],
+  [
+   "5. How many beads are gold beads or silver beads together? Type your answer.",
+   "○ noch offen",
+   "○ still open",
+   "sres bq-badge bq-badge--info"
+  ],
+  [
+   "6. There are 193 stickers. 70 are hearts, the rest are funny faces. How many funny faces? Type your answer.",
+   "○ noch offen",
+   "○ still open",
+   "sres bq-badge bq-badge--info"
+  ]
+ ],
+ "2": [
+  [
+   "1. There are 400 stickers altogether. 210 are already counted. How many are left?",
+   "🤝 Mit Hilfe",
+   "🤝 With help",
+   "sres help bq-badge bq-badge--info"
+  ],
+  [
+   "2. Which end mark does this sentence need? Read it as a question.",
+   "✓ Richtig",
+   "✓ Correct",
+   "sres ok bq-badge bq-badge--success"
+  ],
+  [
+   "3. Think about odd or even. Which number is odd?",
+   "✓ Richtig",
+   "✓ Correct",
+   "sres ok bq-badge bq-badge--success"
+  ],
+  [
+   "4. How many capital letters are missing in this sentence? Type the number.",
+   "○ noch offen",
+   "○ still open",
+   "sres bq-badge bq-badge--info"
+  ],
+  [
+   "5. What is 10 more than 523?",
+   "○ noch offen",
+   "○ still open",
+   "sres bq-badge bq-badge--info"
+  ],
+  [
+   "6. Which sentence correctly shows the words that MUST have a capital letter, even in the middle of a sentence?",
+   "○ noch offen",
+   "○ still open",
+   "sres bq-badge bq-badge--info"
+  ]
+ ]
+};
+function expandableSheet046(no,header){
+ const rows=sheetExamples046[no].map(([prompt,de,en,classes])=>
+  '<div class="bq-table-row" data-parent-sheet-result-row><span class="q" lang="en-US" data-parent-sheet-question>'+esc(prompt)+'</span><span class="'+classes+'" data-parent-sheet-result lang="'+(language==='en'?'en-US':'de')+'">'+esc(language==='en'?en:de)+'</span></div>');
+ return '<details data-sheet046="'+no+'"><summary>'+header+'</summary>'+rows.join('')+'</details>';
+}
 function questRow(n,d,s,note='',opts={}){return '<div class="bq-list-row'+(opts.highlight?' bq-quest-highlight bq-quest-highlight--'+opts.highlight:'')+'" data-quest-row><div><strong>'+n+'</strong><p class="bq-muted">'+d+'</p>'+(note?'<p class="'+(opts.highlight?'bq-quest-note':'bq-muted')+'">'+note+'</p>':'')+(n==='Time Passes'?'<div class="bq-actions">'+btn('Freigeben','primary','data-enable-quest')+btn('Nicht jetzt','secondary','data-demo-action')+'</div>':'')+'</div>'+sw(n,s,{quest:true,...opts})+'</div>';}
 function group(n,t,s,h,o=false,tag='',meta=''){return '<div class="bq-switch-group" data-switch-group>'+disclosure('<span class="bq-group-label"><strong>'+n+'</strong>'+(meta?' <span class="bq-muted">'+meta+'</span>':'')+(tag?' '+tag:'')+' <span class="bq-muted bq-group-count">'+t+'</span></span>',h,o)+sw(n,s,{group:true})+'</div>';}
 
@@ -3816,7 +3903,7 @@ function page4(){
  return '<div class="bq sg-preview bq-stack" data-bq-page="4">'+parentHead(4)+link('‹ Übersicht','#seite-1')+'<h1>Evaluations &amp; Aufgabensteuerung</h1><p class="bq-muted">Gilt nur für [Name].</p>'+
  card('','<div class="bq-row"><h2>Evaluations</h2>'+link('Evaluation übernehmen','#seite-9','primary')+'</div><div class="bq-table-row"><div><strong>Addition &amp; Subtraction Milestone</strong> <span class="bq-muted">· 05.11. · Maths</span></div><div class="bq-actions">'+badge('1 × RS','rs bq-badge--assessment')+badge('1 × C','c bq-badge--assessment')+badge('1 × M','m bq-badge--assessment')+'</div></div><div class="bq-table-row"><div><strong>Forces Investigation</strong> <span class="bq-muted">· 28.10. · Science</span></div>'+badge('2 × M','m bq-badge--assessment')+'</div><div class="bq-row"><p class="bq-muted">4 übernommen · 1 Awaiting evaluation</p>'+link('Alle Evaluations ›','#seite-5','text')+'</div>')+
  card('','<div class="bq-row"><h2>Aufgabensteuerung</h2>'+link('Mehr im Handbuch ›','#handbuch?kapitel=practice-focus','text')+'</div><p>Woraus Big Quest die Aufgaben von [Name] zusammenstellt – für „Practice your skills“ und Übungsblätter.</p>'+modeContent+disclosure('Quests manuell auswählen',manualHierarchy())+disclosure('<span>Quests freigeben '+messageBadge()+'</span>','<p>Zum Start sind die ersten Quests jedes Fachs freigegeben, damit [Name] sofort üben kann. Weitere Quests geben Sie frei, wenn sie in der Schule drankommen oder [Name] neugierig ist. Was in der Klasse noch nicht dran war, können Sie sperren.</p>'+unlock+'<p class="bq-muted">Big Quest übt nur freigegebene Quests. Gesperrte Quests sieht [Name] unter „Coming up“ und kann dort „We did this at school!“ antippen; die Meldung erscheint dann hier und in der Fachansicht. Welche Quests angezeigt werden, richtet sich nach der Jahrgangsstufe im Profil. Me as a Learner und Events sind immer frei.</p>',true))+
- card('Übungsblätter','<p class="bq-muted">gleicher Fokus, gleiche Learning goals · [Name] trägt die Antworten unter „My sheets“ ein</p>'+sheetRow('Blatt 3 · 22.11.','Word Problems',0,'noch nicht angefangen','neutral',btn('Verwerfen','secondary bq-button--small','data-demo-action'))+sheetRow('Blatt 2 · 20.11.','Maths, English',3,'in Arbeit','learning')+disclosure(sheetRow('Blatt 1 · 12.11.','Maths',6,'fertig ✓','done'),'<div class="bq-stack" data-l4-id="4.3">'+['Round 342 to the nearest 10.','Round 508 to the nearest 100.','Round 1,750 to the nearest 1,000.','Round 73 to the nearest 10.','Round 456 to the nearest 100.','Round 2,100 to the nearest 1,000.'].map((q,i)=>'<div class="bq-table-row"><span>'+(i+1)+'. '+q+'</span>'+badge(['✓ Richtig','🤝 Mit Hilfe','↻ Noch nicht'][i%3],['success','info','warning'][i%3])+'</div>').join('')+'</div>')+ '<p class="bq-muted">Neue Blätter: auf der Startseite von [Name] („📄 Practice sheet“) oder bei einer Quest in der Fachansicht.</p>')+disclosure('Weitere Zustände', '<div data-l4-id="4.2">'+card('Evaluations','<p>Noch keine Evaluation übernommen.</p>'+link('Evaluation übernehmen','#seite-9','primary'))+card('Aufgabensteuerung','<div class="bq-empty bq-empty--compact">Noch keine Evaluation übernommen: Big Quest wählt den Fokus nach dem Übungsstand.</div>')+card('Übungsblätter','<p>Noch kein Übungsblatt. Auf der Startseite „📄 Practice sheet (PDF / print)“ antippen.</p>')+'</div>')+'</div>';
+ card('Übungsblätter','<p class="bq-muted">gleicher Fokus, gleiche Learning goals · [Name] trägt die Antworten unter „My sheets“ ein</p>'+expandableSheet046(3,sheetRow('Blatt 3 · 22.11.','Word Problems',0,'noch nicht angefangen','neutral',btn('Verwerfen','secondary bq-button--small','data-demo-action')))+expandableSheet046(2,sheetRow('Blatt 2 · 20.11.','Maths, English',3,'in Arbeit','learning'))+disclosure(sheetRow('Blatt 1 · 12.11.','Maths',6,'fertig ✓','done'),'<div class="bq-stack" data-l4-id="4.3">'+['Round 342 to the nearest 10.','Round 508 to the nearest 100.','Round 1,750 to the nearest 1,000.','Round 73 to the nearest 10.','Round 456 to the nearest 100.','Round 2,100 to the nearest 1,000.'].map((q,i)=>'<div class="bq-table-row"><span>'+(i+1)+'. '+q+'</span>'+badge(['✓ Richtig','🤝 Mit Hilfe','↻ Noch nicht'][i%3],['success','info','warning'][i%3])+'</div>').join('')+'</div>')+ '<p class="bq-muted">Neue Blätter: auf der Startseite von [Name] („📄 Practice sheet“) oder bei einer Quest in der Fachansicht.</p>')+disclosure('Weitere Zustände', '<div data-l4-id="4.2">'+card('Evaluations','<p>Noch keine Evaluation übernommen.</p>'+link('Evaluation übernehmen','#seite-9','primary'))+card('Aufgabensteuerung','<div class="bq-empty bq-empty--compact">Noch keine Evaluation übernommen: Big Quest wählt den Fokus nach dem Übungsstand.</div>')+card('Übungsblätter','<p>Noch kein Übungsblatt. Auf der Startseite „📄 Practice sheet (PDF / print)“ antippen.</p>')+'</div>')+'</div>';
 }
 const l2ui={parentHeader,childBrandHeader,isTeacher,isAdmin,isUs068,teacherNotice,btn,link,inlineLink,exitAction,badge,card,notice,disclosure,textButton,dots,questMeter,legend,focusBadge,assessment,evaluation,progress,parentHead,sw,check,segment,question,esc};
 const l2groups=[window.bqL2_23,window.bqL2_5614,window.bqL2_711,window.bqL2_1213,window.bqL2_15,window.bqL4Admin,window.bqL6Meldungen].filter(Boolean);
@@ -4027,7 +4114,11 @@ main.addEventListener('click',e=>{
  if(t.closest('[data-focus-hierarchy]')){const p=t.closest('[data-bq-page="4"]');if(p?.querySelector('[data-segment="auto"][aria-pressed="true"]')){pendingMode='manual';pendingFocus={t,s};const q=p.querySelector('[data-mode-question]');q.querySelector('p').textContent='Mit Manuell wählen Sie die Fokusthemen selbst. Big Quest passt sie nicht mehr an und übt Learning goals nicht extra.';q.querySelector('[data-confirm-mode]').textContent='Manuell wählen';q.hidden=false;q.scrollIntoView({block:'nearest'});q.querySelector('[data-cancel-mode]').focus();return;}}
  changeCheck(t,s);refreshFocusCounts();if(t.hasAttribute('data-switch'))updateGroups(t,s);updateWarnings();return;}
  if(t.hasAttribute('data-compare-view')){compareView=t.dataset.compareView;const c=main.querySelector('.sg-compare');if(c){c.dataset.view=compareView;c.scrollLeft=0;}main.querySelectorAll('[data-compare-view]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.compareView===compareView));return;}
- if(t.hasAttribute('data-language-toggle')){language=language==='de'?'en':'de';en6=language==='en';if(main.querySelector('.f17grid,.f17index,[data-progress014]')){const pos=scrollY,wasOpen=!!main.querySelector('[data-time17][aria-expanded="true"]');render();if(wasOpen)setOpen17(main.querySelector('[data-time17]'),true);scrollTo(0,pos);main.querySelector('[data-language-toggle]')?.focus({preventScroll:true});return;}bqGuide.sync(language);const all=[...main.querySelectorAll('[data-language-toggle]')],at=all.indexOf(t);all.forEach(x=>x.outerHTML=languageToggle());main.querySelectorAll('[data-language-toggle]')[at]?.focus({preventScroll:true});return;}
+ if(t.hasAttribute('data-language-toggle')){language=language==='de'?'en':'de';en6=language==='en';if(main.querySelector('.f17grid,.f17index,[data-progress014]')){const pos=scrollY,wasOpen=!!main.querySelector('[data-time17][aria-expanded="true"]');
+ const sheetStates046=[...main.querySelectorAll('details[data-sheet046]')].map(d=>d.open);
+ render();
+ main.querySelectorAll('details[data-sheet046]').forEach((d,i)=>{if(sheetStates046[i])d.open=true});
+ if(wasOpen)setOpen17(main.querySelector('[data-time17]'),true);scrollTo(0,pos);main.querySelector('[data-language-toggle]')?.focus({preventScroll:true});return;}bqGuide.sync(language);const all=[...main.querySelectorAll('[data-language-toggle]')],at=all.indexOf(t);all.forEach(x=>x.outerHTML=languageToggle());main.querySelectorAll('[data-language-toggle]')[at]?.focus({preventScroll:true});return;}
  if(t.hasAttribute('data-segment')){const p=t.closest('[data-bq-page="4"]');if(!p){const s=t.closest('.bq-segments');if(s)s.querySelectorAll('[data-segment]').forEach(x=>x.setAttribute('aria-pressed',x===t));return;}const selected=p.querySelector('.bq-segments [aria-pressed="true"]');if(selected?.dataset.segment===t.dataset.segment)return;pendingMode=t.dataset.segment;pendingFocus=null;const q=p.querySelector('[data-mode-question]');if(q){q.querySelector('p').textContent=pendingMode==='manual'?'Mit Manuell wählen Sie die Fokusthemen selbst. Big Quest passt sie nicht mehr an und übt Learning goals nicht extra.':'Ihre Auswahl wird verworfen, Big Quest übernimmt die Aufgabenverwaltung und -steuerung.';q.querySelector('[data-confirm-mode]').textContent=pendingMode==='manual'?'Manuell wählen':'Ja, automatisch';q.hidden=false;q.querySelector('[data-cancel-mode]').focus();}return;}
  if(t.hasAttribute('data-confirm-mode')||t.hasAttribute('data-cancel-mode')){const p=t.closest('[data-bq-page="4"]');if(p){if(t.hasAttribute('data-confirm-mode')&&pendingMode){applyMode(p,pendingMode);if(pendingFocus){changeCheck(pendingFocus.t,pendingFocus.s);refreshFocusCounts();}}else p.querySelector('[data-mode-question]').hidden=true;const trigger=pendingFocus?.t;pendingMode=null;pendingFocus=null;(trigger||p.querySelector('.bq-segments [aria-pressed="true"]')).focus();}return;}
 });
