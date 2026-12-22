@@ -1,0 +1,248 @@
+{
+  "files": [
+    "sg34/sg-de/Big-Quest-Styleguide-8-Doku-R07.32.html",
+    "sg34/p02/Big-Quest-Styleguide-8-Doku-R07.32.html"
+  ],
+  "hashes": [
+    "60584559b1b31a22ffd01ddb60bf2d0831bc48b3",
+    "b14ac6917c6e2bf39daef3fa29de4f99c3fbd4fb"
+  ],
+  "clock": "2026-12-16T12:00:00Z",
+  "cases": {
+    "seite-2-de-390": {
+      "before": {
+        "b5": {
+          "head": "☰ Hilfe Abmelden 👪 Elternbereich Kind Mia ▾ Zuletzt synchronisiert um 14:25 Uhr ⓘ",
+          "near": "‹ Übersicht Mia",
+          "title": "Maths · 5 von 10 Quests zum Üben freigegeben",
+          "headImage": "qa34/p02/seite-2-de-390-vorher-001-kopf.png",
+          "headingImage": "qa34/p02/seite-2-de-390-vorher-001-rueckzeile.png",
+          "back": "#seite-1?fach=1",
+          "returned": true
+        }
+      },
+      "after": {
+        "b5": {
+          "head": "☰ Hilfe Abmelden 👪 Elternbereich Kind Mia ▾ Zuletzt synchronisiert um 14:25 Uhr ⓘ",
+          "near": "‹ Übersicht",
+          "title": "Maths · 5 von 10 Quests zum Üben freigegeben",
+          "headImage": "qa34/p02/seite-2-de-390-nachher-001-kopf.png",
+          "headingImage": "qa34/p02/seite-2-de-390-nachher-001-rueckzeile.png",
+          "back": "#seite-1?fach=1",
+          "returned": true
+        }
+      }
+    },
+    "seite-20-de-390": {
+      "before": {
+        "lx5": {
+          "value": "3 (mind. 2)",
+          "html": "Sichere Quests\n4 von 6\nFächer mit sicheren Quests\n3 (mind. 2)",
+          "image": "qa34/p02/seite-20-de-390-vorher-lx5.png",
+          "sameContext": "1 · Auf einen Blick · Mia Zuletzt am 12. September geübt ⭐ Zuletzt geübte Themen mit sicherem Übungsstand Rounding Road › · Auf Zehner und Hunderter runden Units & Measuring › · Längen vergleichen Lernziel · Word Problems › · Zu Sachaufgaben die passende Rechnung finden. Einstufung der Schule · Consolidating (C) 🔍 Mia trägt den Titel Investigator. Für Scientist fehlen noch zwei sichere Quests. Als sicher zählen Quests auf den Stufen Meeting expectations (M) und Extending (E). 💡 Idee für zu Hause · „Im Bus sitzen 12 Kinder. 5 steigen aus. Wie viele fahren weiter?“ Fragen Sie Mia zuerst: „Woran erkennst du, welche Rechnung passt?“"
+        },
+        "lx6": {
+          "value": "3 (mind. 2)",
+          "html": "Sichere Quests\n4 von 6\nFächer mit sicheren Quests\n3 (mind. 2)",
+          "image": "qa34/p02/seite-20-de-390-vorher-lx6.png",
+          "sameContext": "1 · Auf einen Blick · Mia Zuletzt am 12. September geübt ⭐ Zuletzt geübte Themen mit sicherem Übungsstand Rounding Road › · Auf Zehner und Hunderter runden Units & Measuring › · Längen vergleichen 🔍 Mia trägt den Titel Investigator. Für Scientist fehlen noch zwei sichere Quests. Als sicher zählen Quests auf den Stufen Meeting expectations (M) und Extending (E)."
+        }
+      },
+      "after": {
+        "lx5": {
+          "value": "3 von 2",
+          "html": "Sichere Quests\n4 von 6\nFächer mit sicheren Quests\n3 von 2",
+          "image": "qa34/p02/seite-20-de-390-nachher-lx5.png",
+          "sameContext": "1 · Auf einen Blick · Mia Zuletzt am 12. September geübt ⭐ Zuletzt geübte Themen mit sicherem Übungsstand Rounding Road › · Auf Zehner und Hunderter runden Units & Measuring › · Längen vergleichen Lernziel · Word Problems › · Zu Sachaufgaben die passende Rechnung finden. Einstufung der Schule · Consolidating (C) 🔍 Mia trägt den Titel Investigator. Für Scientist fehlen noch zwei sichere Quests. Als sicher zählen Quests auf den Stufen Meeting expectations (M) und Extending (E). 💡 Idee für zu Hause · „Im Bus sitzen 12 Kinder. 5 steigen aus. Wie viele fahren weiter?“ Fragen Sie Mia zuerst: „Woran erkennst du, welche Rechnung passt?“"
+        },
+        "lx6": {
+          "value": "3 von 2",
+          "html": "Sichere Quests\n4 von 6\nFächer mit sicheren Quests\n3 von 2",
+          "image": "qa34/p02/seite-20-de-390-nachher-lx6.png",
+          "sameContext": "1 · Auf einen Blick · Mia Zuletzt am 12. September geübt ⭐ Zuletzt geübte Themen mit sicherem Übungsstand Rounding Road › · Auf Zehner und Hunderter runden Units & Measuring › · Längen vergleichen 🔍 Mia trägt den Titel Investigator. Für Scientist fehlen noch zwei sichere Quests. Als sicher zählen Quests auf den Stufen Meeting expectations (M) und Extending (E)."
+        }
+      }
+    },
+    "seite-2-de-1024": {
+      "before": {
+        "b5": {
+          "head": "☰ Hilfe Abmelden 👪 Elternbereich Kind Mia ▾ Zuletzt synchronisiert um 14:25 Uhr ⓘ",
+          "near": "‹ Übersicht Mia",
+          "title": "Maths · 5 von 10 Quests zum Üben freigegeben",
+          "headImage": "qa34/p02/seite-2-de-1024-vorher-001-kopf.png",
+          "headingImage": "qa34/p02/seite-2-de-1024-vorher-001-rueckzeile.png",
+          "back": "#seite-1?fach=1",
+          "returned": true
+        }
+      },
+      "after": {
+        "b5": {
+          "head": "☰ Hilfe Abmelden 👪 Elternbereich Kind Mia ▾ Zuletzt synchronisiert um 14:25 Uhr ⓘ",
+          "near": "‹ Übersicht",
+          "title": "Maths · 5 von 10 Quests zum Üben freigegeben",
+          "headImage": "qa34/p02/seite-2-de-1024-nachher-001-kopf.png",
+          "headingImage": "qa34/p02/seite-2-de-1024-nachher-001-rueckzeile.png",
+          "back": "#seite-1?fach=1",
+          "returned": true
+        }
+      }
+    },
+    "seite-20-de-1024": {
+      "before": {
+        "lx5": {
+          "value": "3 (mind. 2)",
+          "html": "Sichere Quests\t4 von 6\tFächer mit sicheren Quests\t3 (mind. 2)",
+          "image": "qa34/p02/seite-20-de-1024-vorher-lx5.png",
+          "sameContext": "1 · Auf einen Blick · Mia Zuletzt am 12. September geübt ⭐ Zuletzt geübte Themen mit sicherem Übungsstand Rounding Road › · Auf Zehner und Hunderter runden Units & Measuring › · Längen vergleichen Lernziel · Word Problems › · Zu Sachaufgaben die passende Rechnung finden. Einstufung der Schule · Consolidating (C) 🔍 Mia trägt den Titel Investigator. Für Scientist fehlen noch zwei sichere Quests. Als sicher zählen Quests auf den Stufen Meeting expectations (M) und Extending (E). 💡 Idee für zu Hause · „Im Bus sitzen 12 Kinder. 5 steigen aus. Wie viele fahren weiter?“ Fragen Sie Mia zuerst: „Woran erkennst du, welche Rechnung passt?“"
+        },
+        "lx6": {
+          "value": "3 (mind. 2)",
+          "html": "Sichere Quests\t4 von 6\tFächer mit sicheren Quests\t3 (mind. 2)",
+          "image": "qa34/p02/seite-20-de-1024-vorher-lx6.png",
+          "sameContext": "1 · Auf einen Blick · Mia Zuletzt am 12. September geübt ⭐ Zuletzt geübte Themen mit sicherem Übungsstand Rounding Road › · Auf Zehner und Hunderter runden Units & Measuring › · Längen vergleichen 🔍 Mia trägt den Titel Investigator. Für Scientist fehlen noch zwei sichere Quests. Als sicher zählen Quests auf den Stufen Meeting expectations (M) und Extending (E)."
+        }
+      },
+      "after": {
+        "lx5": {
+          "value": "3 von 2",
+          "html": "Sichere Quests\t4 von 6\tFächer mit sicheren Quests\t3 von 2",
+          "image": "qa34/p02/seite-20-de-1024-nachher-lx5.png",
+          "sameContext": "1 · Auf einen Blick · Mia Zuletzt am 12. September geübt ⭐ Zuletzt geübte Themen mit sicherem Übungsstand Rounding Road › · Auf Zehner und Hunderter runden Units & Measuring › · Längen vergleichen Lernziel · Word Problems › · Zu Sachaufgaben die passende Rechnung finden. Einstufung der Schule · Consolidating (C) 🔍 Mia trägt den Titel Investigator. Für Scientist fehlen noch zwei sichere Quests. Als sicher zählen Quests auf den Stufen Meeting expectations (M) und Extending (E). 💡 Idee für zu Hause · „Im Bus sitzen 12 Kinder. 5 steigen aus. Wie viele fahren weiter?“ Fragen Sie Mia zuerst: „Woran erkennst du, welche Rechnung passt?“"
+        },
+        "lx6": {
+          "value": "3 von 2",
+          "html": "Sichere Quests\t4 von 6\tFächer mit sicheren Quests\t3 von 2",
+          "image": "qa34/p02/seite-20-de-1024-nachher-lx6.png",
+          "sameContext": "1 · Auf einen Blick · Mia Zuletzt am 12. September geübt ⭐ Zuletzt geübte Themen mit sicherem Übungsstand Rounding Road › · Auf Zehner und Hunderter runden Units & Measuring › · Längen vergleichen 🔍 Mia trägt den Titel Investigator. Für Scientist fehlen noch zwei sichere Quests. Als sicher zählen Quests auf den Stufen Meeting expectations (M) und Extending (E)."
+        }
+      }
+    },
+    "seite-2-en-390": {
+      "before": {
+        "b5": {
+          "head": "☰ Help Log out 👪 Grown-ups area Child Mia ▾ Last synced at 2:25 PM ⓘ",
+          "near": "‹ Overview Mia",
+          "title": "Maths · 5 of 10 quests available for practice",
+          "headImage": "qa34/p02/seite-2-en-390-vorher-001-kopf.png",
+          "headingImage": "qa34/p02/seite-2-en-390-vorher-001-rueckzeile.png",
+          "back": "#seite-1?fach=1",
+          "returned": true
+        }
+      },
+      "after": {
+        "b5": {
+          "head": "☰ Help Log out 👪 Grown-ups area Child Mia ▾ Last synced at 2:25 PM ⓘ",
+          "near": "‹ Overview",
+          "title": "Maths · 5 of 10 quests available for practice",
+          "headImage": "qa34/p02/seite-2-en-390-nachher-001-kopf.png",
+          "headingImage": "qa34/p02/seite-2-en-390-nachher-001-rueckzeile.png",
+          "back": "#seite-1?fach=1",
+          "returned": true
+        }
+      }
+    },
+    "seite-20-en-390": {
+      "before": {
+        "lx5": {
+          "value": "3 (min. 2)",
+          "html": "Secure quests\n4 of 6\nSubjects with secure quests\n3 (min. 2)",
+          "image": "qa34/p02/seite-20-en-390-vorher-lx5.png",
+          "sameContext": "1 · At a glance · Mia Last practiced on September 12 ⭐ Most recently practiced topics rated secure Rounding Road › · Rounding to the nearest ten or hundred Units & Measuring › · Comparing lengths Learning goal · Word Problems › · Choosing the right operation for a word problem. School assessment · Consolidating (C) 🔍 Mia is an Investigator. To become a Scientist, Mia needs two more secure quests. Quests rated Meeting expectations (M) or Extending (E) count as secure. 💡 Try this at home · “There are 12 kids on a bus. Five get off. How many are left?” First ask Mia, “How do you know which operation to use?”"
+        },
+        "lx6": {
+          "value": "3 (min. 2)",
+          "html": "Secure quests\n4 of 6\nSubjects with secure quests\n3 (min. 2)",
+          "image": "qa34/p02/seite-20-en-390-vorher-lx6.png",
+          "sameContext": "1 · At a glance · Mia Last practiced on September 12 ⭐ Most recently practiced topics rated secure Rounding Road › · Rounding to the nearest ten or hundred Units & Measuring › · Comparing lengths 🔍 Mia is an Investigator. To become a Scientist, Mia needs two more secure quests. Quests rated Meeting expectations (M) or Extending (E) count as secure."
+        }
+      },
+      "after": {
+        "lx5": {
+          "value": "3 of 2",
+          "html": "Secure quests\n4 of 6\nSubjects with secure quests\n3 of 2",
+          "image": "qa34/p02/seite-20-en-390-nachher-lx5.png",
+          "sameContext": "1 · At a glance · Mia Last practiced on September 12 ⭐ Most recently practiced topics rated secure Rounding Road › · Rounding to the nearest ten or hundred Units & Measuring › · Comparing lengths Learning goal · Word Problems › · Choosing the right operation for a word problem. School assessment · Consolidating (C) 🔍 Mia is an Investigator. To become a Scientist, Mia needs two more secure quests. Quests rated Meeting expectations (M) or Extending (E) count as secure. 💡 Try this at home · “There are 12 kids on a bus. Five get off. How many are left?” First ask Mia, “How do you know which operation to use?”"
+        },
+        "lx6": {
+          "value": "3 of 2",
+          "html": "Secure quests\n4 of 6\nSubjects with secure quests\n3 of 2",
+          "image": "qa34/p02/seite-20-en-390-nachher-lx6.png",
+          "sameContext": "1 · At a glance · Mia Last practiced on September 12 ⭐ Most recently practiced topics rated secure Rounding Road › · Rounding to the nearest ten or hundred Units & Measuring › · Comparing lengths 🔍 Mia is an Investigator. To become a Scientist, Mia needs two more secure quests. Quests rated Meeting expectations (M) or Extending (E) count as secure."
+        }
+      }
+    },
+    "seite-2-en-1024": {
+      "before": {
+        "b5": {
+          "head": "☰ Help Log out 👪 Grown-ups area Child Mia ▾ Last synced at 2:25 PM ⓘ",
+          "near": "‹ Overview Mia",
+          "title": "Maths · 5 of 10 quests available for practice",
+          "headImage": "qa34/p02/seite-2-en-1024-vorher-001-kopf.png",
+          "headingImage": "qa34/p02/seite-2-en-1024-vorher-001-rueckzeile.png",
+          "back": "#seite-1?fach=1",
+          "returned": true
+        }
+      },
+      "after": {
+        "b5": {
+          "head": "☰ Help Log out 👪 Grown-ups area Child Mia ▾ Last synced at 2:25 PM ⓘ",
+          "near": "‹ Overview",
+          "title": "Maths · 5 of 10 quests available for practice",
+          "headImage": "qa34/p02/seite-2-en-1024-nachher-001-kopf.png",
+          "headingImage": "qa34/p02/seite-2-en-1024-nachher-001-rueckzeile.png",
+          "back": "#seite-1?fach=1",
+          "returned": true
+        }
+      }
+    },
+    "seite-20-en-1024": {
+      "before": {
+        "lx5": {
+          "value": "3 (min. 2)",
+          "html": "Secure quests\t4 of 6\tSubjects with secure quests\t3 (min. 2)",
+          "image": "qa34/p02/seite-20-en-1024-vorher-lx5.png",
+          "sameContext": "1 · At a glance · Mia Last practiced on September 12 ⭐ Most recently practiced topics rated secure Rounding Road › · Rounding to the nearest ten or hundred Units & Measuring › · Comparing lengths Learning goal · Word Problems › · Choosing the right operation for a word problem. School assessment · Consolidating (C) 🔍 Mia is an Investigator. To become a Scientist, Mia needs two more secure quests. Quests rated Meeting expectations (M) or Extending (E) count as secure. 💡 Try this at home · “There are 12 kids on a bus. Five get off. How many are left?” First ask Mia, “How do you know which operation to use?”"
+        },
+        "lx6": {
+          "value": "3 (min. 2)",
+          "html": "Secure quests\t4 of 6\tSubjects with secure quests\t3 (min. 2)",
+          "image": "qa34/p02/seite-20-en-1024-vorher-lx6.png",
+          "sameContext": "1 · At a glance · Mia Last practiced on September 12 ⭐ Most recently practiced topics rated secure Rounding Road › · Rounding to the nearest ten or hundred Units & Measuring › · Comparing lengths 🔍 Mia is an Investigator. To become a Scientist, Mia needs two more secure quests. Quests rated Meeting expectations (M) or Extending (E) count as secure."
+        }
+      },
+      "after": {
+        "lx5": {
+          "value": "3 of 2",
+          "html": "Secure quests\t4 of 6\tSubjects with secure quests\t3 of 2",
+          "image": "qa34/p02/seite-20-en-1024-nachher-lx5.png",
+          "sameContext": "1 · At a glance · Mia Last practiced on September 12 ⭐ Most recently practiced topics rated secure Rounding Road › · Rounding to the nearest ten or hundred Units & Measuring › · Comparing lengths Learning goal · Word Problems › · Choosing the right operation for a word problem. School assessment · Consolidating (C) 🔍 Mia is an Investigator. To become a Scientist, Mia needs two more secure quests. Quests rated Meeting expectations (M) or Extending (E) count as secure. 💡 Try this at home · “There are 12 kids on a bus. Five get off. How many are left?” First ask Mia, “How do you know which operation to use?”"
+        },
+        "lx6": {
+          "value": "3 of 2",
+          "html": "Secure quests\t4 of 6\tSubjects with secure quests\t3 of 2",
+          "image": "qa34/p02/seite-20-en-1024-nachher-lx6.png",
+          "sameContext": "1 · At a glance · Mia Last practiced on September 12 ⭐ Most recently practiced topics rated secure Rounding Road › · Rounding to the nearest ten or hundred Units & Measuring › · Comparing lengths 🔍 Mia is an Investigator. To become a Scientist, Mia needs two more secure quests. Quests rated Meeting expectations (M) or Extending (E) count as secure."
+        }
+      }
+    }
+  },
+  "errors": [
+    {
+      "label": "seite-1-de-390",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n\n    at stage (file:///workspace/scratch/6674608d8134/qa34/p02.mjs:76:16)\n    at async file:///workspace/scratch/6674608d8134/qa34/p02.mjs:97:18"
+    },
+    {
+      "label": "seite-1-de-1024",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n\n    at stage (file:///workspace/scratch/6674608d8134/qa34/p02.mjs:76:16)\n    at async file:///workspace/scratch/6674608d8134/qa34/p02.mjs:97:18"
+    },
+    {
+      "label": "seite-1-en-390",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n\n    at stage (file:///workspace/scratch/6674608d8134/qa34/p02.mjs:76:16)\n    at async file:///workspace/scratch/6674608d8134/qa34/p02.mjs:97:18"
+    },
+    {
+      "label": "seite-1-en-1024",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n\n    at stage (file:///workspace/scratch/6674608d8134/qa34/p02.mjs:76:16)\n    at async file:///workspace/scratch/6674608d8134/qa34/p02.mjs:97:18"
+    }
+  ],
+  "browser": "153.0.8010.0"
+}

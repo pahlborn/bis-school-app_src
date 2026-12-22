@@ -1,0 +1,335 @@
+{
+  "files": [
+    "sg34/sg-de/Big-Quest-Styleguide-8-Doku-R07.32.html",
+    "sg34/p02/Big-Quest-Styleguide-8-Doku-R07.32.html"
+  ],
+  "hashes": [
+    "60584559b1b31a22ffd01ddb60bf2d0831bc48b3",
+    "b14ac6917c6e2bf39daef3fa29de4f99c3fbd4fb"
+  ],
+  "clock": "2026-12-16T12:00:00Z",
+  "cases": {
+    "seite-1-de-390": {
+      "before": {
+        "lx0": {
+          "value": "3 (mind. 2)",
+          "html": "Sichere Quests\n4 von 6\nFächer mit sicheren Quests\n3 (mind. 2)",
+          "image": "qa34/p02/seite-1-de-390-vorher-lx0.png",
+          "sameContext": "1 · Auf einen Blick · Mia An 3 der letzten 7 Tage geübt · zuletzt am 13. Dezember 🌱 Seit Ihrem letzten Besuch hat Mia das Lernziel „Zahlen runden“ erreicht und zwei Abzeichen erhalten. ⭐ Zuletzt geübte Themen mit sicherem Übungsstand Rounding Road › · Auf Zehner und Hunderter runden Units & Measuring › · Längen vergleichen Lernziel · Word Problems › · Zu Sachaufgaben die passende Rechnung finden. Einstufung der Schule · Consolidating (C) Löst Mia die nächsten beiden Aufgaben auf Klassenniveau im ersten Versuch ohne Hilfe richtig, ist in Big Quest hier die Stufe Meeting expectations (M) erreicht. 🔍 Mia trägt den Titel Investigator. Für Scientist fehlen noch zwei sichere Quests. Als sicher zählen Quests auf den Stufen Meeting expectations (M) und Extending (E). 💡 Idee für zu Hause · „Im Bus sitzen 12 Kinder. 5 steigen aus. Wie viele fahren weiter?“ Fragen Sie Mia zuerst: „Woran erkennst du, welche Rechnung passt?“"
+        },
+        "lx1": {
+          "more": "Weitere · Me as a Learner · Events",
+          "legend": "Jede Markierung steht für eine freigegebene Quest. RS Requires support (RS) C Consolidating (C) M Meeting expectations (M) E Extending (E) M Umrandet · Einstufung der Schule M Farbig ausgefüllt · Übungsstand in Big Quest – Grau · Noch keine Einstufung Mindestens ein Lernziel ist noch offen. Lernziel erreicht und bestätigt.",
+          "links": [
+            [
+              "Me as a Learner",
+              "#"
+            ],
+            [
+              "Events",
+              "#"
+            ]
+          ],
+          "goals": [
+            [
+              41,
+              1488,
+              308,
+              28
+            ],
+            [
+              41,
+              1527,
+              308,
+              28
+            ]
+          ],
+          "moreImage": "qa34/p02/seite-1-de-390-vorher-013.png",
+          "legendImage": "qa34/p02/seite-1-de-390-vorher-014.png",
+          "maths": true
+        }
+      },
+      "after": {
+        "lx0": {
+          "value": "3 von 2",
+          "html": "Sichere Quests\n4 von 6\nFächer mit sicheren Quests\n3 von 2",
+          "image": "qa34/p02/seite-1-de-390-nachher-lx0.png",
+          "sameContext": "1 · Auf einen Blick · Mia An 3 der letzten 7 Tage geübt · zuletzt am 13. Dezember 🌱 Seit Ihrem letzten Besuch hat Mia das Lernziel „Zahlen runden“ erreicht und zwei Abzeichen erhalten. ⭐ Zuletzt geübte Themen mit sicherem Übungsstand Rounding Road › · Auf Zehner und Hunderter runden Units & Measuring › · Längen vergleichen Lernziel · Word Problems › · Zu Sachaufgaben die passende Rechnung finden. Einstufung der Schule · Consolidating (C) Löst Mia die nächsten beiden Aufgaben auf Klassenniveau im ersten Versuch ohne Hilfe richtig, ist in Big Quest hier die Stufe Meeting expectations (M) erreicht. 🔍 Mia trägt den Titel Investigator. Für Scientist fehlen noch zwei sichere Quests. Als sicher zählen Quests auf den Stufen Meeting expectations (M) und Extending (E). 💡 Idee für zu Hause · „Im Bus sitzen 12 Kinder. 5 steigen aus. Wie viele fahren weiter?“ Fragen Sie Mia zuerst: „Woran erkennst du, welche Rechnung passt?“"
+        },
+        "lx1": {
+          "more": "Weitere: Me as a Learner · Events",
+          "legend": "Jede Markierung steht für eine freigegebene Quest. RS Requires support (RS) C Consolidating (C) M Meeting expectations (M) E Extending (E) M Umrandet · Einstufung der Schule M Farbig ausgefüllt · Übungsstand in Big Quest – Grau · Noch keine Einstufung Mindestens ein Lernziel ist noch offen. Lernziel erreicht und bestätigt.",
+          "links": [
+            [
+              "Me as a Learner",
+              "#"
+            ],
+            [
+              "Events",
+              "#"
+            ]
+          ],
+          "goals": [
+            [
+              41,
+              1488,
+              308,
+              28
+            ],
+            [
+              41,
+              1527,
+              308,
+              28
+            ]
+          ],
+          "moreImage": "qa34/p02/seite-1-de-390-nachher-013.png",
+          "legendImage": "qa34/p02/seite-1-de-390-nachher-014.png",
+          "maths": true
+        }
+      }
+    },
+    "seite-1-de-1024": {
+      "before": {
+        "lx0": {
+          "value": "3 (mind. 2)",
+          "html": "Sichere Quests\t4 von 6\tFächer mit sicheren Quests\t3 (mind. 2)",
+          "image": "qa34/p02/seite-1-de-1024-vorher-lx0.png",
+          "sameContext": "1 · Auf einen Blick · Mia An 3 der letzten 7 Tage geübt · zuletzt am 13. Dezember 🌱 Seit Ihrem letzten Besuch hat Mia das Lernziel „Zahlen runden“ erreicht und zwei Abzeichen erhalten. ⭐ Zuletzt geübte Themen mit sicherem Übungsstand Rounding Road › · Auf Zehner und Hunderter runden Units & Measuring › · Längen vergleichen Lernziel · Word Problems › · Zu Sachaufgaben die passende Rechnung finden. Einstufung der Schule · Consolidating (C) Löst Mia die nächsten beiden Aufgaben auf Klassenniveau im ersten Versuch ohne Hilfe richtig, ist in Big Quest hier die Stufe Meeting expectations (M) erreicht. 🔍 Mia trägt den Titel Investigator. Für Scientist fehlen noch zwei sichere Quests. Als sicher zählen Quests auf den Stufen Meeting expectations (M) und Extending (E). 💡 Idee für zu Hause · „Im Bus sitzen 12 Kinder. 5 steigen aus. Wie viele fahren weiter?“ Fragen Sie Mia zuerst: „Woran erkennst du, welche Rechnung passt?“"
+        },
+        "lx1": {
+          "more": "Weitere · Me as a Learner · Events",
+          "legend": "Jede Markierung steht für eine freigegebene Quest. RS Requires support (RS) C Consolidating (C) M Meeting expectations (M) E Extending (E) M Umrandet · Einstufung der Schule M Farbig ausgefüllt · Übungsstand in Big Quest – Grau · Noch keine Einstufung Mindestens ein Lernziel ist noch offen. Lernziel erreicht und bestätigt.",
+          "links": [
+            [
+              "Me as a Learner",
+              "#"
+            ],
+            [
+              "Events",
+              "#"
+            ]
+          ],
+          "goals": [
+            [
+              53,
+              1141,
+              918,
+              28
+            ],
+            [
+              53,
+              1179,
+              918,
+              28
+            ]
+          ],
+          "moreImage": "qa34/p02/seite-1-de-1024-vorher-013.png",
+          "legendImage": "qa34/p02/seite-1-de-1024-vorher-014.png",
+          "maths": true
+        }
+      },
+      "after": {
+        "lx0": {
+          "value": "3 von 2",
+          "html": "Sichere Quests\t4 von 6\tFächer mit sicheren Quests\t3 von 2",
+          "image": "qa34/p02/seite-1-de-1024-nachher-lx0.png",
+          "sameContext": "1 · Auf einen Blick · Mia An 3 der letzten 7 Tage geübt · zuletzt am 13. Dezember 🌱 Seit Ihrem letzten Besuch hat Mia das Lernziel „Zahlen runden“ erreicht und zwei Abzeichen erhalten. ⭐ Zuletzt geübte Themen mit sicherem Übungsstand Rounding Road › · Auf Zehner und Hunderter runden Units & Measuring › · Längen vergleichen Lernziel · Word Problems › · Zu Sachaufgaben die passende Rechnung finden. Einstufung der Schule · Consolidating (C) Löst Mia die nächsten beiden Aufgaben auf Klassenniveau im ersten Versuch ohne Hilfe richtig, ist in Big Quest hier die Stufe Meeting expectations (M) erreicht. 🔍 Mia trägt den Titel Investigator. Für Scientist fehlen noch zwei sichere Quests. Als sicher zählen Quests auf den Stufen Meeting expectations (M) und Extending (E). 💡 Idee für zu Hause · „Im Bus sitzen 12 Kinder. 5 steigen aus. Wie viele fahren weiter?“ Fragen Sie Mia zuerst: „Woran erkennst du, welche Rechnung passt?“"
+        },
+        "lx1": {
+          "more": "Weitere: Me as a Learner · Events",
+          "legend": "Jede Markierung steht für eine freigegebene Quest. RS Requires support (RS) C Consolidating (C) M Meeting expectations (M) E Extending (E) M Umrandet · Einstufung der Schule M Farbig ausgefüllt · Übungsstand in Big Quest – Grau · Noch keine Einstufung Mindestens ein Lernziel ist noch offen. Lernziel erreicht und bestätigt.",
+          "links": [
+            [
+              "Me as a Learner",
+              "#"
+            ],
+            [
+              "Events",
+              "#"
+            ]
+          ],
+          "goals": [
+            [
+              53,
+              1141,
+              276,
+              28
+            ],
+            [
+              347,
+              1141,
+              226,
+              28
+            ]
+          ],
+          "moreImage": "qa34/p02/seite-1-de-1024-nachher-013.png",
+          "legendImage": "qa34/p02/seite-1-de-1024-nachher-014.png",
+          "maths": true
+        }
+      }
+    },
+    "seite-1-en-390": {
+      "before": {
+        "lx0": {
+          "value": "3 (min. 2)",
+          "html": "Secure quests\n4 of 6\nSubjects with secure quests\n3 (min. 2)",
+          "image": "qa34/p02/seite-1-en-390-vorher-lx0.png",
+          "sameContext": "1 · At a glance · Mia Practiced on 3 of the last 7 days · most recently on December 13 🌱 Since your last visit, Mia has met the rounding goal and earned two badges. ⭐ Most recently practiced topics rated secure Rounding Road › · Rounding to the nearest ten or hundred Units & Measuring › · Comparing lengths Learning goal · Word Problems › · Choosing the right operation for a word problem. School assessment · Consolidating (C) If Mia answers the next two grade-level questions correctly on the first try without help, Mia will reach Meeting expectations (M) in Big Quest for this topic. 🔍 Mia is an Investigator. To become a Scientist, Mia needs two more secure quests. Quests rated Meeting expectations (M) or Extending (E) count as secure. 💡 Try this at home · “There are 12 kids on a bus. Five get off. How many are left?” First ask Mia, “How do you know which operation to use?”"
+        },
+        "lx1": {
+          "more": "More · Me as a Learner · Events",
+          "legend": "Each marker represents one quest available for practice. RS Requires support (RS) C Consolidating (C) M Meeting expectations (M) E Extending (E) M Outlined · School rating M Solid color · Big Quest practice level – Gray · Not yet rated At least one learning goal is still open. Learning goal reached and confirmed.",
+          "links": [
+            [
+              "Me as a Learner",
+              "#"
+            ],
+            [
+              "Events",
+              "#"
+            ]
+          ],
+          "goals": [
+            [
+              41,
+              1426,
+              308,
+              28
+            ],
+            [
+              41,
+              1464,
+              308,
+              28
+            ]
+          ],
+          "moreImage": "qa34/p02/seite-1-en-390-vorher-013.png",
+          "legendImage": "qa34/p02/seite-1-en-390-vorher-014.png",
+          "maths": true
+        }
+      },
+      "after": {
+        "lx0": {
+          "value": "3 of 2",
+          "html": "Secure quests\n4 of 6\nSubjects with secure quests\n3 of 2",
+          "image": "qa34/p02/seite-1-en-390-nachher-lx0.png",
+          "sameContext": "1 · At a glance · Mia Practiced on 3 of the last 7 days · most recently on December 13 🌱 Since your last visit, Mia has met the rounding goal and earned two badges. ⭐ Most recently practiced topics rated secure Rounding Road › · Rounding to the nearest ten or hundred Units & Measuring › · Comparing lengths Learning goal · Word Problems › · Choosing the right operation for a word problem. School assessment · Consolidating (C) If Mia answers the next two grade-level questions correctly on the first try without help, Mia will reach Meeting expectations (M) in Big Quest for this topic. 🔍 Mia is an Investigator. To become a Scientist, Mia needs two more secure quests. Quests rated Meeting expectations (M) or Extending (E) count as secure. 💡 Try this at home · “There are 12 kids on a bus. Five get off. How many are left?” First ask Mia, “How do you know which operation to use?”"
+        },
+        "lx1": {
+          "more": "More: Me as a Learner · Events",
+          "legend": "Each marker represents one quest available for practice. RS Requires support (RS) C Consolidating (C) M Meeting expectations (M) E Extending (E) M Outlined · School rating M Solid color · Big Quest practice level – Gray · Not yet rated At least one learning goal is still open. Learning goal reached and confirmed.",
+          "links": [
+            [
+              "Me as a Learner",
+              "#"
+            ],
+            [
+              "Events",
+              "#"
+            ]
+          ],
+          "goals": [
+            [
+              41,
+              1426,
+              308,
+              28
+            ],
+            [
+              41,
+              1464,
+              308,
+              28
+            ]
+          ],
+          "moreImage": "qa34/p02/seite-1-en-390-nachher-013.png",
+          "legendImage": "qa34/p02/seite-1-en-390-nachher-014.png",
+          "maths": true
+        }
+      }
+    },
+    "seite-1-en-1024": {
+      "before": {
+        "lx0": {
+          "value": "3 (min. 2)",
+          "html": "Secure quests\t4 of 6\tSubjects with secure quests\t3 (min. 2)",
+          "image": "qa34/p02/seite-1-en-1024-vorher-lx0.png",
+          "sameContext": "1 · At a glance · Mia Practiced on 3 of the last 7 days · most recently on December 13 🌱 Since your last visit, Mia has met the rounding goal and earned two badges. ⭐ Most recently practiced topics rated secure Rounding Road › · Rounding to the nearest ten or hundred Units & Measuring › · Comparing lengths Learning goal · Word Problems › · Choosing the right operation for a word problem. School assessment · Consolidating (C) If Mia answers the next two grade-level questions correctly on the first try without help, Mia will reach Meeting expectations (M) in Big Quest for this topic. 🔍 Mia is an Investigator. To become a Scientist, Mia needs two more secure quests. Quests rated Meeting expectations (M) or Extending (E) count as secure. 💡 Try this at home · “There are 12 kids on a bus. Five get off. How many are left?” First ask Mia, “How do you know which operation to use?”"
+        },
+        "lx1": {
+          "more": "More · Me as a Learner · Events",
+          "legend": "Each marker represents one quest available for practice. RS Requires support (RS) C Consolidating (C) M Meeting expectations (M) E Extending (E) M Outlined · School rating M Solid color · Big Quest practice level – Gray · Not yet rated At least one learning goal is still open. Learning goal reached and confirmed.",
+          "links": [
+            [
+              "Me as a Learner",
+              "#"
+            ],
+            [
+              "Events",
+              "#"
+            ]
+          ],
+          "goals": [
+            [
+              53,
+              1141,
+              918,
+              28
+            ],
+            [
+              53,
+              1179,
+              918,
+              28
+            ]
+          ],
+          "moreImage": "qa34/p02/seite-1-en-1024-vorher-013.png",
+          "legendImage": "qa34/p02/seite-1-en-1024-vorher-014.png",
+          "maths": true
+        }
+      },
+      "after": {
+        "lx0": {
+          "value": "3 of 2",
+          "html": "Secure quests\t4 of 6\tSubjects with secure quests\t3 of 2",
+          "image": "qa34/p02/seite-1-en-1024-nachher-lx0.png",
+          "sameContext": "1 · At a glance · Mia Practiced on 3 of the last 7 days · most recently on December 13 🌱 Since your last visit, Mia has met the rounding goal and earned two badges. ⭐ Most recently practiced topics rated secure Rounding Road › · Rounding to the nearest ten or hundred Units & Measuring › · Comparing lengths Learning goal · Word Problems › · Choosing the right operation for a word problem. School assessment · Consolidating (C) If Mia answers the next two grade-level questions correctly on the first try without help, Mia will reach Meeting expectations (M) in Big Quest for this topic. 🔍 Mia is an Investigator. To become a Scientist, Mia needs two more secure quests. Quests rated Meeting expectations (M) or Extending (E) count as secure. 💡 Try this at home · “There are 12 kids on a bus. Five get off. How many are left?” First ask Mia, “How do you know which operation to use?”"
+        },
+        "lx1": {
+          "more": "More: Me as a Learner · Events",
+          "legend": "Each marker represents one quest available for practice. RS Requires support (RS) C Consolidating (C) M Meeting expectations (M) E Extending (E) M Outlined · School rating M Solid color · Big Quest practice level – Gray · Not yet rated At least one learning goal is still open. Learning goal reached and confirmed.",
+          "links": [
+            [
+              "Me as a Learner",
+              "#"
+            ],
+            [
+              "Events",
+              "#"
+            ]
+          ],
+          "goals": [
+            [
+              53,
+              1141,
+              279,
+              28
+            ],
+            [
+              350,
+              1141,
+              274,
+              28
+            ]
+          ],
+          "moreImage": "qa34/p02/seite-1-en-1024-nachher-013.png",
+          "legendImage": "qa34/p02/seite-1-en-1024-nachher-014.png",
+          "maths": true
+        }
+      }
+    }
+  },
+  "errors": [],
+  "browser": "153.0.8010.0"
+}

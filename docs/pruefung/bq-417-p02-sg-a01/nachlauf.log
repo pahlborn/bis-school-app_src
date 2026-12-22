@@ -1,0 +1,60 @@
+seite-1-de-390 AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+0 !== 1
+
+    at stage (file:///workspace/scratch/6674608d8134/qa34/p02.mjs:76:16)
+    at async file:///workspace/scratch/6674608d8134/qa34/p02.mjs:97:18 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+seite-2-de-390 b5
+seite-20-de-390 lx5,lx6
+seite-1-de-1024 AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+0 !== 1
+
+    at stage (file:///workspace/scratch/6674608d8134/qa34/p02.mjs:76:16)
+    at async file:///workspace/scratch/6674608d8134/qa34/p02.mjs:97:18 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+seite-2-de-1024 b5
+seite-20-de-1024 lx5,lx6
+seite-1-en-390 AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+0 !== 1
+
+    at stage (file:///workspace/scratch/6674608d8134/qa34/p02.mjs:76:16)
+    at async file:///workspace/scratch/6674608d8134/qa34/p02.mjs:97:18 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+seite-2-en-390 b5
+seite-20-en-390 lx5,lx6
+seite-1-en-1024 AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+0 !== 1
+
+    at stage (file:///workspace/scratch/6674608d8134/qa34/p02.mjs:76:16)
+    at async file:///workspace/scratch/6674608d8134/qa34/p02.mjs:97:18 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+seite-2-en-1024 b5
+seite-20-en-1024 lx5,lx6

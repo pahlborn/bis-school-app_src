@@ -1,0 +1,148 @@
+seite-1-de-390 AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+0 !== 1
+
+    at stage (file:///workspace/scratch/6674608d8134/qa34/p02.mjs:64:14)
+    at async file:///workspace/scratch/6674608d8134/qa34/p02.mjs:97:18 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+seite-2-de-390 locator.innerText: Timeout 4500ms exceeded.
+Call log:
+[2m  - waiting for locator('.sg-preview[data-bq-page="2"]').locator('header').first()[22m
+
+    at stage (/workspace/scratch/6674608d8134/qa34/p02.mjs:55:43)
+    at async file:///workspace/scratch/6674608d8134/qa34/p02.mjs:97:18 {
+  log: [
+    `  - waiting for locator('.sg-preview[data-bq-page="2"]').locator('header').first()`
+  ],
+  name: 'TimeoutError'
+}
+seite-20-de-390 AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+0 !== 2
+
+    at stage (file:///workspace/scratch/6674608d8134/qa34/p02.mjs:64:14)
+    at async file:///workspace/scratch/6674608d8134/qa34/p02.mjs:97:18 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 2,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+seite-1-de-1024 AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+0 !== 1
+
+    at stage (file:///workspace/scratch/6674608d8134/qa34/p02.mjs:64:14)
+    at async file:///workspace/scratch/6674608d8134/qa34/p02.mjs:97:18 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+seite-2-de-1024 locator.innerText: Timeout 4500ms exceeded.
+Call log:
+[2m  - waiting for locator('.sg-preview[data-bq-page="2"]').locator('header').first()[22m
+
+    at stage (/workspace/scratch/6674608d8134/qa34/p02.mjs:55:43)
+    at async file:///workspace/scratch/6674608d8134/qa34/p02.mjs:97:18 {
+  log: [
+    `  - waiting for locator('.sg-preview[data-bq-page="2"]').locator('header').first()`
+  ],
+  name: 'TimeoutError'
+}
+seite-20-de-1024 AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+0 !== 2
+
+    at stage (file:///workspace/scratch/6674608d8134/qa34/p02.mjs:64:14)
+    at async file:///workspace/scratch/6674608d8134/qa34/p02.mjs:97:18 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 2,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+seite-1-en-390 AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+0 !== 1
+
+    at stage (file:///workspace/scratch/6674608d8134/qa34/p02.mjs:64:14)
+    at async file:///workspace/scratch/6674608d8134/qa34/p02.mjs:97:18 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+seite-2-en-390 locator.innerText: Timeout 4500ms exceeded.
+Call log:
+[2m  - waiting for locator('.sg-preview[data-bq-page="2"]').locator('header').first()[22m
+
+    at stage (/workspace/scratch/6674608d8134/qa34/p02.mjs:55:43)
+    at async file:///workspace/scratch/6674608d8134/qa34/p02.mjs:97:18 {
+  log: [
+    `  - waiting for locator('.sg-preview[data-bq-page="2"]').locator('header').first()`
+  ],
+  name: 'TimeoutError'
+}
+seite-20-en-390 AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+0 !== 2
+
+    at stage (file:///workspace/scratch/6674608d8134/qa34/p02.mjs:64:14)
+    at async file:///workspace/scratch/6674608d8134/qa34/p02.mjs:97:18 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 2,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+seite-1-en-1024 AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+0 !== 1
+
+    at stage (file:///workspace/scratch/6674608d8134/qa34/p02.mjs:64:14)
+    at async file:///workspace/scratch/6674608d8134/qa34/p02.mjs:97:18 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+seite-2-en-1024 locator.innerText: Timeout 4500ms exceeded.
+Call log:
+[2m  - waiting for locator('.sg-preview[data-bq-page="2"]').locator('header').first()[22m
+
+    at stage (/workspace/scratch/6674608d8134/qa34/p02.mjs:55:43)
+    at async file:///workspace/scratch/6674608d8134/qa34/p02.mjs:97:18 {
+  log: [
+    `  - waiting for locator('.sg-preview[data-bq-page="2"]').locator('header').first()`
+  ],
+  name: 'TimeoutError'
+}
+seite-20-en-1024 AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+0 !== 2
+
+    at stage (file:///workspace/scratch/6674608d8134/qa34/p02.mjs:64:14)
+    at async file:///workspace/scratch/6674608d8134/qa34/p02.mjs:97:18 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 2,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

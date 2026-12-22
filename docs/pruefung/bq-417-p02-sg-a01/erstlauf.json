@@ -1,0 +1,63 @@
+{
+  "files": [
+    "sg34/sg-de/Big-Quest-Styleguide-8-Doku-R07.32.html",
+    "sg34/p02/Big-Quest-Styleguide-8-Doku-R07.32.html"
+  ],
+  "hashes": [
+    "60584559b1b31a22ffd01ddb60bf2d0831bc48b3",
+    "b14ac6917c6e2bf39daef3fa29de4f99c3fbd4fb"
+  ],
+  "clock": "2026-12-16T12:00:00Z",
+  "cases": {},
+  "errors": [
+    {
+      "label": "seite-1-de-390",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n\n    at stage (file:///workspace/scratch/6674608d8134/qa34/p02.mjs:64:14)\n    at async file:///workspace/scratch/6674608d8134/qa34/p02.mjs:97:18"
+    },
+    {
+      "label": "seite-2-de-390",
+      "error": "locator.innerText: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.sg-preview[data-bq-page=\"2\"]').locator('header').first()\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/p02.mjs:55:43)\n    at async file:///workspace/scratch/6674608d8134/qa34/p02.mjs:97:18"
+    },
+    {
+      "label": "seite-20-de-390",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 2\n\n    at stage (file:///workspace/scratch/6674608d8134/qa34/p02.mjs:64:14)\n    at async file:///workspace/scratch/6674608d8134/qa34/p02.mjs:97:18"
+    },
+    {
+      "label": "seite-1-de-1024",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n\n    at stage (file:///workspace/scratch/6674608d8134/qa34/p02.mjs:64:14)\n    at async file:///workspace/scratch/6674608d8134/qa34/p02.mjs:97:18"
+    },
+    {
+      "label": "seite-2-de-1024",
+      "error": "locator.innerText: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.sg-preview[data-bq-page=\"2\"]').locator('header').first()\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/p02.mjs:55:43)\n    at async file:///workspace/scratch/6674608d8134/qa34/p02.mjs:97:18"
+    },
+    {
+      "label": "seite-20-de-1024",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 2\n\n    at stage (file:///workspace/scratch/6674608d8134/qa34/p02.mjs:64:14)\n    at async file:///workspace/scratch/6674608d8134/qa34/p02.mjs:97:18"
+    },
+    {
+      "label": "seite-1-en-390",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n\n    at stage (file:///workspace/scratch/6674608d8134/qa34/p02.mjs:64:14)\n    at async file:///workspace/scratch/6674608d8134/qa34/p02.mjs:97:18"
+    },
+    {
+      "label": "seite-2-en-390",
+      "error": "locator.innerText: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.sg-preview[data-bq-page=\"2\"]').locator('header').first()\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/p02.mjs:55:43)\n    at async file:///workspace/scratch/6674608d8134/qa34/p02.mjs:97:18"
+    },
+    {
+      "label": "seite-20-en-390",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 2\n\n    at stage (file:///workspace/scratch/6674608d8134/qa34/p02.mjs:64:14)\n    at async file:///workspace/scratch/6674608d8134/qa34/p02.mjs:97:18"
+    },
+    {
+      "label": "seite-1-en-1024",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n\n    at stage (file:///workspace/scratch/6674608d8134/qa34/p02.mjs:64:14)\n    at async file:///workspace/scratch/6674608d8134/qa34/p02.mjs:97:18"
+    },
+    {
+      "label": "seite-2-en-1024",
+      "error": "locator.innerText: Timeout 4500ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.sg-preview[data-bq-page=\"2\"]').locator('header').first()\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/p02.mjs:55:43)\n    at async file:///workspace/scratch/6674608d8134/qa34/p02.mjs:97:18"
+    },
+    {
+      "label": "seite-20-en-1024",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 2\n\n    at stage (file:///workspace/scratch/6674608d8134/qa34/p02.mjs:64:14)\n    at async file:///workspace/scratch/6674608d8134/qa34/p02.mjs:97:18"
+    }
+  ],
+  "browser": "153.0.8010.0"
+}
