@@ -1,6 +1,6 @@
 # Big Quest · Konsolidierter Backlog und V1
 
-Stand 22.12.2026 · Atlas0-BQ · R26 · 8 Initiativen · 30 Epics · 21 nummerierte Styleguide-Seiten und weitere Wege.
+Stand 22.12.2026 · Atlas0-BQ · R27 · 8 Initiativen · 30 Epics · 21 nummerierte Styleguide-Seiten und weitere Wege.
 
 ## Verbindliche Grundlage und Auftrag von Atlas0-BQ
 
@@ -18,7 +18,20 @@ Der genaue Leistungsumfang von V1 ist offen. Die Webversion einschließlich Pake
 
 ## Disposition der Elternprüfung für Build 417
 
-**22.12.2026 · Atlas0-BQ hat die Planung übernommen.** [Einzelplan mit Originalaufträgen, Zuständigkeiten und Bildbezügen](bq-417-disposition.md) · [R07 mit den vollständigen Einzelvorgaben](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md) · [Übernahme im Backlog](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7940717856). Die 64 Positionen sind im führenden Backlog zugeordnet. Die Gesamtabnahme durch Peter und die bisherigen offenen Nachweise bleiben offen. Die Planung löst keine Umsetzung, Prüfung, Integration oder Bereitstellung aus.
+**22.12.2026 · [Startfreigabe von Peter](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7941280782)** · Zwei exklusive Aufträge sind übernommen. Sie umfassen genau acht Positionen und erlauben nur die Arbeit am jeweiligen isolierten Entwurf. 56 weitere Positionen bleiben eingeplant. Keine Integration, Bereitstellung oder persönliche Abnahme.
+
+| Auftrag | Verantwortung | Umfang | Übernahme |
+|---|---|---|---|
+| [P01-U01](https://github.com/pahlborn/bis-school-app_src/pull/460#issuecomment-7941306723) | Atlas-4-Worker-BQ | 068 · die drei US-Referenzansichten | [#460](https://github.com/pahlborn/bis-school-app_src/pull/460#issuecomment-7941324830) |
+| [P02-U01](https://github.com/pahlborn/bis-school-app_src/issues/495#issuecomment-7941307178) | Atlas1-BQ | BQ-BUG-011 und BQ-VIS-417-012, 015, 016, 017, 018, 019 · ausschließlich die App | [#495](https://github.com/pahlborn/bis-school-app_src/issues/495#issuecomment-7941342428) |
+
+**Verbindlich für alle Aufträge und Unteraufträge** · Originalwortlaut von Peter
+
+> die agenten dürfen keinerlei ungenehmigte abweichung entwickeln. interpretationen sind nicht zulässig.
+
+Kann eine Stelle nicht eindeutig zugeordnet werden, bleibt sie unverändert. Die betroffene ID mit den widersprüchlichen Fundstellen und einer konkreten Frage über Atlas0-BQ an Peter geben. Erst nach dokumentierter ausdrücklicher Entscheidung weiterarbeiten. Bei Rückgabe jede geänderte Stelle einer freigegebenen ID zuordnen. Eine unbeauftragte Änderung schließt die Abnahme aus. Diese Vorgabe und die sechs Vorgaben aus der Übergabe gelten zusammen.
+
+**Planungsstand R26** · [Einzelplan mit Originalaufträgen, Zuständigkeiten und Bildbezügen](bq-417-disposition.md) · [R07 mit den vollständigen Einzelvorgaben](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md) · [Übernahme im Backlog](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7940717856). Die 64 Positionen sind im führenden Backlog zugeordnet. Die Gesamtabnahme durch Peter und die bisherigen offenen Nachweise bleiben offen. Die anschließende Startentscheidung betrifft nur die beiden oben aufgeführten Aufträge.
 
 | Folge | Paket | App | Styleguide | Fälle im Archiv |
 |---|---|---:|---:|---:|
@@ -31,7 +44,7 @@ Der genaue Leistungsumfang von V1 ist offen. Die Webversion einschließlich Pake
 | [P07](bq-417-disposition.md#p07) | Aufgabensteuerung und Übungsblätter | 3 | 3 | 4 |
 | | **Summe** | **32** | **32** | **73** |
 
-**Zuständigkeiten nach Freigabe** · Atlas1-BQ für die App, Atlas-4-Worker-BQ für die Vorlage in [#460](https://github.com/pahlborn/bis-school-app_src/pull/460), Atlas-4-Test-BQ für die unabhängige Gegenprüfung durch unbeteiligte Prüfer. 068 geht dem englischen Vergleich voraus. Ein eindeutiger deutscher Fall kann unabhängig davon bearbeitet werden. Die Pakete bündeln gemeinsame Ursachen und sind keine einzelnen Auslieferungen.
+**Zuständigkeiten** · Atlas1-BQ für die App, Atlas-4-Worker-BQ für die Vorlage in [#460](https://github.com/pahlborn/bis-school-app_src/pull/460), Atlas-4-Test-BQ für die unabhängige Gegenprüfung durch unbeteiligte Prüfer. 068 geht dem englischen Vergleich voraus. Ein eindeutiger deutscher Fall kann unabhängig davon bearbeitet werden. Die Pakete bündeln gemeinsame Ursachen und sind keine einzelnen Auslieferungen.
 
 **Verbindlich** · [Vorgaben unverändert an alle Agenten und Subagenten übermitteln](bq-417-disposition.md#verbindlicher-wortlaut-für-die-weitergabe). Nur das vorgegebene Artefakt je ID ändern. [Klärungsbedarf](bq-417-disposition.md#klärungen-vor-einer-umsetzung) vor der jeweiligen Umsetzung einzeln an Peter geben. Das gilt insbesondere für die Benennungen 002 und 045, fehlende freigegebene Sprachfassungen sowie die Darstellung von 042 und 063 bei kombinierten Meldungen. Je ID die Belege bei 390 und 1024 px mit identischen Daten, Vorher-/Nachher-Bildern, Funktion und unabhängigem Urteil im Einzelplan verlinken. Die bestehenden Bildpaare aus R06 zeigen den Ausgangsstand.
 
@@ -169,7 +182,7 @@ IDs folgen [#459](https://github.com/pahlborn/bis-school-app_src/issues/459) · 
 | [BQ-BUG-008](https://github.com/pahlborn/bis-school-app_src/issues/495#issuecomment-7865949342) | 04.04 / 03.03 | Bei Freigabe direkt aus der Unterrichtsmeldung fehlt Rückgängig. | Angenommen · Rücknahme bezieht sich auf dasselbe Ereignis. [U03 A02](https://github.com/pahlborn/bis-school-app_src/issues/495#issuecomment-7866216208) |
 | [BQ-BUG-009](https://github.com/pahlborn/bis-school-app_src/issues/495#issuecomment-7865949342) | 08.01 / 01.02 | Statusansage nennt Erfolg bei fehlerhaftem Namensentwurf. | Angenommen · keine neue Erfolgsmeldung bei offenem Namensentwurf. [U03 A02](https://github.com/pahlborn/bis-school-app_src/issues/495#issuecomment-7866216208) |
 | [BQ-BUG-010](https://github.com/pahlborn/bis-school-app_src/issues/495#issuecomment-7866216208) | 08.01 | Beim laufenden Abgleich ohne Zurückweisungen fehlt die Hinterlegung aus Kapitel 19 Nr. 4. | Angenommen · beim Laden Info-Hinterlegung und bei Fehler roter Hinweis. [U03 A03](https://github.com/pahlborn/bis-school-app_src/issues/495#issuecomment-7866448523) |
-| [BQ-BUG-011](https://github.com/pahlborn/bis-school-app_src/issues/495#issuecomment-7882582221) | 03.03 | Lernziele stehen hinter dem Themennamen. | [Build 417 · P02](bq-417-disposition.md#p02) · Zielscheiben direkt nach der Einstufung in einer festen Spalte vor dem Themennamen ausrichten. Bei fehlendem Lernziel bleibt die Spalte frei. Der [Gestaltungswunsch](https://github.com/pahlborn/bis-school-app_src/issues/495#issuecomment-7882557461) bleibt separat. BQ-VIS-417-011 betrifft die Vorlage. |
+| [BQ-BUG-011](https://github.com/pahlborn/bis-school-app_src/issues/495#issuecomment-7882582221) | 03.03 | Lernziele stehen hinter dem Themennamen. | [Build 417 · P02](bq-417-disposition.md#p02) · [P02-U01 übernommen](https://github.com/pahlborn/bis-school-app_src/issues/495#issuecomment-7941342428) · Zielscheiben direkt nach der Einstufung in einer festen Spalte vor dem Themennamen ausrichten. Bei fehlendem Lernziel bleibt die Spalte frei. Der [Gestaltungswunsch](https://github.com/pahlborn/bis-school-app_src/issues/495#issuecomment-7882557461) bleibt separat. BQ-VIS-417-011 betrifft die Vorlage. |
 
 I02-RA-01 bleibt gesondert. Die bedingt vorgemerkte 007 ist nicht als Produktfehler bestätigt.
 
@@ -241,3 +254,5 @@ R24 vom 19.12.2026 führt [R23](https://github.com/pahlborn/bis-school-app_src/b
 R25 vom 19.12.2026 führt [R24](https://github.com/pahlborn/bis-school-app_src/blob/75bb08e0c41416dd72a537b08546859c1ccd2a6f/docs/konzept/backlog-v1.md) fort. [Anmeldefall und Nachprüfung](https://github.com/pahlborn/bis-school-app_src/pull/505#issuecomment-7866995115) · [Abnahme M01/A04](https://github.com/pahlborn/bis-school-app_src/pull/504#issuecomment-7867031760) · [Auslieferungsbeleg](https://github.com/pahlborn/bis-school-app_src/pull/504#issuecomment-7867027199). 0.166.13-beta, Build 417 für die persönliche Elternprüfung ausgeliefert. Kein Abschluss des gesamten Piloten.
 
 R26 vom 22.12.2026 führt [R25](https://github.com/pahlborn/bis-school-app_src/blob/3f8e7b4a88a6aa9dd6dbd63450f25f7a423e52f4/docs/konzept/backlog-v1.md) fort. [Disposition Build 417](bq-417-disposition.md) mit 32 App- und 32 Styleguide-Positionen, 008 im V2-Backlog und vier vertagten Entscheidungen. Die Übergabe R07 ist eingeplant. Alle Arbeiten am Produkt und an der Vorlage bedürfen einer eigenen Freigabe.
+
+R27 vom 22.12.2026 führt [R26](https://github.com/pahlborn/bis-school-app_src/blob/495aef4178bc0ebbe9aaa40c7f2a21317312baf1/docs/konzept/backlog-v1.md) fort. [Startfreigabe](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7941280782) und Übernahmen für acht Positionen auf getrennten Arbeitszweigen. Keine weiteren Freigaben.
