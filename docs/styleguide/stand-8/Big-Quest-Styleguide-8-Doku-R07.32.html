@@ -405,6 +405,12 @@ fieldset.bq-fieldset { min-width: 0; margin: 0; padding: 10px; border: var(--bq-
 .bq-filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
 .bq-inline-field { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; font-size: .875em; }
 .bq-inline-field .bq-select { font-weight: 400; max-width: 100%; }
+@media (max-width: 420px) {
+  [data-eval-list] .bq-filter-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.66fr); justify-items: start; }
+  [data-eval-list] .bq-filter-row > .bq-inline-field { width: 100%; flex-wrap: nowrap; }
+  [data-eval-list] .bq-filter-row > .bq-inline-field .bq-select { flex: 1; width: 0; min-width: 0; padding-inline: 8px; }
+  [data-eval-list] .bq-filter-row > [data-eval-filter="low"] { grid-column: 1 / -1; }
+}
 .bq-disclosure--flush { background: transparent; border: 0; border-radius: 0; }
 .bq-disclosure--flush > summary { padding-inline: 0; justify-content: flex-start; }
 .bq-disclosure--flush > .bq-disclosure__body { padding-inline: 0; }
@@ -451,6 +457,9 @@ fieldset.bq-fieldset { min-width: 0; margin: 0; padding: 10px; border: var(--bq-
 .bq-numbered-heading strong { color: var(--bq-link); font-size: 1.35em; }
 .bq-two-up { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,270px),1fr)); gap: var(--bq-gap); min-width: 0; }
 .bq-question--raised { box-shadow: var(--bq-shadow-subtle); }
+@media (max-width: 420px) {
+  [data-l2-step-key="9-5"] .bq-question > .bq-actions { flex-direction: column; align-items: flex-start; }
+}
 .bq-empty--compact { padding: 10px 12px; font-size: .875em; }
 .bq-mode-stack { display: grid; gap: var(--bq-gap); min-width: 0; }
 
@@ -469,6 +478,9 @@ fieldset.bq-fieldset { min-width: 0; margin: 0; padding: 10px; border: var(--bq-
 .bq-masked-code { font-family: ui-monospace,monospace; letter-spacing: .12em; overflow-wrap: anywhere; }
 .bq-qr-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; min-width: 0; }
 .bq-qr-row > p { flex: 1 1 145px; min-width: 0; }
+@media (max-width: 420px) {
+  :is([data-l2-step-key="7-5"], [data-l2-step-key="7-7"]) .bq-qr-row > p { flex-basis: 100%; }
+}
 .bq-qr-placeholder { flex: 0 0 150px; display: grid; place-items: center; min-width: 0; max-width: 100%; aspect-ratio: 1; padding: 8px; background: #fff; border: 1px solid var(--bq-button-line); border-radius: var(--bq-radius); }
 .bq-qr-placeholder > span { width: 100%; aspect-ratio: 1; background: repeating-conic-gradient(#1b2333 0 25%, #fff 0 50%) 50%/22px 22px; }
 .bq-plain-disclosure { border-block-start: var(--bq-border) solid var(--bq-line); min-width: 0; }
@@ -1616,10 +1628,15 @@ const troubleshooting = [
  ['Big Quest nur in einem Fenster öffnen und nicht im privaten Modus des Browsers.','Auf dem Gerät Speicherplatz freigeben, zum Beispiel nicht mehr benötigte Fotos oder Apps löschen.','Den Lernstand sichern: ⚙️ Einstellungen › Einstellungen für Ihr Kind › Sicherung & Daten › „Jetzt sichern“.','„Erneut versuchen“ tippen. Big Quest lädt dann neu und startet die Aktualisierung noch einmal.'],
  'Klappt es auch nach erneutem Versuch nicht, melden Sie es gern per E-Mail. Die E-Mail enthält die Nummer, die Version von Big Quest, Gerät, Browser und Datum – keine Daten Ihres Kindes. Sie sehen den Text, bevor Sie ihn absenden, und können beschreiben, was passiert ist.'],
  ['BQ-2001','Zugang verloren','Sie kommen nicht mehr in den Elternbereich: Das Passwort ist vergessen, und der Wiederherstellungscode ist nicht mehr da.','Ihr Kind kann weiter üben. Der Lernstand bleibt erhalten.',[],
- ['Suchen Sie den Wiederherstellungscode in Ihrem Passwort-Manager oder in Ihren Dateien. Big Quest hat ihn beim ersten Passwort als Datei angeboten.','Ist er nicht mehr da, wenden Sie sich an den Admin. Der Admin prüft Ihre Anfrage und hilft Ihnen zu einem neuen Zugang.'],
+ ['Suchen Sie den Wiederherstellungscode in Ihrem Passwort-Manager oder in Ihren Dateien.','Big Quest hat ihn beim ersten Passwort als Datei angeboten.','Ist er nicht mehr da, wenden Sie sich an den Admin.','Der Admin prüft Ihre Anfrage und hilft Ihnen zu einem neuen Zugang.'],
  'Diesen Hinweis finden Sie auch auf der Anmeldeseite unter „❓ Help“.']
 ];
-function trouble(ui){return '<p>Wählen Sie die Meldung aus, die Sie gesehen haben.</p>'+troubleshooting.map(([code,title,what,impact,impactList,todo,comment],i)=>detail(title,'<strong>Was ist passiert?</strong>'+paragraph(ui.esc(what))+'<strong>Was bedeutet das für Ihr Kind?</strong>'+paragraph(ui.esc(impact))+(impactList.length?list(impactList,ui):'')+'<strong>Was Sie tun können</strong>'+list(todo,ui)+actions((i===0?ui.btn('Erneut versuchen','secondary','data-demo-action'):'')+ui.exitAction('✉️ Per E-Mail melden','mail'))+muted(ui.esc(comment)))).join('');}
+const routeHelp=[
+ ['BQ-2004','Lernstand auf diesem Gerät nicht verfügbar','Sie haben Zugriff. Der Lernstand liegt auf diesem Gerät noch nicht vor.','Auf diesem Gerät lässt sich der Lernstand noch nicht anzeigen.','Wählen Sie oben auf der Seite „Zurück“ oder „Übersicht“, je nachdem, was angezeigt wird. Prüfen Sie den Abgleichstatus in der Kopfzeile, falls er angezeigt wird. Wird BQ-2004 weiterhin angezeigt, wählen Sie unter der Meldung „Erneut prüfen“. Fehlt der Lernstand weiterhin, bitten Sie den Admin um Hilfe und nennen Sie BQ-2004.'],
+ ['BQ-2007','Ansicht nicht verfügbar','Der Grund ist noch unklar.','Big Quest kann die gewünschte Seite zurzeit nicht öffnen.','Prüfen Sie erneut, ob sich die Seite öffnen lässt. Bleibt sie unerreichbar, prüfen Sie, mit welchem Konto Sie angemeldet sind. Bitten Sie den Admin um Hilfe und nennen Sie die Meldungsnummer.']
+];
+function trouble(ui){return '<p>Wählen Sie die Meldung aus, die Sie gesehen haben.</p>'+troubleshooting.map(([code,title,what,impact,impactList,todo,comment],i)=>detail(title,'<strong>Was ist passiert?</strong>'+paragraph(ui.esc(what))+(code==='BQ-2001'?'<strong>Was bedeutet das?</strong>':'<strong>Was bedeutet das für Ihr Kind?</strong>')+paragraph(ui.esc(impact))+(impactList.length?list(impactList,ui):'')+'<strong>Was Sie tun können</strong>'+list(todo,ui)+actions((i===0?ui.btn('Erneut versuchen','secondary','data-demo-action'):'')+ui.exitAction('✉️ Per E-Mail melden','mail'))+muted(ui.esc(comment)))).join('')+
+ routeHelp.map(([code,title,cause,message,action])=>'<details class="bq-inline-disclosure" data-route-help="'+code+'"><summary>'+code+' · '+title+'</summary><div class="bq-inline-body"><strong>Was ist passiert?</strong>'+paragraph(cause)+'<strong>Was bedeutet das?</strong>'+paragraph(message)+'<strong>Was Sie tun können</strong>'+paragraph(action)+'</div></details>').join('');}
 const handbook=[
  ['Steuerung','Fokus, Learning goals, Übungsstand','practice-focus'],['Belohnungen','Sterne, Titel, Abzeichen, Wissensbaum','rewards'],['Evaluations','Übernehmen und was Big Quest daraus macht','evaluations'],['Daten und Sicherheit','Abgleich, Sicherung, Freigaben','data']
 ];
@@ -1638,7 +1655,7 @@ const conceptChapters=[
  [
   "principles",
   "Grundidee",
-  "<p>Üben soll Freude machen, Neugier wecken und Selbstvertrauen stärken. Deshalb gibt es keine Zeitvorgaben, keine Ranglisten, keine Punktabzüge und keine verfallenden Belohnungen. Gewürdigt werden Ausdauer, Mut und Wachstum.</p>\n<p>Die Aufgaben folgen dem, was die Lehrkraft bewertet hat:</p>\n<ul class=\"bq-bullets\">\n<li>Ihre Einstufungen bestimmen, wie schwer die Aufgaben am Anfang sind. Mit der Zeit übernimmt die eigene Übung.</li>\n<li>Ihre Areas of Development und die Learning goals mit Consolidating (C) oder Requires support (RS) bestimmen den Fokus.</li>\n</ul>\n<p>Das Kind sieht davon nichts – nur passende Aufgaben.</p>\n<p>Grundlagen von Big Quest</p>\n<ul class=\"bq-bullets\">\n<li>Fortschritt wird gefeiert, ohne zu vergleichen.</li>\n<li>Ihr Kind wählt Fach, Thema und Herausforderung selbst.</li>\n<li>Fehler gehören zum Lernen; eine angenommene Herausforderung zählt, gleich wie sie ausgeht.</li>\n<li>Denken, begründen, zurückschauen: Was ist gut gelungen (Glow), was will ich üben (Grow)?</li>\n</ul>"
+  "<p>Üben soll Freude machen, Neugier wecken und Selbstvertrauen stärken. Deshalb gibt es keine Zeitvorgaben, keine Ranglisten, keine Punktabzüge und keine verfallenden Belohnungen. Gewürdigt werden Ausdauer, Mut und Wachstum.</p>\n<p>Die Aufgaben folgen dem, was die Lehrkraft bewertet hat:</p>\n<ul class=\"bq-bullets\">\n<li>Ihre Einstufungen bestimmen, wie schwer die Aufgaben am Anfang sind. Mit der Zeit übernimmt die eigene Übung.</li>\n<li>Ihre Areas of Development und die Learning goals mit Consolidating (C) oder Requires support (RS) bestimmen den Fokus.</li>\n</ul>\n<p>Das Kind sieht davon nichts – nur passende Aufgaben.</p>\n<p>Leitgedanken von Big Quest</p>\n<ul class=\"bq-bullets\">\n<li>Fortschritt wird gefeiert, ohne zu vergleichen.</li>\n<li>Ihr Kind wählt Fach, Thema und Herausforderung selbst.</li>\n<li>Fehler gehören zum Lernen; eine angenommene Herausforderung zählt, gleich wie sie ausgeht.</li>\n<li>Denken, begründen, zurückschauen: Was ist gut gelungen (Glow), was will ich üben (Grow)?</li>\n</ul>"
  ],
  [
   "practice-focus",
@@ -1687,7 +1704,7 @@ const conceptChapters=[
  ]
 ];
 function page17(ui){
- return '<div class="bq sg-preview bq-stack" data-bq-page="17" data-l4-id="1.7">'+ui.parentHead(17)+'<div class="bq-flow-nav">'+ui.btn('‹ Zurück','secondary','data-styleguide-back')+'</div><h1>💡 Das Konzept von Big Quest</h1>'+conceptChapters.map(([id,title,body],i)=>'<details id="'+id+'" class="bq-card bq-card-disclosure"'+(i===0?' open':'')+'><summary><h2>'+title+'</h2></summary><div class="bq-stack">'+body+'</div></details>').join('')+'</div>';
+ return '<div class="bq sg-preview bq-stack" data-bq-page="17" data-l4-id="1.7">'+ui.parentHead(17)+'<div class="bq-flow-nav">'+ui.btn('‹ Zurück','secondary','data-styleguide-back')+'</div><h1>📖 Das Konzept von Big Quest</h1>'+conceptChapters.map(([id,title,body],i)=>'<details id="'+id+'" class="bq-card bq-card-disclosure"'+(i===0?' open':'')+'><summary><h2>'+title+'</h2></summary><div class="bq-stack">'+body+'</div></details>').join('')+'</div>';
 }
 
 /* Shared components as independent catalog examples. */
@@ -1762,8 +1779,8 @@ const opinionDetails5614=ui=>detailBox5614('FINAL REMARKS','<h4>Strengths</h4><p
  ['Thinking about the perspective of our audience helps us to communicate more effectively and appropriately.','Consolidating (C)','keine passende Quest','c'],
  ['Expresses thoughts, ideas and opinions and discusses them, respecting contributions from others','Meeting expectations (M)','Opinion Writing · nicht extra','m']
  ])+'<p class="bq-muted">Early Years: ES = Emerging with Support · Obs. = Observed · Ind. = Independent</p>')+
- '<div class="bq-detail-footer"><p class="bq-muted">Titel in Toddle: „G3 WWA 2026-27 Opinion Writing“ · abgegeben 30.09., bewertet 01.10.</p><div class="bq-actions">'+(ui.isTeacher?.()?'':ui.btn('Korrigieren','secondary','data-demo-action')+ui.btn('Zurückziehen','secondary','data-demo-action'))+'</div></div>';
-const detailActions5614=ui=>ui.isTeacher?.()?'':'<div class="bq-actions">'+ui.btn('Korrigieren','secondary','data-demo-action')+ui.btn('Zurückziehen','secondary','data-demo-action')+'</div>';
+ '<div class="bq-detail-footer"><p class="bq-muted">Titel in Toddle: „G3 WWA 2026-27 Opinion Writing“ · abgegeben 30.09., bewertet 01.10.</p><div class="bq-actions">'+(ui.isTeacher?.()?'':ui.btn('Evaluation korrigieren','secondary','data-demo-action')+ui.btn('Evaluation zurücknehmen','secondary','data-demo-action'))+'</div></div>';
+const detailActions5614=ui=>ui.isTeacher?.()?'':'<div class="bq-actions">'+ui.btn('Evaluation korrigieren','secondary','data-demo-action')+ui.btn('Evaluation zurücknehmen','secondary','data-demo-action')+'</div>';
 const additionDetails5614=ui=>detailBox5614('LEARNING GOALS',detailTable5614('Standards','STUFE',[
  ['Selects appropriate mental and written strategies to solve real life addition problems to 9999, including two-step problems','Requires support (RS)','Word Problems · wird extra geübt','rs'],
  ['Uses place value to add and subtract 4-digit numbers','Consolidating (C)','Time &amp; Numbers · kommt danach dran','c'],
@@ -1822,14 +1839,14 @@ function childSections(ui){const settingSection5614=(title,body)=>body;
  settingsLink5614(ui,'Schule und Klasse: ','Jahrgangsstufe 3 · Klasse 3B','#seite-8')+
  '<p class="bq-muted">Nach der Jahrgangsstufe richten sich die Aufgaben.</p>');
  const extras=settingSection5614('Extras','<p class="bq-muted">Was [Name] neben den Aufgaben bekommt, meist zur Auswahl nach einer Runde mit Stern („Choose your treat“).</p>'+
- settingToggle5614(ui,'Pisolala-Geschichten','🌙 Pisolala','<div class="bq-inset">'+radio5614('So spannend dürfen sie höchstens sein:',['gemütlich','ein bisschen spannend','abenteuerlich'],1)+'<p class="bq-muted">Jede Stufe bleibt freundlich und geht gut aus.</p></div>')+
+ settingToggle5614(ui,'Pisolala-Geschichten','🌙 Pisolala','<div class="bq-inset">'+radio5614('So spannend dürfen sie höchstens sein:',['gemütlich','ein bisschen spannend','abenteuerlich'],1)+'<p class="bq-muted">Das Kind wählt selbst, wie spannend eine Geschichte sein soll – bis zu dieser Grenze. Jede Stufe bleibt freundlich: kein Grusel, niemand wird verletzt, alles geht gut aus.</p></div>')+
  settingToggle5614(ui,'Jokes','😄 Joke, auch zur Begrüßung')+
  settingToggle5614(ui,'Word of the Day','📖 ein neues englisches Wort')+
  settingToggle5614(ui,'Mystery Question','🔍 eine Frage zum Knobeln')+
- settingToggle5614(ui,'Explain it to me','eine Frage für ein Gespräch mit [Name], für Sie auf der Übersicht'));
+ settingToggle5614(ui,'Explain it to me','Sie und Ihr Kind sehen dieselbe Tagesfrage.'));
  const calendar=settingSection5614('Kalender-Erinnerung'+optional5614('(freiwillig)'),reminder5614(ui),false,'6.1');
  const backup=settingSection5614('Sicherung &amp; Daten <span class="bq-warning-text">· noch nie gesichert</span>','<p><strong>Lernstand von [Name]:</strong> noch nie gesichert</p><div class="bq-actions">'+ui.btn('Jetzt sichern','primary','data-demo-action')+ui.btn('Zurückspielen','secondary','data-demo-action')+'</div><p class="bq-muted">Sichert Antworten, Sterne, Abzeichen, Übungsblätter, Einstellungen und Aufnahmen als Datei. '+ui.inlineLink('Mehr ›','#seite-11')+'</p>',false);
- const access=settingSection5614('Zugriff &amp; Freigaben'+optional5614('(nur mit Konto)'),'<div class="bq-row"><p>Bisher hat niemand Einblick.</p>'+ui.link('Freigabe erteilen','#seite-10','primary')+'</div><p class="bq-muted">Eine Lehrkraft oder der Admin sieht [Name] nur mit Ihrer Freigabe – befristet, nur lesend, jederzeit beendbar.</p>',false);
+ const access=settingSection5614('Zugriff &amp; Freigaben'+optional5614('(nur mit Konto)'),'<div class="bq-row"><p>Bisher hat niemand Einblick.</p>'+ui.link('Freigabe erteilen','#seite-10','primary')+'</div><p class="bq-muted">Eine Lehrkraft oder der Admin sieht den Lernstand, Namen, Geburtstag (Tag und Monat), Klasse und Schule Ihres Kindes nur, wenn Sie es hier freigeben – befristet, nur lesend, jederzeit beendbar.</p>',false);
  return {personal,extras,calendar,backup,access};
 }
 
@@ -1843,7 +1860,7 @@ function page16(ui){
  const description=ui.card('','<p>Big Quest ist ein spielerisches Übungsangebot für Kinder im Grundschulalter. Es begleitet die Inhalte des Schuljahres und lädt ein, zwischendurch und überall freiwillig zu üben – ergänzend zum Unterricht und zu den Hausaufgaben, nie an ihrer Stelle.</p>');
  const principles=ui.card('Das Konzept von Big Quest','<p>Be curious. Be brave. Keep growing.</p><p>Big Quest unterstützt Familien beim Üben. Die Entscheidungen bleiben bei Schule, Eltern und Kindern.</p><div>'+ui.link('Das Konzept lesen ›','#seite-17','text')+'</div>');
  const version=ui.card('','<p><strong>Aufgaben für:</strong> Grade 3</p><p><strong>Version:</strong> 0.165.2 (Betaversion) · '+ui.inlineLink('Nach neuer Version suchen')+'</p>');
- const links='<div class="bq-about-links"><div class="bq-actions">'+aboutToggle5614(ui,'privacy','Datenschutz')+aboutToggle5614(ui,'imprint','Impressum')+aboutToggle5614(ui,'notice','Hinweis zu Big Quest')+ui.link('Daten exportieren und löschen ›','#seite-11','text')+'</div></div>';
+ const links='<div class="bq-about-links"><div class="bq-actions">'+aboutToggle5614(ui,'privacy','Datenschutz')+aboutToggle5614(ui,'imprint','Impressum')+aboutToggle5614(ui,'notice','Hinweis zu Big Quest')+ui.link('Sicherung und Daten ›','#seite-6?weg=sicherung','text')+'</div></div>';
  const panels=aboutPanel5614('privacy','Datenschutz',aboutPrivacy5614)+aboutPanel5614('imprint','Impressum','<p>Wird ergänzt.</p>')+aboutPanel5614('notice','Hinweis zu Big Quest',aboutNotice5614);
  const licence='<div data-l4-id="16.1">'+ui.disclosure('Fremde Programmteile','<p>Den QR-Code beim Verbinden eines Geräts liest <b>jsQR 1.4.0</b> (Cosmo Wolfe und Mitwirkende) – Apache License 2.0. Unverändert in Big Quest eingebettet; das Kamerabild bleibt auf dem Gerät, kein fremder Server. <a class="bq-inline-link" href="https://github.com/cozmo/jsQR" target="_blank" rel="noopener">https://github.com/cozmo/jsQR</a> · <a class="bq-inline-link" href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Apache License 2.0</a></p>')+'</div>';
  return '<div class="bq sg-preview bq-stack" data-bq-page="16">'+ui.parentHead(16)+'<div class="bq-row">'+ui.btn('‹ Zurück','secondary','data-styleguide-back')+'</div><h1>Über Big Quest</h1>'+description+principles+version+links+panels+licence+'</div>';
@@ -1955,7 +1972,7 @@ function familySection(ui,n){
  return ({
 
  2:()=>step(2,'Kind anlegen',card('',l3FamilyForm(ui),'7-1')),
- 3:()=>step(3,'Kind anlegen · Wo übt Ihr Kind?',card('✅ [Name] ist angelegt','<p>Jetzt meldet sich Ihr Kind zum ersten Mal an und wählt ein eigenes Passwort. Wählen Sie, wo Ihr Kind übt.</p>'+l2Grid(own,here)+'<p class="bq-muted">Zeigen Sie den Startcode nur Ihrem Kind. Einen neuen Startcode erhalten Sie unter „Einstellungen für Linas Bereich“ › „Passwort für Lina ändern“.</p><div class="bq-flow-nav">'+ui.link('Fertig','#seite-7')+'</div>')),
+ 3:()=>step(3,'Kind anlegen · Wo übt Ihr Kind?',card('✅ [Name] ist angelegt','<p>Jetzt meldet sich Ihr Kind zum ersten Mal an und wählt ein eigenes Passwort. Wählen Sie, wo Ihr Kind übt.</p>'+l2Grid(own,here)+'<p class="bq-muted">Zeigen Sie den Startcode nur Ihrem Kind. Einen neuen Startcode erhalten Sie unter „Einstellungen für Linas Bereich“ › „Passwort für Lina ändern“.</p><p class="bq-muted" role="status">Antwort steht noch aus.</p><div class="bq-actions">'+ui.btn('Zurückziehen','secondary','data-family-withdraw')+ui.link('Fertig','#seite-7')+'</div>')),
  4:()=>step(4,'Zweiten Elternteil einladen · Benutzername',card('','<p>Die eingeladene Person sieht danach dieselben Kinder wie Sie und kann sie mitverwalten.</p>'+l2Field('Benutzername','[benutzername]',l2UsernameHelp)+l2Field('Anzeigename (optional)','[Name]')+l2Select('Einladungssprache','Deutsch',['Deutsch','English'])+'<div class="bq-flow-nav">'+A('Einladung erstellen','7-5','primary')+'</div>','7-1')),
  5:()=>step(5,'Zweiten Elternteil einladen · Einladung',card('📷 Einladung für [benutzername]',l2QRRow('Auf dem Gerät des anderen Elternteils die Kamera auf den Code richten (oder in Big Quest „📷 QR-Code scannen“). Danach wählt die Person ein eigenes Passwort. Nicht dabei? Die Einladung als Datei sichern oder über die Teilen-Funktion Ihres Geräts weitergeben. Ohne Kamera: Benutzername und Startcode eintippen.')+'<p class="bq-muted">Benutzername: <strong>[benutzername]</strong> · Startcode: '+l2Code()+'<br>Gilt einmal, bis 16.12., 18:00. Nur persönlich zeigen.</p><p class="bq-muted">⏳ Warte auf die erste Anmeldung …</p>'+l2Actions(ui,ui.exitAction('✉️ Einladung sichern','invite'),A('Zurückziehen'),ui.link('Fertig','#seite-7')))),
 
@@ -2019,7 +2036,7 @@ function page9(ui){
  const paste=l2Inset('<h3>📋 Text einfügen</h3><p class="bq-muted">In Toddle die Evaluation öffnen, den Text kopieren und hier einfügen.</p><textarea class="bq-input bq-review-text" aria-label="Text aus Toddle" placeholder="Text aus Toddle hier einfügen …"></textarea><p class="bq-muted">Claude ist in der aktuellen iPad-Hülle verfügbar. Hier können Sie die Angaben lokal eingeben.</p><p class="bq-muted">Oder tragen Sie die Angaben unten selbst ein. Dabei wird nichts an Claude gesendet.</p>');
  const review='<p>Big Quest schickt diesen Text an <strong>Claude</strong> (Anthropic, USA). Claude ordnet ihn den Quests zu. Namen hat Big Quest schon durch <strong class="bq-redaction">[Name]</strong> ersetzt.</p>'+l2SampleReview()+'<p class="bq-muted">Sie können den Text hier noch ändern und löschen, was nicht mitgehen soll. Mehr dazu in der '+ui.inlineLink('Datenschutzerklärung')+'.</p>'+l2Actions(ui,A('Einverstanden, an Claude senden','9-3','primary'),A('Abbrechen','9-1'));
  const confirmed='<p><strong>Wirkt in Big Quest:</strong> Learning goal (RS) → Word Problems, wird extra geübt · Learning goal (C) → Time &amp; Numbers, kommt danach dran · Areas of Development → Number Combinations, Fractions</p>'+l2Inset('<div class="bq-actions"><span>Fractions ist noch nicht freigegeben. Erst nach der Freigabe übt Big Quest es mit.</span>'+A('Freigeben','','secondary',true)+'</div>','area')+l2Inset('<div class="bq-actions"><span>Der Fokus steht auf Manuell. Diese Evaluation ändert ihn nicht.</span>'+A('Zu Automatisch wechseln','','primary',true)+'</div>')+'<div class="bq-flow-nav">'+A('Fertig','9-1')+'</div>';
- const withdraw='<section class="bq-question bq-demo-question"><h2>Evaluation zurückziehen?</h2><p>Die Evaluation wirkt danach nicht mehr in Big Quest: keine Learning goals und kein Fokus mehr daraus. In der Liste bleibt sie als zurückgezogen sichtbar.</p>'+l2Actions(ui,A('Zurückziehen','9-1','primary'),A('Abbrechen','9-4'))+'</section>';
+ const withdraw='<section class="bq-question bq-demo-question"><h2>Evaluation zurücknehmen</h2><p><b>Kind</b> · [Name]</p><p>Addition &amp; Subtraction Milestone · 05.11.2026</p><p>Der Eintrag bleibt im Fassungsverlauf. Nach dem Abgleich liefert er keine gezielten Karten mehr für neue Tagesrunden.</p>'+l2Actions(ui,A('Evaluation zurücknehmen','9-1','primary'),A('Abbrechen','9-4'))+'</section>';
  return l2Shell(ui,9,'Evaluation übernehmen','[Name] · Evaluations &amp; Aufgabensteuerung › Evaluations',
  step(1,'Text holen',card('1 · Text holen',l2Grid(toddle,paste)+'<p class="bq-muted">Big Quest speichert Titel, Datum, Standards, Stufen und Übungsfokus im Bereich Ihres Kindes.</p><div class="bq-flow-nav">'+A('Weiter','9-2','primary')+'</div>'))+
  step(2,'Vor dem Senden prüfen',card('2 · Vor dem Senden prüfen',review,'9-1'))+
@@ -2037,20 +2054,21 @@ function page10(ui){
  const log='<ul class="bq-audit-list"><li>01.12. · [Lehrkraft] · angesehen · Lernstand + Evaluations</li><li>29.11. · [Lehrkraft] · erteilt · Lernstand + Evaluations</li><li>12.11. · [Admin] · abgelaufen</li><li>29.10. · [Admin] · erteilt · Lernstand</li></ul>';
  const fields=l2Field('Benutzername der Person','[lehrkraft]','Nur Lehrkräfte und der Admin können eine Freigabe bekommen.')+'<strong>Was die Person sehen darf</strong><div class="bq-stack bq-permission-options">'+ui.check('Lernstand <span class="bq-muted">· immer dabei</span>','true','disabled data-required')+ui.check('Evaluations <span class="bq-muted">· die übernommenen Bewertungen der Lehrkraft</span>','true')+'</div><label class="bq-field bq-dialog-field"><strong>Dauer in Tagen (1–90)</strong><input class="bq-input" type="number" min="1" max="90" value="14"></label>'+l2Inset('<p>Sie geben [lehrkraft] für 14 Tage Einblick in: Lernstand und Evaluations. [lehrkraft] sieht dabei Vor- und Nachnamen und den Geburtstag (Tag und Monat) Ihres Kindes (und Jahrgangsstufe, Klasse und Schule, falls eingetragen), aber nicht Emoji und Einstellungen. [lehrkraft] kann nichts ändern. Sie können das jederzeit beenden. Was [lehrkraft] bis dahin gesehen hat, kann man nicht ungesehen machen.</p>')+'<div class="bq-flow-nav">'+A('Freigeben','10-3','primary')+'</div><p class="bq-error-text">Zu diesem Namen gibt es keine Lehrkraft und keinen Admin.</p>';
  return l2Shell(ui,10,'Zugriff und Freigaben','Einstellungen für [Name] · nur mit Konto',
- step(1,'Übersicht',card('','<p>Eine Lehrkraft oder der Admin sieht den Lernstand, Namen, Geburtstag, Klasse und Schule Ihres Kindes nur, wenn Sie es hier freigeben – befristet, nur lesend, jederzeit beendbar.</p>'+l2Row('<strong>[Lehrkraft]</strong> · Lernstand + Evaluations · läuft bis 13.12.',A('Beenden','','secondary',true))+l2Row('<strong>[Admin]</strong> · Lernstand · abgelaufen')+l2PlainDisclosure('Protokoll (4)',log)+'<div class="bq-flow-nav">'+A('Freigabe erteilen','10-2','primary')+'</div>'))+
+ step(1,'Übersicht',card('','<p>Eine Lehrkraft oder der Admin sieht den Lernstand, Namen, Geburtstag (Tag und Monat), Klasse und Schule Ihres Kindes nur, wenn Sie es hier freigeben – befristet, nur lesend, jederzeit beendbar.</p>'+l2Row('<strong>[Lehrkraft]</strong> · Lernstand + Evaluations · läuft bis 13.12.',A('Beenden','','secondary',true))+l2Row('<strong>[Admin]</strong> · Lernstand · abgelaufen')+l2PlainDisclosure('Protokoll (4)',log)+'<div class="bq-flow-nav">'+A('Freigabe erteilen','10-2','primary')+'</div>'))+
  step(2,'Freigabe erteilen',card('Freigabe erteilen',fields,'10-1'))+
  step(3,'Nach dem Freigeben',card('',l2Row('<strong>[lehrkraft]</strong> · Lernstand + Evaluations · läuft bis 12.12.',A('Beenden','','secondary',true))+'<p class="bq-muted">Gibt es für dieselbe Person schon eine laufende Freigabe, ersetzt die neue sie.</p>')));
 }
 
 function page11(ui){
  const A=(...args)=>l2Action(ui,...args), step=(...args)=>l2Step(11,...args), card=(...args)=>l2Card(ui,...args);
+ const backupActions=l2Actions(ui,A('💾 Jetzt sichern','11-2','primary'),A('📂 Sicherung zurückspielen','11-3'));
  const restore=l2Inset('<p><strong>Sicherung vom 12.11.2026:</strong> 280 Antworten · 2 Übungsblätter · 2 Aufnahmen</p><p class="bq-muted">Der jetzige Stand wird ersetzt. Sie können das danach einmal rückgängig machen. Erreichte Titel, Sterne, Abzeichen und der Wissensbaum bleiben erhalten. Ein Erstbonus wird nicht erneut vergeben.</p>'+l2Actions(ui,A('Zurückspielen','11-4','primary'),A('Abbrechen','11-1')));
  return l2Shell(ui,11,'Sicherung und Daten','Einstellungen für [Name]',
- step(1,'Übersicht',card('','<p>Sichert den Lernstand von [Name] als Datei: Antworten, Sterne, Abzeichen, Übungsblätter, Einstellungen und Aufnahmen. Bewahren Sie die Datei zum Beispiel in „Dateien“ auf oder schicken Sie sie sich selbst. Sichern Sie am besten auf dem Gerät, auf dem Ihr Kind übt, in Big Quest vom Home-Bildschirm.</p><p><strong>Letzte Sicherung: <span class="bq-warning-text">noch nie</span></strong></p>'+l2Actions(ui,A('💾 Jetzt sichern','11-2','primary'),A('📂 Sicherung zurückspielen','11-3'))))+
- step(2,'Jetzt sichern',card('',ui.notice('success','✓ Gesichert: 312 Antworten · 54 Sterne · 6 Abzeichen · 3 Übungsblätter · 2 Aufnahmen')+'<p><strong>Letzte Sicherung:</strong> 29.11.2026</p>'))+
+ step(1,'Übersicht',card('','<p>Sichert den Lernstand von [Name] als Datei: Antworten, Sterne, Abzeichen, Übungsblätter, Einstellungen und Aufnahmen. Bewahren Sie die Datei zum Beispiel in „Dateien“ auf oder schicken Sie sie sich selbst. Sichern Sie am besten auf dem Gerät, auf dem Ihr Kind übt, in Big Quest vom Home-Bildschirm.</p><p><strong>Letzte Sicherung: <span class="bq-warning-text">noch nie</span></strong></p>'+backupActions))+
+ step(2,'Jetzt sichern',card('','<p><strong>Letzte Sicherung:</strong> 29.11.2026</p>'+backupActions+ui.notice('success','✓ Gesichert: 312 Antworten · 54 Sterne · 6 Abzeichen · 3 Übungsblätter · 2 Aufnahmen')))+
  step(3,'Sicherung zurückspielen',card('',restore+'<strong>Wenn die Datei nicht passt</strong>'+ui.notice('error','BQ-5001 · Das ist keine Sicherung von Big Quest.')+ui.notice('error','BQ-5002 · Diese Sicherung gehört zu einem anderen Kind.')+ui.notice('error','BQ-5003 · Die Datei ist beschädigt oder wurde verändert.')))+
  step(4,'Nach dem Zurückspielen',card('',ui.notice('success','✓ Zurückgespielt: 280 Antworten · 2 Übungsblätter · 2 Aufnahmen. Titel, Sterne und Abzeichen bleiben, wie sie waren.')+'<div class="bq-flow-nav">'+A('↩️ Zurückspielen rückgängig machen')+'</div>'+ui.notice('success','✓ Der Stand vor dem Zurückspielen ist wiederhergestellt.')))+
- step(5,'Daten exportieren und löschen',card('','<p>Die Daten von [Name] können Sie unter „Sicherung und Daten“ exportieren. Zum Löschen des Kinderkontos öffnen Sie die Einstellungen für [Name]s Bereich. Ihr eigenes Konto finden Sie unter „Mein Profil“.</p><p>Ältere verschlüsselte Stände bleiben in der Versionsgeschichte bei GitHub. Ohne Schlüssel sind sie nicht lesbar.</p><div class="bq-actions">'+ui.link('Daten exportieren','#seite-6?weg=daten')+ui.link('Mein Profil','#seite-21')+'</div>')));
+ step(5,'Daten exportieren und löschen',card('','<p>Eltern können Daten unter „Sicherung und Daten“ in den Einstellungen für das ausgewählte Kind exportieren. Am Ende dieser Einstellungen können sie auch das Kinderkonto löschen. „Mein Konto löschen“ finden Sie unter „Mein Profil“. Andere Geräte übernehmen die Löschung beim nächsten Abgleich.</p><p>Ältere verschlüsselte Stände bleiben in der Versionsgeschichte bei GitHub. Ohne Schlüssel sind sie nicht lesbar.</p><div class="bq-actions">'+ui.link('Daten exportieren','#seite-6?weg=daten')+ui.link('Mein Profil','#seite-21')+'</div>')));
 }
 
 function catalog711(ui){
@@ -2096,6 +2114,7 @@ function syncManualCriteria(scope){
  });
 }
 function handle711(t){
+ if(t.hasAttribute('data-family-withdraw')){location.hash='seite-7';return true;}
  if(t.matches('[data-demo-delete-button]')){
   const section=t.closest('[data-l2-step-key]'), field=section?.querySelector('[data-demo-delete-name]');
   if(field?.value.trim()==='[benutzername]'){
@@ -2314,8 +2333,8 @@ function recoveryCode(ui){
 function lostAccess(ui){
  return ui.card('BQ-2001 · Zugang verloren',
   '<h3>Was ist passiert?</h3><p>Sie kommen nicht mehr in den Elternbereich: Das Passwort ist vergessen, und der Wiederherstellungscode ist nicht mehr da.</p>'+
-  '<h3>Was bedeutet das für Ihr Kind?</h3><p>Ihr Kind kann weiter üben. Der Lernstand bleibt erhalten.</p>'+
-  '<h3>Was Sie tun können</h3><p>Suchen Sie den Wiederherstellungscode in Ihrem Passwort-Manager oder in Ihren Dateien. Big Quest hat ihn beim ersten Passwort als Datei angeboten. Ist er nicht mehr da, wenden Sie sich an den Admin. Der Admin prüft Ihre Anfrage und hilft Ihnen zu einem neuen Zugang.</p>'+
+  '<h3>Was bedeutet das?</h3><p>Ihr Kind kann weiter üben. Der Lernstand bleibt erhalten.</p>'+
+  '<h3>Was Sie tun können</h3><ul class="bq-bullets"><li>Suchen Sie den Wiederherstellungscode in Ihrem Passwort-Manager oder in Ihren Dateien.</li><li>Big Quest hat ihn beim ersten Passwort als Datei angeboten.</li><li>Ist er nicht mehr da, wenden Sie sich an den Admin.</li><li>Der Admin prüft Ihre Anfrage und hilft Ihnen zu einem neuen Zugang.</li></ul>'+
   '<p class="bq-muted">Diesen Hinweis finden Sie auch auf der Anmeldeseite unter „❓ Help“.</p>')+
   ui.card('Passwort vergessen?','<p class="bq-muted">Geben Sie Ihren Benutzernamen und Ihren Wiederherstellungscode ein. Danach wählen Sie ein neues Passwort. Sie sind sofort wieder angemeldet; den neuen Code sichern Sie im geöffneten Bereich.</p>'+
   field('Benutzername','[benutzername]')+field('Wiederherstellungscode','',true)+
@@ -2691,13 +2710,24 @@ const syncLine=(ui,parts)=>'<p class="bq-row bq-muted" role="status" data-sync-l
 const lastSync='🔄 Zuletzt synchronisiert um 14:25 Uhr';
 /* Kopfzeile wie in der App: Leiste, Testdaten-Zeile, Abgleichzeile (in dieser Reihenfolge, alles in der Karte). */
 function head(ui,o={}){
- let h=ui.parentHeader(o.nodata?'nodata':'closed');
+ let h=ui.parentHeader(o.unavailable?'unavailable':o.nodata?'nodata':'closed');
  if(o.child)h=h.replace(/<span data-parent-name>[^<]*<\/span>/,'<span>'+o.child+'</span>');
  const inside=(o.test||'')+syncLine(ui,o.sync||[lastSync]);
  h=h.replace(/<\/section>$/,inside+'</section>');
  return '<div class="bq-parent-head">'+(o.overview?'<div class="bq-parent-head-child">'+ui.childBrandHeader()+'</div>':'')+h+'</div>';
 }
 const entry=(n,label,place,content)=>'<section class="bq-stack" data-l6-entry="'+n+'"><h2 class="bq-step-label"><span>'+n+'</span> '+label+' · '+place+'</h2>'+content+'</section>';
+const routeNotice=(ui,code,title,message)=>appNotice('','<strong>'+code+' · '+title+'</strong><br>'+message+' '+ui.inlineLink('Meldungen und Lösungen ›','#seite-3?meldung='+code),'p',' role="status" tabindex="-1" data-route-notice')+
+ '<div class="bq-actions">'+ui.btn('Erneut prüfen','secondary','data-route-retry')+'</div>';
+function handleL6RouteNotice(button){
+ if(!button.hasAttribute('data-route-retry'))return false;
+ const notice=button.closest('[data-l6-entry]').querySelector('[data-route-notice]');
+ if(!notice.querySelector('[data-route-checked]')){
+  notice.insertAdjacentHTML('beforeend','<span data-route-checked> Erneut geprüft. Die Ansicht ist weiterhin nicht verfügbar.</span>');
+ }
+ notice.focus();
+ return true;
+}
 function page19(ui){
  const e=[
   entry(1,'Datenumzug nicht abgeschlossen','Übersicht oben · wenn ältere Daten auf diesem Gerät nicht vollständig umgezogen sind',
@@ -2705,7 +2735,7 @@ function page19(ui){
   entry(2,'Neu hier?','Übersicht oben · bis ein Elternteil auf diesem Gerät „Das Konzept von Big Quest“ einmal geöffnet hat',
    head(ui,{overview:true})+appNotice('','👋 Neu hier? '+ui.link('Erste Schritte','#seite-3','secondary bq-button--small'))),
   entry(3,'Übungsblatt offen','Übersicht oben · wenn ein Übungsblatt noch nicht fertig eingetragen ist',
-   head(ui,{overview:true})+appNotice('','📄 Blatt 3 · 22.11. ist noch offen. Ihr Kind trägt die Antworten selbst ein: Startseite → „My sheets“. '+ui.link('Stand ansehen','#seite-4','secondary bq-button--small'))+
+   head(ui,{overview:true})+appNotice('','📄 Blatt 3 · 22.11.2026 ist noch offen. Ihr Kind trägt die Antworten selbst ein: Startseite → „My sheets“. '+ui.link('Stand ansehen','#seite-4','secondary bq-button--small'))+
    '<h3 class="bq-step-label" data-l6-variant>Bei mehreren offenen Blättern</h3>'+appNotice('','📄 3 Übungsblätter sind noch offen. Ihr Kind trägt die Antworten selbst ein: Startseite → „My sheets“. '+ui.link('Stand ansehen','#seite-4','secondary bq-button--small'))),
   entry(4,'Lernstand wird geladen','alle Elternseiten, unter der Kopfzeile · solange der Lernstand noch nicht da ist',
    head(ui,{overview:true,sync:['<span data-progress014></span>']})+window.bqGuide.wait(false)),
@@ -2717,10 +2747,11 @@ function page19(ui){
    '<p><a href="https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7864686779">Freigabe V02-N04</a> · <a href="https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7864528272">Zeitquellen und Takt</a> · <a href="https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7851653072">Bedienwege aus V02-N01</a></p></div>'+
    '<h3 class="bq-step-label">Bisherige Darstellung</h3>'+
    head(ui,{overview:true,sync:['<span data-progress014></span>']})+window.bqGuide.wait(true)),
-  entry(6,'Kind in dieser Ansicht nicht verfügbar','statt der Seite · wenn ein Link zu einem Kind führt, auf das kein Zugriff besteht',
-   head(ui)+appNotice('','Dieses Kind ist in dieser Ansicht nicht verfügbar. Wählen Sie ein Kind, auf das Sie Zugriff haben.','p',' role="status"')),
+  entry(6,'Ansicht nicht verfügbar','statt der Seite · wenn der Grund unklar ist',
+   head(ui,{overview:true,unavailable:true})+routeNotice(ui,'BQ-2007','Ansicht nicht verfügbar','Big Quest kann die gewünschte Seite zurzeit nicht öffnen.')+
+   ui.link('Übersicht 1 öffnen','#seite-1')),
   entry(7,'Lernstand nicht auf diesem Gerät','statt der Übersicht · wenn der Lernstand des gewählten Kindes auf diesem Gerät fehlt',
-   head(ui,{overview:true})+appNotice('','Der Lernstand von [Name] ist auf diesem Gerät nicht verfügbar. <span>'+ui.inlineLink('Meldungen und Lösungen ›','#seite-3')+'</span>','p',' role="status"')),
+   head(ui,{overview:true,unavailable:true})+routeNotice(ui,'BQ-2004','Lernstand auf diesem Gerät nicht verfügbar','Auf diesem Gerät lässt sich der Lernstand noch nicht anzeigen.')),
   entry(8,'Testdaten','Kopfzeile · wenn ein Testkind ausgewählt ist',
    head(ui,{overview:true,child:'[Testkind]',test:appNotice('warning','🧪 <strong>Hier stehen Testdaten.</strong>'+ui.btn('▶ Als Testkind spielen','primary','data-demo-action')+ui.btn('Zurück zu echten Daten','secondary','data-demo-action'),'div')})),
   entry(9,'Kein Kind zugeordnet','statt der Übersicht · Elternteil ohne Kind',
@@ -2734,9 +2765,9 @@ function page19(ui){
    '<p><a href="#seite-19?meldung=5">V02-N04 · Gemeinsamer Hinweis zur Synchronisierung und Zurückweisung · Nr. 5</a></p>'+
    head(ui,{sync:['Synchronisierung fehlgeschlagen','📴 Keine Verbindung. Prüfen Sie die Internetverbindung. Wir versuchen es später erneut.',lastSync]})+
    head(ui,{sync:['Synchronisierung fehlgeschlagen','🔑 Der Zugangscode dieses Geräts passt nicht mehr (abgelaufen oder ungültig). '+small(ui,'Gerät neu verbinden'),lastSync]})+
-   head(ui,{sync:['⏳ Gerade zu viele Abgleiche – ab 14:30 geht es weiter.',lastSync]})+
-   head(ui,{sync:['Synchronisierung fehlgeschlagen','<b>⚠️ Dieses Gerät wurde entfernt. Bitte melden Sie sich hier neu an.</b> '+small(ui,'Neu anmelden','primary'),lastSync]})+
-   head(ui,{sync:['Synchronisierung fehlgeschlagen','<b>⚠️ Ihr Zugang wurde auf einem anderen Gerät neu abgesichert. Bitte melden Sie sich hier neu an.</b> '+small(ui,'Neu anmelden','primary'),lastSync]})+
+   head(ui,{sync:['Wir versuchen es ab 14:30 erneut.',lastSync]})+
+   head(ui,{sync:[lastSync,'<b>⚠️ Dieses Gerät wurde entfernt. Bitte melden Sie sich hier neu an.</b> '+small(ui,'Neu anmelden','primary')]})+
+   head(ui,{sync:[lastSync,'<b>⚠️ Ihr Zugang wurde auf einem anderen Gerät neu abgesichert. Bitte melden Sie sich hier neu an.</b> '+small(ui,'Neu anmelden','primary')]})+
    head(ui,{sync:['⏳ [Name]: Aufnahme noch offen. '+small(ui,'Familie öffnen'),lastSync]})+
    head(ui,{sync:['⚠️ [Name]: Aufnahme fehlgeschlagen. '+small(ui,'Familie öffnen'),lastSync]})+
    head(ui,{sync:['⏳ [Name]: Ein Elternteil muss die Aufnahme fertigstellen.',lastSync]})+
@@ -2750,7 +2781,7 @@ function page19(ui){
  ];
  return '<div class="bq sg-preview bq-stack" data-bq-page="19">'+e.join('')+'</div>';
 }
-return {page19};
+return {page19,handleL6RouteNotice};
 })();
 </script>
 <script>/* Eine Quelle für den Styleguide-Rahmen. Keine App-Inhalte. */
@@ -3562,7 +3593,7 @@ function parentHeader(state='closed',us068=false){
  const kids='<div class="bq-parent-popup bq-parent-children" id="'+id+'-children"'+(kidsOpen?'':' hidden')+' role="group" aria-label="Kind auswählen">'+['Mia','Leo'].map(n=>btn(n,'secondary bq-parent-item','data-parent-child="'+esc(n)+'" aria-pressed="'+(selectedChild===n)+'"')).join('')+(isTeacher()?'':'<div class="bq-stack" role="group" aria-label="Testkinder"><strong class="bq-muted">Testkinder</strong>'+btn('🧪 [Testkind]','secondary bq-parent-item','data-parent-child="[Testkind]" aria-pressed="'+(selectedChild==='[Testkind]')+'"')+'</div>')+'</div>';
  const menu='<nav class="bq-parent-popup bq-parent-menu" id="'+id+'-menu"'+(menuOpen?'':' hidden')+' aria-label="Elternmenü">'+menu8()+'<a class="bq-button bq-button--secondary bq-parent-item" href="#seite-4" '+(state==='focus'?'data-state="focus"':'')+'>Evaluations &amp; Aufgabensteuerung</a>'+link('Über Big Quest','#seite-16','secondary bq-parent-item')+(isAdmin()?link('🛠 Administration','#seite-18','secondary bq-parent-item'):'')+'</nav>';
  const bar='<div class="bq-parent-bar">'+menuButton+languageToggle()+link(us068?'Help':'Hilfe','#seite-3')+'<span class="bq-parent-spacer"></span>'+btn(state==='lock'?'Sperren':us068?'Log out':'Abmelden','secondary','data-parent-logout')+'</div>';
- const who='<div class="bq-parent-title"><h2>👪 '+(us068?'Grown-ups area':'Elternbereich')+'</h2><span class="bq-parent-spacer"></span><span class="bq-parent-kid">'+(state==='nodata'?'':'<span class="bq-muted">'+(us068?'Child':'Kind')+'</span>')+childButton+'</span></div>';
+ const who='<div class="bq-parent-title"><h2>👪 '+(us068?'Grown-ups area':'Elternbereich')+'</h2><span class="bq-parent-spacer"></span>'+(state==='unavailable'?'':'<span class="bq-parent-kid">'+(state==='nodata'?'':'<span class="bq-muted">'+(us068?'Child':'Kind')+'</span>')+childButton+'</span>')+'</div>';
  return '<section class="bq-card bq-parent-header">'+bar+menu+who+kids+'</section>';
 }
 // Source: child home in App 0.163.0-beta, #home .hero.
@@ -3781,8 +3812,8 @@ function page4(){
  '<p class="bq-muted">Für das zusätzliche Üben berücksichtigt Big Quest Lernziele mit der schulischen Einstufung C oder RS.</p><div class="bq-focus-key bq-muted"><span>Warum im Fokus:</span>'+focusBadge('Learning goal','learning')+'<span>Standard mit C oder RS aus einer Evaluation</span>'+focusBadge('Areas of Development','area')+'<span>nächster Schritt der Lehrkraft</span>'+focusBadge('Übungsstand RS/C')+'<span>Ergebnis in Big Quest</span></div></div><div data-mode-manual class="bq-stack" hidden><h3 class="bq-mini-title">1 · Fokusthemen · von Ihnen gewählt</h3>'+['Word Problems · Maths','Number Combinations · Maths','Opinion Writing · English'].map(x=>'<div class="bq-table-row"><strong>'+x+'</strong>'+badge('von Ihnen gewählt')+'</div>').join('')+'<p>Ändern unter „Quests manuell auswählen“.</p><h3 class="bq-mini-title">2 · Learning goals</h3><p>Word Problems · Maths · Learning goal · pausiert</p><p>Time &amp; Numbers · Maths · Learning goal · pausiert</p><p>Bei Manuell übt Big Quest Learning goals nicht extra. Ihr Stand bleibt gespeichert und läuft weiter, wenn Sie zurück auf Automatisch stellen.</p>'+btn('Zu Automatisch wechseln','primary','data-segment="auto"')+'</div><div data-mode-question hidden>'+question()+'</div></div>';
  return '<div class="bq sg-preview bq-stack" data-bq-page="4">'+parentHead(4)+link('‹ Übersicht','#seite-1')+'<h1>Evaluations &amp; Aufgabensteuerung</h1><p class="bq-muted">Gilt nur für [Name].</p>'+
  card('','<div class="bq-row"><h2>Evaluations</h2>'+link('Evaluation übernehmen','#seite-9','primary')+'</div><div class="bq-table-row"><div><strong>Addition &amp; Subtraction Milestone</strong> <span class="bq-muted">· 05.11. · Maths</span></div><div class="bq-actions">'+badge('1 × RS','rs bq-badge--assessment')+badge('1 × C','c bq-badge--assessment')+badge('1 × M','m bq-badge--assessment')+'</div></div><div class="bq-table-row"><div><strong>Forces Investigation</strong> <span class="bq-muted">· 28.10. · Science</span></div>'+badge('2 × M','m bq-badge--assessment')+'</div><div class="bq-row"><p class="bq-muted">4 übernommen · 1 Awaiting evaluation</p>'+link('Alle Evaluations ›','#seite-5','text')+'</div>')+
- card('','<div class="bq-row"><h2>🎯 Aufgabensteuerung</h2>'+link('Mehr im Handbuch ›','#handbuch?kapitel=practice-focus','text')+'</div><p>Woraus Big Quest die Aufgaben von [Name] zusammenstellt – für „Practice your skills“ und Übungsblätter.</p>'+modeContent+disclosure('Quests manuell auswählen',manualHierarchy())+disclosure('<span>Quests freigeben '+messageBadge()+'</span>','<p>Zum Start sind die ersten Quests jedes Fachs freigegeben, damit [Name] sofort üben kann. Weitere Quests geben Sie frei, wenn sie in der Schule drankommen oder [Name] neugierig ist. Was in der Klasse noch nicht dran war, können Sie sperren.</p>'+unlock+'<p class="bq-muted">Big Quest übt nur freigegebene Quests. Gesperrte Quests sieht [Name] unter „Coming up“ und kann dort „We did this at school!“ antippen; die Meldung erscheint dann hier und in der Fachansicht. Welche Quests angezeigt werden, richtet sich nach der Jahrgangsstufe im Profil. Me as a Learner und Events sind immer frei.</p>',true))+
- card('Übungsblätter','<p class="bq-muted">gleicher Fokus, gleiche Learning goals · [Name] trägt die Antworten unter „My sheets“ ein</p>'+sheetRow('Blatt 3 · 22.11.','Word Problems',0,'noch nicht angefangen','neutral',btn('Verwerfen','secondary bq-button--small','data-demo-action'))+sheetRow('Blatt 2 · 20.11.','Maths, English',3,'in Arbeit','learning')+disclosure(sheetRow('Blatt 1 · 12.11.','Maths',6,'fertig ✓','done'),'<div class="bq-stack" data-l4-id="4.3">'+['Round 342 to the nearest 10.','Round 508 to the nearest 100.','Round 1,750 to the nearest 1,000.','Round 73 to the nearest 10.','Round 456 to the nearest 100.','Round 2,100 to the nearest 1,000.'].map((q,i)=>'<div class="bq-table-row"><span>'+(i+1)+'. '+q+'</span>'+badge(['✓ Richtig','🤝 Mit Hilfe','↻ Noch nicht'][i%3],['success','info','warning'][i%3])+'</div>').join('')+'</div>')+ '<p class="bq-muted">Neue Blätter: auf der Startseite von [Name] („📄 Practice sheet“) oder bei einer Quest in der Fachansicht.</p>')+disclosure('Weitere Zustände', '<div data-l4-id="4.2">'+card('Evaluations','<p>Noch keine Evaluation übernommen.</p>'+link('Evaluation übernehmen','#seite-9','primary'))+card('🎯 Aufgabensteuerung','<div class="bq-empty bq-empty--compact">Noch keine Evaluation übernommen: Big Quest wählt den Fokus nach dem Übungsstand.</div>')+card('Übungsblätter','<p>Noch kein Übungsblatt. Auf der Startseite „📄 Practice sheet (PDF / print)“ antippen.</p>')+'</div>')+'</div>';
+ card('','<div class="bq-row"><h2>Aufgabensteuerung</h2>'+link('Mehr im Handbuch ›','#handbuch?kapitel=practice-focus','text')+'</div><p>Woraus Big Quest die Aufgaben von [Name] zusammenstellt – für „Practice your skills“ und Übungsblätter.</p>'+modeContent+disclosure('Quests manuell auswählen',manualHierarchy())+disclosure('<span>Quests freigeben '+messageBadge()+'</span>','<p>Zum Start sind die ersten Quests jedes Fachs freigegeben, damit [Name] sofort üben kann. Weitere Quests geben Sie frei, wenn sie in der Schule drankommen oder [Name] neugierig ist. Was in der Klasse noch nicht dran war, können Sie sperren.</p>'+unlock+'<p class="bq-muted">Big Quest übt nur freigegebene Quests. Gesperrte Quests sieht [Name] unter „Coming up“ und kann dort „We did this at school!“ antippen; die Meldung erscheint dann hier und in der Fachansicht. Welche Quests angezeigt werden, richtet sich nach der Jahrgangsstufe im Profil. Me as a Learner und Events sind immer frei.</p>',true))+
+ card('Übungsblätter','<p class="bq-muted">gleicher Fokus, gleiche Learning goals · [Name] trägt die Antworten unter „My sheets“ ein</p>'+sheetRow('Blatt 3 · 22.11.','Word Problems',0,'noch nicht angefangen','neutral',btn('Verwerfen','secondary bq-button--small','data-demo-action'))+sheetRow('Blatt 2 · 20.11.','Maths, English',3,'in Arbeit','learning')+disclosure(sheetRow('Blatt 1 · 12.11.','Maths',6,'fertig ✓','done'),'<div class="bq-stack" data-l4-id="4.3">'+['Round 342 to the nearest 10.','Round 508 to the nearest 100.','Round 1,750 to the nearest 1,000.','Round 73 to the nearest 10.','Round 456 to the nearest 100.','Round 2,100 to the nearest 1,000.'].map((q,i)=>'<div class="bq-table-row"><span>'+(i+1)+'. '+q+'</span>'+badge(['✓ Richtig','🤝 Mit Hilfe','↻ Noch nicht'][i%3],['success','info','warning'][i%3])+'</div>').join('')+'</div>')+ '<p class="bq-muted">Neue Blätter: auf der Startseite von [Name] („📄 Practice sheet“) oder bei einer Quest in der Fachansicht.</p>')+disclosure('Weitere Zustände', '<div data-l4-id="4.2">'+card('Evaluations','<p>Noch keine Evaluation übernommen.</p>'+link('Evaluation übernehmen','#seite-9','primary'))+card('Aufgabensteuerung','<div class="bq-empty bq-empty--compact">Noch keine Evaluation übernommen: Big Quest wählt den Fokus nach dem Übungsstand.</div>')+card('Übungsblätter','<p>Noch kein Übungsblatt. Auf der Startseite „📄 Practice sheet (PDF / print)“ antippen.</p>')+'</div>')+'</div>';
 }
 const l2ui={parentHeader,childBrandHeader,isTeacher,isAdmin,isUs068,teacherNotice,btn,link,inlineLink,exitAction,badge,card,notice,disclosure,textButton,dots,questMeter,legend,focusBadge,assessment,evaluation,progress,parentHead,sw,check,segment,question,esc};
 const l2groups=[window.bqL2_23,window.bqL2_5614,window.bqL2_711,window.bqL2_1213,window.bqL2_15,window.bqL4Admin,window.bqL6Meldungen].filter(Boolean);
@@ -3901,6 +3932,7 @@ function settingKey(id){
 function settingsPage(n){const key=settingKey(n);
  const k=kid8(),adult=isTeacher()||isAdmin();
  const us068=isUs068(n),text=(de,en)=>us068?en:de;
+ const settingsText=(de,en)=>language==='en'?en:de;
  const row=(target,title,desc='',danger=false)=>'<a class="e8row'+(danger?' e8del':'')+'" href="'+settingLink(target)+'"><span>'+title+(desc?'<small>'+desc+'</small>':'')+'</span></a>';
  const box=(content,title='')=>card(title,content,'bq-stack');
  const info='(Nur für die Entwicklung mit GitHub erforderlich. In der App-Store-Version entfällt diese Geräteverwaltung.)';
@@ -3916,11 +3948,11 @@ function settingsPage(n){const key=settingKey(n);
 
  const pages={
 
- profil:()=>['Mein Profil',menuBack,box(row('angaben',text('Persönliche Angaben','Personal details'),esc(name8))+(adult?'':row('sicherheit',text('Zugang und Sicherheit','Access and security'))))+(adult?'':box(row('kontoweg',text('Mein Konto löschen','Delete my account'),'',true)))],
- angaben:()=>['Persönliche Angaben',go('profil','Mein Profil'),box('<p>Benutzername · alex.beispiel</p><label class="bq-field">Anzeigename (freiwillig)<input data-e8-input maxlength="40" class="bq-input" value="'+esc(name8==='alex.beispiel'?'':name8)+'"></label><small>Wenn Sie das Feld leer lassen, zeigt Big Quest Ihren Benutzernamen an.</small><div>'+btn('Speichern','primary','data-e8-save')+'</div>')],
+ profil:()=>[text('Mein Profil','My profile'),menuBack,box(row('angaben',text('Persönliche Angaben','Personal details'),esc(name8))+(adult?'':row('sicherheit',text('Zugang und Sicherheit','Access and security'))))+(adult?'':box(row('kontoweg',text('Mein Konto löschen','Delete my account'),'',true)))],
+ angaben:()=>['Persönliche Angaben',go('profil','Mein Profil'),box('<p>Benutzername · alex.beispiel</p><label class="bq-field">Anzeigename (freiwillig)<input data-e8-input maxlength="40" class="bq-input" value="'+esc(name8==='alex.beispiel'?'':name8)+'"></label><p class="bq-muted">'+settingsText('Dieser Name erscheint in Ihrem Profil auf Ihren Geräten. Wenn Sie das Feld leer lassen, zeigt Big Quest Ihren Benutzernamen an. Mehrere Personen können denselben Anzeigenamen verwenden.','This name appears in your profile on your devices. If you leave the field blank, Big Quest shows your user name. Several people can use the same display name.')+'</p><div>'+btn('Speichern','primary','data-e8-save')+'</div>')],
  sicherheit:()=>['Zugang und Sicherheit',go('profil','Mein Profil'),box(row('passwort','Passwort ändern und Zugang neu absichern')+row('geraete','Geräte',info))],
  passwort:()=>['Zugang neu absichern',go('sicherheit','Zugang und Sicherheit'),box('<p>Wenn jemand Ihr Passwort kennen könnte, sichern Sie Ihren Zugang neu ab. Sie wählen ein neues Passwort und erhalten einen neuen Wiederherstellungscode. Bewahren Sie ihn sicher auf. Melden Sie sich auf Ihren anderen Geräten mit dem neuen Passwort an.</p>'+disabled('Passwort ändern'))],
- geraete:()=>['Geräte',go('sicherheit','Zugang und Sicherheit'),box('<p>Hier sehen Sie, welche Geräte mit Ihrem Zugang oder dem Ihrer Kinder verbunden sind. Entfernen Sie eine Verbindung, wenn Sie das Gerät nicht mehr nutzen.</p><p class="bq-muted">Ein gemeinsam genutztes Gerät kann bei mehreren Personen erscheinen. Safari und die App können auf demselben iPad getrennt aufgeführt sein.</p><small>'+info+'</small>'+row('verbinden','Weiteres Gerät verbinden',action))+box(item('PC · Chrome','15.12.2026, 08:15')+item('iPad · Safari','14.12.2026, 17:25','entfernen'),'Meine Geräte')+box(item('iPad · Safari','14.12.2026, 17:35','entfernenMia'),'Mias Geräte')+box(item('iPhone · Safari','12.12.2026, 15:10','entfernenLeo'),'Leos Geräte')],
+ geraete:()=>['Geräte',go('sicherheit','Zugang und Sicherheit'),box('<p>Hier sehen Sie, welche Geräte mit Ihrem Zugang oder dem Ihrer Kinder verbunden sind. Entfernen Sie eine Verbindung, wenn Sie das Gerät nicht mehr nutzen.</p><p class="bq-muted">'+settingsText('Ein gemeinsam genutztes Gerät kann bei mehreren Personen erscheinen. Unterschiedliche Browser und die App können auf demselben Gerät getrennt aufgeführt sein. Die letzte erfasste Aktivität kann auch die Aufnahme des Geräts sein. Sie zeigt nicht, ob es gerade verwendet wird.','A shared device may appear under several accounts. Different browsers and the app can appear separately on the same device. The last recorded activity can be when the device was added. It does not show whether the device is in use now.')+'</p><small>'+info+'</small>'+row('verbinden','Weiteres Gerät verbinden',action))+box(item('PC · Chrome','15.12.2026, 08:15')+item('iPad · Safari','14.12.2026, 17:25','entfernen'),'Meine Geräte')+box(item('iPad · Safari','14.12.2026, 17:35','entfernenMia'),'Mias Geräte')+box(item('iPhone · Safari','12.12.2026, 15:10','entfernenLeo'),'Leos Geräte')],
  verbinden:()=>['Weiteres Gerät verbinden',go('geraete','Geräte'),box('<p>Öffnen Sie Big Quest auf dem neuen Gerät und wählen Sie „QR-Code scannen“. Melden Sie sich anschließend an.</p><p>Zeigen Sie den Code nur persönlich. Jede Person meldet sich anschließend mit ihrem eigenen Zugang an.</p><small>'+action+'</small><div class="bq-actions">'+disabled('QR-Code anzeigen')+disabled('Link kopieren')+'</div>')],
  familie:()=>['Meine Familie',menuBack,box(row('mitglieder','Familienmitglieder')+row('hinzu','Kind hinzufügen')+row('einladen','Zweiten Elternteil einladen')+row('offen','Offene Einladungen'))],
  mitglieder:()=>['Familienmitglieder',go('familie','Meine Familie'),box('<p>'+esc(name8)+' · Elternteil</p>'+['Mia','Leo'].map(n=>btn(n+' ›','secondary','data-e8-kid="'+n+'"')).join(''))],
@@ -3932,22 +3964,27 @@ function settingsPage(n){const key=settingKey(n);
  extras:()=>['Extras',go('kind',childTitle8()),box(detail(1))],
  kalender:()=>['Kalender-Erinnerung',go('kind',childTitle8()),box(detail(2).replace('<h2>Freiwillige Kalender-Erinnerung</h2>',''))],
  kindpass:()=>['Passwort für '+k+' ändern',go('kind',childTitle8()),box('<p>'+k+' kann mit einem neuen Startcode ein Passwort wählen. Der Lernstand bleibt erhalten.</p>'+link('Beispiel für einen Startcode',settingLink('startcode')))],
- startcode:()=>['Startcode für '+k,go('kindpass','Passwort ändern'),step(7)],
+ startcode:()=>['Startcode für '+k,null,step(7)],
  zugriff:()=>['Zugriff und Freigaben',go('kind',childTitle8()),box(detail(4))],
  sicherung:()=>['Sicherung und Daten',go('kind',childTitle8()),box('<p>Die Sicherung enthält den Lernstand, die Einstellungen und die Aufnahmen von '+k+'. Eine exportierte Übersicht können Sie lesen, aber nicht zurückspielen.</p>'+row('seite-11','Sicherung erstellen oder wiederherstellen')+row('daten','Daten von '+k+' exportieren'))],
- exportvorher:()=>['Daten von '+k,go('kindweg','Zurück zur Löschabfrage'),step(8)],
- daten:()=>['Daten von '+k,go('sicherung','Sicherung und Daten'),step(8)],
+ exportvorher:()=>['📄 Daten von '+k,go('kindweg','Zurück zur Löschabfrage'),step(8)],
+ daten:()=>['📄 Daten von '+k,go('sicherung','Sicherung und Daten'),step(8)],
  kindweg:()=>[k+'s Konto löschen?',go('kind',childTitle8()),box('<p>'+k+' kann sich danach nicht mehr anmelden. Profil, Lernstand, Schulbewertungen, Freigaben, Gerätezuordnungen und Leseaufnahmen werden gelöscht. Andere Geräte übernehmen die Änderung beim nächsten Abgleich.</p><strong>Dieser Schritt lässt sich nicht rückgängig machen.</strong>'+row('exportvorher','Vorher Daten exportieren')+'<label class="bq-field">Geben Sie zur Bestätigung den Benutzernamen '+k.toLowerCase()+'.beispiel ein.<input autocomplete="off" class="bq-input"></label>'+disabled('Konto endgültig löschen'))],
  kontoweg:()=>['Mein Konto löschen?',go('profil','Mein Profil'),box('<p>Sie sind der einzige Elternteil. Mit Ihrem Konto löschen Sie die Familie und alle Kinderkonten mit ihren Daten.</p><strong>Dieser Schritt lässt sich nicht rückgängig machen.</strong>'+disabled('Konto endgültig löschen'))]
  };
  for(const who of ['','Mia','Leo'])pages['entfernen'+who]=()=>['Gerät entfernen?',go('geraete','Geräte'),box('<p>'+(who==='Leo'?'iPhone':'iPad')+' · Safari · '+(who||esc(name8))+'</p><p>Nutzen mehrere Personen dieselbe Geräteverbindung, müssen sie das Gerät möglicherweise ebenfalls neu verbinden.</p><p>'+(who?'Der Lernstand bleibt erhalten. Bereits gespeicherte Daten werden auf dem Gerät nicht aus der Ferne gelöscht. Bei Verlust des Geräts sollten Sie auch das Passwort von '+who+' ändern.':'Sie sichern dabei Ihren Zugang mit einem neuen Passwort und Wiederherstellungscode ab.')+'</p>'+disabled('Entfernen'))];
  const [title,back,body]=pages[key]();
 
- return '<div class="bq sg-preview bq-stack e8" data-bq-page="'+n+'">'+parentHead(n)+'<div>'+link('‹ '+back[1],settingLink(back[0]))+'</div>'+(title===labels[n-1]?'':'<h2 class="e8head">'+title+'</h2>')+body+'</div>';
+ return '<div class="bq sg-preview bq-stack e8" data-bq-page="'+n+'">'+parentHead(n)+(back?'<div>'+link('‹ '+back[1],settingLink(back[0]))+'</div>':'')+(['profil','familie'].includes(key)?'<h1 class="e8head">'+title+'</h1>':title===labels[n-1]?'':'<h2 class="e8head">'+title+'</h2>')+body+'</div>';
 }
 
 
 function render(){pendingMode=null;pendingFocus=null;activeParentPopup=null;headerSerial=0;exitSerial=0;let [page,query]= (location.hash.slice(1)||'home').split('?');if(page.startsWith('seite-')&&!visiblePages().includes(Number(page.slice(6))))page='home';if(page!==lastRoute){compareView='bq';previousRoute=lastRoute;lastRoute=page;}const views={...bqGuide.views,tagesfrage:view17,aenderungen:revision,home,...Object.fromEntries(visiblePages().map(n=>['seite-'+n,()=>compare(n)])),alle:()=>'<h1>Alle BQ-Seiten</h1><div class="sg-gallery">'+visiblePages().map(n=>galleryHeading(n)+pageFor(n)).join('')+'</div>',katalog:catalog,klickdummy:()=>'<section class="bq-card"><h1>Klickdummy komplett</h1><p>Version 197 · Elternbereich Entwurf</p><label class="bq-field">Adresse (Link bei Peter)<input class="bq-input" type="url" data-dummy-address placeholder="https://…" value="'+esc(dummyAddress)+'"></label>'+btn('Klickdummy öffnen','primary','data-open-dummy')+'<p data-dummy-status role="status"></p>'+link('‹ Hauptseite','#home')+'</section>'};if(!views[page])page='home';main.innerHTML=views[page]().replaceAll('[Name]',kid8()).replaceAll('[Name 2]',kid8()==='Mia'?'Leo':'Mia');bqGuide.mount(main,query,language);if(isTeacher()){main.querySelectorAll('[data-bq-page="4"] button:not(.bq-parent-header button), [data-bq-page="4"] a[href="#seite-9"]').forEach(e=>e.remove());main.querySelectorAll('[data-bq-page="2"] [data-l2-unlock],[data-bq-page="2"] [data-switch], [data-bq-page="5"] [data-parent-edit-only]').forEach(e=>e.remove());}if(query&&page==='seite-17'){const id=new URLSearchParams(query).get('kapitel');const d=id&&document.getElementById(id);if(d){const section=d.closest('details');if(section)section.open=true;requestAnimationFrame(()=>d.scrollIntoView({block:'start'}));}}document.querySelectorAll('.sg-nav a').forEach(a=>a.getAttribute('href')==='#'+page?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));window.piMount20(main,page,query);locate23(page,query);updateWarnings();
+if(page==='seite-3'&&/^meldung=BQ-200[47]$/.test(query)){
+ const code=query.slice(8);
+ const article=main.querySelector('[data-route-help="'+code+'"]');
+ if(article){article.closest('#meldungen').open=true;article.open=true;requestAnimationFrame(()=>article.querySelector('summary')?.focus());}
+}
 if(page==='seite-19'&&query==='meldung=5')requestAnimationFrame(()=>{
  const heading=main.querySelector('[data-l6-entry="5"] h2');
  if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});heading.scrollIntoView({block:'start'});}
@@ -3978,7 +4015,7 @@ main.addEventListener('click',e=>{
 
  if(t.hasAttribute('data-l2-choice')){t.closest('[role="group"]')?.querySelectorAll('[data-l2-choice]').forEach(x=>x.setAttribute('aria-pressed',x===t?'true':'false'));return;}
  if(t.hasAttribute('data-l2-step')){const target=t.closest('[data-bq-page]')?.querySelector('[data-l2-step-key="'+t.dataset.l2Step+'"]');if(target){target.scrollIntoView({block:'start'});const heading=target.querySelector('h2,h3');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}}return;}
- if(l2pages.handle23Click?.(e))return;
+ if(l2pages.handle23Click?.(e)||l2pages.handleL6RouteNotice?.(t))return;
  if(l2groups.some(g=>Object.entries(g).some(([k,f])=>/^handle\d+$/.test(k)&&f(t))))return;
  if(t.dataset.subjectName==='Maths'&&!t.disabled){location.hash='seite-2';return;}
  if(t.hasAttribute('data-open-dummy')){const input=main.querySelector('[data-dummy-address]'),status=main.querySelector('[data-dummy-status]');try{const url=new URL(input.value);if(url.protocol!=='https:')throw Error();dummyAddress=url.href;window.open(url.href,'_blank','noopener,noreferrer');status.textContent='Klickdummy wird geöffnet.';}catch{status.textContent='Bitte eine gültige HTTPS-Adresse eingeben.';}return;}
