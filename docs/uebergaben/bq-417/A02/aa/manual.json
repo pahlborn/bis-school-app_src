@@ -1,0 +1,298 @@
+{
+ "0-390-de": {
+  "errors": [],
+  "focus": {
+   "state": [
+    "de",
+    "mia",
+    null,
+    [
+     "alt",
+     "demo"
+    ],
+    [
+     [
+      "2026-07-31",
+      "2025-08-01"
+     ],
+     [
+      "2026-08-01"
+     ]
+    ]
+   ],
+   "text": "✅ Evaluation übernommen\n4 · Bestätigt\n· Lokal gespeichert · Abgleich ausstehend\n\nWirkt in Big Quest: Time & Numbers · Learning goal\n\nFertig",
+   "attr": [
+    null,
+    null,
+    [
+     [
+      "",
+      null,
+      "Fertig",
+      null
+     ]
+    ],
+    0
+   ]
+  }
+ },
+ "0-1024-de": {
+  "errors": [],
+  "focus": {
+   "state": [
+    "de",
+    "mia",
+    null,
+    [
+     "alt",
+     "demo"
+    ],
+    [
+     [
+      "2026-07-31",
+      "2025-08-01"
+     ],
+     [
+      "2026-08-01"
+     ]
+    ]
+   ],
+   "text": "✅ Evaluation übernommen\n4 · Bestätigt\n· Lokal gespeichert · Abgleich ausstehend\n\nWirkt in Big Quest: Time & Numbers · Learning goal\n\nFertig",
+   "attr": [
+    null,
+    null,
+    [
+     [
+      "",
+      null,
+      "Fertig",
+      null
+     ]
+    ],
+    0
+   ]
+  }
+ },
+ "1-390-de": {
+  "errors": [],
+  "focus": {
+   "state": [
+    "de",
+    "mia",
+    null,
+    [
+     "alt",
+     "demo"
+    ],
+    [
+     [
+      "2026-07-31",
+      "2025-08-01"
+     ],
+     [
+      "2026-08-01"
+     ]
+    ]
+   ],
+   "text": "✅ Evaluation übernommen\n\nWirkt in Big Quest: Time & Numbers · Learning goal\n\nFertig",
+   "attr": [
+    null,
+    null,
+    [
+     [
+      "",
+      null,
+      "Fertig",
+      null
+     ]
+    ],
+    0
+   ]
+  }
+ },
+ "1-1024-de": {
+  "errors": [],
+  "focus": {
+   "state": [
+    "de",
+    "mia",
+    null,
+    [
+     "alt",
+     "demo"
+    ],
+    [
+     [
+      "2026-07-31",
+      "2025-08-01"
+     ],
+     [
+      "2026-08-01"
+     ]
+    ]
+   ],
+   "text": "✅ Evaluation übernommen\n\nWirkt in Big Quest: Time & Numbers · Learning goal\n\nFertig",
+   "attr": [
+    null,
+    null,
+    [
+     [
+      "",
+      null,
+      "Fertig",
+      null
+     ]
+    ],
+    0
+   ]
+  }
+ },
+ "1-1024-en": {
+  "errors": [],
+  "focus": {
+   "state": [
+    "de",
+    "mia",
+    null,
+    [
+     "alt",
+     "demo"
+    ],
+    [
+     [
+      "2026-07-31",
+      "2025-08-01"
+     ],
+     [
+      "2026-08-01"
+     ]
+    ]
+   ],
+   "text": "✅ Evaluation übernommen\n\nWirkt in Big Quest: Time & Numbers · Learning goal\n\nFertig",
+   "attr": [
+    null,
+    null,
+    [
+     [
+      "",
+      null,
+      "Fertig",
+      null
+     ]
+    ],
+    0
+   ]
+  }
+ },
+ "0-1024-en": {
+  "errors": [],
+  "focus": {
+   "state": [
+    "de",
+    "mia",
+    null,
+    [
+     "alt",
+     "demo"
+    ],
+    [
+     [
+      "2026-07-31",
+      "2025-08-01"
+     ],
+     [
+      "2026-08-01"
+     ]
+    ]
+   ],
+   "text": "✅ Evaluation übernommen\n4 · Bestätigt\n· Lokal gespeichert · Abgleich ausstehend\n\nWirkt in Big Quest: Time & Numbers · Learning goal\n\nFertig",
+   "attr": [
+    null,
+    null,
+    [
+     [
+      "",
+      null,
+      "Fertig",
+      null
+     ]
+    ],
+    0
+   ]
+  }
+ },
+ "0-390-en": {
+  "errors": [],
+  "focus": {
+   "state": [
+    "de",
+    "mia",
+    null,
+    [
+     "alt",
+     "demo"
+    ],
+    [
+     [
+      "2026-07-31",
+      "2025-08-01"
+     ],
+     [
+      "2026-08-01"
+     ]
+    ]
+   ],
+   "text": "✅ Evaluation übernommen\n4 · Bestätigt\n· Lokal gespeichert · Abgleich ausstehend\n\nWirkt in Big Quest: Time & Numbers · Learning goal\n\nFertig",
+   "attr": [
+    null,
+    null,
+    [
+     [
+      "",
+      null,
+      "Fertig",
+      null
+     ]
+    ],
+    0
+   ]
+  }
+ },
+ "1-390-en": {
+  "errors": [],
+  "focus": {
+   "state": [
+    "de",
+    "mia",
+    null,
+    [
+     "alt",
+     "demo"
+    ],
+    [
+     [
+      "2026-07-31",
+      "2025-08-01"
+     ],
+     [
+      "2026-08-01"
+     ]
+    ]
+   ],
+   "text": "✅ Evaluation übernommen\n\nWirkt in Big Quest: Time & Numbers · Learning goal\n\nFertig",
+   "attr": [
+    null,
+    null,
+    [
+     [
+      "",
+      null,
+      "Fertig",
+      null
+     ]
+    ],
+    0
+   ]
+  }
+ }
+}
