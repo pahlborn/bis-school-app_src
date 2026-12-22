@@ -1,0 +1,1879 @@
+{
+  "browser": "153.0.8010.0",
+  "clockUtc": "2026-12-16T12:00:00Z",
+  "fixture": {
+    "tasks": [
+      {
+        "day": "2026-10-27",
+        "area": "math",
+        "title": "Synthetic rating",
+        "std": {
+          "M-N1": "C",
+          "M-N4": "C"
+        },
+        "quests": [
+          "numbers",
+          "combos",
+          "wordprob"
+        ],
+        "focusNext": [
+          "numbers"
+        ],
+        "good": {
+          "de": "Synthetische Rückmeldung.",
+          "en": "Synthetic feedback."
+        }
+      }
+    ],
+    "data": {
+      "name": "Mia",
+      "topicRequests": {
+        "elapsed": {
+          "day": "2026-11-26",
+          "at": "2026-11-26T12:00:00Z"
+        }
+      },
+      "locked": [],
+      "ev": {
+        "numbers": [
+          [
+            "2026-11-28",
+            2,
+            1,
+            true
+          ],
+          [
+            "2026-11-28",
+            2,
+            1,
+            true
+          ],
+          [
+            "2026-11-28",
+            2,
+            1,
+            true
+          ],
+          [
+            "2026-11-28",
+            2,
+            1,
+            true
+          ],
+          [
+            "2026-11-28",
+            2,
+            1,
+            true
+          ],
+          [
+            "2026-11-28",
+            2,
+            0,
+            false
+          ],
+          [
+            "2026-12-04",
+            2,
+            1,
+            true
+          ],
+          [
+            "2026-12-04",
+            2,
+            1,
+            true
+          ],
+          [
+            "2026-12-04",
+            2,
+            1,
+            true
+          ],
+          [
+            "2026-12-04",
+            2,
+            1,
+            true
+          ],
+          [
+            "2026-12-04",
+            2,
+            1,
+            true
+          ],
+          [
+            "2026-12-04",
+            2,
+            1,
+            true
+          ]
+        ]
+      },
+      "gaps": {
+        "closed": {
+          "M-N1": {
+            "by": "app",
+            "at": "2026-12-04",
+            "schoolDay": "2026-10-27"
+          }
+        },
+        "hold": {},
+        "active": null,
+        "journey": {
+          "M-N1": {
+            "schoolDay": "2026-10-27",
+            "usedAfter": "",
+            "quests": {
+              "numbers": {
+                "rule": "independent-first.v1",
+                "total": 12,
+                "complete": true,
+                "first": [
+                  {
+                    "ok": true,
+                    "independent": true,
+                    "level": 2
+                  },
+                  {
+                    "ok": true,
+                    "independent": true,
+                    "level": 2
+                  },
+                  {
+                    "ok": true,
+                    "independent": true,
+                    "level": 2
+                  },
+                  {
+                    "ok": true,
+                    "independent": true,
+                    "level": 2
+                  },
+                  {
+                    "ok": true,
+                    "independent": true,
+                    "level": 2
+                  },
+                  {
+                    "ok": false,
+                    "independent": false,
+                    "level": 2
+                  }
+                ],
+                "recent": [
+                  {
+                    "ok": true,
+                    "independent": true,
+                    "level": 2
+                  },
+                  {
+                    "ok": true,
+                    "independent": true,
+                    "level": 2
+                  },
+                  {
+                    "ok": true,
+                    "independent": true,
+                    "level": 2
+                  },
+                  {
+                    "ok": true,
+                    "independent": true,
+                    "level": 2
+                  },
+                  {
+                    "ok": true,
+                    "independent": true,
+                    "level": 2
+                  },
+                  {
+                    "ok": true,
+                    "independent": true,
+                    "level": 2
+                  }
+                ],
+                "checks": [
+                  {
+                    "ok": true,
+                    "independent": true,
+                    "level": 2
+                  },
+                  {
+                    "ok": true,
+                    "independent": true,
+                    "level": 2
+                  },
+                  {
+                    "ok": true,
+                    "independent": true,
+                    "level": 2
+                  },
+                  {
+                    "ok": true,
+                    "independent": true,
+                    "level": 2
+                  },
+                  {
+                    "ok": true,
+                    "independent": true,
+                    "level": 2
+                  },
+                  {
+                    "ok": true,
+                    "independent": true,
+                    "level": 2
+                  }
+                ],
+                "groups": [],
+                "reached": {
+                  "day": "2026-11-28",
+                  "kind": "reached"
+                },
+                "held": {
+                  "day": "2026-12-04",
+                  "rule": "independent-first.v1"
+                }
+              }
+            }
+          }
+        }
+      },
+      "attempts": [
+        {
+          "day": "2026-11-28",
+          "level": 2,
+          "ok": true,
+          "skill": "numbers",
+          "attempt": 1,
+          "qid": "synthetic-0",
+          "help": false
+        },
+        {
+          "day": "2026-11-28",
+          "level": 2,
+          "ok": true,
+          "skill": "numbers",
+          "attempt": 1,
+          "qid": "synthetic-1",
+          "help": false
+        },
+        {
+          "day": "2026-11-28",
+          "level": 2,
+          "ok": true,
+          "skill": "numbers",
+          "attempt": 1,
+          "qid": "synthetic-2",
+          "help": false
+        },
+        {
+          "day": "2026-11-28",
+          "level": 2,
+          "ok": true,
+          "skill": "numbers",
+          "attempt": 1,
+          "qid": "synthetic-3",
+          "help": false
+        },
+        {
+          "day": "2026-11-28",
+          "level": 2,
+          "ok": true,
+          "skill": "numbers",
+          "attempt": 1,
+          "qid": "synthetic-4",
+          "help": false
+        },
+        {
+          "day": "2026-11-28",
+          "level": 2,
+          "ok": false,
+          "skill": "numbers",
+          "attempt": 1,
+          "qid": "synthetic-5",
+          "help": false
+        },
+        {
+          "day": "2026-12-04",
+          "level": 2,
+          "ok": true,
+          "skill": "numbers",
+          "attempt": 1,
+          "qid": "synthetic-6",
+          "help": false
+        },
+        {
+          "day": "2026-12-04",
+          "level": 2,
+          "ok": true,
+          "skill": "numbers",
+          "attempt": 1,
+          "qid": "synthetic-7",
+          "help": false
+        },
+        {
+          "day": "2026-12-04",
+          "level": 2,
+          "ok": true,
+          "skill": "numbers",
+          "attempt": 1,
+          "qid": "synthetic-8",
+          "help": false
+        },
+        {
+          "day": "2026-12-04",
+          "level": 2,
+          "ok": true,
+          "skill": "numbers",
+          "attempt": 1,
+          "qid": "synthetic-9",
+          "help": false
+        },
+        {
+          "day": "2026-12-04",
+          "level": 2,
+          "ok": true,
+          "skill": "numbers",
+          "attempt": 1,
+          "qid": "synthetic-10",
+          "help": false
+        },
+        {
+          "day": "2026-12-04",
+          "level": 2,
+          "ok": true,
+          "skill": "numbers",
+          "attempt": 1,
+          "qid": "synthetic-11",
+          "help": false
+        }
+      ],
+      "due": []
+    }
+  },
+  "cases": {
+    "app-vorher-en-390-regular": {
+      "ax": {
+        "elapsed": {
+          "snapshot": "- button \"Turn on\"",
+          "chromiumName": "Turn on",
+          "visible": "Turn on",
+          "mark": [
+            13,
+            207.078125,
+            86,
+            44
+          ],
+          "rowText": "🔒 Time Passes Elapsed time: how long does it take? Minutes and hours. 📣 Mia said on Nov 26, 2026: “We did this at school!” Turn on Not now Turn on"
+        },
+        "fractions": {
+          "snapshot": "- button \"Turn on\"",
+          "chromiumName": "Turn on",
+          "visible": "Turn on",
+          "mark": [
+            13,
+            62.484375,
+            86,
+            44
+          ],
+          "rowText": "🔒 Fractions Halves, thirds and quarters. Turn on"
+        }
+      },
+      "notice": {
+        "text": "📣 Mia said on Nov 26, 2026: “We did this at school!” Turn on Not now",
+        "buttons": [
+          {
+            "snapshot": "- button \"Turn on\"",
+            "chromiumName": "Turn on",
+            "visible": "Turn on"
+          },
+          {
+            "snapshot": "- button \"Not now\"",
+            "chromiumName": "Not now",
+            "visible": "Not now"
+          }
+        ]
+      },
+      "before": {
+        "locked": true,
+        "unlocked": [],
+        "topicRequests": {
+          "elapsed": {
+            "day": "2026-11-26",
+            "at": "2026-11-26T12:00:00Z"
+          }
+        },
+        "events": [],
+        "eventErrors": [],
+        "child": "🔒Time PassesHow long does it take? Minutes and hours✓ Asked"
+      },
+      "after": {
+        "locked": false,
+        "unlocked": [
+          "elapsed"
+        ],
+        "topicRequests": {},
+        "events": [
+          {
+            "type": "list_set",
+            "payload": {
+              "list": "unlocked",
+              "item": "elapsed",
+              "on": true
+            }
+          },
+          {
+            "type": "topic_resolved",
+            "payload": {
+              "quest": "elapsed",
+              "decision": "enable"
+            }
+          }
+        ],
+        "eventErrors": []
+      },
+      "confirmation": "✓ Time Passes is available and now appears with the open quests. Undo",
+      "undoName": "- button \"Undo\"",
+      "restored": {
+        "locked": true,
+        "unlocked": [],
+        "topicRequests": {},
+        "events": [
+          {
+            "type": "list_set",
+            "payload": {
+              "list": "unlocked",
+              "item": "elapsed",
+              "on": true
+            }
+          },
+          {
+            "type": "topic_resolved",
+            "payload": {
+              "quest": "elapsed",
+              "decision": "enable"
+            }
+          },
+          {
+            "type": "list_set",
+            "payload": {
+              "list": "locked",
+              "item": "elapsed",
+              "on": true
+            }
+          },
+          {
+            "type": "list_set",
+            "payload": {
+              "list": "unlocked",
+              "item": "elapsed",
+              "on": false
+            }
+          }
+        ],
+        "eventErrors": [],
+        "child": "🔒Time PassesHow long does it take? Minutes and hoursWe did this at school!"
+      },
+      "status": "OK"
+    },
+    "app-vorher-en-1024-regular": {
+      "ax": {
+        "elapsed": {
+          "snapshot": "- button \"Turn on\"",
+          "chromiumName": "Turn on",
+          "visible": "Turn on",
+          "mark": [
+            687,
+            39.09375,
+            86,
+            44
+          ],
+          "rowText": "🔒 Time Passes Elapsed time: how long does it take? Minutes and hours. 📣 Mia said on Nov 26, 2026: “We did this at school!” Turn on Not now Turn on"
+        },
+        "fractions": {
+          "snapshot": "- button \"Turn on\"",
+          "chromiumName": "Turn on",
+          "visible": "Turn on",
+          "mark": [
+            687,
+            9,
+            86,
+            44
+          ],
+          "rowText": "🔒 Fractions Halves, thirds and quarters. Turn on"
+        }
+      },
+      "notice": {
+        "text": "📣 Mia said on Nov 26, 2026: “We did this at school!” Turn on Not now",
+        "buttons": [
+          {
+            "snapshot": "- button \"Turn on\"",
+            "chromiumName": "Turn on",
+            "visible": "Turn on"
+          },
+          {
+            "snapshot": "- button \"Not now\"",
+            "chromiumName": "Not now",
+            "visible": "Not now"
+          }
+        ]
+      },
+      "before": {
+        "locked": true,
+        "unlocked": [],
+        "topicRequests": {
+          "elapsed": {
+            "day": "2026-11-26",
+            "at": "2026-11-26T12:00:00Z"
+          }
+        },
+        "events": [],
+        "eventErrors": [],
+        "child": "🔒Time PassesHow long does it take? Minutes and hours✓ Asked"
+      },
+      "after": {
+        "locked": false,
+        "unlocked": [
+          "elapsed"
+        ],
+        "topicRequests": {},
+        "events": [
+          {
+            "type": "list_set",
+            "payload": {
+              "list": "unlocked",
+              "item": "elapsed",
+              "on": true
+            }
+          },
+          {
+            "type": "topic_resolved",
+            "payload": {
+              "quest": "elapsed",
+              "decision": "enable"
+            }
+          }
+        ],
+        "eventErrors": []
+      },
+      "confirmation": "✓ Time Passes is available and now appears with the open quests. Undo",
+      "undoName": "- button \"Undo\"",
+      "restored": {
+        "locked": true,
+        "unlocked": [],
+        "topicRequests": {},
+        "events": [
+          {
+            "type": "list_set",
+            "payload": {
+              "list": "unlocked",
+              "item": "elapsed",
+              "on": true
+            }
+          },
+          {
+            "type": "topic_resolved",
+            "payload": {
+              "quest": "elapsed",
+              "decision": "enable"
+            }
+          },
+          {
+            "type": "list_set",
+            "payload": {
+              "list": "locked",
+              "item": "elapsed",
+              "on": true
+            }
+          },
+          {
+            "type": "list_set",
+            "payload": {
+              "list": "unlocked",
+              "item": "elapsed",
+              "on": false
+            }
+          }
+        ],
+        "eventErrors": [],
+        "child": "🔒Time PassesHow long does it take? Minutes and hoursWe did this at school!"
+      },
+      "status": "OK"
+    },
+    "app-vorher-de-390-regular": {
+      "ax": {
+        "elapsed": {
+          "snapshot": "- button \"Freigeben\"",
+          "chromiumName": "Freigeben",
+          "visible": "Freigeben",
+          "mark": [
+            13,
+            207.078125,
+            105,
+            44
+          ],
+          "rowText": "🔒 Time Passes Zeitspannen: Wie lange dauert es? Minuten und Stunden. 📣 Mia meldet am 26.11.2026: „We did this at school!“ Freigeben Nicht jetzt Freigeben"
+        },
+        "fractions": {
+          "snapshot": "- button \"Freigeben\"",
+          "chromiumName": "Freigeben",
+          "visible": "Freigeben",
+          "mark": [
+            13,
+            62.484375,
+            105,
+            44
+          ],
+          "rowText": "🔒 Fractions Halbe, Drittel und Viertel. Freigeben"
+        }
+      },
+      "notice": {
+        "text": "📣 Mia meldet am 26.11.2026: „We did this at school!“ Freigeben Nicht jetzt",
+        "buttons": [
+          {
+            "snapshot": "- button \"Freigeben\"",
+            "chromiumName": "Freigeben",
+            "visible": "Freigeben"
+          },
+          {
+            "snapshot": "- button \"Nicht jetzt\"",
+            "chromiumName": "Nicht jetzt",
+            "visible": "Nicht jetzt"
+          }
+        ]
+      },
+      "before": {
+        "locked": true,
+        "unlocked": [],
+        "topicRequests": {
+          "elapsed": {
+            "day": "2026-11-26",
+            "at": "2026-11-26T12:00:00Z"
+          }
+        },
+        "events": [],
+        "eventErrors": [],
+        "child": "🔒Time PassesHow long does it take? Minutes and hours✓ Asked"
+      },
+      "after": {
+        "locked": false,
+        "unlocked": [
+          "elapsed"
+        ],
+        "topicRequests": {},
+        "events": [
+          {
+            "type": "list_set",
+            "payload": {
+              "list": "unlocked",
+              "item": "elapsed",
+              "on": true
+            }
+          },
+          {
+            "type": "topic_resolved",
+            "payload": {
+              "quest": "elapsed",
+              "decision": "enable"
+            }
+          }
+        ],
+        "eventErrors": []
+      },
+      "confirmation": "✓ Time Passes ist freigegeben und steht jetzt bei den offenen Quests von Mia. Rückgängig",
+      "undoName": "- button \"Rückgängig\"",
+      "restored": {
+        "locked": true,
+        "unlocked": [],
+        "topicRequests": {},
+        "events": [
+          {
+            "type": "list_set",
+            "payload": {
+              "list": "unlocked",
+              "item": "elapsed",
+              "on": true
+            }
+          },
+          {
+            "type": "topic_resolved",
+            "payload": {
+              "quest": "elapsed",
+              "decision": "enable"
+            }
+          },
+          {
+            "type": "list_set",
+            "payload": {
+              "list": "locked",
+              "item": "elapsed",
+              "on": true
+            }
+          },
+          {
+            "type": "list_set",
+            "payload": {
+              "list": "unlocked",
+              "item": "elapsed",
+              "on": false
+            }
+          }
+        ],
+        "eventErrors": [],
+        "child": "🔒Time PassesHow long does it take? Minutes and hoursWe did this at school!"
+      },
+      "status": "OK"
+    },
+    "app-vorher-de-1024-regular": {
+      "ax": {
+        "elapsed": {
+          "snapshot": "- button \"Freigeben\"",
+          "chromiumName": "Freigeben",
+          "visible": "Freigeben",
+          "mark": [
+            668,
+            39.09375,
+            105,
+            44
+          ],
+          "rowText": "🔒 Time Passes Zeitspannen: Wie lange dauert es? Minuten und Stunden. 📣 Mia meldet am 26.11.2026: „We did this at school!“ Freigeben Nicht jetzt Freigeben"
+        },
+        "fractions": {
+          "snapshot": "- button \"Freigeben\"",
+          "chromiumName": "Freigeben",
+          "visible": "Freigeben",
+          "mark": [
+            668,
+            9,
+            105,
+            44
+          ],
+          "rowText": "🔒 Fractions Halbe, Drittel und Viertel. Freigeben"
+        }
+      },
+      "notice": {
+        "text": "📣 Mia meldet am 26.11.2026: „We did this at school!“ Freigeben Nicht jetzt",
+        "buttons": [
+          {
+            "snapshot": "- button \"Freigeben\"",
+            "chromiumName": "Freigeben",
+            "visible": "Freigeben"
+          },
+          {
+            "snapshot": "- button \"Nicht jetzt\"",
+            "chromiumName": "Nicht jetzt",
+            "visible": "Nicht jetzt"
+          }
+        ]
+      },
+      "before": {
+        "locked": true,
+        "unlocked": [],
+        "topicRequests": {
+          "elapsed": {
+            "day": "2026-11-26",
+            "at": "2026-11-26T12:00:00Z"
+          }
+        },
+        "events": [],
+        "eventErrors": [],
+        "child": "🔒Time PassesHow long does it take? Minutes and hours✓ Asked"
+      },
+      "after": {
+        "locked": false,
+        "unlocked": [
+          "elapsed"
+        ],
+        "topicRequests": {},
+        "events": [
+          {
+            "type": "list_set",
+            "payload": {
+              "list": "unlocked",
+              "item": "elapsed",
+              "on": true
+            }
+          },
+          {
+            "type": "topic_resolved",
+            "payload": {
+              "quest": "elapsed",
+              "decision": "enable"
+            }
+          }
+        ],
+        "eventErrors": []
+      },
+      "confirmation": "✓ Time Passes ist freigegeben und steht jetzt bei den offenen Quests von Mia. Rückgängig",
+      "undoName": "- button \"Rückgängig\"",
+      "restored": {
+        "locked": true,
+        "unlocked": [],
+        "topicRequests": {},
+        "events": [
+          {
+            "type": "list_set",
+            "payload": {
+              "list": "unlocked",
+              "item": "elapsed",
+              "on": true
+            }
+          },
+          {
+            "type": "topic_resolved",
+            "payload": {
+              "quest": "elapsed",
+              "decision": "enable"
+            }
+          },
+          {
+            "type": "list_set",
+            "payload": {
+              "list": "locked",
+              "item": "elapsed",
+              "on": true
+            }
+          },
+          {
+            "type": "list_set",
+            "payload": {
+              "list": "unlocked",
+              "item": "elapsed",
+              "on": false
+            }
+          }
+        ],
+        "eventErrors": [],
+        "child": "🔒Time PassesHow long does it take? Minutes and hoursWe did this at school!"
+      },
+      "status": "OK"
+    },
+    "app-vorher-en-390-enable": {
+      "before": {
+        "locked": true,
+        "unlocked": [],
+        "topicRequests": {
+          "elapsed": {
+            "day": "2026-11-26",
+            "at": "2026-11-26T12:00:00Z"
+          }
+        },
+        "events": [],
+        "eventErrors": [],
+        "child": "🔒Time PassesHow long does it take? Minutes and hours✓ Asked"
+      },
+      "after": {
+        "locked": false,
+        "unlocked": [
+          "elapsed"
+        ],
+        "topicRequests": {},
+        "events": [
+          {
+            "type": "list_set",
+            "payload": {
+              "list": "unlocked",
+              "item": "elapsed",
+              "on": true
+            }
+          },
+          {
+            "type": "topic_resolved",
+            "payload": {
+              "quest": "elapsed",
+              "decision": "enable"
+            }
+          }
+        ],
+        "eventErrors": []
+      },
+      "confirmation": "✓ Time Passes is available and now appears with the open quests. Undo",
+      "undoName": "- button \"Undo\"",
+      "restored": {
+        "locked": true,
+        "unlocked": [],
+        "topicRequests": {},
+        "events": [
+          {
+            "type": "list_set",
+            "payload": {
+              "list": "unlocked",
+              "item": "elapsed",
+              "on": true
+            }
+          },
+          {
+            "type": "topic_resolved",
+            "payload": {
+              "quest": "elapsed",
+              "decision": "enable"
+            }
+          },
+          {
+            "type": "list_set",
+            "payload": {
+              "list": "locked",
+              "item": "elapsed",
+              "on": true
+            }
+          },
+          {
+            "type": "list_set",
+            "payload": {
+              "list": "unlocked",
+              "item": "elapsed",
+              "on": false
+            }
+          }
+        ],
+        "eventErrors": [],
+        "child": "🔒Time PassesHow long does it take? Minutes and hoursWe did this at school!"
+      },
+      "status": "OK"
+    },
+    "app-vorher-en-390-notnow": {
+      "before": {
+        "locked": true,
+        "unlocked": [],
+        "topicRequests": {
+          "elapsed": {
+            "day": "2026-11-26",
+            "at": "2026-11-26T12:00:00Z"
+          }
+        },
+        "events": [],
+        "eventErrors": [],
+        "child": "🔒Time PassesHow long does it take? Minutes and hours✓ Asked"
+      },
+      "after": {
+        "locked": true,
+        "unlocked": [],
+        "topicRequests": {},
+        "events": [
+          {
+            "type": "topic_resolved",
+            "payload": {
+              "quest": "elapsed",
+              "decision": "notnow"
+            }
+          }
+        ],
+        "eventErrors": [],
+        "child": "🔒Time PassesHow long does it take? Minutes and hoursWe did this at school!"
+      },
+      "status": "OK"
+    },
+    "app-nachher-en-390-regular": {
+      "ax": {
+        "elapsed": {
+          "snapshot": "- 'button \"Turn on: Time Passes\"': Turn on",
+          "chromiumName": "Turn on: Time Passes",
+          "visible": "Turn on",
+          "mark": [
+            13,
+            207.078125,
+            86,
+            44
+          ],
+          "rowText": "🔒 Time Passes Elapsed time: how long does it take? Minutes and hours. 📣 Mia said on Nov 26, 2026: “We did this at school!” Turn on Not now Turn on"
+        },
+        "fractions": {
+          "snapshot": "- 'button \"Turn on: Fractions\"': Turn on",
+          "chromiumName": "Turn on: Fractions",
+          "visible": "Turn on",
+          "mark": [
+            13,
+            62.484375,
+            86,
+            44
+          ],
+          "rowText": "🔒 Fractions Halves, thirds and quarters. Turn on"
+        }
+      },
+      "notice": {
+        "text": "📣 Mia said on Nov 26, 2026: “We did this at school!” Turn on Not now",
+        "buttons": [
+          {
+            "snapshot": "- button \"Turn on\"",
+            "chromiumName": "Turn on",
+            "visible": "Turn on"
+          },
+          {
+            "snapshot": "- button \"Not now\"",
+            "chromiumName": "Not now",
+            "visible": "Not now"
+          }
+        ]
+      },
+      "before": {
+        "locked": true,
+        "unlocked": [],
+        "topicRequests": {
+          "elapsed": {
+            "day": "2026-11-26",
+            "at": "2026-11-26T12:00:00Z"
+          }
+        },
+        "events": [],
+        "eventErrors": [],
+        "child": "🔒Time PassesHow long does it take? Minutes and hours✓ Asked"
+      },
+      "after": {
+        "locked": false,
+        "unlocked": [
+          "elapsed"
+        ],
+        "topicRequests": {},
+        "events": [
+          {
+            "type": "list_set",
+            "payload": {
+              "list": "unlocked",
+              "item": "elapsed",
+              "on": true
+            }
+          },
+          {
+            "type": "topic_resolved",
+            "payload": {
+              "quest": "elapsed",
+              "decision": "enable"
+            }
+          }
+        ],
+        "eventErrors": []
+      },
+      "confirmation": "✓ Time Passes is available and now appears with the open quests. Undo",
+      "undoName": "- button \"Undo\"",
+      "restored": {
+        "locked": true,
+        "unlocked": [],
+        "topicRequests": {},
+        "events": [
+          {
+            "type": "list_set",
+            "payload": {
+              "list": "unlocked",
+              "item": "elapsed",
+              "on": true
+            }
+          },
+          {
+            "type": "topic_resolved",
+            "payload": {
+              "quest": "elapsed",
+              "decision": "enable"
+            }
+          },
+          {
+            "type": "list_set",
+            "payload": {
+              "list": "locked",
+              "item": "elapsed",
+              "on": true
+            }
+          },
+          {
+            "type": "list_set",
+            "payload": {
+              "list": "unlocked",
+              "item": "elapsed",
+              "on": false
+            }
+          }
+        ],
+        "eventErrors": [],
+        "child": "🔒Time PassesHow long does it take? Minutes and hoursWe did this at school!"
+      },
+      "status": "OK"
+    },
+    "app-nachher-en-1024-regular": {
+      "ax": {
+        "elapsed": {
+          "snapshot": "- 'button \"Turn on: Time Passes\"': Turn on",
+          "chromiumName": "Turn on: Time Passes",
+          "visible": "Turn on",
+          "mark": [
+            687,
+            39.09375,
+            86,
+            44
+          ],
+          "rowText": "🔒 Time Passes Elapsed time: how long does it take? Minutes and hours. 📣 Mia said on Nov 26, 2026: “We did this at school!” Turn on Not now Turn on"
+        },
+        "fractions": {
+          "snapshot": "- 'button \"Turn on: Fractions\"': Turn on",
+          "chromiumName": "Turn on: Fractions",
+          "visible": "Turn on",
+          "mark": [
+            687,
+            9,
+            86,
+            44
+          ],
+          "rowText": "🔒 Fractions Halves, thirds and quarters. Turn on"
+        }
+      },
+      "notice": {
+        "text": "📣 Mia said on Nov 26, 2026: “We did this at school!” Turn on Not now",
+        "buttons": [
+          {
+            "snapshot": "- button \"Turn on\"",
+            "chromiumName": "Turn on",
+            "visible": "Turn on"
+          },
+          {
+            "snapshot": "- button \"Not now\"",
+            "chromiumName": "Not now",
+            "visible": "Not now"
+          }
+        ]
+      },
+      "before": {
+        "locked": true,
+        "unlocked": [],
+        "topicRequests": {
+          "elapsed": {
+            "day": "2026-11-26",
+            "at": "2026-11-26T12:00:00Z"
+          }
+        },
+        "events": [],
+        "eventErrors": [],
+        "child": "🔒Time PassesHow long does it take? Minutes and hours✓ Asked"
+      },
+      "after": {
+        "locked": false,
+        "unlocked": [
+          "elapsed"
+        ],
+        "topicRequests": {},
+        "events": [
+          {
+            "type": "list_set",
+            "payload": {
+              "list": "unlocked",
+              "item": "elapsed",
+              "on": true
+            }
+          },
+          {
+            "type": "topic_resolved",
+            "payload": {
+              "quest": "elapsed",
+              "decision": "enable"
+            }
+          }
+        ],
+        "eventErrors": []
+      },
+      "confirmation": "✓ Time Passes is available and now appears with the open quests. Undo",
+      "undoName": "- button \"Undo\"",
+      "restored": {
+        "locked": true,
+        "unlocked": [],
+        "topicRequests": {},
+        "events": [
+          {
+            "type": "list_set",
+            "payload": {
+              "list": "unlocked",
+              "item": "elapsed",
+              "on": true
+            }
+          },
+          {
+            "type": "topic_resolved",
+            "payload": {
+              "quest": "elapsed",
+              "decision": "enable"
+            }
+          },
+          {
+            "type": "list_set",
+            "payload": {
+              "list": "locked",
+              "item": "elapsed",
+              "on": true
+            }
+          },
+          {
+            "type": "list_set",
+            "payload": {
+              "list": "unlocked",
+              "item": "elapsed",
+              "on": false
+            }
+          }
+        ],
+        "eventErrors": [],
+        "child": "🔒Time PassesHow long does it take? Minutes and hoursWe did this at school!"
+      },
+      "status": "OK"
+    },
+    "app-nachher-de-390-regular": {
+      "ax": {
+        "elapsed": {
+          "snapshot": "- 'button \"Freigeben: Time Passes\"': Freigeben",
+          "chromiumName": "Freigeben: Time Passes",
+          "visible": "Freigeben",
+          "mark": [
+            13,
+            207.078125,
+            105,
+            44
+          ],
+          "rowText": "🔒 Time Passes Zeitspannen: Wie lange dauert es? Minuten und Stunden. 📣 Mia meldet am 26.11.2026: „We did this at school!“ Freigeben Nicht jetzt Freigeben"
+        },
+        "fractions": {
+          "snapshot": "- 'button \"Freigeben: Fractions\"': Freigeben",
+          "chromiumName": "Freigeben: Fractions",
+          "visible": "Freigeben",
+          "mark": [
+            13,
+            62.484375,
+            105,
+            44
+          ],
+          "rowText": "🔒 Fractions Halbe, Drittel und Viertel. Freigeben"
+        }
+      },
+      "notice": {
+        "text": "📣 Mia meldet am 26.11.2026: „We did this at school!“ Freigeben Nicht jetzt",
+        "buttons": [
+          {
+            "snapshot": "- button \"Freigeben\"",
+            "chromiumName": "Freigeben",
+            "visible": "Freigeben"
+          },
+          {
+            "snapshot": "- button \"Nicht jetzt\"",
+            "chromiumName": "Nicht jetzt",
+            "visible": "Nicht jetzt"
+          }
+        ]
+      },
+      "before": {
+        "locked": true,
+        "unlocked": [],
+        "topicRequests": {
+          "elapsed": {
+            "day": "2026-11-26",
+            "at": "2026-11-26T12:00:00Z"
+          }
+        },
+        "events": [],
+        "eventErrors": [],
+        "child": "🔒Time PassesHow long does it take? Minutes and hours✓ Asked"
+      },
+      "after": {
+        "locked": false,
+        "unlocked": [
+          "elapsed"
+        ],
+        "topicRequests": {},
+        "events": [
+          {
+            "type": "list_set",
+            "payload": {
+              "list": "unlocked",
+              "item": "elapsed",
+              "on": true
+            }
+          },
+          {
+            "type": "topic_resolved",
+            "payload": {
+              "quest": "elapsed",
+              "decision": "enable"
+            }
+          }
+        ],
+        "eventErrors": []
+      },
+      "confirmation": "✓ Time Passes ist freigegeben und steht jetzt bei den offenen Quests von Mia. Rückgängig",
+      "undoName": "- button \"Rückgängig\"",
+      "restored": {
+        "locked": true,
+        "unlocked": [],
+        "topicRequests": {},
+        "events": [
+          {
+            "type": "list_set",
+            "payload": {
+              "list": "unlocked",
+              "item": "elapsed",
+              "on": true
+            }
+          },
+          {
+            "type": "topic_resolved",
+            "payload": {
+              "quest": "elapsed",
+              "decision": "enable"
+            }
+          },
+          {
+            "type": "list_set",
+            "payload": {
+              "list": "locked",
+              "item": "elapsed",
+              "on": true
+            }
+          },
+          {
+            "type": "list_set",
+            "payload": {
+              "list": "unlocked",
+              "item": "elapsed",
+              "on": false
+            }
+          }
+        ],
+        "eventErrors": [],
+        "child": "🔒Time PassesHow long does it take? Minutes and hoursWe did this at school!"
+      },
+      "status": "OK"
+    },
+    "app-nachher-de-1024-regular": {
+      "ax": {
+        "elapsed": {
+          "snapshot": "- 'button \"Freigeben: Time Passes\"': Freigeben",
+          "chromiumName": "Freigeben: Time Passes",
+          "visible": "Freigeben",
+          "mark": [
+            668,
+            39.09375,
+            105,
+            44
+          ],
+          "rowText": "🔒 Time Passes Zeitspannen: Wie lange dauert es? Minuten und Stunden. 📣 Mia meldet am 26.11.2026: „We did this at school!“ Freigeben Nicht jetzt Freigeben"
+        },
+        "fractions": {
+          "snapshot": "- 'button \"Freigeben: Fractions\"': Freigeben",
+          "chromiumName": "Freigeben: Fractions",
+          "visible": "Freigeben",
+          "mark": [
+            668,
+            9,
+            105,
+            44
+          ],
+          "rowText": "🔒 Fractions Halbe, Drittel und Viertel. Freigeben"
+        }
+      },
+      "notice": {
+        "text": "📣 Mia meldet am 26.11.2026: „We did this at school!“ Freigeben Nicht jetzt",
+        "buttons": [
+          {
+            "snapshot": "- button \"Freigeben\"",
+            "chromiumName": "Freigeben",
+            "visible": "Freigeben"
+          },
+          {
+            "snapshot": "- button \"Nicht jetzt\"",
+            "chromiumName": "Nicht jetzt",
+            "visible": "Nicht jetzt"
+          }
+        ]
+      },
+      "before": {
+        "locked": true,
+        "unlocked": [],
+        "topicRequests": {
+          "elapsed": {
+            "day": "2026-11-26",
+            "at": "2026-11-26T12:00:00Z"
+          }
+        },
+        "events": [],
+        "eventErrors": [],
+        "child": "🔒Time PassesHow long does it take? Minutes and hours✓ Asked"
+      },
+      "after": {
+        "locked": false,
+        "unlocked": [
+          "elapsed"
+        ],
+        "topicRequests": {},
+        "events": [
+          {
+            "type": "list_set",
+            "payload": {
+              "list": "unlocked",
+              "item": "elapsed",
+              "on": true
+            }
+          },
+          {
+            "type": "topic_resolved",
+            "payload": {
+              "quest": "elapsed",
+              "decision": "enable"
+            }
+          }
+        ],
+        "eventErrors": []
+      },
+      "confirmation": "✓ Time Passes ist freigegeben und steht jetzt bei den offenen Quests von Mia. Rückgängig",
+      "undoName": "- button \"Rückgängig\"",
+      "restored": {
+        "locked": true,
+        "unlocked": [],
+        "topicRequests": {},
+        "events": [
+          {
+            "type": "list_set",
+            "payload": {
+              "list": "unlocked",
+              "item": "elapsed",
+              "on": true
+            }
+          },
+          {
+            "type": "topic_resolved",
+            "payload": {
+              "quest": "elapsed",
+              "decision": "enable"
+            }
+          },
+          {
+            "type": "list_set",
+            "payload": {
+              "list": "locked",
+              "item": "elapsed",
+              "on": true
+            }
+          },
+          {
+            "type": "list_set",
+            "payload": {
+              "list": "unlocked",
+              "item": "elapsed",
+              "on": false
+            }
+          }
+        ],
+        "eventErrors": [],
+        "child": "🔒Time PassesHow long does it take? Minutes and hoursWe did this at school!"
+      },
+      "status": "OK"
+    },
+    "app-nachher-en-390-enable": {
+      "before": {
+        "locked": true,
+        "unlocked": [],
+        "topicRequests": {
+          "elapsed": {
+            "day": "2026-11-26",
+            "at": "2026-11-26T12:00:00Z"
+          }
+        },
+        "events": [],
+        "eventErrors": [],
+        "child": "🔒Time PassesHow long does it take? Minutes and hours✓ Asked"
+      },
+      "after": {
+        "locked": false,
+        "unlocked": [
+          "elapsed"
+        ],
+        "topicRequests": {},
+        "events": [
+          {
+            "type": "list_set",
+            "payload": {
+              "list": "unlocked",
+              "item": "elapsed",
+              "on": true
+            }
+          },
+          {
+            "type": "topic_resolved",
+            "payload": {
+              "quest": "elapsed",
+              "decision": "enable"
+            }
+          }
+        ],
+        "eventErrors": []
+      },
+      "confirmation": "✓ Time Passes is available and now appears with the open quests. Undo",
+      "undoName": "- button \"Undo\"",
+      "restored": {
+        "locked": true,
+        "unlocked": [],
+        "topicRequests": {},
+        "events": [
+          {
+            "type": "list_set",
+            "payload": {
+              "list": "unlocked",
+              "item": "elapsed",
+              "on": true
+            }
+          },
+          {
+            "type": "topic_resolved",
+            "payload": {
+              "quest": "elapsed",
+              "decision": "enable"
+            }
+          },
+          {
+            "type": "list_set",
+            "payload": {
+              "list": "locked",
+              "item": "elapsed",
+              "on": true
+            }
+          },
+          {
+            "type": "list_set",
+            "payload": {
+              "list": "unlocked",
+              "item": "elapsed",
+              "on": false
+            }
+          }
+        ],
+        "eventErrors": [],
+        "child": "🔒Time PassesHow long does it take? Minutes and hoursWe did this at school!"
+      },
+      "status": "OK"
+    },
+    "app-nachher-en-390-notnow": {
+      "before": {
+        "locked": true,
+        "unlocked": [],
+        "topicRequests": {
+          "elapsed": {
+            "day": "2026-11-26",
+            "at": "2026-11-26T12:00:00Z"
+          }
+        },
+        "events": [],
+        "eventErrors": [],
+        "child": "🔒Time PassesHow long does it take? Minutes and hours✓ Asked"
+      },
+      "after": {
+        "locked": true,
+        "unlocked": [],
+        "topicRequests": {},
+        "events": [
+          {
+            "type": "topic_resolved",
+            "payload": {
+              "quest": "elapsed",
+              "decision": "notnow"
+            }
+          }
+        ],
+        "eventErrors": [],
+        "child": "🔒Time PassesHow long does it take? Minutes and hoursWe did this at school!"
+      },
+      "status": "OK"
+    },
+    "sg-vorher-en-390-regular": {
+      "ax": {
+        "elapsed": {
+          "snapshot": "- 'button \"Freigeben: Time Passes\"': Turn on",
+          "chromiumName": "Freigeben: Time Passes",
+          "visible": "Turn on",
+          "mark": [
+            13,
+            132.46875,
+            78,
+            44
+          ],
+          "rowText": "🔒 Time Passes Elapsed time: how long does it take? Minutes and hours. Mia: „We did this at school!“ · 26.11. Turn on"
+        },
+        "fractions": {
+          "snapshot": "- 'button \"Freigeben: Fractions\"': Turn on",
+          "chromiumName": "Freigeben: Fractions",
+          "visible": "Turn on",
+          "mark": [
+            13,
+            62.484375,
+            78,
+            44
+          ],
+          "rowText": "🔒 Fractions Halves, thirds and quarters. Turn on"
+        }
+      },
+      "notice": {
+        "text": "Mia: „We did this at school!“ · 26.11.",
+        "buttons": []
+      },
+      "confirmation": "✓ Time Passes is available and now appears with the open quests. Undo",
+      "undoName": "- button \"Undo\"",
+      "restored": true,
+      "status": "OK"
+    },
+    "sg-vorher-en-1024-regular": {
+      "ax": {
+        "elapsed": {
+          "snapshot": "- 'button \"Freigeben: Time Passes\"': Turn on",
+          "chromiumName": "Freigeben: Time Passes",
+          "visible": "Turn on",
+          "mark": [
+            827,
+            24.15625,
+            78,
+            44
+          ],
+          "rowText": "🔒 Time Passes Elapsed time: how long does it take? Minutes and hours. Mia: „We did this at school!“ · 26.11. Turn on"
+        },
+        "fractions": {
+          "snapshot": "- 'button \"Freigeben: Fractions\"': Turn on",
+          "chromiumName": "Freigeben: Fractions",
+          "visible": "Turn on",
+          "mark": [
+            827,
+            9,
+            78,
+            44
+          ],
+          "rowText": "🔒 Fractions Halves, thirds and quarters. Turn on"
+        }
+      },
+      "notice": {
+        "text": "Mia: „We did this at school!“ · 26.11.",
+        "buttons": []
+      },
+      "confirmation": "✓ Time Passes is available and now appears with the open quests. Undo",
+      "undoName": "- button \"Undo\"",
+      "restored": true,
+      "status": "OK"
+    },
+    "sg-vorher-de-390-regular": {
+      "ax": {
+        "elapsed": {
+          "snapshot": "- 'button \"Freigeben: Time Passes\"': Freigeben",
+          "chromiumName": "Freigeben: Time Passes",
+          "visible": "Freigeben",
+          "mark": [
+            13,
+            132.46875,
+            96,
+            44
+          ],
+          "rowText": "🔒 Time Passes Zeitspannen: Wie lange dauert es? Minuten und Stunden. Mia: „We did this at school!“ · 26.11. Freigeben"
+        },
+        "fractions": {
+          "snapshot": "- 'button \"Freigeben: Fractions\"': Freigeben",
+          "chromiumName": "Freigeben: Fractions",
+          "visible": "Freigeben",
+          "mark": [
+            13,
+            62.484375,
+            96,
+            44
+          ],
+          "rowText": "🔒 Fractions Halbe, Drittel und Viertel. Freigeben"
+        }
+      },
+      "notice": {
+        "text": "Mia: „We did this at school!“ · 26.11.",
+        "buttons": []
+      },
+      "confirmation": "✓ Time Passes ist freigegeben und steht jetzt bei den offenen Quests von Mia. Rückgängig",
+      "undoName": "- button \"Rückgängig\"",
+      "restored": true,
+      "status": "OK"
+    },
+    "sg-vorher-de-1024-regular": {
+      "ax": {
+        "elapsed": {
+          "snapshot": "- 'button \"Freigeben: Time Passes\"': Freigeben",
+          "chromiumName": "Freigeben: Time Passes",
+          "visible": "Freigeben",
+          "mark": [
+            809,
+            24.15625,
+            96,
+            44
+          ],
+          "rowText": "🔒 Time Passes Zeitspannen: Wie lange dauert es? Minuten und Stunden. Mia: „We did this at school!“ · 26.11. Freigeben"
+        },
+        "fractions": {
+          "snapshot": "- 'button \"Freigeben: Fractions\"': Freigeben",
+          "chromiumName": "Freigeben: Fractions",
+          "visible": "Freigeben",
+          "mark": [
+            809,
+            9,
+            96,
+            44
+          ],
+          "rowText": "🔒 Fractions Halbe, Drittel und Viertel. Freigeben"
+        }
+      },
+      "notice": {
+        "text": "Mia: „We did this at school!“ · 26.11.",
+        "buttons": []
+      },
+      "confirmation": "✓ Time Passes ist freigegeben und steht jetzt bei den offenen Quests von Mia. Rückgängig",
+      "undoName": "- button \"Rückgängig\"",
+      "restored": true,
+      "status": "OK"
+    },
+    "sg-nachher-en-390-regular": {
+      "ax": {
+        "elapsed": {
+          "snapshot": "- 'button \"Turn on: Time Passes\"': Turn on",
+          "chromiumName": "Turn on: Time Passes",
+          "visible": "Turn on",
+          "mark": [
+            13,
+            132.46875,
+            78,
+            44
+          ],
+          "rowText": "🔒 Time Passes Elapsed time: how long does it take? Minutes and hours. Mia: „We did this at school!“ · 26.11. Turn on"
+        },
+        "fractions": {
+          "snapshot": "- 'button \"Turn on: Fractions\"': Turn on",
+          "chromiumName": "Turn on: Fractions",
+          "visible": "Turn on",
+          "mark": [
+            13,
+            62.484375,
+            78,
+            44
+          ],
+          "rowText": "🔒 Fractions Halves, thirds and quarters. Turn on"
+        }
+      },
+      "notice": {
+        "text": "Mia: „We did this at school!“ · 26.11.",
+        "buttons": []
+      },
+      "confirmation": "✓ Time Passes is available and now appears with the open quests. Undo",
+      "undoName": "- button \"Undo\"",
+      "restored": true,
+      "status": "OK"
+    },
+    "sg-nachher-en-1024-regular": {
+      "ax": {
+        "elapsed": {
+          "snapshot": "- 'button \"Turn on: Time Passes\"': Turn on",
+          "chromiumName": "Turn on: Time Passes",
+          "visible": "Turn on",
+          "mark": [
+            827,
+            24.15625,
+            78,
+            44
+          ],
+          "rowText": "🔒 Time Passes Elapsed time: how long does it take? Minutes and hours. Mia: „We did this at school!“ · 26.11. Turn on"
+        },
+        "fractions": {
+          "snapshot": "- 'button \"Turn on: Fractions\"': Turn on",
+          "chromiumName": "Turn on: Fractions",
+          "visible": "Turn on",
+          "mark": [
+            827,
+            9,
+            78,
+            44
+          ],
+          "rowText": "🔒 Fractions Halves, thirds and quarters. Turn on"
+        }
+      },
+      "notice": {
+        "text": "Mia: „We did this at school!“ · 26.11.",
+        "buttons": []
+      },
+      "confirmation": "✓ Time Passes is available and now appears with the open quests. Undo",
+      "undoName": "- button \"Undo\"",
+      "restored": true,
+      "status": "OK"
+    },
+    "sg-nachher-de-390-regular": {
+      "ax": {
+        "elapsed": {
+          "snapshot": "- 'button \"Freigeben: Time Passes\"': Freigeben",
+          "chromiumName": "Freigeben: Time Passes",
+          "visible": "Freigeben",
+          "mark": [
+            13,
+            132.46875,
+            96,
+            44
+          ],
+          "rowText": "🔒 Time Passes Zeitspannen: Wie lange dauert es? Minuten und Stunden. Mia: „We did this at school!“ · 26.11. Freigeben"
+        },
+        "fractions": {
+          "snapshot": "- 'button \"Freigeben: Fractions\"': Freigeben",
+          "chromiumName": "Freigeben: Fractions",
+          "visible": "Freigeben",
+          "mark": [
+            13,
+            62.484375,
+            96,
+            44
+          ],
+          "rowText": "🔒 Fractions Halbe, Drittel und Viertel. Freigeben"
+        }
+      },
+      "notice": {
+        "text": "Mia: „We did this at school!“ · 26.11.",
+        "buttons": []
+      },
+      "confirmation": "✓ Time Passes ist freigegeben und steht jetzt bei den offenen Quests von Mia. Rückgängig",
+      "undoName": "- button \"Rückgängig\"",
+      "restored": true,
+      "status": "OK"
+    },
+    "sg-nachher-de-1024-regular": {
+      "ax": {
+        "elapsed": {
+          "snapshot": "- 'button \"Freigeben: Time Passes\"': Freigeben",
+          "chromiumName": "Freigeben: Time Passes",
+          "visible": "Freigeben",
+          "mark": [
+            809,
+            24.15625,
+            96,
+            44
+          ],
+          "rowText": "🔒 Time Passes Zeitspannen: Wie lange dauert es? Minuten und Stunden. Mia: „We did this at school!“ · 26.11. Freigeben"
+        },
+        "fractions": {
+          "snapshot": "- 'button \"Freigeben: Fractions\"': Freigeben",
+          "chromiumName": "Freigeben: Fractions",
+          "visible": "Freigeben",
+          "mark": [
+            809,
+            9,
+            96,
+            44
+          ],
+          "rowText": "🔒 Fractions Halbe, Drittel und Viertel. Freigeben"
+        }
+      },
+      "notice": {
+        "text": "Mia: „We did this at school!“ · 26.11.",
+        "buttons": []
+      },
+      "confirmation": "✓ Time Passes ist freigegeben und steht jetzt bei den offenen Quests von Mia. Rückgängig",
+      "undoName": "- button \"Rückgängig\"",
+      "restored": true,
+      "status": "OK"
+    }
+  },
+  "compares": {
+    "app-en-390": "OK",
+    "app-en-1024": "OK",
+    "app-de-390": "OK",
+    "app-de-1024": "OK",
+    "sg-en-390": "OK",
+    "sg-en-1024": "OK",
+    "sg-de-390": "OK",
+    "sg-de-1024": "OK",
+    "app-notice-countercase": "OK"
+  },
+  "errors": []
+}
