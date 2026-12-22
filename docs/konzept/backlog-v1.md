@@ -1,6 +1,6 @@
 # Big Quest · Konsolidierter Backlog und V1
 
-Stand 22.12.2026 · Atlas0-BQ · R28 · 8 Initiativen · 30 Epics · 21 nummerierte Styleguide-Seiten und weitere Wege.
+Stand 22.12.2026 · Atlas0-BQ · R29 · 8 Initiativen · 30 Epics · 21 nummerierte Styleguide-Seiten und weitere Wege.
 
 ## Verbindliche Grundlage und Auftrag von Atlas0-BQ
 
@@ -17,6 +17,21 @@ Stand 22.12.2026 · Atlas0-BQ · R28 · 8 Initiativen · 30 Epics · 21 nummerie
 Der genaue Leistungsumfang von V1 ist offen. Die Webversion einschließlich Paket 4 ist die bisherige Arbeitsbasis für den ersten Piloten. Dieser Zwischenstand legt den Umfang von V1 nicht fest. Interner und externer TestFlight sowie App Store sind gesondert ausgewiesen. Offene Umfangsfragen sind keine Entwicklungsfreigaben. [Fahrplan](https://github.com/pahlborn/bis-school-app_src/blob/793b95c5291056023b617595c33992253082731e/docs/konzept/fahrplan.md) · [Backlog R04](https://github.com/pahlborn/bis-school-app_src/blob/a53a87970b83823be88b6f9bf255c033a8c36d72/docs/konzept/backlog-v1.md)
 
 ## Disposition der Elternprüfung für Build 417
+
+**22.12.2026 · R29 · Freigabebestätigung in Eltern › Maths › Coming up** · [Peters Entscheidung](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7944990819) · [Prüfauftrag A01](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7945031629) · [Rückgabe](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7945197931) · [Unabhängiger Bildvergleich](https://github.com/pahlborn/bis-school-app_src/blob/1eb3228ab68a0899416afc7500d4a05836d67aa6/docs/pruefung/bq-417-068-d01-bug-012/README.md).
+
+| Umfang | Rückgabe und Prüfstand | Ergebnis |
+|---|---|---|
+| [068-D01 · Styleguide](https://github.com/pahlborn/bis-school-app_src/pull/507#issuecomment-7945005285) | [Übernahme](https://github.com/pahlborn/bis-school-app_src/pull/507#issuecomment-7945036533) · [Rückgabe #507](https://github.com/pahlborn/bis-school-app_src/pull/507#issuecomment-7945127463) · [d783fd8](https://github.com/pahlborn/bis-school-app_src/commit/d783fd8dc2ac522c26311669fd7f27032aa1b4a5) | Zwischenüberschrift nach der Freigabe in DE und US ersatzlos entfernt. Teilprüfung bestanden. |
+| [BQ-BUG-012 · App](https://github.com/pahlborn/bis-school-app_src/issues/495#issuecomment-7945005896) | [Übernahme](https://github.com/pahlborn/bis-school-app_src/pull/506#issuecomment-7945023499) · [Rückgabe #506](https://github.com/pahlborn/bis-school-app_src/pull/506#issuecomment-7945117902) · [e07e2a2](https://github.com/pahlborn/bis-school-app_src/commit/e07e2a2fb4eaea66729d407af424707a015cad16) | Die Bestätigung hat einen links umbrechenden Textblock und die rechtsbündige Rücknahme. Teilprüfung bestanden. |
+
+Die Prüfung gilt für diese beiden Nachträge bei 390 und 1024 px in Chromium mit synthetischen Testdaten. Die US-Meldung belegt bei 390 px in der App zwei Zeilen und in der schmaleren Vorlage drei. Die zuvor bestehende deutsche Vorlagenansicht zeigt „Rückgängig“ bei 390 px links unter dem Text. Diese zusätzliche Abweichung ist vermerkt, eine Änderung der deutschen Vorlage wurde nicht beauftragt. Der erste fehlerhafte Bildausschnitt der Entwicklung ist im [Nachweis zur Vorlage](https://github.com/pahlborn/bis-school-app_src/tree/d783fd8dc2ac522c26311669fd7f27032aa1b4a5/docs/pruefung/bq-417-p01/068-d01) dokumentiert.
+
+**Entscheidungen offen** · Bei 068 bleiben die zugängliche Bezeichnung der regulären Schaltfläche „Turn on“ mit dynamischem Questtitel und der erste Satz unter der Legende offen. Das sichtbare „Turn on“ steht bereits in beiden Ansichten. Die englische Vorlage gibt in der Barrierefreiheitsstruktur „Freigeben: Time Passes“ aus, die App „Turn on“. Die Freigabe innerhalb der [separaten Unterrichtsmeldung](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7945202249) wird von der Wortlautfrage zur regulären Taste getrennt. Auch 016 und 017 bleiben offen.
+
+**Umfang** · Die 64 Positionen aus R07 bleiben unverändert gezählt. Der gesonderte App-Befund BQ-BUG-012 kommt hinzu. BQ-VIS-417-012 betrifft weiterhin den Ranghinweis. Die beiden Teilprüfungen bestätigen nur die vorstehend belegten Änderungen. Keine Gesamtfreigabe von 068, P01, P02 oder der beiden PRs. Keine Zusammenführung oder Auslieferung.
+
+### Vorherige Teilrückgaben R28
 
 **22.12.2026 · R28 · Zwei getrennte Entwürfe.** Fünf der acht beauftragten Positionen liegen als vollständige Entwicklungsrückgabe vor, zwei als Teilstand. Eine Position bleibt unverändert. 56 weitere sind eingeplant. [Klärungsregister](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7941463768) · [Vorgaben und Freigabegrenze](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7941280782).
 
@@ -196,6 +211,7 @@ IDs folgen [#459](https://github.com/pahlborn/bis-school-app_src/issues/459) · 
 | [BQ-BUG-009](https://github.com/pahlborn/bis-school-app_src/issues/495#issuecomment-7865949342) | 08.01 / 01.02 | Statusansage nennt Erfolg bei fehlerhaftem Namensentwurf. | Angenommen · keine neue Erfolgsmeldung bei offenem Namensentwurf. [U03 A02](https://github.com/pahlborn/bis-school-app_src/issues/495#issuecomment-7866216208) |
 | [BQ-BUG-010](https://github.com/pahlborn/bis-school-app_src/issues/495#issuecomment-7866216208) | 08.01 | Beim laufenden Abgleich ohne Zurückweisungen fehlt die Hinterlegung aus Kapitel 19 Nr. 4. | Angenommen · beim Laden Info-Hinterlegung und bei Fehler roter Hinweis. [U03 A03](https://github.com/pahlborn/bis-school-app_src/issues/495#issuecomment-7866448523) |
 | [BQ-BUG-011](https://github.com/pahlborn/bis-school-app_src/issues/495#issuecomment-7882582221) | 03.03 | Lernziele stehen hinter dem Themennamen. | [Build 417 · P02](bq-417-disposition.md#p02) · [P02-U01 übernommen](https://github.com/pahlborn/bis-school-app_src/issues/495#issuecomment-7941342428) · Zielscheiben direkt nach der Einstufung in einer festen Spalte vor dem Themennamen ausrichten. Bei fehlendem Lernziel bleibt die Spalte frei. Der [Gestaltungswunsch](https://github.com/pahlborn/bis-school-app_src/issues/495#issuecomment-7882557461) bleibt separat. BQ-VIS-417-011 betrifft die Vorlage. |
+| [BQ-BUG-012](https://github.com/pahlborn/bis-school-app_src/issues/495#issuecomment-7945005896) | 03.03 / 04.04 | Die Rücknahme steht am Ende des Bestätigungstexts. | [#506](https://github.com/pahlborn/bis-school-app_src/pull/506#issuecomment-7945117902) · Textblock links, Schaltfläche rechts. [Teilprüfung](https://github.com/pahlborn/bis-school-app_src/blob/1eb3228ab68a0899416afc7500d4a05836d67aa6/docs/pruefung/bq-417-068-d01-bug-012/README.md) · Kein Merge. |
 
 I02-RA-01 bleibt gesondert. Die bedingt vorgemerkte 007 ist nicht als Produktfehler bestätigt.
 
@@ -271,3 +287,5 @@ R26 vom 22.12.2026 führt [R25](https://github.com/pahlborn/bis-school-app_src/b
 R27 vom 22.12.2026 führt [R26](https://github.com/pahlborn/bis-school-app_src/blob/495aef4178bc0ebbe9aaa40c7f2a21317312baf1/docs/konzept/backlog-v1.md) fort. [Startfreigabe](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7941280782) und Übernahmen für acht Positionen auf getrennten Arbeitszweigen. Keine weiteren Freigaben.
 
 R28 vom 22.12.2026 führt [R27](https://github.com/pahlborn/bis-school-app_src/blob/0da37c82bfd4ffa85ee4e857755670304fa05d79/docs/konzept/backlog-v1.md) fort. Die Teilrückgaben [App #506](https://github.com/pahlborn/bis-school-app_src/pull/506) und [Styleguide #507](https://github.com/pahlborn/bis-school-app_src/pull/507) sind zugeordnet. 016, 017 und 068 sind unvollständig. Keine unabhängige Abnahme.
+
+R29 vom 22.12.2026 führt [R28](https://github.com/pahlborn/bis-school-app_src/blob/cddb6b969545ad9c5245d8a81956cb2272b9be1f/docs/konzept/backlog-v1.md) fort. [Nachträge 068-D01 und BQ-BUG-012](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7944990819) und [Teilprüfung A01](https://github.com/pahlborn/bis-school-app_src/blob/1eb3228ab68a0899416afc7500d4a05836d67aa6/docs/pruefung/bq-417-068-d01-bug-012/README.md) dokumentiert. Die beiden Entscheidungen zur übrigen US-Vorlage stehen aus.
