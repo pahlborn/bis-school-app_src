@@ -1539,7 +1539,7 @@ const lockedQuests = [
  ['Time Passes','Zeitspannen: Wie lange dauert es? Minuten und Stunden.','Elapsed time: how long does it take? Minutes and hours.','[Name]: „We did this at school!“ · 26.11.'],
  ['Mass & Capacity','Gewicht in g und kg, Rauminhalt in ml und l.','Mass in g and kg, capacity in ml and l.']
 ];
-function lockedRow(q,ui,us068){return '<div class="bq-locked-row"><span class="bq-lock-symbol" aria-hidden="true">🔒</span><div class="bq-locked-copy"><strong>'+ui.esc(q[0])+'</strong>'+muted(ui.esc(q[us068?2:1]))+(q[3]?ui.badge(q[3],'secure'):'')+'</div>'+(ui.isTeacher()?'<span class="bq-muted">nicht freigegeben</span>':ui.btn(us068?'Turn on':'Freigeben','primary bq-button--small','data-l2-unlock aria-pressed="false" aria-label="Freigeben: '+ui.esc(q[0])+'"'))+'</div>';}
+function lockedRow(q,ui,us068){return '<div class="bq-locked-row"><span class="bq-lock-symbol" aria-hidden="true">🔒</span><div class="bq-locked-copy"><strong>'+ui.esc(q[0])+'</strong>'+muted(ui.esc(q[us068?2:1]))+(q[3]?ui.badge(q[3],'secure'):'')+'</div>'+(ui.isTeacher()?'<span class="bq-muted">nicht freigegeben</span>':ui.btn(us068?'Turn on':'Freigeben','primary bq-button--small','data-l2-unlock aria-pressed="false" aria-label="'+(us068?'Turn on':'Freigeben')+': '+ui.esc(q[0])+'"'))+'</div>';}
 /* 2.3, H01: expanded quest evidence, as in gapJourneyHTML (PR #387).
    The numerical evidence shown here is an isolated synthetic example. */
 function page2(ui){
