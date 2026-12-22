@@ -566,6 +566,10 @@ fieldset.bq-fieldset { min-width: 0; margin: 0; padding: 10px; border: var(--bq-
 .bq-lock-symbol { display: flex; align-items: center; justify-content: center; border-radius: 10px; background: var(--bq-disabled-bg); width: 34px; height: 34px; flex: 0 0 34px; }
 .bq-locked-row > .bq-button { flex: 0 0 auto; }
 .bq-locked-row > .bq-button[aria-pressed="true"], [data-l2-school-actions] > .bq-button[aria-pressed="true"] { outline: 3px solid var(--bq-focus); outline-offset: 2px; }
+@media (max-width: 390px) {
+  .bq-notice:has(> p > [data-l2-unlock-message-de]) { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; }
+  .bq-notice:has(> p > [data-l2-unlock-message-de]) > p { overflow-wrap: anywhere; }
+}
 .bq-step-list { list-style: none; padding: 0; margin: 0; }
 .bq-step-row { display: grid; grid-template-columns: 26px minmax(0,1fr) auto; align-items: start; gap: 10px; padding-block: 8px; border-bottom: 1px solid var(--bq-line); }
 .bq-step-row:last-child { border-bottom: 0; }
@@ -1554,7 +1558,7 @@ function page2(ui){
  const us068=ui.isUs068(2),text=(de,en)=>us068?en:de;
  return '<div class="bq sg-preview bq-stack" data-bq-page="2">'+ui.parentHead(2)+navBack(ui,'Mia').replace('‹ Übersicht',window.f17back()).replace('#seite-1',window.back23())+'<h1>Maths · '+window.f17count(5,10)+'</h1>'+window.f17index()
   +'<details class="bq-card bq-card-disclosure" open><summary><h2>🔭 Coming up</h2><span class="bq-muted">· '+text('5 Quests noch nicht freigegeben','5 quests not available yet')+'</span></summary><div class="bq-stack"><p>'+text('Mia sieht diese Quests unter „Coming up“ als gesperrt. Mit „Freigeben“ übt Big Quest sie mit, auch wenn sie in der Schule noch nicht drankamen.','These quests follow the same order as for your child. Turn on a quest to include it in practice, even if it has not come up at school yet.')+'</p>'+lockedQuests.map(q=>lockedRow(q,ui,us068,true)).join('')+(ui.isTeacher()?'':ui.link(text('Alle Fächer: Evaluations &amp; Aufgabensteuerung › Quests freigeben ›','All subjects: Evaluations &amp; practice settings › Turn on quests ›'),'#seite-4','text'))+'</div></details>'
-  +(ui.isTeacher()?'':ui.notice('success','✓ <span data-l2-unlock-message>Time Passes</span> '+text('ist freigegeben und steht jetzt bei den offenen Quests von Mia.','is available and now appears with the open quests.'),ui.btn(text('Rückgängig','Undo'),'secondary bq-button--small','data-l2-unlock-undo')))
+  +(ui.isTeacher()?'':ui.notice('success','✓ <span data-l2-unlock-message'+text(' data-l2-unlock-message-de','')+'>Time Passes</span> '+text('ist freigegeben und steht jetzt bei den offenen Quests von Mia.','is available and now appears with the open quests.'),ui.btn(text('Rückgängig','Undo'),'secondary bq-button--small','data-l2-unlock-undo')))
   +ui.legend('topics')+muted(text('Lernziele können in einer Evaluation auch ohne Einstufung stehen. Diese Einschätzung sehen Sie und, mit Ihrer Freigabe, eine Lehrkraft.','Learning goals come from the teacher’s evaluations. You can see this summary – and, with your permission, a teacher.'))+'</div>';
 }
 const firstSteps=[
