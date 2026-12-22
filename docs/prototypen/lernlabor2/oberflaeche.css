@@ -125,6 +125,10 @@ body.bq{padding:18px}button,input,textarea,select{font:inherit}button{touch-acti
 .ll2-pv-col .bq-button{width:100%;min-width:0}
 .ll2-frame .ll2-pv-col .bq-button[data-model*='"delta":-1']{background:transparent;box-shadow:none;border-color:transparent;color:var(--bq-link);text-decoration:underline;font-size:14px;min-height:36px}
 .ll2-pv-digit{font-family:var(--bq-heading);font-size:32px;text-align:center;min-height:60px;width:100%}
+html{overflow-anchor:none}
+.ll2-pv-more{display:grid;gap:4px}
+.ll2-frame .ll2-pv-pieces{align-content:flex-start;align-items:flex-start;justify-content:flex-start}
+.ll2-frame [data-placeholder]{visibility:hidden}
 .ll2-sum{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:6px}
 .ll2-sum-plus{font-family:var(--bq-heading);font-size:28px;font-weight:800;padding-bottom:18px}
 .ll2-sum-tip{margin:0;font-size:14px}

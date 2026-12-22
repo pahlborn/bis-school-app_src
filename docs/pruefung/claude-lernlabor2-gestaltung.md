@@ -103,3 +103,24 @@ Geprüft [Sicher], Chromium, 1180 und 390 px:
 - Die drei Studios und die Regression an allen verfügbaren Katalogeinträgen sind im PR-Text mit Ergebnis vermerkt.
 
 Nicht geprüft: iPad, Finger, Safari/WKWebView, Testerin. Atlas' Prüfskripte kennen den vierten Weg nicht.
+
+## Nachtrag 22.12.: Bildschirm bleibt beim Tippen und Eintragen stehen
+
+Peters Hinweis: Beim Drücken von Knöpfen und beim Eintragen von Werten soll die Ansicht nicht unnötig verrutschen.
+
+**Befund vorher** [Sicher], gemessen in Chromium mit abgeschaltetem Scroll-Anchoring (Safari/WKWebView hat keins):
+- Der Mock zeichnet nach jeder Aktion die Seite neu. Wächst dabei Inhalt oberhalb des Knopfs, rutscht der Knopf unter dem Finger weg.
+- Gemessen: + 1 Hunderter 60 px, Münzknöpfe 42 px, Bündeln/Entbündeln 60–84 px, Rechenschritt anfügen 67 px, Venn „Hier ablegen“ 52 px.
+
+**Änderung**
+- `runtime.mjs`: Vor dem Neuzeichnen merkt sich die Hülle, wo der bediente Knopf oder das Eingabefeld im Bild stand. Danach scrollt sie so, dass er wieder genau dort steht. Fehlt der Knopf danach, dient der Kopf des Wegs als Bezug. Geht der Fokus verloren, bekommt ihn der Knopf zurück. Gilt für alle Aufgabenarten.
+- `oberflaeche.css`: Scroll-Anchoring abgeschaltet, damit Chromium und Safari gleich reagieren.
+- „Zahlen lesen“, Materialweg: Knöpfe stehen jetzt über den Teilen, die Teile wachsen nach unten. „1 wegnehmen“ und „10 bündeln“ haben einen festen, unsichtbaren Platz, auch wenn sie noch nicht gebraucht werden.
+- Bewusst unverändert: „Zeig mir, wie“, „Auf Papier“, Lösung und Beispiel springen weiterhin zum neu geöffneten Bereich.
+
+**Geprüft** [Sicher], 10 Arten in allen Wegen, 239 Bedienschritte je Breite, 1180 und 390 px:
+- Der bediente Knopf bzw. das Feld bleibt in allen Fällen auf ±1 px an seiner Stelle.
+- Einzige Ausnahme bei 390 px: „Diesen Weg neu beginnen“ am Seitenende, wenn die Seite kürzer wird. Dann muss der Browser nachrücken.
+- Regression über alle 575 Fälle bei 1180 px, Kernarten bei 390 px und die drei Studios: unverändert.
+
+Nicht geprüft: iPad mit Finger, Safari. Der Test schaltet nur das Scroll-Anchoring ab und ersetzt kein Gerät.

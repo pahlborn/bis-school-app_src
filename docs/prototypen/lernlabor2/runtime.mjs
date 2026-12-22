@@ -102,6 +102,24 @@ export function mountLernlabor2(DATA,registry){
   const many=r.task.routes.length>1,showPaper=!r.task.routes.includes('paper')||r.compare||r.route==='paper';
   return `<div class='ll2-way-tools'>${many?`<p class='ll2-label' id='route-question'>${esc(C.routeQuestion)}</p><div class='bq-segments' aria-labelledby='route-question'>${r.task.routes.map(route=>`<button class='bq-button' type='button' id='route-switch-${route}' data-action='route' data-route='${route}' aria-pressed='${r.route===route}'>${esc(R.routeLabel(r.task,route))}</button>`).join('')}</div>`:''}<div class='ll2-way-extras'>${many?textButton('compare',r.compare?C.closeCompare:C.compare,`id='compare-ways' aria-pressed='${r.compare}'`):''}${showPaper?textButton('paper',C.paper,`id='open-paper' aria-expanded='${r.paper.open}'`):''}</div></div>`;
  }
+ // Lage halten: Der bediente Knopf bzw. das Eingabefeld bleibt nach dem Neuzeichnen an derselben Stelle im Bild.
+ function keepSpot(el){
+  if(!el||!el.isConnected||!el.closest('#task-card'))return null;
+  const way=el.closest('.ll2-way'),sig={id:el.id||'',model:el.dataset.model||'',action:el.dataset.action||'',route:el.dataset.route||'',input:el.dataset.input||'',extra:el.dataset.extra||'',way:way?.dataset.way||''};
+  return {sig,top:el.getBoundingClientRect().top,wayTop:way?way.getBoundingClientRect().top:null};
+ }
+ function findSpot(sig){
+  if(sig.id){const e=document.getElementById(sig.id);if(e)return e;}
+  const all=[...root.querySelectorAll('#task-card [data-route]')];
+  return (sig.model&&all.find(e=>e.dataset.model===sig.model&&e.dataset.route===sig.route))||(sig.input&&all.find(e=>e.dataset.input===sig.input&&(e.dataset.extra||'')===sig.extra&&e.dataset.route===sig.route))||(sig.action&&!sig.model&&all.find(e=>e.dataset.action===sig.action&&e.dataset.route===sig.route&&!e.dataset.model))||null;
+ }
+ function restoreSpot(keep){
+  if(!keep)return;const el=findSpot(keep.sig);let delta=null;
+  if(el)delta=el.getBoundingClientRect().top-keep.top;
+  else if(keep.wayTop!==null){const way=keep.sig.way&&root.querySelector(`.ll2-way[data-way="${keep.sig.way}"]`);if(way)delta=way.getBoundingClientRect().top-keep.wayTop;}
+  if(delta!==null&&Math.abs(delta)>1)window.scrollBy(0,delta);
+  if(el&&(document.activeElement===document.body||!document.activeElement))el.focus({preventScroll:true});
+ }
  function render(focus){
   const t=meta(),r=record(),tc=typeText(t),routes=r?(r.compare?r.task.routes:[r.route]):[],path=[DATA.subjects.find(s=>s.key===t.subject)?.name,local(t.area),title(t)].join(' › ');
   const taskBody=r?`<article class='ll2-task bq-card' id='task-card' data-panel-open='${!!(r.paper.open||r.support.kind)}'><div class='ll2-task-head'><div class='ll2-task-title'><p class='ll2-goal'>${esc(local(t.learningGoal)||'')}</p><h2 id='task-title' tabindex='-1'>${esc(title(t))}</h2></div>${(t.exampleCount||1)>1?`<div class='bq-segments ll2-examples' role='group' aria-label='${esc(C.example)}'>${Array.from({length:t.exampleCount},(_,i)=>`<button type='button' class='bq-button' id='example-${i}' data-action='example' data-variant='${i}' aria-pressed='${(variants.get(selected)||0)===i}'>${esc(C.selectedExample)} ${i+1}</button>`).join('')}</div>`:''}</div>${teacherView(r)}<div data-label='${esc(C.yourTask)}' class='ll2-prompt ${t.kind==='curriculum'&&String(R.prompt(r.task)).length<180?'ll2-prompt--compact':''}' id='task-prompt'>${prompt(r.task,r.route)}</div>${R.given(r.task,r.route)}${wayControls(r)}<div class='ll2-ways'>${routes.map(route=>R.route(r.task,route,r.ways[route],r.checks[route])).join('')}</div><div class='ll2-support-actions'><p class='ll2-label'>${esc(C.helpLabel)}</p>${button('hint',R.hintCount(r.task)?C.help:C.noHint,`id='show-hint'`,!R.hintCount(r.task))}${r.support.hintUsed||Object.keys(r.checks).length?`${button('parallel',codePredictionGate(r)?codeGateHint(r,true):parallel(r)?C.otherExample:C.noParallel,`id='show-parallel'`,!parallel(r))}${button(N.isDiscussion(r.task)?'discussion':'solution',local(tc.solutionLabel||t.solutionLabel)||C.showSolution,`id='show-solution' title='${esc(workedAllowed(r)?'':C.workedGate)}'`,!workedAllowed(r))}`:''}</div>${supportView(r)}${paperView(r)}</article>`:`<article class='ll2-task bq-card'><h2 id='task-title'>${esc(title(t))}</h2><p>${esc(C.unavailable)}</p><p>${esc(t.syntheticSeed?.prompt?.[language]||'')}</p></article>`;
@@ -109,6 +127,7 @@ export function mountLernlabor2(DATA,registry){
   if(r)routes.forEach(route=>updateFeedback(r,route));
   if(focus?.id){let el=document.getElementById(focus.id);if(!el){el=document.getElementById('task-title');focus={...focus,scroll:null,reveal:true};}el?.focus({preventScroll:true});if(focus.selection)try{el.setSelectionRange(...focus.selection);}catch(_){}if(focus.reveal){const context=document.getElementById('task-prompt'),offset=context&&getComputedStyle(context).position==='sticky'?context.getBoundingClientRect().height+24:16;if(el)el.style.scrollMarginBlockStart=offset+'px';el?.scrollIntoView({block:'start'});}if(focus.scroll)window.scrollTo(focus.scroll.x,focus.scroll.y);}
   else if(focus?.model){const b=[...root.querySelectorAll('[data-model]')].find(el=>el.dataset.route===focus.route&&el.dataset.model===focus.model&&!el.disabled);b?.focus({preventScroll:true});}
+  if(focus?.keep&&!focus.reveal&&!focus.scroll)restoreSpot(focus.keep);
  }
  function download(content,mime,name){const url=URL.createObjectURL(new Blob([content],{type:mime})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
  function evidence(){return {format:'lernlabor2-way-evidence-r3',context:'Authorized synthetic mock; no BQ account or learning assessment',selected,language,records:Object.fromEntries([...records].map(([id,r])=>[id,{task:{id:r.task.id,typeId:r.task.typeId,variant:r.task.variant,goalId:r.task.goalId,prompt:local(R.prompt(r.task,r.route)),givenHtml:R.given(r.task,r.route)},selectedRoute:r.route,lastUsedRoute:r.lastUsedRoute,ways:r.ways,checks:r.checks,support:r.support,events:r.events,paper:{...r.paper,instruction:paperText(r)},adultNote:r.note}]))};}
@@ -139,7 +158,7 @@ export function mountLernlabor2(DATA,registry){
  root.addEventListener('pointerup',endClockDrag);root.addEventListener('pointercancel',endClockDrag);
  root.addEventListener('click',e=>{
   const el=e.target.closest('[data-action]');if(!el)return;
-  const a=el.dataset.action,route=el.dataset.route,r=record(),focus={id:el.id,route,model:el.dataset.model};
+  const a=el.dataset.action,route=el.dataset.route,r=record(),focus={id:el.id,route,model:el.dataset.model,keep:keepSpot(el)};
   if(a==='select'){if(el.dataset.type)selectType(el.dataset.type);return;}
   if(a==='example'){variants.set(selected,Number(el.dataset.variant));render({id:el.id});return;}
   if(a==='subject-menu'){subjectCardsOpen=!subjectCardsOpen;areaCardsOpen=false;navOpen=true;}
@@ -176,7 +195,7 @@ export function mountLernlabor2(DATA,registry){
   const changeOnly=el.tagName==='SELECT'||el.type==='checkbox'||el.type==='radio';if((e.type==='change')!==changeOnly)return;
   const action={...(el.dataset.extra?JSON.parse(el.dataset.extra):{}),type:el.dataset.input,value:el.type==='checkbox'?el.checked:el.value};if(el.dataset.index!==undefined)action.index=Number(el.dataset.index);
   applyModel(r,el.dataset.route,action);
-  if(el.dataset.render==='true'){const start=el.selectionStart,end=el.selectionEnd;render({id:el.id});try{document.getElementById(el.id).setSelectionRange(start,end);}catch(_){}}
+  if(el.dataset.render==='true'){const start=el.selectionStart,end=el.selectionEnd;render({id:el.id,keep:keepSpot(el)});try{document.getElementById(el.id).setSelectionRange(start,end);}catch(_){}}
   else updateFeedback(r,el.dataset.route);
  }
  root.addEventListener('input',e=>{if(e.target.id==='task-search'){const selection=[e.target.selectionStart,e.target.selectionEnd,e.target.selectionDirection];query=e.target.value;area='';navOpen=true;render({id:'task-search',selection});return;}edit(e);});
