@@ -1,6 +1,6 @@
 # Big Quest · Konsolidierter Backlog und V1
 
-Stand 22.12.2026 · Atlas0-BQ · R32 · 8 Initiativen · 30 Epics · 21 nummerierte Styleguide-Seiten und weitere Wege.
+Stand 22.12.2026 · Atlas0-BQ · R33 · 8 Initiativen · 30 Epics · 21 nummerierte Styleguide-Seiten und weitere Wege.
 
 ## Verbindliche Grundlage und Auftrag von Atlas0-BQ
 
@@ -17,6 +17,25 @@ Stand 22.12.2026 · Atlas0-BQ · R32 · 8 Initiativen · 30 Epics · 21 nummerie
 Der genaue Leistungsumfang von V1 ist offen. Die Webversion einschließlich Paket 4 ist die bisherige Arbeitsbasis für den ersten Piloten. Dieser Zwischenstand legt den Umfang von V1 nicht fest. Interner und externer TestFlight sowie App Store sind gesondert ausgewiesen. Offene Umfangsfragen sind keine Entwicklungsfreigaben. [Fahrplan](https://github.com/pahlborn/bis-school-app_src/blob/793b95c5291056023b617595c33992253082731e/docs/konzept/fahrplan.md) · [Backlog R04](https://github.com/pahlborn/bis-school-app_src/blob/a53a87970b83823be88b6f9bf255c033a8c36d72/docs/konzept/backlog-v1.md)
 
 ## Disposition der Elternprüfung für Build 417
+
+**22.12.2026 · R33 · 068-D04 · Erster Satz unter der Legende in Maths US** · [Entscheidung und vollständiger Auftrag](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7949428378)
+
+In [R07.32](https://github.com/pahlborn/bis-school-app_src/blob/8545b0798d85c65f0abc165c3978098b8502d789/docs/styleguide/stand-8/Big-Quest-Styleguide-8-Doku-R07.32.html#L1558) lautet der erste Satz jetzt „Learning goals come from the teacher’s evaluations.“ Er entspricht [Build 417](https://github.com/pahlborn/bis-school-app_src/blob/f2de6d13787270dd24dfedda2c5ddc403def2926/index.html#L6718). Der zweite Satz, die Symbollegende, die deutsche Fassung und die App sind unverändert.
+
+| Verantwortlich | Auftrag und Rückgabe |
+|---|---|
+| Atlas-4-Worker-BQ · D04-SG | [Übernahme](https://github.com/pahlborn/bis-school-app_src/pull/507#issuecomment-7949451166) · [Änderung in #507](https://github.com/pahlborn/bis-school-app_src/commit/8545b0798d85c65f0abc165c3978098b8502d789) · [Rückgabe](https://github.com/pahlborn/bis-school-app_src/pull/507#issuecomment-7949497369) |
+| Atlas-4-Test-BQ · D04-A01 | [Rückgabe](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7949591590) · [Bildpaare und englischer Vergleich für 068](https://github.com/pahlborn/bis-school-app_src/blob/02a6961e9ca94fb3d68ad152ae99b6dbc47b97a3/docs/pruefung/bq-417-068-d04-a01/README.md) |
+
+**068-D04 und BQ-VIS-417-068 · Wortlautprüfung bestanden.** Die unabhängige Prüfung in Chromium mit synthetischen Daten bestätigte bei 390 und 1024 px die exakte Übernahme des ersten Satzes. In Maths änderte sich bei D04 nur der Absatz. In Einstellungen und Profil waren die Bilder jeweils vor und nach D04 identisch.
+
+Für 068 bestanden alle sechs Vergleiche mit den zugeordneten Texten aus Build 417 in Maths (US dunkel), Einstellungen und Profil (US hell). Die archivierte R06-Sollaufnahme der Einstellungen bei 1024 px war nicht lesbar. Die Prüfstelle hat diese Ansicht aus der unveränderten R07.31 neu aufgenommen. Die vorhandenen Nachweise zu D01, D02 und D03 bleiben gültig. [Verweis im ursprünglichen Auftrag](https://github.com/pahlborn/bis-school-app_src/pull/460#issuecomment-7949502055). Das Urteil betrifft die US-Texte aus P01. Weitere Abweichungen und andere Ansichten bleiben außerhalb dieser Freigabe.
+
+**Nächste Einzelentscheidung · Deutsche Freigabebestätigung bei 390 px** · Der [unabhängige Vergleich zu 068-D01 und BQ-BUG-012](https://github.com/pahlborn/bis-school-app_src/blob/1eb3228ab68a0899416afc7500d4a05836d67aa6/docs/pruefung/bq-417-068-d01-bug-012/README.md) zeigt „Rückgängig“ in der deutschen Vorlage links unter dem Text. Die App hat die [freigegebene Anordnung](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7944990819) bereits rechts neben dem Text. Vorschlag an Peter für die schmale deutsche Vorlage ist dieselbe rechtsbündige und vertikal mittige Platzierung. Text links im verbleibenden Platz umbrechen. Wortlaut, Verhalten und App bleiben unverändert. Kein Änderungsauftrag dafür. Die offenen Fragen zu 016 und 017 bleiben gesondert geführt.
+
+Keine Zusammenführung oder Auslieferung. Die übrigen Positionen und die Anzahl der ursprünglichen Aufträge aus R07 bleiben unverändert.
+
+### Vorheriger Stand R32 vor der Textfreigabe
 
 **22.12.2026 · R32 · 068-D03 abgeschlossen** · [Peter hat den automatischen Zeilenumbruch der Unterrichtsmeldung freigegeben](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7949250637). Das Datum darf je nach verfügbarem Platz in derselben oder in der nächsten Zeile stehen. Damit ist der [visuelle Befund bei 390 px](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7949137735) entschieden. [Unabhängige Prüfung und Bildpaare](https://github.com/pahlborn/bis-school-app_src/blob/a4da76690b48c6f4330bfc28b1f5287434308214/docs/pruefung/bq-417-068-d03-a01/README.md) bleiben unverändert. Die Entscheidung betrifft allein den Umbruch. Keine Nacharbeit, keine Wiederholung der Prüfung, keine Gesamtfreigabe von 068, #506 oder #507.
 
@@ -343,3 +362,5 @@ R30 vom 22.12.2026 führt [R29](https://github.com/pahlborn/bis-school-app_src/b
 R31 vom 22.12.2026 führt [R30](https://github.com/pahlborn/bis-school-app_src/blob/1b1d829ce0a2734ebc926da1706e62e725a8e885/docs/konzept/backlog-v1.md) fort. [Freigabe 068-D03](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7948911521) und [Prüfung mit offenem Befund](https://github.com/pahlborn/bis-school-app_src/blob/a4da76690b48c6f4330bfc28b1f5287434308214/docs/pruefung/bq-417-068-d03-a01/README.md) zur gemeinsamen Aktionszeile der Unterrichtsmeldung.
 
 R32 vom 22.12.2026 führt [R31](https://github.com/pahlborn/bis-school-app_src/blob/4fa4e4cb1412c2663870ee492ff14f3da95cccd4/docs/konzept/backlog-v1.md) fort. [Automatischer Umbruch der Unterrichtsmeldung freigegeben](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7949250637). 068-D03 abgeschlossen. 068-D04 zur Entscheidung vorgelegt.
+
+R33 vom 22.12.2026 führt [R32](https://github.com/pahlborn/bis-school-app_src/blob/f2dff24013fc1cc3f543ca55fdf3ddcbb7b25442/docs/konzept/backlog-v1.md) fort. [Freigabe 068-D04](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7949428378) · [Unabhängige Prüfung und englischer Vergleich](https://github.com/pahlborn/bis-school-app_src/blob/02a6961e9ca94fb3d68ad152ae99b6dbc47b97a3/docs/pruefung/bq-417-068-d04-a01/README.md). 068-D04 und der englische Vergleich für 068 haben die unabhängige Prüfung bestanden. Die US-Textkorrekturen aus P01 sind abgeschlossen.
