@@ -14,6 +14,8 @@ Stand 22.12.2026 · Grundlage: beide Quellen **vollständig gelesen** · Entwurf
 
 Alle Quellenaussagen sind in eigenen Worten wiedergegeben.
 
+Die Seite-für-Seite-Notizen zur Lektüre liegen daneben: [Ontario](lernlabor2-wege-lesenotizen-ontario.md), [Oxford](lernlabor2-wege-lesenotizen-oxford.md).
+
 **Sicherheitsstufen:**
 
 - **[Sicher]** steht in der Quelle auf der genannten Seite.
