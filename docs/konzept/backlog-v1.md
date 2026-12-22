@@ -1,6 +1,6 @@
 # Big Quest · Konsolidierter Backlog und V1
 
-Stand 22.12.2026 · Atlas0-BQ · R33 · 8 Initiativen · 30 Epics · 21 nummerierte Styleguide-Seiten und weitere Wege.
+Stand 22.12.2026 · Atlas0-BQ · R34 · 8 Initiativen · 30 Epics · 21 nummerierte Styleguide-Seiten und weitere Wege.
 
 ## Verbindliche Grundlage und Auftrag von Atlas0-BQ
 
@@ -17,6 +17,21 @@ Stand 22.12.2026 · Atlas0-BQ · R33 · 8 Initiativen · 30 Epics · 21 nummerie
 Der genaue Leistungsumfang von V1 ist offen. Die Webversion einschließlich Paket 4 ist die bisherige Arbeitsbasis für den ersten Piloten. Dieser Zwischenstand legt den Umfang von V1 nicht fest. Interner und externer TestFlight sowie App Store sind gesondert ausgewiesen. Offene Umfangsfragen sind keine Entwicklungsfreigaben. [Fahrplan](https://github.com/pahlborn/bis-school-app_src/blob/793b95c5291056023b617595c33992253082731e/docs/konzept/fahrplan.md) · [Backlog R04](https://github.com/pahlborn/bis-school-app_src/blob/a53a87970b83823be88b6f9bf255c033a8c36d72/docs/konzept/backlog-v1.md)
 
 ## Disposition der Elternprüfung für Build 417
+
+**22.12.2026 · R34 · Deutsche Freigabebestätigung und parallele Umsetzung P02/P03** · [Entscheidung von Peter, Aufträge und verbindliche Einzelvorgaben](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7949928237)
+
+| Auftrag | Stand und Zuständigkeit | Umfang |
+|---|---|---|
+| BQ-BUG-012 · SG-DE · PI 03 E03 · 04.04 | [Atlas-4-Worker-BQ hat übernommen](https://github.com/pahlborn/bis-school-app_src/pull/460#issuecomment-7949942077) · [#507](https://github.com/pahlborn/bis-school-app_src/pull/507) ab `8545b079` | „Rückgängig“ rechtsbündig und vertikal mittig. Deutscher Bestätigungstext links mit automatischem Umbruch. Nur die schmale Vorlagendarstellung. Wortlaut, Funktion und App bleiben unverändert. |
+| P02-SG-U01 · Vorlage | [Atlas-4-Worker-BQ](https://github.com/pahlborn/bis-school-app_src/pull/460#issuecomment-7949942077) · auf demselben Zweig nach SG-DE | 001, 011, 013, 014. Den Stand von SG-DE gesondert sichern. |
+| P03-APP-U01 · App | [Atlas1-BQ hat übernommen](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7949956848) · eigener Zweig ab [#506](https://github.com/pahlborn/bis-school-app_src/pull/506) bei `a021cbc1` | 021, 027, 030, 032, 034, 037. Personenbezug im Kopf, Zugang, Geräteverbindung und Einladungen. |
+| SG-DE, P02-SG-A01 und P03-APP-A01 | [Atlas-4-Test-BQ hat übernommen](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7949960463) | Unabhängig je freigegebenem Kandidaten prüfen. Vorher und nachher bei 390 und 1024 px nachweisen. Identische Ausgangsfälle bündeln, jede ID getrennt beurteilen. |
+
+[SG-DE liegt als eigener Stand vor](https://github.com/pahlborn/bis-school-app_src/commit/3f6ce08f5c451e64346bf5dc0273b3ddf8781c6c). P03 wird für 021 und 032 weiterbearbeitet. Bei 027, 030, 034 und 037 ist die US-Textgrundlage vor Änderungen zu klären. Bei 030 zusätzlich den Kopierfehler getrennt behandeln.
+
+Die Ergänzung zur deutschen Vorlage zählt gesondert von den 64 R07-Positionen. 068 ist abgeschlossen. 016 und 017 bleiben zur Einzelentscheidung angehalten. Vorhandene Rückgaben zu P02-App bleiben erhalten. Keine Freigabe zur Integration oder Bereitstellung.
+
+### Vorheriger Stand R33
 
 **22.12.2026 · R33 · 068-D04 · Erster Satz unter der Legende in Maths US** · [Entscheidung und vollständiger Auftrag](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7949428378)
 
@@ -364,3 +379,5 @@ R31 vom 22.12.2026 führt [R30](https://github.com/pahlborn/bis-school-app_src/b
 R32 vom 22.12.2026 führt [R31](https://github.com/pahlborn/bis-school-app_src/blob/4fa4e4cb1412c2663870ee492ff14f3da95cccd4/docs/konzept/backlog-v1.md) fort. [Automatischer Umbruch der Unterrichtsmeldung freigegeben](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7949250637). 068-D03 abgeschlossen. 068-D04 zur Entscheidung vorgelegt.
 
 R33 vom 22.12.2026 führt [R32](https://github.com/pahlborn/bis-school-app_src/blob/f2dff24013fc1cc3f543ca55fdf3ddcbb7b25442/docs/konzept/backlog-v1.md) fort. [Freigabe 068-D04](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7949428378) · [Unabhängige Prüfung und englischer Vergleich](https://github.com/pahlborn/bis-school-app_src/blob/02a6961e9ca94fb3d68ad152ae99b6dbc47b97a3/docs/pruefung/bq-417-068-d04-a01/README.md). 068-D04 und der englische Vergleich für 068 haben die unabhängige Prüfung bestanden. Die US-Textkorrekturen aus P01 sind abgeschlossen.
+
+R34 vom 22.12.2026 führt [R33](https://github.com/pahlborn/bis-school-app_src/blob/d6c774a1f4007b48f0eeb1e8763b96127a964fd4/docs/konzept/backlog-v1.md) fort. [Deutsche Bestätigung, P02-Vorlage und P03-App](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7949928237) parallel vergeben. Die Arbeitsstände und unabhängigen Prüfaufträge sind getrennt.
