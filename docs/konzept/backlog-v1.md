@@ -1,6 +1,6 @@
 # Big Quest · Konsolidierter Backlog und V1
 
-Stand 22.12.2026 · Atlas0-BQ · R29 · 8 Initiativen · 30 Epics · 21 nummerierte Styleguide-Seiten und weitere Wege.
+Stand 22.12.2026 · Atlas0-BQ · R30 · 8 Initiativen · 30 Epics · 21 nummerierte Styleguide-Seiten und weitere Wege.
 
 ## Verbindliche Grundlage und Auftrag von Atlas0-BQ
 
@@ -17,6 +17,25 @@ Stand 22.12.2026 · Atlas0-BQ · R29 · 8 Initiativen · 30 Epics · 21 nummerie
 Der genaue Leistungsumfang von V1 ist offen. Die Webversion einschließlich Paket 4 ist die bisherige Arbeitsbasis für den ersten Piloten. Dieser Zwischenstand legt den Umfang von V1 nicht fest. Interner und externer TestFlight sowie App Store sind gesondert ausgewiesen. Offene Umfangsfragen sind keine Entwicklungsfreigaben. [Fahrplan](https://github.com/pahlborn/bis-school-app_src/blob/793b95c5291056023b617595c33992253082731e/docs/konzept/fahrplan.md) · [Backlog R04](https://github.com/pahlborn/bis-school-app_src/blob/a53a87970b83823be88b6f9bf255c033a8c36d72/docs/konzept/backlog-v1.md)
 
 ## Disposition der Elternprüfung für Build 417
+
+**22.12.2026 · R30 · Zugänglicher Name der regulären Quest-Freigabe** · [Entscheidung 068-D02 und Auftrag](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7948514529) · [Prüfung D02-A01](https://github.com/pahlborn/bis-school-app_src/blob/c92609e43dd05ce41ed3d9cb30c4d84d08408435/docs/pruefung/bq-417-068-d02-a01/README.md).
+
+Die sichtbare Beschriftung der regulären Schaltfläche in Eltern › Maths › Coming up bleibt „Freigeben“ bzw. „Turn on“. Für Bildschirmleseprogramme kommt der dynamische Questname hinzu. Bei „Time Passes“ lautet der Name auf Deutsch „Freigeben: Time Passes“ und auf US-Englisch „Turn on: Time Passes“. Die Schaltflächen innerhalb der Unterrichtsmeldung bleiben unverändert.
+
+| Teilauftrag | Übernahme und Rückgabe | Gegenstand |
+|---|---|---|
+| BQ-417-068-D02-APP · [#506](https://github.com/pahlborn/bis-school-app_src/commit/a5843254fd67005cf599a9a652bb73e1cb2fd75e) | [Übernahme](https://github.com/pahlborn/bis-school-app_src/pull/506#issuecomment-7948543302) · [Atlas1-BQ](https://github.com/pahlborn/bis-school-app_src/pull/506#issuecomment-7948623420) | Dynamischer Questname bei allen regulären Freigaben dieser Maths-Ansicht in DE und US. |
+| BQ-417-068-D02-SG · [#507](https://github.com/pahlborn/bis-school-app_src/commit/c7f43672324639a6ca18d48ff48fd72a7ef245b6) | [Übernahme](https://github.com/pahlborn/bis-school-app_src/pull/507#issuecomment-7948557979) · [Atlas-4-Worker-BQ](https://github.com/pahlborn/bis-school-app_src/pull/507#issuecomment-7948624971) | US-Präfix an die sichtbare Sprache angeglichen. Der bisherige deutsche Name bleibt erhalten. |
+
+**Teilprüfung bestanden.** App und Vorlage wurden in Chromium auf beiden Breiten (390 und 1024 px), in DE und US mit synthetischen Daten separat verglichen. Die reguläre Schaltfläche verwendet je Quest den zugehörigen Namen. Die sichtbare Darstellung ist unverändert. Die unabhängige Prüfung wiederholte den App-Lauf nach Korrektur einer unpassenden Protokollabfrage. Erstlauf und Grenzen sind im Nachweis ausgewiesen. Kein Test mit VoiceOver oder Live-Synchronisation.
+
+**Entscheidungsgrundlage zur Unterrichtsmeldung** · Für „Time Passes“ führten beide Freigabewege zur gleichen Freigabe und Rücknahme. „Not now“ schloss die Meldung ohne Freigabe. Danach konnte das Kind das Thema erneut melden. Die Entscheidung über Darstellung und Anordnung der Schaltflächen ist offen.
+
+**Nächste Einzelentscheidung** · Die bestehende Entscheidung zu [Freigeben und Nicht jetzt](https://github.com/pahlborn/bis-school-app_src/blob/f2de6d13787270dd24dfedda2c5ddc403def2926/docs/konzept/backlog.md#L32) und die [unmittelbare Rücknahme](https://github.com/pahlborn/bis-school-app_src/issues/495#issuecomment-7866216208) sind bei jeder Änderung zu erhalten. Die beiden sichtbaren Freigabetasten bei aktiver Unterrichtsmeldung werden mit Peter gesondert behandelt. Noch kein Änderungsauftrag dafür. Bei 068 bleibt aus der ursprünglichen Textliste der erste Satz unter der Legende offen. Auch 016 und 017 bleiben offen. Die bereits dokumentierte deutsche Ausrichtung der Rücknahme in der Vorlage bleibt getrennt.
+
+Die ursprünglichen 64 Positionen aus R07 bleiben unverändert gezählt. Die ausdrückliche Ergänzung zur App ist unter 068-D02-APP zugeordnet. Keine Gesamtfreigabe von 068, P01, P02 oder der beiden PRs. Keine Zusammenführung oder Auslieferung.
+
+### Vorherige Teilrückgaben R29
 
 **22.12.2026 · R29 · Freigabebestätigung in Eltern › Maths › Coming up** · [Peters Entscheidung](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7944990819) · [Prüfauftrag A01](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7945031629) · [Rückgabe](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7945197931) · [Unabhängiger Bildvergleich](https://github.com/pahlborn/bis-school-app_src/blob/1eb3228ab68a0899416afc7500d4a05836d67aa6/docs/pruefung/bq-417-068-d01-bug-012/README.md).
 
@@ -289,3 +308,5 @@ R27 vom 22.12.2026 führt [R26](https://github.com/pahlborn/bis-school-app_src/b
 R28 vom 22.12.2026 führt [R27](https://github.com/pahlborn/bis-school-app_src/blob/0da37c82bfd4ffa85ee4e857755670304fa05d79/docs/konzept/backlog-v1.md) fort. Die Teilrückgaben [App #506](https://github.com/pahlborn/bis-school-app_src/pull/506) und [Styleguide #507](https://github.com/pahlborn/bis-school-app_src/pull/507) sind zugeordnet. 016, 017 und 068 sind unvollständig. Keine unabhängige Abnahme.
 
 R29 vom 22.12.2026 führt [R28](https://github.com/pahlborn/bis-school-app_src/blob/cddb6b969545ad9c5245d8a81956cb2272b9be1f/docs/konzept/backlog-v1.md) fort. [Nachträge 068-D01 und BQ-BUG-012](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7944990819) und [Teilprüfung A01](https://github.com/pahlborn/bis-school-app_src/blob/1eb3228ab68a0899416afc7500d4a05836d67aa6/docs/pruefung/bq-417-068-d01-bug-012/README.md) dokumentiert. Die beiden Entscheidungen zur übrigen US-Vorlage stehen aus.
+
+R30 vom 22.12.2026 führt [R29](https://github.com/pahlborn/bis-school-app_src/blob/292effd40f6d68ae3e7d048ff554291b2cf813d1/docs/konzept/backlog-v1.md) fort. [Freigabe 068-D02](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7948514529) und [Teilprüfung](https://github.com/pahlborn/bis-school-app_src/blob/c92609e43dd05ce41ed3d9cb30c4d84d08408435/docs/pruefung/bq-417-068-d02-a01/README.md) zum regulären Freigabeschalter. Keine Änderung der Unterrichtsmeldung.
