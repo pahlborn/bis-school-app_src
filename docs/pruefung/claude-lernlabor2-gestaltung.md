@@ -133,3 +133,13 @@ Peters Entscheidung. Bisher war „Mit Stellenwertmaterial“ vorausgewählt, nu
 - Nur `G3-NUM-READ` (Kennzeichen `chooseRoute` im Adapter `auswahl12.mjs`); die Hülle (`runtime.mjs`) kann den Zustand „kein Weg“ jetzt für jede Art darstellen. Alle anderen Arten behalten ihre Vorauswahl.
 
 Geprüft [Sicher], Chromium 1180 und 390 px: Start ohne Weg; Hilfe öffnet; Vergleich zeigt alle vier Wege und schließt wieder; Tafel wählen zeigt das Werkzeug; Beispiel 2 startet wieder ohne Weg; Englisch; Nachweis-Export mit leerem Weg; Wechsel zu anderer Art und zurück. Regression über 575 Fälle, Lage-Messung und Studios unverändert.
+
+## Nachtrag 22.12.: gelbe Box „Zahlen lesen“ nach dem Leitfaden korrigiert
+
+Umsetzung von Abschnitt 8, Punkte 1–3 des [Leitfadens „Wege“](../konzept/lernlabor2-wege-leitfaden.md). Nur Text in `lehrkraft-hinweise.mjs`, deutsch und englisch; Bedienung und Wege unverändert.
+
+- **Wege:** Nach der Wahl schreibt das Kind die Zahl in Ziffern; auf Wunsch zeigt es sie auf einem zweiten Weg (Ontario S. 77). Die Plusaufgabe ist als schwierigster Weg gekennzeichnet, bei Oxford erst zuletzt (S. 5).
+- **Ontario-Quelle:** Seitenangabe richtiggestellt auf S. 74–77 (Teil 1, PDF S. 75–78). Das Beispiel, die Zahl auf andere Art erneut darzustellen, ist ergänzt.
+- **Oxford-Quelle:** Die Stufen des Buchs sind genannt (Umbenennen, dann Wort/Tafel/Material, zuletzt Plusaufgabe), Seiten S. 2–5 (PDF S. 5–8). Der Lösungsteil S. 144 nennt Zahlen und bei der schwersten Stufe die erweiterte Form; vorher stand „nur Zahlen“.
+- **Geprüft** (Chromium offline, 1180 und 390 px): Box-Text DE/EN vollständig ausgelesen, kein Überlauf, keine Konsolenfehler. Start ohne Vorauswahl unverändert. iPad, Touch und Testerin: nicht geprüft.
+

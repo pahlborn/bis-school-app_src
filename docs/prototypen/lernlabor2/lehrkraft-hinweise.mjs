@@ -9,7 +9,7 @@ export const TEACHER_NOTES = {
    aboutLabel: 'Worum es geht:',
    about: 'Ein Zahlwort in Ziffern übersetzen und die Zahl nach Stellenwerten zeigen. In {number} stecken {h} Hunderter, {z} Zehner und {e} Einer. Die Null hält die leere Stelle frei.',
    waysLabel: 'Wege:',
-   ways: 'Das Kind wählt einen Weg; alle führen zur selben Zahl. Dahinter stecken zwei Denkwege: Stellen füllen (Material, Tafel, Papier) oder Teile zusammenrechnen (Plusaufgabe). Material, Tafel und Plusaufgabe prüft die App. Den Papierweg prüft ein Erwachsener.',
+   ways: 'Das Kind wählt einen Weg; alle führen zur selben Zahl. Danach schreibt es die Zahl in Ziffern. Wer mag, zeigt sie noch auf einem zweiten Weg. Dahinter stecken zwei Denkwege: Stellen füllen (Material, Tafel, Papier) oder Teile zusammenrechnen (Plusaufgabe). Die Plusaufgabe ist der schwierigste Weg; bei Oxford kommt sie erst zum Schluss. Material, Tafel und Plusaufgabe prüft die App. Den Papierweg prüft ein Erwachsener.',
    childLabel: 'Was das Kind tut:',
    child: {
     material: 'Mit Stellenwertmaterial: {h} Hunderter, {z} Zehner und {e} Einer legen, dann {number} aufschreiben.',
@@ -24,8 +24,8 @@ export const TEACHER_NOTES = {
    watchNote: '(eigene Ergänzung, steht so nicht in den Quellen)',
    sourcesLabel: 'Aus den Quellen:',
    sources: [
-    'Ontario Grade 3 (2020), B1.1, „Teacher supports“, Teil 1, PDF S. 74–76: Eine Zahl kann als Wort, in Ziffern, in erweiterter Form (z. B. 600 + 30 + 8), auf dem Zahlenstrahl oder mit Stellenwertmaterial dargestellt werden. Eine Rangfolge gibt es nicht. Lesen heißt, die Zahl als Menge zu verstehen. Jede Ziffer hat einen Stellenwert; eine 0 bedeutet „keine“ an dieser Stelle. Wer mit Material baut, soll Zahlwort und Ziffern dazuschreiben, damit die Darstellungen verbunden werden.',
-    'Oxford PYP 3, Unit 1 Topic 1, S. 2–3 (PDF S. 5–6): erst Zahlen umbenennen (z. B. 5367 als 53 Hunderter, 6 Zehner, 7 Einer), dann Zahlen in Worte schreiben, in eine Stellenwerttafel bis zu den Tausendern eintragen und Material zählen. Geübt wird vor allem die Richtung Zahl → Wort. Die Lösungsseite S. 144 (PDF S. 147) nennt nur Zahlen; das Lehrerbuch liegt nicht vor.'
+    'Ontario Grade 3 (2020), B1.1, „Teacher supports“, S. 74–77 (Teil 1, PDF S. 75–78): Eine Zahl kann als Wort, in Ziffern, in erweiterter Form (z. B. 600 + 30 + 8), auf dem Zahlenstrahl oder mit Stellenwertmaterial dargestellt werden. Eine Rangfolge gibt es nicht. Lesen heißt, die Zahl als Menge zu verstehen. Jede Ziffer hat einen Stellenwert; eine 0 bedeutet „keine“ an dieser Stelle. Wer mit Material baut, soll Zahlwort und Ziffern dazuschreiben, damit die Darstellungen verbunden werden. Ein Beispiel lässt die Zahl danach noch auf eine andere Art darstellen (S. 77).',
+    'Oxford PYP 3, Unit 1 Topic 1, S. 2–5 (PDF S. 5–8), in Stufen aufgebaut: Einstieg und geführtes Üben benennen Zahlen um (z. B. 5367 als 53 Hunderter, 6 Zehner, 7 Einer). Beim selbstständigen Üben werden Zahlen in Worte geschrieben, in eine Stellenwerttafel bis zu den Tausendern eingetragen und Material gezählt; geübt wird vor allem die Richtung Zahl → Wort. Erst die schwerste Stufe verlangt die erweiterte Form als Plusaufgabe (S. 5). Die Lösungsseite S. 144 (PDF S. 147) nennt die Zahlen, bei der schwersten Stufe auch die erweiterte Form. Das Lehrerbuch liegt nicht vor.'
    ]
   },
   en: {
@@ -33,7 +33,7 @@ export const TEACHER_NOTES = {
    aboutLabel: 'What it is about:',
    about: 'Turn a number word into digits and show the number by place value. {number} has {h} hundreds, {z} tens and {e} ones. The zero keeps the empty place.',
    waysLabel: 'Ways:',
-   ways: 'The child picks one way; all lead to the same number. Behind them are two ways of thinking: filling places (materials, chart, paper) or adding parts (addition). The app checks materials, chart and addition. An adult checks the paper way.',
+   ways: 'The child picks one way; all lead to the same number. Then the child writes the number in digits. If they like, they show it a second way too. Behind them are two ways of thinking: filling places (materials, chart, paper) or adding parts (addition). The addition is the hardest way; Oxford brings it in last. The app checks materials, chart and addition. An adult checks the paper way.',
    childLabel: 'What the child does:',
    child: {
     material: 'With place-value materials: place {h} hundreds, {z} tens and {e} ones, then write {number}.',
@@ -48,8 +48,8 @@ export const TEACHER_NOTES = {
    watchNote: '(our own addition, not stated in the sources)',
    sourcesLabel: 'From the sources:',
    sources: [
-    'Ontario Grade 3 (2020), B1.1, “Teacher supports”, part 1, PDF pp. 74–76: a number can be shown in words, in digits, in expanded form (e.g. 600 + 30 + 8), on a number line or with base-ten materials. There is no ranking. Reading means understanding the number as a quantity. Each digit has a place value; a 0 means “none” in that place. When building with materials, children should also write the number word and digits so the representations connect.',
-    'Oxford PYP 3, Unit 1 Topic 1, pp. 2–3 (PDF pp. 5–6): first renaming numbers (e.g. 5367 as 53 hundreds, 6 tens, 7 ones), then writing numbers in words, entering them in a place-value chart up to thousands and counting materials. Mostly the direction number → word is practised. The answer page p. 144 (PDF p. 147) lists only numbers; the teacher book is not available.'
+    'Ontario Grade 3 (2020), B1.1, “Teacher supports”, pp. 74–77 (part 1, PDF pp. 75–78): a number can be shown in words, in digits, in expanded form (e.g. 600 + 30 + 8), on a number line or with base-ten materials. There is no ranking. Reading means understanding the number as a quantity. Each digit has a place value; a 0 means “none” in that place. When building with materials, children should also write the number word and digits so the representations connect. One example then has the number shown again in a different way (p. 77).',
+    'Oxford PYP 3, Unit 1 Topic 1, pp. 2–5 (PDF pp. 5–8), built in steps: the opening and guided practice rename numbers (e.g. 5367 as 53 hundreds, 6 tens, 7 ones). Independent practice writes numbers in words, enters them in a place-value chart up to thousands and counts materials; mostly the direction number → word is practised. Only the hardest step asks for the expanded form as an addition (p. 5). The answer page p. 144 (PDF p. 147) lists the numbers and, for the hardest step, the expanded form. The teacher book is not available.'
    ]
   }
  }

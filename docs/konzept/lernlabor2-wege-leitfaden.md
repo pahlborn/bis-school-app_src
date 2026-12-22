@@ -533,7 +533,7 @@ Die meisten Arten sind also Wahl-Aufgaben. Die Vergleichs- und Folgeaufgaben sin
 
 ## 8. Was das für den jetzigen Stand heißt
 
-Gilt für „Zahlen lesen“ (G3-NUM-READ); alles [Vorschlag], nichts umgesetzt.
+Gilt für „Zahlen lesen“ (G3-NUM-READ). **Punkte 1–3 sind seit 22.12. in der gelben Box umgesetzt** (Commit nach `50eb67d1`, siehe PR 491). Punkt 4 ist weiter nur Vorschlag.
 
 1. **Wahl ohne Vorauswahl passt zu Ontario.**
    - Ontario verlangt aber zusätzlich das *Verbinden*: Zahlwort und Ziffern zum Material schreiben, die Zahl auf eine zweite Art zeigen (S. 77).
@@ -544,7 +544,7 @@ Gilt für „Zahlen lesen“ (G3-NUM-READ); alles [Vorschlag], nichts umgesetzt.
    - Die heutige Reihenfolge (Material, Tafel, Plusaufgabe, Papier) passt zu beiden.
    - Die Box sollte die Plusaufgabe als „schwierigster Weg, bei Oxford erst zuletzt“ kennzeichnen.
 3. **Korrekturen an der Box:**
-   - Die Ontario-Angabe „PDF S. 74–76“ sind gedruckte Seiten. Richtig ist S. 74–76 = Teil 1, PDF 75–77.
+   - Die Ontario-Angabe „PDF S. 74–76“ sind gedruckte Seiten. Die Box nennt jetzt S. 74–77 = Teil 1, PDF 75–78, weil der Hinweis zum Verbinden und das Beispiel „auf andere Art darstellen“ auf S. 77 stehen.
    - Die Oxford-Zeile sollte die Abfolge Guided/Independent/Extended nennen.
    - „S. 144 nennt nur Zahlen“ sollte lauten: „S. 144 nennt Zahlen, im Extended die erweiterte Form.“
 4. **Papier** stünde besser als „So geht es auf Papier“ unter jedem Weg statt als vierter Weg (Abschnitt 2).
