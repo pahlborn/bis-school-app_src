@@ -1,0 +1,99 @@
+{
+ "browser": "153.0.8010.0",
+ "026-390": {
+  "0": {
+   "text": "☰\nHilfe\nAbmelden\n👪 Elternbereich\nKind\nMia\n▾\n\nLast synced at 2:25 PM\nⓘ\n\n‹ Mein Profil\nPersönliche Angaben\n\nBenutzername · alex.beispiel\n\nAnzeigename (freiwillig)\nWenn Sie das Feld leer lassen, zeigt Big Quest Ihren Benutzernamen an.\nSpeichern",
+   "errors": [],
+   "url": "http://styleguide.local/reference#seite-21?weg=angaben",
+   "lang": "en-US"
+  },
+  "1": {
+   "text": "☰\nHilfe\nAbmelden\n👪 Elternbereich\nKind\nMia\n▾\n\nLast synced at 2:25 PM\nⓘ\n\n‹ Mein Profil\nPersönliche Angaben\n\nBenutzername · alex.beispiel\n\nAnzeigename (freiwillig)\n\nThis name appears in your profile on your devices. If you leave the field blank, Big Quest shows your user name. Several people can use the same display name.\n\nSpeichern",
+   "errors": [],
+   "url": "http://styleguide.local/reference#seite-21?weg=angaben",
+   "lang": "en-US"
+  },
+  "line": 10702,
+  "pair": [
+   "Dieser Name erscheint in Ihrem Profil auf Ihren Geräten. Wenn Sie das Feld leer lassen, zeigt Big Quest Ihren Benutzernamen an. Mehrere Personen können denselben Anzeigenamen verwenden.",
+   "This name appears in your profile on your devices. If you leave the field blank, Big Quest shows your user name. Several people can use the same display name."
+  ],
+  "box": [
+   308,
+   308,
+   349
+  ]
+ },
+ "029-390": {
+  "0": {
+   "text": "☰\nHilfe\nAbmelden\n👪 Elternbereich\nKind\nMia\n▾\n\nLast synced at 2:25 PM\nⓘ\n\n‹ Zugang und Sicherheit\nGeräte\n\nHier sehen Sie, welche Geräte mit Ihrem Zugang oder dem Ihrer Kinder verbunden sind. Entfernen Sie eine Verbindung, wenn Sie das Gerät nicht mehr nutzen.\n\nEin gemeinsam genutztes Gerät kann bei mehreren Personen erscheinen. Safari und die App können auf demselben iPad getrennt aufgeführt sein.\n\n(Nur für die Entwicklung mit GitHub erforderlich. In der App-Store-Version entfällt diese Geräteverwaltung.)\nWeiteres Gerät verbinden\n(Nur für die Entwicklung mit GitHub erforderlich. In der App-Store-Version entfällt dieser Schritt.)\nMeine Geräte\nPC · Chrome\nLetzte erfasste Aktivität · 15.12.2026, 08:15\nDieses Gerät\niPad · Safari\nLetzte erfasste Aktivität · 14.12.2026, 17:25\nEntfernen\nMias Geräte\niPad · Safari\nLetzte erfasste Aktivität · 14.12.2026, 17:35\nEntfernen\nLeos Geräte\niPhone · Safari\nLetzte erfasste Aktivität · 12.12.2026, 15:10\nEntfernen",
+   "errors": [],
+   "url": "http://styleguide.local/reference#seite-21?weg=geraete",
+   "lang": "en-US"
+  },
+  "1": {
+   "text": "☰\nHilfe\nAbmelden\n👪 Elternbereich\nKind\nMia\n▾\n\nLast synced at 2:25 PM\nⓘ\n\n‹ Zugang und Sicherheit\nGeräte\n\nHier sehen Sie, welche Geräte mit Ihrem Zugang oder dem Ihrer Kinder verbunden sind. Entfernen Sie eine Verbindung, wenn Sie das Gerät nicht mehr nutzen.\n\nA shared device may appear under several accounts. Different browsers and the app can appear separately on the same device. The last recorded activity can be when the device was added. It does not show whether the device is in use now.\n\n(Nur für die Entwicklung mit GitHub erforderlich. In der App-Store-Version entfällt diese Geräteverwaltung.)\nWeiteres Gerät verbinden\n(Nur für die Entwicklung mit GitHub erforderlich. In der App-Store-Version entfällt dieser Schritt.)\nMeine Geräte\nPC · Chrome\nLetzte erfasste Aktivität · 15.12.2026, 08:15\nDieses Gerät\niPad · Safari\nLetzte erfasste Aktivität · 14.12.2026, 17:25\nEntfernen\nMias Geräte\niPad · Safari\nLetzte erfasste Aktivität · 14.12.2026, 17:35\nEntfernen\nLeos Geräte\niPhone · Safari\nLetzte erfasste Aktivität · 12.12.2026, 15:10\nEntfernen",
+   "errors": [],
+   "url": "http://styleguide.local/reference#seite-21?weg=geraete",
+   "lang": "en-US"
+  },
+  "line": 10540,
+  "pair": [
+   "Ein gemeinsam genutztes Gerät kann bei mehreren Personen erscheinen. Unterschiedliche Browser und die App können auf demselben Gerät getrennt aufgeführt sein. Die letzte erfasste Aktivität kann auch die Aufnahme des Geräts sein. Sie zeigt nicht, ob es gerade verwendet wird.",
+   "A shared device may appear under several accounts. Different browsers and the app can appear separately on the same device. The last recorded activity can be when the device was added. It does not show whether the device is in use now."
+  ],
+  "box": [
+   308,
+   308,
+   349
+  ]
+ },
+ "026-1024": {
+  "0": {
+   "text": "☰\nHilfe\nAbmelden\n👪 Elternbereich\nKind\nMia\n▾\n\nLast synced at 2:25 PM\nⓘ\n\n‹ Mein Profil\nPersönliche Angaben\n\nBenutzername · alex.beispiel\n\nAnzeigename (freiwillig)\nWenn Sie das Feld leer lassen, zeigt Big Quest Ihren Benutzernamen an.\nSpeichern",
+   "errors": [],
+   "url": "http://styleguide.local/reference#seite-21?weg=angaben",
+   "lang": "en-US"
+  },
+  "1": {
+   "text": "☰\nHilfe\nAbmelden\n👪 Elternbereich\nKind\nMia\n▾\n\nLast synced at 2:25 PM\nⓘ\n\n‹ Mein Profil\nPersönliche Angaben\n\nBenutzername · alex.beispiel\n\nAnzeigename (freiwillig)\n\nThis name appears in your profile on your devices. If you leave the field blank, Big Quest shows your user name. Several people can use the same display name.\n\nSpeichern",
+   "errors": [],
+   "url": "http://styleguide.local/reference#seite-21?weg=angaben",
+   "lang": "en-US"
+  },
+  "line": 10702,
+  "pair": [
+   "Dieser Name erscheint in Ihrem Profil auf Ihren Geräten. Wenn Sie das Feld leer lassen, zeigt Big Quest Ihren Benutzernamen an. Mehrere Personen können denselben Anzeigenamen verwenden.",
+   "This name appears in your profile on your devices. If you leave the field blank, Big Quest shows your user name. Several people can use the same display name."
+  ],
+  "box": [
+   918,
+   918,
+   971
+  ]
+ },
+ "029-1024": {
+  "0": {
+   "text": "☰\nHilfe\nAbmelden\n👪 Elternbereich\nKind\nMia\n▾\n\nLast synced at 2:25 PM\nⓘ\n\n‹ Zugang und Sicherheit\nGeräte\n\nHier sehen Sie, welche Geräte mit Ihrem Zugang oder dem Ihrer Kinder verbunden sind. Entfernen Sie eine Verbindung, wenn Sie das Gerät nicht mehr nutzen.\n\nEin gemeinsam genutztes Gerät kann bei mehreren Personen erscheinen. Safari und die App können auf demselben iPad getrennt aufgeführt sein.\n\n(Nur für die Entwicklung mit GitHub erforderlich. In der App-Store-Version entfällt diese Geräteverwaltung.)\nWeiteres Gerät verbinden\n(Nur für die Entwicklung mit GitHub erforderlich. In der App-Store-Version entfällt dieser Schritt.)\nMeine Geräte\nPC · Chrome\nLetzte erfasste Aktivität · 15.12.2026, 08:15\nDieses Gerät\niPad · Safari\nLetzte erfasste Aktivität · 14.12.2026, 17:25\nEntfernen\nMias Geräte\niPad · Safari\nLetzte erfasste Aktivität · 14.12.2026, 17:35\nEntfernen\nLeos Geräte\niPhone · Safari\nLetzte erfasste Aktivität · 12.12.2026, 15:10\nEntfernen",
+   "errors": [],
+   "url": "http://styleguide.local/reference#seite-21?weg=geraete",
+   "lang": "en-US"
+  },
+  "1": {
+   "text": "☰\nHilfe\nAbmelden\n👪 Elternbereich\nKind\nMia\n▾\n\nLast synced at 2:25 PM\nⓘ\n\n‹ Zugang und Sicherheit\nGeräte\n\nHier sehen Sie, welche Geräte mit Ihrem Zugang oder dem Ihrer Kinder verbunden sind. Entfernen Sie eine Verbindung, wenn Sie das Gerät nicht mehr nutzen.\n\nA shared device may appear under several accounts. Different browsers and the app can appear separately on the same device. The last recorded activity can be when the device was added. It does not show whether the device is in use now.\n\n(Nur für die Entwicklung mit GitHub erforderlich. In der App-Store-Version entfällt diese Geräteverwaltung.)\nWeiteres Gerät verbinden\n(Nur für die Entwicklung mit GitHub erforderlich. In der App-Store-Version entfällt dieser Schritt.)\nMeine Geräte\nPC · Chrome\nLetzte erfasste Aktivität · 15.12.2026, 08:15\nDieses Gerät\niPad · Safari\nLetzte erfasste Aktivität · 14.12.2026, 17:25\nEntfernen\nMias Geräte\niPad · Safari\nLetzte erfasste Aktivität · 14.12.2026, 17:35\nEntfernen\nLeos Geräte\niPhone · Safari\nLetzte erfasste Aktivität · 12.12.2026, 15:10\nEntfernen",
+   "errors": [],
+   "url": "http://styleguide.local/reference#seite-21?weg=geraete",
+   "lang": "en-US"
+  },
+  "line": 10540,
+  "pair": [
+   "Ein gemeinsam genutztes Gerät kann bei mehreren Personen erscheinen. Unterschiedliche Browser und die App können auf demselben Gerät getrennt aufgeführt sein. Die letzte erfasste Aktivität kann auch die Aufnahme des Geräts sein. Sie zeigt nicht, ob es gerade verwendet wird.",
+   "A shared device may appear under several accounts. Different browsers and the app can appear separately on the same device. The last recorded activity can be when the device was added. It does not show whether the device is in use now."
+  ],
+  "box": [
+   918,
+   918,
+   971
+  ]
+ }
+}
