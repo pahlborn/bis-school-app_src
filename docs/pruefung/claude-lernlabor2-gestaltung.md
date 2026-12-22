@@ -159,3 +159,21 @@ Umsetzung von Abschnitt 8, Punkt 4 des [Leitfadens „Wege“](../konzept/lernla
   - Atlas' Modellprüfung `auswahl12-modell-pruefen.mjs`: PASS; 68 statt 70 Leerfälle, weil die zwei Papierwege von „Zahlen lesen“ entfallen.
 - **Nicht geprüft:** iPad, Touch, Testerin, Atlas' Browserskripte. Skripte, die bei `G3-NUM-READ` den Knopf `#route-switch-paper` suchen, finden ihn nicht mehr.
 
+## Nachtrag 22.12.: Papier unter jedem Weg – alle Arten
+
+Auf Peters Wunsch gilt der Umbau von „Zahlen lesen“ jetzt für alle Arten.
+
+- **Regel:** Hat eine Art „Auf Papier“ als Weg, fällt dieser Weg aus der Wegauswahl. Unter jedem verbleibenden Weg steht „Auf Papier: Diesen Weg kannst du auch auf Papier oder mit echtem Material gehen.“ und der Knopf zum Papierbereich. Der Papierbereich (Auftrag, Material und Schritte, Notiz, Häkchen, Download) ist unverändert.
+- **Umfang:** 95 Arten (gezählt im Labor). Die Arten aus dem BQ-Bestand sind ausgenommen.
+- **Ausnahmen, Papier bleibt eigener Weg** (5 Arten): `G3-MEASURE-LENGTH-ESTIMATE`, `G3-MEASURE-CAPACITY`, `G3-MEASURE-MASS-BALANCE`, `G3-TIME-TIMER`, `G3-GEO-NET`. Dort ist der Papierweg eine echte Tätigkeit mit eigenen Feldern (Messwert und Einheit eintragen, Netz falten). Der Papierbereich hat diese Felder nicht; sie würden sonst verloren gehen.
+- **Nur noch ein Weg** bleibt bei 12 Arten: `G3-MEASURE-AREA-TILE`, `G3-MEASURE-UNIT-INVARIANCE`, `G3-GEO-COMPOSE-2D`, `G3-GEO-STRUCTURE`, `G3-GEO-CONGRUENCE`, `G3-GEO-ANGLE`, `G3-GEO-ANGLE-MATCH`, `G3-GEO-SYMMETRY`, `G3-GEO-TRANSFORM-READ`, `G3-GEO-MAP-READ`, `G3-GEO-MAP-CREATE`, `G3-NUM-USES`. Das ist nach dem Leitfaden richtig (Papier ist kein Denkweg), zeigt aber, dass diese Arten nur einen Darstellungsweg haben.
+- **Hinweistext:** Nur „Zahlen lesen“ hat je Weg einen eigenen Papiersatz. Alle anderen Arten haben den allgemeinen Satz; die genauen Schritte stehen im Papierbereich, wie bisher je Aufgabe.
+- **Technik:** Umbau zentral in `dispatcher.mjs` (`paperIntoWays`, Kennzeichnung `paperInWays`), Hinweis in `runtime.mjs` (`wayWithPaper`), zwei Texte in `texte-shell.mjs`. Die Familienmodule und ihre Papierwege bleiben unangetastet. Neu: Wird der Papierbereich nach einem Wegwechsel geschlossen, kehrt der Fokus zum Papierknopf des aktuellen Wegs zurück statt an den Seitenanfang (`paperReturn`).
+- **Geprüft** (Chromium offline):
+  - Alle 309 wählbaren Arten bei 1180 px: keine Art hat noch „paper“ in der Wegauswahl außer den 5 Ausnahmen; jede umgebaute Art mit gewähltem Weg zeigt den Hinweis.
+  - Stichprobe `G3-OPS-COMPENSATE`, `G3-GEO-SYMMETRY`, `G3-NUM-ROUND`, `G3-MEASURE-CAPACITY` bei 1180 und 390 px: Papierbereich öffnet und schließt, Knopf bleibt an seiner Stelle (±0 px), Fokus zurück auf dem Knopf; kein Überlauf, keine Konsolenfehler.
+  - Regression 575 Fälle bei 1180 px: unverändert.
+  - Lage beim Bedienen: 221 Schritte je Breite (vorher 236, weil die Papierwege nicht mehr als Weg angeklickt werden). Neu auffällig nur ein Fall: Papierbereich in Weg A öffnen, auf Weg B wechseln, dort schließen. Die Seite wird dann kürzer, der Browser rückt bis zu 146 px nach; der Fokus bleibt auf dem Papierknopf. Das ist physikalisch nicht vermeidbar.
+  - Atlas' Modellprüfungen `R2A-modell`, `R2B-modell`, `auswahl12-modell`: Ausgabe vorher und nachher gleich (sie prüfen die Familienmodule, nicht den Umbau).
+- **Nicht geprüft:** Atlas' Browserskripte. Sie verlangen feste Pfade seines Rechners (Playwright, `/usr/bin/chromium`) und ein Git-Verzeichnis; nach drei Anläufen in einer Kopie habe ich abgebrochen. Skripte, die `#route-switch-paper` oder einen Papierweg im Export erwarten, schlagen voraussichtlich fehl. iPad, Touch, Testerin ebenfalls nicht geprüft.
+

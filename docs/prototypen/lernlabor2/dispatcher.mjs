@@ -7,7 +7,11 @@ export function createFamilyDispatcher(DATA,specs,makeHelpers,materials){
  const families=new Map(specs.map(spec=>[spec.id,{...spec,model:B.wrapModel(A.wrapModel(spec.createModel(DATA.types.filter(t=>t.family===spec.id))))}]));
  const family=id=>{const f=families.get(meta.get(id)?.family);if(!f)throw new Error('Module not integrated: '+id);return f;};
  const model={};
- model.generate=(id,variant=0)=>family(id).model.generate(id,variant);
+ // Papier ist kein eigener Weg, sondern zu jedem Weg möglich (Leitfaden „Wege“, Abschnitt 2). BQ-Bestand bleibt unverändert.
+ // Ausnahme: Wo der Papierweg eine echte Tätigkeit mit eigenen Feldern ist (echt messen mit Messwert und Einheit, Netz falten), bleibt er ein Weg.
+ const realActivity=t=>['estimate','capacity','balance','timer'].includes(t.kind)||t.typeId==='G3-GEO-NET';
+ const paperIntoWays=t=>{if(!t||meta.get(t.typeId)?.family==='bq-stock'||realActivity(t)||!Array.isArray(t.routes)||!t.routes.includes('paper'))return t;const routes=t.routes.filter(r=>r!=='paper');if(!routes.length)return t;return {...t,routes,paperInWays:true,defaultRoute:t.defaultRoute==='paper'?routes[0]:t.defaultRoute};};
+ model.generate=(id,variant=0)=>paperIntoWays(family(id).model.generate(id,variant));
  for(const method of ['initial','reduce','evaluate','solution'])model[method]=(task,...args)=>family(task.typeId).model[method](task,...args);
  model.parallel=(task,...args)=>{const f=family(task.typeId).model;if(f.parallel)return f.parallel(task,...args);return f.generate(task.typeId,task.variant===0?1:0);};
  model.isDiscussion=task=>{const mode=meta.get(task.typeId)?.solutionMode||task.solutionMode;if(mode)return mode==='discussion';const worked=family(task.typeId).model.solution(task);return worked?.open===true||worked?.kind==='discussion';};

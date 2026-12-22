@@ -533,7 +533,7 @@ Die meisten Arten sind also Wahl-Aufgaben. Die Vergleichs- und Folgeaufgaben sin
 
 ## 8. Was das für den jetzigen Stand heißt
 
-Gilt für „Zahlen lesen“ (G3-NUM-READ). **Punkte 1–3 sind seit 22.12. in der gelben Box umgesetzt** (Commit nach `50eb67d1`, siehe PR 491). Punkt 4 ist seit 22.12. für „Zahlen lesen“ umgesetzt; die anderen Arten haben Papier weiter als eigenen Weg.
+Gilt für „Zahlen lesen“ (G3-NUM-READ). **Punkte 1–3 sind seit 22.12. in der gelben Box umgesetzt** (Commit nach `50eb67d1`, siehe PR 491). Punkt 4 ist seit 22.12. umgesetzt, zuerst für „Zahlen lesen“, dann für alle Arten mit Papierweg. Ausnahme sind fünf Arten, deren Papierweg eine echte Tätigkeit mit eigenen Feldern ist (echt messen, Netz falten); siehe Prüfbericht.
 
 1. **Wahl ohne Vorauswahl passt zu Ontario.**
    - Ontario verlangt aber zusätzlich das *Verbinden*: Zahlwort und Ziffern zum Material schreiben, die Zahl auf eine zweite Art zeigen (S. 77).
