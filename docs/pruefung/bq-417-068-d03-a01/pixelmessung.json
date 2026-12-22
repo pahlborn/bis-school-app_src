@@ -1,0 +1,262 @@
+{
+  "deviceScaleFactor": 2,
+  "measurement": "Rohpixel aus Browser-Ausschnitten. Der Innenbereich für 1024 px nutzt App y=6..51, Vorlage y=4..49, je x=20..461 (Rasterursprung um 2 physische Pixel versetzt). Der SG-Vorher-/Nachher-Innenvergleich schließt 8 physische Pixel je Bildrand aus.",
+  "results": {
+    "de-390": {
+      "app-nachher": {
+        "text": "Mia: „We did this at school!“ · 26.11.",
+        "badgeCssBounds": [
+          90,
+          448.390625,
+          241,
+          26.84375
+        ],
+        "questRowCssBounds": [
+          33,
+          371.609375,
+          324,
+          156.625
+        ],
+        "imagePixels": [
+          482,
+          56
+        ]
+      },
+      "sg-nachher": {
+        "text": "Mia: „We did this at school!“ · 26.11.",
+        "badgeCssBounds": [
+          98,
+          439.375,
+          238,
+          45.6875
+        ],
+        "questRowCssBounds": [
+          41,
+          362.59375,
+          308,
+          175.46875
+        ],
+        "imagePixels": [
+          476,
+          94
+        ]
+      },
+      "sg-vorher": {
+        "text": "Mia: „We did this at school!“ · 26.11.",
+        "badgeCssBounds": [
+          98,
+          434.375,
+          238,
+          45.6875
+        ],
+        "questRowCssBounds": [
+          41,
+          357.59375,
+          308,
+          185.46875
+        ],
+        "imagePixels": [
+          476,
+          94
+        ]
+      },
+      "sg-reference-raw-differing-pixels": 672,
+      "sg-reference-interior-differing-pixels": 0,
+      "app-styleguide-raw-differing-pixels": null,
+      "app-styleguide-interior-aligned-differing-pixels": null,
+      "app-styleguide-interior-compared-pixels": null
+    },
+    "de-1024": {
+      "app-nachher": {
+        "text": "Mia: „We did this at school!“ · 26.11.",
+        "badgeCssBounds": [
+          176,
+          437.859375,
+          241,
+          26.84375
+        ],
+        "questRowCssBounds": [
+          119,
+          381.375,
+          786,
+          136.328125
+        ],
+        "imagePixels": [
+          482,
+          56
+        ]
+      },
+      "sg-nachher": {
+        "text": "Mia: „We did this at school!“ · 26.11.",
+        "badgeCssBounds": [
+          110,
+          438.4375,
+          241,
+          26.84375
+        ],
+        "questRowCssBounds": [
+          53,
+          381.953125,
+          918,
+          136.328125
+        ],
+        "imagePixels": [
+          482,
+          56
+        ]
+      },
+      "sg-vorher": {
+        "text": "Mia: „We did this at school!“ · 26.11.",
+        "badgeCssBounds": [
+          110,
+          460.4375,
+          241,
+          26.84375
+        ],
+        "questRowCssBounds": [
+          53,
+          403.953125,
+          918,
+          92.328125
+        ],
+        "imagePixels": [
+          482,
+          56
+        ]
+      },
+      "sg-reference-raw-differing-pixels": 672,
+      "sg-reference-interior-differing-pixels": 0,
+      "app-styleguide-raw-differing-pixels": 6127,
+      "app-styleguide-interior-aligned-differing-pixels": 0,
+      "app-styleguide-interior-compared-pixels": 20332
+    },
+    "en-390": {
+      "app-nachher": {
+        "text": "Mia: „We did this at school!“ · 26.11.",
+        "badgeCssBounds": [
+          90,
+          448.390625,
+          241,
+          26.84375
+        ],
+        "questRowCssBounds": [
+          33,
+          371.609375,
+          324,
+          156.625
+        ],
+        "imagePixels": [
+          482,
+          56
+        ]
+      },
+      "sg-nachher": {
+        "text": "Mia: „We did this at school!“ · 26.11.",
+        "badgeCssBounds": [
+          98,
+          439.375,
+          238,
+          45.6875
+        ],
+        "questRowCssBounds": [
+          41,
+          362.59375,
+          308,
+          175.46875
+        ],
+        "imagePixels": [
+          476,
+          94
+        ]
+      },
+      "sg-vorher": {
+        "text": "Mia: „We did this at school!“ · 26.11.",
+        "badgeCssBounds": [
+          98,
+          434.375,
+          238,
+          45.6875
+        ],
+        "questRowCssBounds": [
+          41,
+          357.59375,
+          308,
+          185.46875
+        ],
+        "imagePixels": [
+          476,
+          94
+        ]
+      },
+      "sg-reference-raw-differing-pixels": 552,
+      "sg-reference-interior-differing-pixels": 0,
+      "app-styleguide-raw-differing-pixels": null,
+      "app-styleguide-interior-aligned-differing-pixels": null,
+      "app-styleguide-interior-compared-pixels": null
+    },
+    "en-1024": {
+      "app-nachher": {
+        "text": "Mia: „We did this at school!“ · 26.11.",
+        "badgeCssBounds": [
+          176,
+          437.859375,
+          241,
+          26.84375
+        ],
+        "questRowCssBounds": [
+          119,
+          381.375,
+          786,
+          136.328125
+        ],
+        "imagePixels": [
+          482,
+          56
+        ]
+      },
+      "sg-nachher": {
+        "text": "Mia: „We did this at school!“ · 26.11.",
+        "badgeCssBounds": [
+          110,
+          438.4375,
+          241,
+          26.84375
+        ],
+        "questRowCssBounds": [
+          53,
+          381.953125,
+          918,
+          136.328125
+        ],
+        "imagePixels": [
+          482,
+          56
+        ]
+      },
+      "sg-vorher": {
+        "text": "Mia: „We did this at school!“ · 26.11.",
+        "badgeCssBounds": [
+          110,
+          460.4375,
+          241,
+          26.84375
+        ],
+        "questRowCssBounds": [
+          53,
+          403.953125,
+          918,
+          92.328125
+        ],
+        "imagePixels": [
+          482,
+          56
+        ]
+      },
+      "sg-reference-raw-differing-pixels": 552,
+      "sg-reference-interior-differing-pixels": 0,
+      "app-styleguide-raw-differing-pixels": 6065,
+      "app-styleguide-interior-aligned-differing-pixels": 0,
+      "app-styleguide-interior-compared-pixels": 20332
+    }
+  }
+}
