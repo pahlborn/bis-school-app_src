@@ -1,0 +1,826 @@
+# Big Quest · Disposition der Elternprüfung für Build 417
+
+**22.12.2026 · Atlas0-BQ · Teil des [V1-Backlogs #473](https://github.com/pahlborn/bis-school-app_src/pull/473) · [Zur Arbeitsübersicht](backlog-v1.md)**
+
+**Planung übernommen.** Es gibt keine Freigabe zur Umsetzung, zur Änderung des Styleguides, zum Merge oder zur Auslieferung. Die Zuordnung gilt ausschließlich für den Elternbereich. [Übernahme im Backlog](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7940717856) · [R07 mit den vollständigen Einzelvorgaben](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md) · [Befundliste](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Befundliste.md) · [Bildbericht R06](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-Eltern-Befunde-417-R06.html).
+
+Die Arbeitsfolge ordnet alle 64 Positionen genau einem Paket und genau einem Zielartefakt zu. Die Einteilung ist eine Planungsentscheidung von Atlas0-BQ. Maßgeblich für Inhalt und Abnahme bleibt der jeweilige Originalauftrag in R07. Die fünf ausgenommenen Befunde stehen [gesondert](#abgrenzung).
+
+| Folge | Paket | App | Styleguide | Fälle im Archiv |
+|---|---|---:|---:|---:|
+| [P01](#p01) | US-Referenz | 0 | 1 | 3 |
+| [P02](#p02) | Übersicht, Fächer und Lernverlauf | 7 | 4 | 22 |
+| [P03](#p03) | Familie, Profil, Einladungen und Geräte | 6 | 10 | 14 |
+| [P04](#p04) | Sicherung, Zugang und Fehlermeldungen | 5 | 7 | 14 |
+| [P05](#p05) | Schulevaluationen und Übernahme | 6 | 4 | 8 |
+| [P06](#p06) | Hilfe, Handbuch und Konzept | 5 | 3 | 8 |
+| [P07](#p07) | Aufgabensteuerung und Übungsblätter | 3 | 3 | 4 |
+| | **Summe** | **32** | **32** | **73** |
+
+## Reihenfolge und Verantwortung
+
+1. **Ausgangsstände festhalten.** Für App-Aufträge bleibt der [Gesamtstyleguide R07.31](https://github.com/pahlborn/bis-school-app_src/blob/83d1a7b9b1f79a6d044041b428943847f72f8f6f/docs/styleguide/stand-8/Big-Quest-Styleguide-8-Doku-R07.31.html) bei `83d1a7b9` im von R07 bezeichneten Umfang die Referenz. Für Vorlagenaufträge bleibt [Build 417](https://github.com/pahlborn/bis-school-app_src/tree/f2de6d13787270dd24dfedda2c5ddc403def2926) bei `f2de6d1` die Referenz. Auch wenn beide Seiten dasselbe Motiv zeigen, wird immer nur das ausdrücklich genannte Element des zugeordneten Artefakts geändert. Die abweichenden Einzelentscheidungen haben Vorrang. Ein später veränderter Stand darf das ursprüngliche Soll nicht ersetzen.
+2. **P01 zuerst für den englischen Vergleich.** Die Texte der drei US-Ansichten ausschließlich anhand von Build 417 vervollständigen. Die Korrektur von 068 zuerst eigenständig belegen. Für den nachfolgenden englischen Vergleich die ergänzte US-Referenz versioniert nachweisen. Eindeutige deutsche Fälle hängen nicht von dieser Ergänzung ab.
+3. **P02 bis P07 in der angegebenen Folge bündeln.** Je Artefakt eine schreibende Verantwortung. App und Vorlage können nach Freigabe auf getrennten Arbeitsständen parallel bearbeitet werden. Abhängigkeiten ergeben sich aus dem jeweiligen Paket. Weder ein wartender Einzelpunkt noch eine vertagte ID sperrt andere eindeutige Vorgaben. Die Nummern sind keine sieben Auslieferungen.
+4. **Unabhängig prüfen und je ID entscheiden.** Atlas-4-Test-BQ übernimmt den jeweiligen eindeutig versionierten Stand. Der Prüfer war an dessen Erstellung nicht beteiligt. Gleiche Ausgangsdaten und identische Aufnahmen dürfen für mehrere IDs genutzt werden. Der Soll-Ist-Abgleich, die Funktionsprüfung und das Urteil bleiben je ID getrennt. Nur bei tatsächlich gemeinsamen Ursachen wird zusammen nachgearbeitet. Persönliche Abnahme, technische Integration und Bereitstellung bleiben getrennt.
+
+| Verantwortung nach einer gesonderten Freigabe | Zuständigkeit |
+|---|---|
+| Atlas1-BQ | Alle 32 App-Positionen in P02–P07. Codex für die technische Umsetzung. Nova und LEXA-Parents bei den zugehörigen Darstellungs- und Textvorgaben. |
+| Atlas-4-Worker-BQ | Alle 32 Vorlagenpositionen P01–P07 über [#460](https://github.com/pahlborn/bis-school-app_src/pull/460). Nova für die Vorlage, LEXA für Originalwortlaut und vorhandene Sprachfassungen. |
+| Atlas-4-Test-BQ | Unabhängige Prüfung beider Artefakte. QP01 Sentinel für Funktionen und Rückwege, QP02 Nova für Bildvergleich und Bedienung, QP03 LEXA für Wortlaut, DE/US und zugängliche Namen, QP04 Argus für Daten, Zuordnung und Beleggrenzen. Je nach Aufgabe getrennte, unbeteiligte Instanzen einsetzen. |
+| Atlas0-BQ | Disposition, Freigabegrenzen, Abgleich mit bestehenden Tickets und Entscheidung je ID anhand der Rückgaben. Abweichungen vor Umsetzung einzeln an Peter. |
+| Peter | Klärungen, Änderungen der Vorgaben, Freigaben und persönliche Abnahme. |
+
+**Planungsbeiträge** · Atlas1-BQ hat die Abhängigkeiten der Benennung und der Meldungen anhand der Quellen eingegrenzt. Atlas-4-Test-BQ hat das R06-Bildverzeichnis den R07-Positionen zugeordnet. Beide Beiträge waren lesend. Die übrigen Rollen sind für die spätere Bearbeitung vorgesehen. [Rollen und Prüfprofile R06](https://github.com/pahlborn/bis-school-app_src/blob/ea193865469d6e7c0e9a3d9f08ff92a510b2b075/docs/kompetenzen/REGISTER.md) · [Auftragsvorlage](https://github.com/pahlborn/bis-school-app_src/blob/dd2b8cac8fcc92790e8007b216f2caabc3ac0d3c/docs/konzept/atlas-rollen-auftragsvorlage-R01.md).
+
+## Verbindlicher Wortlaut für die Weitergabe
+
+Bei jeder späteren Vergabe beide folgenden Vorgabenblöcke und die vollständigen betreffenden Einzelaufträge aus den aufklappbaren Abschnitten wortgleich übermitteln. Zielartefakt und Bildverweise aus der jeweiligen Zeile mitgeben. Das gilt auch bei Weitergabe an Subagenten. Vorbefassung, Rollen, Profile, Modell, Denktiefe und Begründung je konkreter Vergabe festhalten. Keine Kurzfassung als Ersatz für den Originaltext.
+
+```text
+Verbindlich für sämtliche Folgeaufträge:
+- Exakte Umsetzung der dokumentierten Einzelvorgaben.
+- Keine eigenständigen Interpretationen oder Optimierungen.
+- Keinerlei ungenehmigte Abweichungen.
+- Bei Unklarheiten vor Umsetzung Rückfrage an Peter.
+- Unabhängige Prüfung mit Vorher-/Nachher-Bildvergleich je ID.
+- Vollständige Nachverfolgbarkeit im GitHub-Backlog.
+
+Diese Vorgaben unverändert an alle beteiligten Agenten
+und Subagenten weitergeben.
+```
+
+## Verbindliche Umsetzungsvorgaben für alle Folgeaufträge
+
+**Keine eigenständigen Interpretationen, Änderungen oder ungenehmigten Abweichungen.** Diese Vorgabe und den jeweiligen vollständigen Einzelauftrag samt ID, Zielartefakt, Bildbezug und Abnahmekriterien unverändert an Entwicklung, Dokumentation und unabhängige Prüfung weitergeben. Die Disposition allein löst keine Umsetzung aus.
+
+1. **32 App-Positionen** · Nur das je ID bezeichnete Element der App ändern. Die zugehörige Soll-Darstellung im [Gesamtstyleguide R07.31](https://github.com/pahlborn/bis-school-app_src/blob/83d1a7b9b1f79a6d044041b428943847f72f8f6f/docs/styleguide/stand-8/Big-Quest-Styleguide-8-Doku-R07.31.html) gilt im ausdrücklich beschriebenen Umfang. Abweichende Einzelentscheidungen wie 022, 032 und 045 exakt anwenden. Keine Änderung der Referenz zum Ausgleich eines App-Fehlers.
+2. **32 Styleguide-Positionen** · Ausschließlich die Vorlage für das ausdrücklich benannte Element an den zugehörigen Ist-Stand aus [Build 417](https://github.com/pahlborn/bis-school-app_src/tree/f2de6d13787270dd24dfedda2c5ddc403def2926) anpassen. Keine App-Änderung aus diesen IDs ableiten.
+3. **Wortlaut und Darstellung** · Freigegebene Texte, Schreibweisen, Symbole, Reihenfolge, Farben, Abstände, Zustände, Interaktionen und Rückwege exakt übernehmen. Variable Namen und Werte bleiben dynamisch. Keine sprachlichen Glättungen, neuen Texte, zusätzlichen Bedienelemente oder Änderungen an der Fachlogik ohne ausdrückliche Freigabe. Unberührte Bestandteile unverändert lassen. Unterschiedliche Zustände und Beispieldaten begründen keine Änderung.
+4. **Unklarheit oder Konflikt** · Betroffenen Punkt vor Umsetzung anhalten. ID, widersprüchliche Fundstellen und die konkrete Entscheidungsfrage an Peter zurückgeben. Erst nach dokumentierter ausdrücklicher Freigabe weiterbearbeiten. Das gilt auch für fehlende Übersetzungen oder widersprüchliche Bezeichnungen, etwa bei 002 und 045. Weder frühere Empfehlungen noch abweichende Testvorgaben ersetzen die Freigabe.
+5. **Nachweis je ID** · Quellstand, Soll und Ist, identische Ausgangsdaten, Ansichtsbreite, Vorher-/Nachher-Bilder, Funktionsprüfung und unabhängiges Prüfergebnis dokumentieren. Beide Breiten 390 und 1024 px prüfen. Bei Abweichungen keine Abnahme. Eine Bündelung darf keine ID oder Gegenprobe entfallen lassen.
+
+## Abgrenzung
+
+| Befund | Disposition |
+|---|---|
+| BQ-VIS-417-020 | Vertagt · Fokuskarte, Rücknahme und Weg zur Freigabe je Fach offenlassen. |
+| BQ-VIS-417-028 | Vertagt · Kontolöschung für beide Familienfälle. Mit 031 zusammenhalten. |
+| BQ-VIS-417-031 | Vertagt · Entfernung eines eigenen Geräts. Der separate Auftrag 032 für Kindergeräte bleibt bestehen. |
+| BQ-VIS-417-057 | Vertagt · Texte bei Einstieg und Neuversuch. Die [Entscheidung V02-N04](https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7864686779) für den Fehlerfall bleibt gültig. |
+| BQ-VIS-417-008 | V2-Backlog · Nur unterstützte und ausdrücklich freigegebene Jahrgangsstufen bei Auswahl und Schuljahreswechsel anbieten. Keine Änderung für V1. |
+
+Für die vier vertagten IDs keine Umsetzung einplanen und keine Empfehlungen aus früheren Berichten als Freigabe werten. Peter hat keinen Wiedervorlagetermin festgelegt.
+
+**Rückverweise** · 008 gehört zu PI 02 E02 und wird im [V2-Abschnitt](backlog-v1.md#stufen-und-zurückgestellte-arbeit) geführt. 020 betrifft PI 04 E03 und 03 E03, 028 PI 01 E02 und 08 E02, 031 PI 01 E04 und 057 PI 08 E01. Keine dieser fünf Positionen hat eine Paketnummer.
+
+## Abgleich mit bestehenden Arbeiten
+
+- **[Fehlerregister #495](https://github.com/pahlborn/bis-school-app_src/issues/495)** · [BQ-BUG-011](https://github.com/pahlborn/bis-school-app_src/issues/495#issuecomment-7882582221) ist die Korrektur der Position und Ausrichtung in P02. Der [Gestaltungswunsch](https://github.com/pahlborn/bis-school-app_src/issues/495#issuecomment-7882557461) zu dezenteren Symbolen bleibt separat. BQ-VIS-417-011 betrifft ausschließlich die Vorlage „3 von 2“. Weitere VIS-IDs erst nach Ursachenabgleich als bestätigte Produktfehler zuordnen. Keine pauschale Umnummerierung.
+- **[Styleguide #460](https://github.com/pahlborn/bis-school-app_src/pull/460)** · 32 Positionen der Vorlage im selben Plan. Durch die Vorlagenänderungen wird keine App-Änderung beauftragt. Die R07-Vorgaben für 022, 032 und 045 stehen in der App-Spalte.
+- **[Navigation #483](https://github.com/pahlborn/bis-school-app_src/issues/483#issuecomment-7866399140)** · Belege für Hilfe, Profil, Menü, Klappverhalten, Rückwege und Fehlerzustände verknüpfen, soweit Stand und Voraussetzungen übereinstimmen. Die Bildprüfung von Build 417 schließt die offene appweite Navigation nicht ab.
+- **[Integration #504 und TEST-Auslieferung](https://github.com/pahlborn/bis-school-app_src/pull/504#issuecomment-7867031760)** · Vorarbeiten aus F-022, D-06 und U03 sind im Ausgangsstand. Keine erneute Integration und keine Wiedereröffnung abgeschlossener Aufträge. Der Kinderbereich einschließlich [Lernlabor #491](https://github.com/pahlborn/bis-school-app_src/pull/491) gehört nicht zur Disposition.
+- **Freigabegrenzen** · Einander widersprechende Quellen, fehlende Übersetzungen oder unklare Zustände mit der betroffenen ID vorlegen. Keine stillschweigende Übernahme aus der historischen R06-Empfehlung. Frühere Entscheidungen zu den vier vertagten IDs bleiben ausgesetzt.
+
+## Klärungen vor einer Umsetzung
+
+- **[002](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L51-L55) und [045](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L191-L199)** · In R07 steht „Practice your skills“ in der Elternhilfe und „Practise Today“ im Blatttext. Die [Startkachel](https://github.com/pahlborn/bis-school-app_src/blob/f2de6d13787270dd24dfedda2c5ddc403def2926/index.html#L918) und die gemeinsame Konstante für [Elterntexte](https://github.com/pahlborn/bis-school-app_src/blob/f2de6d13787270dd24dfedda2c5ddc403def2926/src/module/elternuebersicht.mjs#L2) verwenden „Practise Today“. Peter wurde gefragt, ob diese unterschiedlichen Bezeichnungen beabsichtigt sind. Bis zur Antwort keine Angleichung oder globale Änderung. Die Startkachel selbst bleibt unverändert. R07 enthält für den neuen Absatz von 045 nur die deutsche Fassung. Sofern kein ausdrücklich freigegebener US-Wortlaut vorliegt, vor der betreffenden Umsetzung separat an Peter zurückgeben.
+
+- **[042](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L177-L181) und [063](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L245-L249)** · Die Nummer im Meldungstext, „Details und Lösung“ und der Zugang zu beiden Hilfen sind ausdrücklich vorgegeben. Die [Einzelmeldung](https://github.com/pahlborn/bis-school-app_src/blob/83d1a7b9b1f79a6d044041b428943847f72f8f6f/docs/styleguide/stand-8/Big-Quest-Styleguide-8-Doku-R07.31.html#L2720) und das [freigegebene kombinierte Beispiel](https://github.com/pahlborn/bis-school-app_src/blob/83d1a7b9b1f79a6d044041b428943847f72f8f6f/docs/styleguide/stand-8/Big-Quest-Styleguide-8-Doku-R07.31.html#L2688-L2693) getrennt behandeln. Wo die Vorgabe im kombinierten Zustand von [V02-N04](https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7864686779) oder der [Kennzeichnung interner Nummern](https://github.com/pahlborn/bis-school-app_src/blob/83d1a7b9b1f79a6d044041b428943847f72f8f6f/docs/styleguide/stand-8/Big-Quest-Styleguide-8-Doku-R07.31.html#L3241) abweichen würde, vor Umsetzung mit Peter klären, wie Wortlaut und bestehende Symbolbedienung zusammen erscheinen sollen. Keine eigenmächtige Ersetzung oder Ergänzung. 040–042 für die drei Sicherungsfehler bleiben davon unberührt. Keine neue Entscheidung über 057.
+
+## Nachweise zu den Einzelpositionen
+
+Die Tabellen sind das Register für R07 innerhalb von #473. Die ID führt direkt zum vollständigen Abschnitt der unveränderlichen Übergabe. Die Spalte PI/Epic verwendet zum Beispiel 03.03 für BQ-PI03-E03. Die Fallkennungen verweisen auf das [R06-Verzeichnis](#bildverzeichnis). Im jeweiligen aufklappbaren Abschnitt sind die vollständigen R07-Blöcke einschließlich Bildbezug und vorhandener Codeverweise wortgleich enthalten.
+
+| Eintrag je ID | Bei Rückgabe in der betreffenden Tabellenzeile verlinken |
+|---|---|
+| Umsetzung | Zuständiger Bearbeiter und Auftrag, Zielartefakt, Ausgangs- und Folgestand mit SHA, PR und betroffene Stelle. |
+| 390 / 1024 | Je Breite und Zustand separat markierter Vorher-/Nachher-Vergleich des zu ändernden Artefakts sowie zugehörige Soll- und Ist-Referenz. Gleiche Beispieldaten, Rolle, Sprache, Darstellung und Zeitbezug belegen. |
+| Funktion | Handlung, Ausgangslage, erwartete und beobachtete Wirkung, zugehörige Gegenprobe, unverändert zu erhaltendes Verhalten und Rückweg. Bei Vorlagen den abgebildeten Zustand und die für die Vorlage verlangte Interaktion prüfen. |
+| Urteil | Unabhängige Rolle, Prüfstand, Ergebnis je ID, Abweichung und Nacharbeit, danach Entscheidung von Atlas0-BQ. Kein Abschluss bei unbelegtem Kriterium. |
+
+**Archivumfang** · 108 Zuordnungen von IDs zu Fällen verweisen auf 73 unterschiedliche Fälle. Davon sind 22 mehreren IDs zugeordnet. Bei zwei Breiten ergeben sich 146 der insgesamt 154 historischen Bildpaare. Diese Archivdaten belegen die Bildbezüge. Neue Vorher-/Nachher-Bilder und Funktionsnachweise stehen aus. Die Zahl der Fälle ist keine Obergrenze für die geforderten Gegenproben.
+
+**Besondere Nachweisgrenzen** · Bei 014 ist 390 px die Vergleichsansicht, bei 033, 049 und 056 jeweils 1024 px. Beide Breiten bleiben Pflicht. Bei 042 die nicht abgebildeten Fehlersituationen und die übrigen Elternmeldungen mit Fehler-ID einbeziehen. 053 benötigt denselben Fokuszustand, 058 einen eindeutig belegten unbekannten Zielzustand. 060 und 063 brauchen die zusätzlichen in R07 beschriebenen Ursachen bzw. Kombinationen. Bei 068 zuerst die englische Referenz vervollständigen.
+
+## P01
+
+### US-Referenz
+
+**Atlas-4-Worker-BQ** · 1 Vorlagenposition. **Atlas-4-Test-BQ** · unabhängige Prüfung dieser Position.
+
+Vor dem englischen Vergleich von Maths, Einstellungen und Profil. Die übrigen eindeutigen Positionen können unabhängig vorbereitet werden.
+
+**Gegenprüfung** · Zuerst die US-Referenz aus den entsprechenden englischen Texten von Build 417 vervollständigen. Dann den englischen Vergleich in den drei benannten Ansichten wiederholen. Keine freie Übersetzung.
+
+[US-Texte in R07](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L447-L451) · [Vorlage #460](https://github.com/pahlborn/bis-school-app_src/pull/460)
+
+| ID und Originalauftrag | Ziel | PI/Epic | Gegenstand | R06-Fall | Planung | Umsetzung | 390 px | 1024 px | Funktion | Urteil |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [BQ-VIS-417-068](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L447-L451) | Styleguide | 03.03 · 07.01 · 01.02 | US-Referenz · deutsche Texte | udark2, ustandard6, ustandard21 | zuerst für US | offen | offen | offen | offen | offen |
+
+<details>
+<summary>P01 · Originalwortlaut einschließlich Bildbezug und Abnahmekriterien</summary>
+
+**Zielartefakt · Styleguide**
+
+### BQ-VIS-417-068 · US-Referenz · deutsche Texte
+
+**Bildbezug** · Maths · US · Dunkel · Einstellungen · US · Hell · Profil · US · Hell
+
+In der US-Referenz die verbliebenen deutschen Texte durch die entsprechenden englischen App-Texte ersetzen. Anschließend den englischen Vergleich wiederholen.
+
+</details>
+
+## P02
+
+### Übersicht, Fächer und Lernverlauf
+
+**Atlas1-BQ** · 7 App-Positionen. **Atlas-4-Worker-BQ** · 4 Vorlagenpositionen. **Atlas-4-Test-BQ** · unabhängige Prüfung aller 11 Positionen.
+
+Übersicht und Fachansicht mit demselben Kind, Thema und Verlauf. Die Einstufung der Schule, das Lernziel und der eigene Stand bleiben getrennt. 020 bleibt vertagt.
+
+**Gegenprüfung** · BQ-BUG-011 mit und ohne Pfeil sowie ohne Lernziel nach #495 prüfen. Bei 015 alle 16 Zustände, bei 016 und 017 jeweils sieben, bei 018 vier. Die Ansicht von 019 ohne Zusatz prüfen, Berechnung unverändert. 011 der Vorlage und 012 der App am selben Ausgangsfall getrennt beurteilen.
+
+[BQ-BUG-011](https://github.com/pahlborn/bis-school-app_src/issues/495#issuecomment-7882582221) · [F-022](https://github.com/pahlborn/bis-school-app_src/issues/477) · [Gestaltungswunsch](https://github.com/pahlborn/bis-school-app_src/issues/495#issuecomment-7882557461) separat
+
+| ID und Originalauftrag | Ziel | PI/Epic | Gegenstand | R06-Fall | Planung | Umsetzung | 390 px | 1024 px | Funktion | Urteil |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [BQ-BUG-011](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L45-L49) | App | 03.03 | Lernziele stehen hinter dem Themennamen | b4 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-012](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L81-L85) | App | 03.01 · 06.01 | Ranghinweis · Zahlendarstellung | lx0 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-015](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L87-L91) | App | 03.03 | Themenkarte · Hilfezeile | nv0, nv1, nv2, nv3, nv4, nv5, nv6, nv7, nv8, nv9, nv10, nv11, nv12, nv13, nv14, nv15 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-016](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L93-L97) | App | 03.03 · 03.02 | Schuleinstufung im Lernverlauf | nv0, nv1, nv2, nv3, nv4, nv14, nv15 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-017](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L99-L103) | App | 03.03 | Lernzieltext · Standard statt konkreter Fähigkeit | nv0, nv1, nv2, nv3, nv4, nv14, nv15 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-018](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L105-L109) | App | 03.03 | Zusatz am Stand C | nv1, nv4, nv9, nv14 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-019](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L111-L115) | App | 03.03 · 05.04 | Zusätzliche Erklärung der Schwelle | nv14 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-001](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L253-L257) | Styleguide | 03.03 | Maths · Name vor der Fachüberschrift | b5 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-011](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L277-L281) | Styleguide | 03.01 | Fächer mit sicheren Quests · „3 von 2“ | lx0, lx5, lx6 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-013](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L283-L287) | Styleguide | 03.02 | Weitere Fächer · Trenner | lx1 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-014](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L289-L293) | Styleguide | 03.02 | Lernziellegende auf breiten Geräten | lx1 | eingeplant | offen | offen | offen | offen | offen |
+
+<details>
+<summary>P02 · Originalwortlaut einschließlich Bildbezug und Abnahmekriterien</summary>
+
+**Zielartefakt · App**
+
+### BQ-BUG-011 · Lernziele stehen hinter dem Themennamen
+
+**Bildbezug** · Maths · Zielscheiben
+
+Zielscheiben direkt nach der Einstufung in einer festen Spalte vor dem Themennamen ausrichten. Bei fehlendem Lernziel bleibt die Spalte frei.
+
+### BQ-VIS-417-012 · Ranghinweis · Zahlendarstellung
+
+**Bildbezug** · Auf einen Blick · laufende Übung
+
+Im Ranghinweis „zwei“ statt „2“ anzeigen. Bei anderen Werten Zahl und Singular bzw. Plural passend bilden.
+
+### BQ-VIS-417-015 · Themenkarte · Hilfezeile
+
+**Bildbezug** · Time & Numbers · M bestätigt · Time & Numbers · Später C · Time & Numbers · Wieder M · Time & Numbers · Pause · Ziel bestätigt · Time & Numbers · Pause · Ziel offen · Time & Numbers · Keine Ergebnisse · Time & Numbers · Erste Übungen · Time & Numbers · Eigener Stand · Time & Numbers · 5 Einträge · Time & Numbers · 6 Einträge · Time & Numbers · Datenlücke · Time & Numbers · 10. Dez. · 6 Tage · Time & Numbers · 25. Nov. · 21 Tage · Time & Numbers · 24. Nov. · 22 Tage · Time & Numbers · Ziel offen · Time & Numbers · M erreicht
+
+„So können Sie … helfen“ in normaler Schrift mit Abwärtspfeil darstellen. Auf- und Zuklappen in allen 16 Fällen prüfen.
+
+### BQ-VIS-417-016 · Schuleinstufung im Lernverlauf
+
+**Bildbezug** · Time & Numbers · M bestätigt · Time & Numbers · Später C · Time & Numbers · Wieder M · Time & Numbers · Pause · Ziel bestätigt · Time & Numbers · Pause · Ziel offen · Time & Numbers · Ziel offen · Time & Numbers · M erreicht
+
+Die Schuleinstufung wie in den sieben Sollbeispielen gefüllt darstellen. Den abweichenden Umriss in der Legende mit abgleichen, damit beide dieselbe Bedeutung vermitteln.
+
+### BQ-VIS-417-017 · Lernzieltext · Standard statt konkreter Fähigkeit
+
+**Bildbezug** · Time & Numbers · M bestätigt · Time & Numbers · Später C · Time & Numbers · Wieder M · Time & Numbers · Pause · Ziel bestätigt · Time & Numbers · Pause · Ziel offen · Time & Numbers · Ziel offen · Time & Numbers · M erreicht
+
+Die konkrete Fähigkeit aus dem zugeordneten Lernziel anzeigen. Bei gleichem Datensatz den Ziffernwert statt des allgemeinen Standards zeigen. Keinen Beispieltext fest einbauen.
+
+### BQ-VIS-417-018 · Zusatz am Stand C
+
+**Bildbezug** · Time & Numbers · Später C · Time & Numbers · Pause · Ziel offen · Time & Numbers · 6 Einträge · Time & Numbers · Ziel offen
+
+Den Zusatz „braucht Übung“ am Stand C in allen vier Fällen entfernen. Bewertungsstufe unverändert lassen.
+
+### BQ-VIS-417-019 · Zusätzliche Erklärung der Schwelle
+
+**Bildbezug** · Time & Numbers · Ziel offen
+
+Den zusätzlichen Hinweis zur 80-Prozent-Schwelle aus der Ansicht entfernen. Die Berechnung bleibt gleich.
+
+**Zielartefakt · Styleguide**
+
+### BQ-VIS-417-001 · Maths · Name vor der Fachüberschrift
+
+**Bildbezug** · Maths · Fachseite
+
+Den Namen im Kopf belassen. In der Fachansicht die zweite Namenszeile vor „Maths“ entfernen.
+
+### BQ-VIS-417-011 · Fächer mit sicheren Quests · „3 von 2“
+
+**Bildbezug** · Auf einen Blick · laufende Übung · Übungspause · offenes Lernziel · Übungspause · kein offenes Lernziel
+
+„3 von 2“ im aktiven Beispiel und in beiden Pausenansichten übernehmen. Die zweite Zahl ist die Mindestzahl. Werte über dem Ziel bleiben zulässig.
+
+### BQ-VIS-417-013 · Weitere Fächer · Trenner
+
+**Bildbezug** · Wo steht Mia? · Fächer mit Lernziel
+
+Nach „Weitere“ einen Doppelpunkt setzen.
+
+### BQ-VIS-417-014 · Lernziellegende auf breiten Geräten
+
+**Bildbezug** · Wo steht Mia? · Fächer mit Lernziel
+
+Die beiden Erklärungen der Lernziellegende bei 1024 px nebeneinander zeigen.
+
+</details>
+
+## P03
+
+### Familie, Profil, Einladungen und Geräte
+
+**Atlas1-BQ** · 6 App-Positionen. **Atlas-4-Worker-BQ** · 10 Vorlagenpositionen. **Atlas-4-Test-BQ** · unabhängige Prüfung aller 16 Positionen.
+
+Familie, Profil, Extras und Geräte im richtigen Konto- und Einladungskontext. 030 betrifft ein weiteres Gerät. 033 betrifft die zweite Elternperson und den Startcode. 028 und 031 bleiben vertagt.
+
+**Gegenprüfung** · 032 beschränkt sich auf die Schaltfläche beim Kindergerät. Frage, Folgentext und Ablauf bleiben erhalten. Bei 034 und 035 offene von abgeschlossenen Einladungen unterscheiden. 036 und 037 am selben Startcode je Zielartefakt getrennt nachweisen. 030 auch ohne vorherige Anzeige prüfen.
+
+[Startcode und Geräteverbindung](https://github.com/pahlborn/bis-school-app_src/blob/f2de6d13787270dd24dfedda2c5ddc403def2926/index.html#L10716-L10733) · [Einladungen](https://github.com/pahlborn/bis-school-app_src/blob/f2de6d13787270dd24dfedda2c5ddc403def2926/src/module/einladung.mjs#L309-L325) · [Geräte und Abbrechen](https://github.com/pahlborn/bis-school-app_src/issues/495#issuecomment-7866216208)
+
+| ID und Originalauftrag | Ziel | PI/Epic | Gegenstand | R06-Fall | Planung | Umsetzung | 390 px | 1024 px | Funktion | Urteil |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [BQ-VIS-417-021](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L117-L121) | App | 07.01 | Zusätzlicher Elternname im Kopf | b2, b3 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-027](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L131-L135) | App | 01.03 | Zugang neu absichern · Symbol und Text | b39 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-030](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L137-L143) | App | 01.04 | Gerät verbinden · QR-Code sofort sichtbar | ar1 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-032](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L145-L149) | App | 01.04 | Gerät des Kindes entfernen | ar3 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-034](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L151-L155) | App | 02.01 | Einladung · Status | ar4 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-037](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L157-L163) | App | 02.01 · 01.04 | Startcode · Titel | ar6 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-009](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L265-L269) | Styleguide | 02.04 · 03.05 | Tagesfrage · Name und Fundort fehlen | b23 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-010](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L271-L275) | Styleguide | 02.01 | Meine Familie · zusätzliche Überschrift | b31 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-024](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L303-L307) | Styleguide | 02.04 | Extras · Erklärung der Spannung | b23 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-025](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L309-L313) | Styleguide | 02.03 | Freigaben · Umfang der Erläuterung | b26 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-026](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L315-L319) | Styleguide | 01.02 | Anzeigename · Erläuterung | b37 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-029](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L321-L325) | Styleguide | 01.04 | Geräte · letzte Aktivität | ar0 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-033](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L327-L333) | Styleguide | 02.01 · 01.04 | QR-Code und Anleitung bei 390 px | ar4, ar6 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-035](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L335-L341) | Styleguide | 02.01 | Kind angelegt · Rücknahme | ar5 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-036](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L343-L347) | Styleguide | 02.01 · 01.04 | Startcode · Rückweg fehlt | ar6 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-066](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L435-L439) | Styleguide | 01.02 | Profil · zusätzliche Überschrift | b36 | eingeplant | offen | offen | offen | offen | offen |
+
+<details>
+<summary>P03 · Originalwortlaut einschließlich Bildbezug und Abnahmekriterien</summary>
+
+**Zielartefakt · App**
+
+### BQ-VIS-417-021 · Zusätzlicher Elternname im Kopf
+
+**Bildbezug** · Elternmenü · Kind auswählen
+
+Die zweite Zeile mit dem Elternnamen unter dem Kind entfernen. Die Kindzuordnung im Kopf bleibt bestehen.
+
+### BQ-VIS-417-027 · Zugang neu absichern · Symbol und Text
+
+**Bildbezug** · Zugang neu absichern
+
+Symbol und Erklärung für „Zugang neu absichern“ gemäß R07.31 zurückführen. Den Vorgang zur Wiederherstellung unverändert lassen.
+
+### BQ-VIS-417-030 · Gerät verbinden · QR-Code sofort sichtbar
+
+**Bildbezug** · Weiteres Gerät verbinden
+
+R07.31 übernehmen. „QR-Code anzeigen“ und „Link kopieren“ als getrennte Aktionen anbieten. QR-Code und Linkfeld beim Einstieg ausblenden. Kopieren ohne vorheriges Anzeigen ermöglichen.
+
+[index.html · 10729-10733](https://github.com/pahlborn/bis-school-app_src/blob/f2de6d13787270dd24dfedda2c5ddc403def2926/index.html#L10729-L10733)
+
+### BQ-VIS-417-032 · Gerät des Kindes entfernen
+
+**Bildbezug** · Gerät von Mia entfernen
+
+Frage mit Gerätename und vollständigen Folgentext aus Build 417 beibehalten. Nur die Schaltfläche aus R07.31 übernehmen. Der Ablauf zur Entfernung bleibt bestehen.
+
+### BQ-VIS-417-034 · Einladung · Status
+
+**Bildbezug** · Einladung für zweiten Elternteil
+
+Den Wartestatus „Warte auf die erste Anmeldung …“ für die offene Einladung verwenden. Den Abschlussstatus unverändert lassen.
+
+### BQ-VIS-417-037 · Startcode · Titel
+
+**Bildbezug** · Startcode für Mia
+
+Nur die Überschrift auf „Startcode für Mia“ ändern. Den Namen dynamisch einsetzen. Den vorhandenen Erklärungstext beibehalten und nichts ergänzen.
+
+[index.html · 10716-10727](https://github.com/pahlborn/bis-school-app_src/blob/f2de6d13787270dd24dfedda2c5ddc403def2926/index.html#L10716-L10727) · [index.html · 10943](https://github.com/pahlborn/bis-school-app_src/blob/f2de6d13787270dd24dfedda2c5ddc403def2926/index.html#L10943) · [einladung.mjs · 309-325](https://github.com/pahlborn/bis-school-app_src/blob/f2de6d13787270dd24dfedda2c5ddc403def2926/src/module/einladung.mjs#L309-L325)
+
+**Zielartefakt · Styleguide**
+
+### BQ-VIS-417-009 · Tagesfrage · Name und Fundort fehlen
+
+**Bildbezug** · Extras
+
+Bei „Explain it to me“ den Namen und den Fundort aus der Beispielbeschreibung entfernen.
+
+### BQ-VIS-417-010 · Meine Familie · zusätzliche Überschrift
+
+**Bildbezug** · Meine Familie
+
+„Meine Familie“ über den vier unveränderten Einträgen ergänzen.
+
+### BQ-VIS-417-024 · Extras · Erklärung der Spannung
+
+**Bildbezug** · Extras
+
+Die Erklärung zu Selbstwahl, Obergrenze und Spannungsverlauf aus der App übernehmen.
+
+### BQ-VIS-417-025 · Freigaben · Umfang der Erläuterung
+
+**Bildbezug** · Zugriff und Freigaben
+
+Die freigegebenen Datenarten wie in der App erläutern. Kurzansicht und Detailangaben in Kapitel 10 aufeinander abstimmen.
+
+### BQ-VIS-417-026 · Anzeigename · Erläuterung
+
+**Bildbezug** · Persönliche Angaben
+
+Die Folgen einer Namensänderung und den Umgang mit gleichen Anzeigenamen erläutern.
+
+### BQ-VIS-417-029 · Geräte · letzte Aktivität
+
+**Bildbezug** · Geräteliste mit aktiven Verbindungen
+
+Letzte erfasste Aktivität von tatsächlicher Gerätenutzung abgrenzen. Den Erklärungstext der App übernehmen.
+
+### BQ-VIS-417-033 · QR-Code und Anleitung bei 390 px
+
+**Bildbezug** · Einladung für zweiten Elternteil · Startcode für Mia
+
+Bei 390 px die Anleitung unter dem QR-Code anordnen. Bei 1024 px beide nebeneinander belassen.
+
+[index.html · 10727](https://github.com/pahlborn/bis-school-app_src/blob/f2de6d13787270dd24dfedda2c5ddc403def2926/index.html#L10727) · [bausteine.css · 460-461](https://github.com/pahlborn/bis-school-app_src/blob/f2de6d13787270dd24dfedda2c5ddc403def2926/styleguide/bausteine.css#L460-L461)
+
+### BQ-VIS-417-035 · Kind angelegt · Rücknahme
+
+**Bildbezug** · Kind angelegt – Geräteauswahl im Elternbereich
+
+Wartestatus und „Zurückziehen“ wie in Build 417 in die Vorlage aufnehmen. Die Aktion betrifft die offene Einladung.
+
+[index.html · 10727](https://github.com/pahlborn/bis-school-app_src/blob/f2de6d13787270dd24dfedda2c5ddc403def2926/index.html#L10727) · [index.html · 11079](https://github.com/pahlborn/bis-school-app_src/blob/f2de6d13787270dd24dfedda2c5ddc403def2926/index.html#L11079) · [einladung.mjs · 327-336](https://github.com/pahlborn/bis-school-app_src/blob/f2de6d13787270dd24dfedda2c5ddc403def2926/src/module/einladung.mjs#L327-L336)
+
+### BQ-VIS-417-036 · Startcode · Rückweg fehlt
+
+**Bildbezug** · Startcode für Mia
+
+Den zusätzlichen Rückweg „Passwort ändern“ aus der Vorlage entfernen. Die Titelentscheidung unter 037 bleibt separat.
+
+### BQ-VIS-417-066 · Profil · zusätzliche Überschrift
+
+**Bildbezug** · Mein Profil
+
+„Mein Profil“ als Überschrift ergänzen. Reihenfolge der drei Einträge beibehalten.
+
+</details>
+
+## P04
+
+### Sicherung, Zugang und Fehlermeldungen
+
+**Atlas1-BQ** · 5 App-Positionen. **Atlas-4-Worker-BQ** · 7 Vorlagenpositionen. **Atlas-4-Test-BQ** · unabhängige Prüfung aller 12 Positionen.
+
+040–042 sind in der Sicherungsansicht gebündelt. Die allgemeine Vorgabe von 042 zu sichtbaren Fehlernummern gilt für alle Elternansichten. Bei Zugang und Abgleich entscheidet die tatsächliche Ursache über den jeweiligen Fall. 057 bleibt vertagt, V02-N04 bleibt für den Fehlerfall gültig.
+
+**Gegenprüfung** · 040–042 gemeinsam mit den verschiedenen Fehlerursachen prüfen. Sichtbarkeit im Meldungstext je ID belegen. 060 mit getrennten Zuständen von Gerätezugang und Familienfreigabe. 063 bei einer Zurückweisung und bei zusätzlichem Abgleichfehler. Keine Änderung der Start- oder Neuversuchstexte aus 057.
+
+[Sicherung](https://github.com/pahlborn/bis-school-app_src/blob/f2de6d13787270dd24dfedda2c5ddc403def2926/index.html#L6962) · [Lesen](https://github.com/pahlborn/bis-school-app_src/blob/f2de6d13787270dd24dfedda2c5ddc403def2926/index.html#L7034-L7059) · [Wiederherstellung und Rücknahme](https://github.com/pahlborn/bis-school-app_src/blob/f2de6d13787270dd24dfedda2c5ddc403def2926/index.html#L7100-L7117) · [Hilfe](https://github.com/pahlborn/bis-school-app_src/blob/f2de6d13787270dd24dfedda2c5ddc403def2926/index.html#L10355-L10411) · [V02-N04](https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7864686779)
+
+| ID und Originalauftrag | Ziel | PI/Epic | Gegenstand | R06-Fall | Planung | Umsetzung | 390 px | 1024 px | Funktion | Urteil |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [BQ-VIS-417-040](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L165-L169) | App | 08.02 · 07.02 | Sicherung · BQ-5001 fehlt im Hinweis | ar11 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-041](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L171-L175) | App | 08.02 · 07.02 | Sicherung · BQ-5002 fehlt im Hinweis | ar12 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-042](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L177-L181) | App | 08.02 · 07.02 · 08.01 | Sicherung · BQ-5003 fehlt im Hinweis | ar13 | Kombifall klären | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-060](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L239-L243) | App | 01.04 · 07.02 | Gerätezugang · unterschiedliche Lösungshinweise | m12-2 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-063](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L245-L249) | App | 08.01 · 07.02 | Eintrag abgelehnt · Hilfezugang | m12-10 | Kombifall klären | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-038](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L349-L353) | Styleguide | 08.02 | Export · Symbol im Titel | ar7, ar8 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-039](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L355-L359) | Styleguide | 08.02 | Sicherungsdatum · Position | ar9 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-058](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L399-L403) | Styleguide | 07.01 · 07.02 | Kind nicht verfügbar · Hinweis | m6 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-059](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L405-L409) | Styleguide | 07.02 · 08.01 | Lernstand auf anderem Gerät | m7 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-061](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L411-L415) | Styleguide | 08.01 · 07.02 | Wartefrist · Ursache nicht sichtbar | m12-3 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-062](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L417-L421) | Styleguide | 01.03 · 08.01 | Erneut anmelden · Statuszeile | m12-4, m12-5 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-064](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L423-L427) | Styleguide | 01.03 · 07.02 | Zugang verloren · Zwischenüberschrift | m14 | eingeplant | offen | offen | offen | offen | offen |
+
+<details>
+<summary>P04 · Originalwortlaut einschließlich Bildbezug und Abnahmekriterien</summary>
+
+**Zielartefakt · App**
+
+### BQ-VIS-417-040 · Sicherung · BQ-5001 fehlt im Hinweis
+
+**Bildbezug** · BQ-5001 · Ungeeignete Datei
+
+BQ-5001 bei ungültigem Sicherungsformat direkt in der sichtbaren Meldung ausgeben.
+
+### BQ-VIS-417-041 · Sicherung · BQ-5002 fehlt im Hinweis
+
+**Bildbezug** · BQ-5002 · Anderes Kind
+
+BQ-5002 bei falscher Kindzuordnung direkt in der sichtbaren Meldung ausgeben.
+
+### BQ-VIS-417-042 · Sicherung · BQ-5003 fehlt im Hinweis
+
+**Bildbezug** · BQ-5003 · Veränderte Datei
+
+BQ-5003 bei beschädigter Datei und fehlgeschlagener Wiederherstellung oder Rücknahme sichtbar anzeigen. Grundsatz für alle Elternansichten prüfen und bei Meldungen mit Fehler-ID die Nummer immer im Text ausgeben.
+
+### BQ-VIS-417-060 · Gerätezugang · unterschiedliche Lösungshinweise
+
+**Bildbezug** · Zugang fehlt
+
+Bei einem ungültigen Gerätezugang den Zugangscode erklären und „Gerät neu verbinden“ anbieten. Eine fehlende Familienfreigabe getrennt behandeln. Beide Ursachen mit getrennten Testfällen prüfen.
+
+### BQ-VIS-417-063 · Eintrag abgelehnt · Hilfezugang
+
+**Bildbezug** · Zurückgewiesener Eintrag
+
+„Details und Lösung“ als sichtbaren Hilfezugang zum abgelehnten Eintrag herstellen. Bei gleichzeitigem Abgleichfehler beide Hilfen erreichbar halten.
+
+**Zielartefakt · Styleguide**
+
+### BQ-VIS-417-038 · Export · Symbol im Titel
+
+**Bildbezug** · Daten exportieren · Vorher Daten exportieren
+
+Das Dokumentensymbol in beiden Exporttiteln ergänzen.
+
+### BQ-VIS-417-039 · Sicherungsdatum · Position
+
+**Bildbezug** · Sicherung erstellt
+
+Das Sicherungsdatum über die Aktionen verschieben.
+
+### BQ-VIS-417-058 · Kind nicht verfügbar · Hinweis
+
+**Bildbezug** · Kein Zugriff auf die Ansicht
+
+Den neutralen Hinweis BQ-2007 mit Prüfung und nummerierter Übersicht beim unbekannten Ziel darstellen. Bekannte Ursachen separat behandeln.
+
+### BQ-VIS-417-059 · Lernstand auf anderem Gerät
+
+**Bildbezug** · Lernstand nicht verfügbar
+
+BQ-2004 ohne Kindernamen und mit „Erneut prüfen“ zeigen.
+
+### BQ-VIS-417-061 · Wartefrist · Ursache nicht sichtbar
+
+**Bildbezug** · Wartefrist
+
+Die Uhrzeit des nächsten Versuchs anzeigen. Bei einer Wartefrist ohne eindeutige Ursache keine zu vielen Abgleiche behaupten.
+
+### BQ-VIS-417-062 · Erneut anmelden · Statuszeile
+
+**Bildbezug** · Gerät entfernt · Erneute Absicherung
+
+Bei allein erforderlicher Neuanmeldung auf eine zusätzliche Fehlermeldung zur Synchronisierung verzichten. Tatsächliche Fehler gesondert darstellen.
+
+### BQ-VIS-417-064 · Zugang verloren · Zwischenüberschrift
+
+**Bildbezug** · Zugang verloren
+
+Die Überschrift „Was bedeutet das?“ übernehmen und die einzelnen Hilfeschritte getrennt anzeigen.
+
+</details>
+
+## P05
+
+### Schulevaluationen und Übernahme
+
+**Atlas1-BQ** · 6 App-Positionen. **Atlas-4-Worker-BQ** · 4 Vorlagenpositionen. **Atlas-4-Test-BQ** · unabhängige Prüfung aller 10 Positionen.
+
+Liste, Filter, Detail, Vorschau, Bestätigung, Korrektur und Rücknahme mit identischer Kindzuordnung und denselben Fassungen betrachten. Filterzustand vor dem Vergleich der Liste festhalten.
+
+**Gegenprüfung** · 047 bei Erstaufruf, Zurücksetzen und zum 1. August prüfen. Bei 048 und 050 bleiben Aufgaben bzw. Fassungen erhalten. 052 in beiden Vorschauen. 053 mit gleichem Fokus-Ausgangszustand. 054 ohne Änderung der Zuordnung. 055 und 056 am gleichen Rücknahmedialog getrennt abnehmen.
+
+[Filter und Liste](https://github.com/pahlborn/bis-school-app_src/blob/f2de6d13787270dd24dfedda2c5ddc403def2926/index.html#L11347-L11360) · [Zurücksetzen](https://github.com/pahlborn/bis-school-app_src/blob/f2de6d13787270dd24dfedda2c5ddc403def2926/index.html#L11947) · [Bestehende Zuordnungsprüfung](https://github.com/pahlborn/bis-school-app_src/issues/495#issuecomment-7866448523)
+
+| ID und Originalauftrag | Ziel | PI/Epic | Gegenstand | R06-Fall | Planung | Umsetzung | 390 px | 1024 px | Funktion | Urteil |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [BQ-VIS-417-047](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L201-L207) | App | 04.02 | Evaluations · voreingestellter Zeitraum | st2 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-048](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L209-L213) | App | 04.02 | Evaluations · Aufgabenzähler | st2 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-050](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L215-L219) | App | 04.02 | Evaluationsdetails · Fassungsverlauf | st4 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-052](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L221-L225) | App | 04.01 | Vorschau · Zuordnung zum Kind | st5, st8 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-053](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L227-L231) | App | 04.01 · 08.01 | Übernahme · Abgleichstatus | st6 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-054](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L233-L237) | App | 04.01 | Korrektur · Lernzielhinweis | st7 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-049](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L375-L379) | Styleguide | 04.02 | Filter bei 390 px | st3 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-051](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L381-L385) | Styleguide | 04.02 | Evaluationsdetails · Aktionen | st4 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-055](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L387-L391) | Styleguide | 04.01 | Rücknahme · Folgen für die Familie | st9 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-056](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L393-L397) | Styleguide | 04.01 | Rücknahme · mobile Anordnung | st9 | eingeplant | offen | offen | offen | offen | offen |
+
+<details>
+<summary>P05 · Originalwortlaut einschließlich Bildbezug und Abnahmekriterien</summary>
+
+**Zielartefakt · App**
+
+### BQ-VIS-417-047 · Evaluations · voreingestellter Zeitraum
+
+**Bildbezug** · 5 · Evaluationen mit Einträgen
+
+„Dieses Schuljahr“ beim ersten Öffnen und beim Zurücksetzen voreinstellen. Die Optionen „Alle“ und „Letzte 8 Wochen“ bleiben erhalten. Den Wechsel zum 1. August prüfen.
+
+[index.html · 11347-11360](https://github.com/pahlborn/bis-school-app_src/blob/f2de6d13787270dd24dfedda2c5ddc403def2926/index.html#L11347-L11360) · [index.html · 11947](https://github.com/pahlborn/bis-school-app_src/blob/f2de6d13787270dd24dfedda2c5ddc403def2926/index.html#L11947)
+
+### BQ-VIS-417-048 · Evaluations · Aufgabenzähler
+
+**Bildbezug** · 5 · Evaluationen mit Einträgen
+
+Den zusätzlichen Aufgabenzähler aus der Evaluationsliste entfernen. Filter und Aufgaben unverändert lassen.
+
+### BQ-VIS-417-050 · Evaluationsdetails · Fassungsverlauf
+
+**Bildbezug** · 5 · Evaluationsdetails
+
+Den zusätzlichen Fassungsverlauf aus der Detailansicht entfernen. Gespeicherte Fassungen beibehalten.
+
+### BQ-VIS-417-052 · Vorschau · Zuordnung zum Kind
+
+**Bildbezug** · 9.7 · Manuelle Vorschau · 9.9 · Korrekturvorschau
+
+Die zusätzliche Zeile „Kind: …“ über dem Titel entfernen. Die Übernahme weiterhin dem ausgewählten Kind zuordnen.
+
+### BQ-VIS-417-053 · Übernahme · Abgleichstatus
+
+**Bildbezug** · 9.4 · Bestätigung nach Übernahme
+
+Den zusätzlichen grünen Abgleichstatus in der Übernahmeansicht ausblenden. Bei identischer Ausgangslage den Fokus mit der Vorlage vergleichen. Keine Änderung der Auswahlregeln ableiten.
+
+### BQ-VIS-417-054 · Korrektur · Lernzielhinweis
+
+**Bildbezug** · 9.8 · Evaluation korrigieren
+
+Den zusätzlichen roten Hinweis „→ Learning goal“ unter der Einstufung entfernen. Zuordnung und Berechnung unverändert lassen.
+
+**Zielartefakt · Styleguide**
+
+### BQ-VIS-417-049 · Filter bei 390 px
+
+**Bildbezug** · 5 · Maths, letzte acht Wochen, C oder RS
+
+Bei 390 px Fach und Zeitraum nebeneinander zeigen. Bei 1024 px die drei Filter in einer Zeile belassen.
+
+### BQ-VIS-417-051 · Evaluationsdetails · Aktionen
+
+**Bildbezug** · 5 · Evaluationsdetails
+
+„Evaluation korrigieren“ und „Evaluation zurücknehmen“ als vollständige Aktionsnamen verwenden.
+
+### BQ-VIS-417-055 · Rücknahme · Folgen für die Familie
+
+**Bildbezug** · 9.5 · Rückfrage vor Rücknahme
+
+Den Rücknahmedialog mit Kind, Titel, Datum und den Folgen für Fassungsverlauf und neue Tagesrunden gemäß Build 417 beschreiben.
+
+### BQ-VIS-417-056 · Rücknahme · mobile Anordnung
+
+**Bildbezug** · 9.5 · Rückfrage vor Rücknahme
+
+Die Aktionen im Rücknahmedialog bei 390 px untereinander anordnen.
+
+</details>
+
+## P06
+
+### Hilfe, Handbuch und Konzept
+
+**Atlas1-BQ** · 5 App-Positionen. **Atlas-4-Worker-BQ** · 3 Vorlagenpositionen. **Atlas-4-Test-BQ** · unabhängige Prüfung aller 8 Positionen.
+
+Regulären Aufruf und gezielten Einstieg auseinanderhalten. Die Kapitelwahl aus 022 und die Direktlinks 004 und 005 betreffen dieselben Handbuchseiten. Die Linkziele zu Daten und Konzept mit den jeweiligen Seiten abgleichen.
+
+**Gegenprüfung** · 003 kompakt und mit Direktaufruf. 022 in den fünf bezeichneten Handbuchansichten einschließlich Wechsel und Rückweg. 004 mit unveränderter Kindzuordnung. 005 ohne Kinderbereichsänderung. 006 und 065 auf verschiedenen Seiten prüfen. 023 ändert keine Entscheidung aus 028.
+
+[Kapitelwahl](https://github.com/pahlborn/bis-school-app_src/blob/f2de6d13787270dd24dfedda2c5ddc403def2926/index.html#L7876-L8103) · [Sicherung und Daten](https://github.com/pahlborn/bis-school-app_src/blob/f2de6d13787270dd24dfedda2c5ddc403def2926/index.html#L7264-L7277) · [Navigation #483](https://github.com/pahlborn/bis-school-app_src/issues/483#issuecomment-7866399140)
+
+| ID und Originalauftrag | Ziel | PI/Epic | Gegenstand | R06-Fall | Planung | Umsetzung | 390 px | 1024 px | Funktion | Urteil |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [BQ-VIS-417-003](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L57-L61) | App | 07.02 · 07.01 | Hilfe · bereits offene Abschnitte | b11 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-004](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L63-L67) | App | 07.02 · 03.03 | Direktlink zum Lernverlauf fehlt | b12 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-005](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L69-L73) | App | 07.02 · 06.01 | Direktlink zu den Abzeichen fehlt | b13 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-006](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L75-L79) | App | 07.03 | Über Big Quest · Bezeichnung des Konzepts | b17 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-022](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L123-L129) | App | 07.02 · 07.01 | Handbuch · Kapitelwechsel | b12, b13, b14, b15, b16 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-007](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L259-L263) | Styleguide | 07.03 | Konzept · Symbol und Abschnittstitel | b18 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-023](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L295-L301) | Styleguide | 07.03 · 08.02 | Über Big Quest · Link zu den Daten | b17 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-065](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L429-L433) | Styleguide | 07.03 | Konzept · Überschrift der Leitgedanken | b18 | eingeplant | offen | offen | offen | offen | offen |
+
+<details>
+<summary>P06 · Originalwortlaut einschließlich Bildbezug und Abnahmekriterien</summary>
+
+**Zielartefakt · App**
+
+### BQ-VIS-417-003 · Hilfe · bereits offene Abschnitte
+
+**Bildbezug** · Hilfe
+
+Hilfe beim regulären Aufruf kompakt öffnen. „Erste Schritte“ und Handbuchauswahl eingeklappt lassen. Gezielte Kapitelaufrufe weiterhin öffnen.
+
+### BQ-VIS-417-004 · Direktlink zum Lernverlauf fehlt
+
+**Bildbezug** · Handbuch · Steuerung
+
+„Lernverlauf ansehen“ am Kapitelende ergänzen. Das ausgewählte Kind beim Wechsel beibehalten.
+
+### BQ-VIS-417-005 · Direktlink zu den Abzeichen fehlt
+
+**Bildbezug** · Handbuch · Belohnungen
+
+„Abzeichen ansehen“ als direkten Einstieg am Kapitelende ergänzen. Den Kinderbereich unverändert lassen.
+
+### BQ-VIS-417-006 · Über Big Quest · Bezeichnung des Konzepts
+
+**Bildbezug** · Über Big Quest
+
+In „Über Big Quest“ die Überschrift „Das Konzept von Big Quest“ und den Link „Das Konzept lesen“ verwenden. Linkziel beibehalten.
+
+### BQ-VIS-417-022 · Handbuch · Kapitelwechsel
+
+**Bildbezug** · Handbuch · Steuerung · Handbuch · Belohnungen · Handbuch · Evaluations · Handbuch · Daten und Sicherheit · Handbuch · Tagesfrage
+
+Kapitelwahl im Artikel gemäß R07.31 wiederherstellen, Inhaltsverzeichnis behalten und beim Handbuch das Badge „in Entwicklung“ ergänzen. Wechsel zwischen Kapiteln und Rückweg prüfen.
+
+[index.html · 7876-8103](https://github.com/pahlborn/bis-school-app_src/blob/f2de6d13787270dd24dfedda2c5ddc403def2926/index.html#L7876-L8103)
+
+**Zielartefakt · Styleguide**
+
+### BQ-VIS-417-007 · Konzept · Symbol und Abschnittstitel
+
+**Bildbezug** · Konzept
+
+Buchsymbol im Titel des Konzepts zeigen. Die Textentscheidung für „Über Big Quest“ unter 006 getrennt berücksichtigen.
+
+### BQ-VIS-417-023 · Über Big Quest · Link zu den Daten
+
+**Bildbezug** · Über Big Quest
+
+„Sicherung und Daten“ beibehalten und im Styleguide als Link zu Sicherung und Export zeigen. Kontolöschung bei den jeweiligen Kontoeinstellungen beschreiben.
+
+[index.html · 7174](https://github.com/pahlborn/bis-school-app_src/blob/f2de6d13787270dd24dfedda2c5ddc403def2926/index.html#L7174) · [index.html · 7264-7277](https://github.com/pahlborn/bis-school-app_src/blob/f2de6d13787270dd24dfedda2c5ddc403def2926/index.html#L7264-L7277) · [index.html · 8426](https://github.com/pahlborn/bis-school-app_src/blob/f2de6d13787270dd24dfedda2c5ddc403def2926/index.html#L8426)
+
+### BQ-VIS-417-065 · Konzept · Überschrift der Leitgedanken
+
+**Bildbezug** · Konzept
+
+Im Konzept „Leitgedanken von Big Quest“ verwenden. Die Seite „Über Big Quest“ folgt 006.
+
+</details>
+
+## P07
+
+### Aufgabensteuerung und Übungsblätter
+
+**Atlas1-BQ** · 3 App-Positionen. **Atlas-4-Worker-BQ** · 3 Vorlagenpositionen. **Atlas-4-Test-BQ** · unabhängige Prüfung aller 6 Positionen.
+
+002 und 045 gemeinsam redaktionell abgleichen. 043 betrifft das Symbol im Titel, 044 die drei Infosymbole der App. Die übrigen IDs hängen nicht von der Bezeichnung der Tagesrunde ab.
+
+**Gegenprüfung** · Die freigegebenen Wortlaute von 002 und 045 gegen den tatsächlichen Einstieg abgleichen. Bei 044 den Handbuchzugang erhalten, bei 045 das Infosymbol und den dynamischen Namen. 046 im offenen und teilweise ausgefüllten Zustand, 067 am offenen Blatt prüfen.
+
+[Aufgabensteuerung](https://github.com/pahlborn/bis-school-app_src/blob/f2de6d13787270dd24dfedda2c5ddc403def2926/index.html#L8596) · [Übungsblätter](https://github.com/pahlborn/bis-school-app_src/blob/f2de6d13787270dd24dfedda2c5ddc403def2926/index.html#L6739-L6745) · [Elterntexte](https://github.com/pahlborn/bis-school-app_src/blob/f2de6d13787270dd24dfedda2c5ddc403def2926/src/module/elternuebersicht.mjs#L2) · [Startkachel](https://github.com/pahlborn/bis-school-app_src/blob/f2de6d13787270dd24dfedda2c5ddc403def2926/index.html#L918)
+
+| ID und Originalauftrag | Ziel | PI/Epic | Gegenstand | R06-Fall | Planung | Umsetzung | 390 px | 1024 px | Funktion | Urteil |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [BQ-VIS-417-002](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L51-L55) | App | 04.03 · 07.02 | Bezeichnung des Übungsmodus | b7, st0 | Wortlaut klären | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-044](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L183-L189) | App | 04.03 · 07.02 | Aufgabensteuerung · Infosymbole | st0 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-045](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L191-L199) | App | 05.02 · 04.03 | Übungsblätter · Erläuterungen | st1 | Wortlaut klären | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-043](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L361-L365) | Styleguide | 04.03 | Aufgabensteuerung · Titelsymbol | st0 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-046](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L367-L373) | Styleguide | 05.02 | Unfertige Blätter · Pfeile | st1 | eingeplant | offen | offen | offen | offen | offen |
+| [BQ-VIS-417-067](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L441-L445) | Styleguide | 05.02 | Offenes Blatt · Datumsformat | m3 | eingeplant | offen | offen | offen | offen | offen |
+
+<details>
+<summary>P07 · Originalwortlaut einschließlich Bildbezug und Abnahmekriterien</summary>
+
+**Zielartefakt · App**
+
+### BQ-VIS-417-002 · Bezeichnung des Übungsmodus
+
+**Bildbezug** · Aufgabensteuerung · automatisch · 4 · Aufgabensteuerung mit Evaluation
+
+In der Einleitung und Zwischenüberschrift der Elternhilfe „Practice your skills“ gemäß R07.31 verwenden. Folgebezüge auf den tatsächlichen Einstieg prüfen.
+
+### BQ-VIS-417-044 · Aufgabensteuerung · Infosymbole
+
+**Bildbezug** · 4 · Aufgabensteuerung mit Evaluation
+
+Die drei Infosymbole bei der Aufgabensteuerung entfernen. „Mehr im Handbuch“ oben erhalten. Die Hilfen an anderen Stellen bleiben unberührt.
+
+[index.html · 8596](https://github.com/pahlborn/bis-school-app_src/blob/f2de6d13787270dd24dfedda2c5ddc403def2926/index.html#L8596) · [index.html · 8970-8973](https://github.com/pahlborn/bis-school-app_src/blob/f2de6d13787270dd24dfedda2c5ddc403def2926/index.html#L8970-L8973) · [index.html · 9015-9023](https://github.com/pahlborn/bis-school-app_src/blob/f2de6d13787270dd24dfedda2c5ddc403def2926/index.html#L9015-L9023) · [index.html · 12783](https://github.com/pahlborn/bis-school-app_src/blob/f2de6d13787270dd24dfedda2c5ddc403def2926/index.html#L12783) · [lueckentexte.mjs · 4](https://github.com/pahlborn/bis-school-app_src/blob/f2de6d13787270dd24dfedda2c5ddc403def2926/src/module/lueckentexte.mjs#L4)
+
+### BQ-VIS-417-045 · Übungsblätter · Erläuterungen
+
+**Bildbezug** · 4 · Übungsblätter und sechs Ergebnisse
+
+Mit den Übungsblättern kann Mia auf Papier üben. Für ein gemischtes Blatt wählt Big Quest Aufgaben aus denselben Themen wie bei „Practise Today“. Mia kann die Antworten anschließend unter „My sheets“ eintragen. Die App berücksichtigt die Ergebnisse beim Übungsstand. Hier sehen Sie, wie Mia die einzelnen Aufgaben gelöst hat.
+
+Den Namen dynamisch einsetzen, das Infosymbol behalten und den doppelten Hinweis streichen. Die Bezeichnung der Tagesrunde bei Umsetzung mit 002 abgleichen.
+
+[index.html · 3366-3372](https://github.com/pahlborn/bis-school-app_src/blob/f2de6d13787270dd24dfedda2c5ddc403def2926/index.html#L3366-L3372) · [index.html · 4540-4555](https://github.com/pahlborn/bis-school-app_src/blob/f2de6d13787270dd24dfedda2c5ddc403def2926/index.html#L4540-L4555) · [index.html · 4582-4586](https://github.com/pahlborn/bis-school-app_src/blob/f2de6d13787270dd24dfedda2c5ddc403def2926/index.html#L4582-L4586) · [index.html · 4607-4611](https://github.com/pahlborn/bis-school-app_src/blob/f2de6d13787270dd24dfedda2c5ddc403def2926/index.html#L4607-L4611) · [index.html · 4764-4778](https://github.com/pahlborn/bis-school-app_src/blob/f2de6d13787270dd24dfedda2c5ddc403def2926/index.html#L4764-L4778) · [index.html · 6739-6745](https://github.com/pahlborn/bis-school-app_src/blob/f2de6d13787270dd24dfedda2c5ddc403def2926/index.html#L6739-L6745)
+
+**Zielartefakt · Styleguide**
+
+### BQ-VIS-417-043 · Aufgabensteuerung · Titelsymbol
+
+**Bildbezug** · 4 · Aufgabensteuerung mit Evaluation
+
+Die Zielscheibe im Titel der Aufgabensteuerung entfernen. Die Steuerung betrifft auch andere Aufgaben. Symbole bei konkreten Lernzielen bleiben erhalten.
+
+### BQ-VIS-417-046 · Unfertige Blätter · Pfeile
+
+**Bildbezug** · 4 · Übungsblätter und sechs Ergebnisse
+
+Aufklapppfeile auch für offene und teilweise ausgefüllte Blätter übernehmen. Offene Aufgaben im Beispiel zeigen.
+
+[index.html · 6742-6745](https://github.com/pahlborn/bis-school-app_src/blob/f2de6d13787270dd24dfedda2c5ddc403def2926/index.html#L6742-L6745) · [bausteine.css · 535-538](https://github.com/pahlborn/bis-school-app_src/blob/f2de6d13787270dd24dfedda2c5ddc403def2926/styleguide/bausteine.css#L535-L538)
+
+### BQ-VIS-417-067 · Offenes Blatt · Datumsformat
+
+**Bildbezug** · Ein offenes Übungsblatt
+
+Im Datum des offenen Übungsblatts auch das Jahr angeben.
+
+</details>
+
+## Bildverzeichnis
+
+Im [Bildbericht R06](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-Eltern-Befunde-417-R06.html) über „Download raw file“ die vollständige Fassung öffnen. Die Fallkennungen und Bild-IDs bezeichnen die historischen Vergleichspaare, keine neuen Abnahmen. Die Spalten „Vorlage“ und „App“ beziehen sich in beiden Breiten auf R07.31 und Build 417. Die Änderungsrichtung ergibt sich ausschließlich aus der jeweiligen ID.
+
+<details>
+<summary>73 Fälle · 146 Bildpaare · Original-IDs für beide Breiten</summary>
+
+| Fall | Ansicht | Vorlage 390 | App 390 | Vorlage 1024 | App 1024 | Zugeordnete IDs |
+|---|---|---|---|---|---|---|
+| udark2 | Maths · US · Dunkel | `d713280932760bf6` | `f97c4d8f8cf3cc2c` | `b033db92937176f7` | `d3ef4b92dabc1717` | BQ-VIS-417-068 |
+| ustandard6 | Einstellungen · US · Hell | `a0e32f9997b8d133` | `aa0dbcb2964e1ca0` | `3b6bb2f8514f95ff` | `11a1c584af72373e` | BQ-VIS-417-068 |
+| ustandard21 | Profil · US · Hell | `9ff4063614322d1f` | `c7f3f0b261b14fc9` | `dc07ae776a1d4a5a` | `38681e6af80f6dc6` | BQ-VIS-417-068 |
+| b4 | Maths · Zielscheiben | `bc8841dad1d8afc4` | `b3e4374d470ddd3b` | `a601e3a090240604` | `9aa3e3dac62d10ee` | BQ-BUG-011 |
+| lx0 | Auf einen Blick · laufende Übung | `f6fdfd990dacd7a8` | `608f7efe9b82784a` | `1a4fbcc4af8e0ff5` | `bc1d5c044d7351cb` | BQ-VIS-417-012 · BQ-VIS-417-011 |
+| nv0 | Time & Numbers · M bestätigt | `a13e2a188e4ce2de` | `abea9afb6ff3927b` | `2a8de6f2d7facec5` | `5911fc411123f8f6` | BQ-VIS-417-015 · BQ-VIS-417-016 · BQ-VIS-417-017 |
+| nv1 | Time & Numbers · Später C | `e228b0d68047529a` | `504c74e6e4fab6fe` | `35a64e35a54550ab` | `956c53badcb47e05` | BQ-VIS-417-015 · BQ-VIS-417-016 · BQ-VIS-417-017 · BQ-VIS-417-018 |
+| nv2 | Time & Numbers · Wieder M | `121d6582e692971c` | `2e1b14c1e4a9b8fe` | `3335c4cf567d66bc` | `4f4f787b41aadb96` | BQ-VIS-417-015 · BQ-VIS-417-016 · BQ-VIS-417-017 |
+| nv3 | Time & Numbers · Pause · Ziel bestätigt | `01c3e7d44e44d9fa` | `fb8288f8fe22268f` | `05c43aeaf4a912f3` | `1487286078a556dc` | BQ-VIS-417-015 · BQ-VIS-417-016 · BQ-VIS-417-017 |
+| nv4 | Time & Numbers · Pause · Ziel offen | `5ed7f242ea60346e` | `173cc1d1ed14aef0` | `79805c5fccbfe71e` | `580ca87492c08192` | BQ-VIS-417-015 · BQ-VIS-417-016 · BQ-VIS-417-017 · BQ-VIS-417-018 |
+| nv5 | Time & Numbers · Keine Ergebnisse | `fe632ef2d78b64f3` | `7a9ae681e26b8d7b` | `15b6e0afc4bda1bf` | `81aad2eef8a8aa77` | BQ-VIS-417-015 |
+| nv6 | Time & Numbers · Erste Übungen | `d48d5a34dbb67284` | `c217b66b8819181b` | `96cd5924b2047b4f` | `0db814f5ed8b97f2` | BQ-VIS-417-015 |
+| nv7 | Time & Numbers · Eigener Stand | `18ee5d59269ad28b` | `1bfc68de68cb9eac` | `19dae18c15379497` | `53140b64a567adae` | BQ-VIS-417-015 |
+| nv8 | Time & Numbers · 5 Einträge | `cf7c5e7d7057791f` | `6f3a37b2832cdbb8` | `f73c496e12fad66b` | `07f313db3ae78433` | BQ-VIS-417-015 |
+| nv9 | Time & Numbers · 6 Einträge | `904a492ac632d2ab` | `7067bfdecce07a9b` | `8f797f6e75bba80b` | `9b75e3d12e6778ad` | BQ-VIS-417-015 · BQ-VIS-417-018 |
+| nv10 | Time & Numbers · Datenlücke | `b26bb4f87e9d910c` | `d8bfb8f9476b63e1` | `c82714647287d1d0` | `4d5ab420cf8653e9` | BQ-VIS-417-015 |
+| nv11 | Time & Numbers · 10. Dez. · 6 Tage | `08c2d095547ef1b6` | `6390ee30c786297a` | `ad6d8ea3f6325647` | `203a006c4b96a963` | BQ-VIS-417-015 |
+| nv12 | Time & Numbers · 25. Nov. · 21 Tage | `472aead7553866a3` | `c2e9370f380e78ed` | `cec19ccdda48f417` | `0dbb3bf5e38b6ce5` | BQ-VIS-417-015 |
+| nv13 | Time & Numbers · 24. Nov. · 22 Tage | `401c3125cf9e75e8` | `99e57799c582b1a7` | `01bfed685c085e49` | `425183cd6066a814` | BQ-VIS-417-015 |
+| nv14 | Time & Numbers · Ziel offen | `374a959eb80708a4` | `86993b3160928e7f` | `8e8ebf46693b1d9b` | `77ce869fc03440b8` | BQ-VIS-417-015 · BQ-VIS-417-016 · BQ-VIS-417-017 · BQ-VIS-417-018 · BQ-VIS-417-019 |
+| nv15 | Time & Numbers · M erreicht | `421f388e163ea5ac` | `6067079af97ec6c4` | `b902313ee4c0c317` | `a07532defa64e354` | BQ-VIS-417-015 · BQ-VIS-417-016 · BQ-VIS-417-017 |
+| b5 | Maths · Fachseite | `501456200ad9a2f3` | `fea8599178be35df` | `fb4c0e0c0b0656fb` | `4b5b12ce2ba99eb1` | BQ-VIS-417-001 |
+| lx5 | Übungspause · offenes Lernziel | `f2af49a9b02ba1a6` | `4268b6acd39928b2` | `a763214ee77d1232` | `b7ca1b8bb5c3c5fb` | BQ-VIS-417-011 |
+| lx6 | Übungspause · kein offenes Lernziel | `5864dc30250bc09c` | `fbfb2be1beec262b` | `de4f2dc00ee55fdf` | `c9df5c67149e5cec` | BQ-VIS-417-011 |
+| lx1 | Wo steht Mia? · Fächer mit Lernziel | `1284f82ad5e449f4` | `9395242cc0cc384d` | `3ca642809ac1e9a3` | `44c6b859d25a346a` | BQ-VIS-417-013 · BQ-VIS-417-014 |
+| b2 | Elternmenü | `d6eef4a06c0d4b87` | `6ddc9532282ff598` | `0450a28dddb4303f` | `a1e47c5582051f4c` | BQ-VIS-417-021 |
+| b3 | Kind auswählen | `02e64dfaef5f185e` | `d4202dbd40c37d13` | `dc9b78e55faf1eb7` | `734a7b1514a37dfe` | BQ-VIS-417-021 |
+| b39 | Zugang neu absichern | `ef505550af2d4c63` | `cf665bec86371788` | `3f7a3f0313b4b43d` | `9ae31e34fc28da0d` | BQ-VIS-417-027 |
+| ar1 | Weiteres Gerät verbinden | `190e8029ad4114fa` | `f9aabd1fc00faca6` | `c35cf9677ff1b9cd` | `ae6ef64f0aae0524` | BQ-VIS-417-030 |
+| ar3 | Gerät von Mia entfernen | `ede4e63fcc09e236` | `dfbc33466bcd0532` | `7a311d5682db34c6` | `f560ccf6983c950a` | BQ-VIS-417-032 |
+| ar4 | Einladung für zweiten Elternteil | `43f631a52bbd14d7` | `e781a204d9e1c406` | `5a2c7e536d2633a4` | `9f4a8f96f714bd3c` | BQ-VIS-417-034 · BQ-VIS-417-033 |
+| ar6 | Startcode für Mia | `f3ead7912231f634` | `479e2301635a572d` | `76a808a4989fa80d` | `100ee18394a80f8d` | BQ-VIS-417-037 · BQ-VIS-417-033 · BQ-VIS-417-036 |
+| b23 | Extras | `4c933a73c2140f69` | `7ba51a416b3e5583` | `4a4defc9cf095782` | `9dc0ce4501a8010f` | BQ-VIS-417-009 · BQ-VIS-417-024 |
+| b31 | Meine Familie | `a15a5d1ef34b4554` | `88956566060b9b9c` | `53f1e8ee113aa7e6` | `b89df7246be1ecbf` | BQ-VIS-417-010 |
+| b26 | Zugriff und Freigaben | `8fd32ec273497fff` | `0a4d400ceb79e06f` | `122fa8420fb22fda` | `6ad99f807403fa83` | BQ-VIS-417-025 |
+| b37 | Persönliche Angaben | `5119fa61fc5ecc3a` | `fca5db482104db50` | `c63854cf389707bb` | `a230fd042e122a20` | BQ-VIS-417-026 |
+| ar0 | Geräteliste mit aktiven Verbindungen | `c0445bb55fa507ee` | `5de67385ef9f4222` | `e6cf7f8e126ec19a` | `40d0e4f2f7e2ca4f` | BQ-VIS-417-029 |
+| ar5 | Kind angelegt – Geräteauswahl im Elternbereich | `2296aaa3e5bf3afa` | `4a626a9bfdbec666` | `efa347449d2fa637` | `ed9fd2abc2eeb9f8` | BQ-VIS-417-035 |
+| b36 | Mein Profil | `e25ddd75da5c0ec4` | `a47c70875d91f806` | `b91347bd345bf4a5` | `bbf04666142e8df9` | BQ-VIS-417-066 |
+| ar11 | BQ-5001 · Ungeeignete Datei | `f5b260357cb02f2d` | `f381d45ad77a9078` | `a1fa21ea29c65139` | `ec303c5bc2fbbcf4` | BQ-VIS-417-040 |
+| ar12 | BQ-5002 · Anderes Kind | `f5b260357cb02f2d` | `fd03b20508686599` | `a1fa21ea29c65139` | `2070bd682f7e0560` | BQ-VIS-417-041 |
+| ar13 | BQ-5003 · Veränderte Datei | `f5b260357cb02f2d` | `92029de6f3752172` | `a1fa21ea29c65139` | `3682228679596e58` | BQ-VIS-417-042 |
+| m12-2 | Zugang fehlt | `7c57ec688504937a` | `b0d9d659010d24a7` | `eec9418ecbd093a1` | `6d5104ccdb2e3522` | BQ-VIS-417-060 |
+| m12-10 | Zurückgewiesener Eintrag | `6471aa9e892e018d` | `ede453f72dab4e10` | `689bdc949ef7eb8d` | `a5f00f4a26f15ce3` | BQ-VIS-417-063 |
+| ar7 | Daten exportieren | `5ceb7442da4f49af` | `b9262c7ac96311f6` | `54edb977d97cec64` | `684f6af2ec1f151d` | BQ-VIS-417-038 |
+| ar8 | Vorher Daten exportieren | `e04f686a942e72e9` | `02ef8e5ea873fdd7` | `bb777eee1b50e904` | `2b75dea3cd6037e3` | BQ-VIS-417-038 |
+| ar9 | Sicherung erstellt | `7c0bd8ec5e870ce8` | `f472b97ad2b78cff` | `3e1133ff5944151e` | `8fbadc850b07b281` | BQ-VIS-417-039 |
+| m6 | Kein Zugriff auf die Ansicht | `66de7f75643808fd` | `5ca9abbb264c6858` | `86feaafaca3e18ae` | `723a1fb699b223bc` | BQ-VIS-417-058 |
+| m7 | Lernstand nicht verfügbar | `cd7a5c3d796571b6` | `33a1f81c0d82e4d2` | `762cc2a7a9feca49` | `28616cc3695a7baa` | BQ-VIS-417-059 |
+| m12-3 | Wartefrist | `cfba3cd40e29321f` | `7b63cd5d3fdc7c98` | `9dee115aaa207393` | `07e34b5a50e624fd` | BQ-VIS-417-061 |
+| m12-4 | Gerät entfernt | `97ef937448ddbc51` | `4b1d18f73da3bcf0` | `ba706c055edb0a7a` | `911ed00f23632af4` | BQ-VIS-417-062 |
+| m12-5 | Erneute Absicherung | `3c4ec127730ad3a6` | `107b13e25a290d11` | `92c05bae2bfe20a1` | `ae4e69e6e71e5b72` | BQ-VIS-417-062 |
+| m14 | Zugang verloren | `a675489d90598bd2` | `fb4542937ad73706` | `0d3e98e70e51bad0` | `e66eea5fa688e390` | BQ-VIS-417-064 |
+| st2 | 5 · Evaluationen mit Einträgen | `fe6ded7506a69328` | `dc6318c328353b55` | `766434a0ea963cbe` | `faf712913748913a` | BQ-VIS-417-047 · BQ-VIS-417-048 |
+| st4 | 5 · Evaluationsdetails | `2c83e7db69d600c9` | `91b1a386f33bbff6` | `d6928520c980133a` | `6e6e2399ec811989` | BQ-VIS-417-050 · BQ-VIS-417-051 |
+| st5 | 9.7 · Manuelle Vorschau | `ffe970790ed6edc2` | `de51c8490d5e9b8c` | `3340457d1e96fb52` | `aedb04850f09b416` | BQ-VIS-417-052 |
+| st8 | 9.9 · Korrekturvorschau | `ebd113b7476277f8` | `17dd03887baa4c42` | `ff6a326bcd2770c0` | `8b46a3f5a86da168` | BQ-VIS-417-052 |
+| st6 | 9.4 · Bestätigung nach Übernahme | `0803e892da254cd3` | `8c2d77867a4269ff` | `8c48e5a9ba4896bb` | `f2986b48d667c260` | BQ-VIS-417-053 |
+| st7 | 9.8 · Evaluation korrigieren | `7d55405cd90e00f5` | `c60a69da2c2cb74a` | `7053ddf4a7bc7f94` | `79cf07d4d34c127a` | BQ-VIS-417-054 |
+| st3 | 5 · Maths, letzte acht Wochen, C oder RS | `10066f299a25dbbb` | `34e9d77b1b040d45` | `f1a5725c7d2f51cc` | `d1b3bf66f79b4e71` | BQ-VIS-417-049 |
+| st9 | 9.5 · Rückfrage vor Rücknahme | `e7b80ddf3cf3abc6` | `bd6f02c20636e17b` | `c284482a3edecaeb` | `2da4350a7ceca250` | BQ-VIS-417-055 · BQ-VIS-417-056 |
+| b11 | Hilfe | `aea9c506c5ba9ce9` | `575eed50812e1a61` | `1f46c99622395204` | `a4f2ad2646bd7d9d` | BQ-VIS-417-003 |
+| b12 | Handbuch · Steuerung | `cccc0407c18085c2` | `2df9156cc49d4185` | `ed1358ac05cbab39` | `183e4aeea0c03252` | BQ-VIS-417-004 · BQ-VIS-417-022 |
+| b13 | Handbuch · Belohnungen | `c9f85652f4a20a58` | `e851d90e6465b7e3` | `d3010785f3b26a65` | `059882d79eb35af8` | BQ-VIS-417-005 · BQ-VIS-417-022 |
+| b17 | Über Big Quest | `630903eb9df1e3de` | `8468ace1da3ffaad` | `2c6fc4228a592402` | `948656fc7fbd85a9` | BQ-VIS-417-006 · BQ-VIS-417-023 |
+| b14 | Handbuch · Evaluations | `98f1650dd7203e83` | `482c12177b015b98` | `a6906c3cbf1d33fb` | `bf23143e62e1341e` | BQ-VIS-417-022 |
+| b15 | Handbuch · Daten und Sicherheit | `bb511a1dec341a32` | `dd9ed5dedd61ffb1` | `62084408fab03d32` | `cf6c337ff5179664` | BQ-VIS-417-022 |
+| b16 | Handbuch · Tagesfrage | `5e9d58b908e19146` | `96952fb84a8fb4b3` | `7dadd39405615823` | `c5fc9e052c76a0de` | BQ-VIS-417-022 |
+| b18 | Konzept | `e5bae03f191eb460` | `bb7678529e2dc804` | `cddcfe4962c5bdb1` | `9bcf8b24d185da56` | BQ-VIS-417-007 · BQ-VIS-417-065 |
+| b7 | Aufgabensteuerung · automatisch | `2c8df5c027820b85` | `50f67fc72905e208` | `2bbdf012249ba15d` | `3a42f346e2c8872c` | BQ-VIS-417-002 |
+| st0 | 4 · Aufgabensteuerung mit Evaluation | `eddeafb3db7c7cfc` | `6c908a7e72188730` | `5187b48dcf9eb612` | `0b6e7a58df33ab29` | BQ-VIS-417-002 · BQ-VIS-417-044 · BQ-VIS-417-043 |
+| st1 | 4 · Übungsblätter und sechs Ergebnisse | `7d6a06034e26a610` | `166b53cd042d5ead` | `1ddb5b3c8ff0b230` | `5dc94dd539c8b14b` | BQ-VIS-417-045 · BQ-VIS-417-046 |
+| m3 | Ein offenes Übungsblatt | `e5e995ec4a89b4be` | `ff96d9c57040d7ed` | `a0ec8305e75636f3` | `ddfd67a599d579a3` | BQ-VIS-417-067 |
+
+</details>
