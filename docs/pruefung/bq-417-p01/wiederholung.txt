@@ -1,0 +1,40 @@
+Chromium 153.0.8010.0
+udark2 · 390px · Text, Links und Bedienprobe
+locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('.sg-preview a[href="#seite-6"]').first()
+    - locator resolved to <a href="#seite-6" class="bq-button bq-button--secondary bq-parent-item">Einstellungen für Mias Bereich</a>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is not visible
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is not visible
+    - retrying click action
+      - waiting 100ms
+    58 × waiting for element to be visible, enabled and stable
+       - element is not visible
+     - retrying click action
+       - waiting 500ms
+
+    at vergleich-068.cjs:97:84 {
+  log: [
+    `  - waiting for locator('.sg-preview a[href="#seite-6"]').first()`,
+    '    - locator resolved to <a href="#seite-6" class="bq-button bq-button--secondary bq-parent-item">Einstellungen für Mias Bereich</a>',
+    '  - attempting click action',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is not visible',
+    '    - retrying click action',
+    '    - waiting 20ms',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is not visible',
+    '    - retrying click action',
+    '      - waiting 100ms',
+    '    58 × waiting for element to be visible, enabled and stable',
+    '       - element is not visible',
+    '     - retrying click action',
+    '       - waiting 500ms'
+  ],
+  name: 'TimeoutError'
+}
