@@ -92,7 +92,7 @@ export function createAuswahl12Support(){
   return freeze(other);
  }
  function wrapModel(M){
-  function generate(id,v=0){const t=M.generate(id,v);if(!selected(id))return t;const x=copy(t);if(id==='G3-TIME-SET'){x.routes=['clock-drag',...x.routes];x.defaultRoute='clock-drag';}if(id==='G3-NUM-READ'&&!x.routes.includes('expanded')){const i=x.routes.indexOf('paper');x.routes=i<0?[...x.routes,'expanded']:[...x.routes.slice(0,i),'expanded',...x.routes.slice(i)];}x.prompt={de:prompt(x,'de'),en:prompt(x,'en')};x.paper={de:paper(x,'de'),en:paper(x,'en')};return freeze(x);}
+  function generate(id,v=0){const t=M.generate(id,v);if(!selected(id))return t;const x=copy(t);if(id==='G3-TIME-SET'){x.routes=['clock-drag',...x.routes];x.defaultRoute='clock-drag';}if(id==='G3-NUM-READ')x.chooseRoute=true;if(id==='G3-NUM-READ'&&!x.routes.includes('expanded')){const i=x.routes.indexOf('paper');x.routes=i<0?[...x.routes,'expanded']:[...x.routes.slice(0,i),'expanded',...x.routes.slice(i)];}x.prompt={de:prompt(x,'de'),en:prompt(x,'en')};x.paper={de:paper(x,'de'),en:paper(x,'en')};return freeze(x);}
   function initial(t,r){const s=M.initial(t,r);if(t.typeId==='G3-NUM-READ'&&r==='expanded')return {...s,fields:{p0:'',p1:'',p2:''}};return t.typeId==='G3-OPS-COMPENSATE'&&r==='jumps'?{...s,landings:[[]],landingDrafts:['']}:s;}
   function reduce(t,r,old,a){
    if(!selected(t))return M.reduce(t,r,old,a);

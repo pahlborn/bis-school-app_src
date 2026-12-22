@@ -126,6 +126,7 @@ body.bq{padding:18px}button,input,textarea,select{font:inherit}button{touch-acti
 .ll2-frame .ll2-pv-col .bq-button[data-model*='"delta":-1']{background:transparent;box-shadow:none;border-color:transparent;color:var(--bq-link);text-decoration:underline;font-size:14px;min-height:36px}
 .ll2-pv-digit{font-family:var(--bq-heading);font-size:32px;text-align:center;min-height:60px;width:100%}
 html{overflow-anchor:none}
+.ll2-choose-route{margin:0;padding:18px 16px;border:2px dashed var(--bq-line);border-radius:12px;text-align:center;font-weight:700;color:var(--bq-muted)}
 .ll2-pv-more{display:grid;gap:4px}
 .ll2-frame .ll2-pv-pieces{align-content:flex-start;align-items:flex-start;justify-content:flex-start}
 .ll2-frame [data-placeholder]{visibility:hidden}

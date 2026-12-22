@@ -124,3 +124,12 @@ Peters Hinweis: Beim Drücken von Knöpfen und beim Eintragen von Werten soll di
 - Regression über alle 575 Fälle bei 1180 px, Kernarten bei 390 px und die drei Studios: unverändert.
 
 Nicht geprüft: iPad mit Finger, Safari. Der Test schaltet nur das Scroll-Anchoring ab und ersetzt kein Gerät.
+
+## Nachtrag 22.12.: „Zahlen lesen“ startet ohne vorausgewählten Weg
+
+Peters Entscheidung. Bisher war „Mit Stellenwertmaterial“ vorausgewählt, nur weil es in den Daten an erster Stelle steht. Das wirkte wie eine Empfehlung, die keine Quelle gibt. Ontario verlangt in den Mathematical Processes ausdrücklich, dass die Lernenden Darstellungen und Werkzeuge selbst auswählen („representing“, „selecting tools and strategies“, Teil 1, PDF S. 65–66) ([Bild, 1180](belege/claude-lernlabor2-gestaltung/muster-zahlen-lesen-ohne-vorauswahl-1180.png)).
+- Kein Wegknopf ist gedrückt. Statt des Werkzeugs steht ein gestrichelter Hinweis: „Wähle oben einen Weg. Dann erscheint hier dein Werkzeug.“
+- Hilfe, „Wege vergleichen“ und „Für Erwachsene“ funktionieren auch ohne gewählten Weg.
+- Nur `G3-NUM-READ` (Kennzeichen `chooseRoute` im Adapter `auswahl12.mjs`); die Hülle (`runtime.mjs`) kann den Zustand „kein Weg“ jetzt für jede Art darstellen. Alle anderen Arten behalten ihre Vorauswahl.
+
+Geprüft [Sicher], Chromium 1180 und 390 px: Start ohne Weg; Hilfe öffnet; Vergleich zeigt alle vier Wege und schließt wieder; Tafel wählen zeigt das Werkzeug; Beispiel 2 startet wieder ohne Weg; Englisch; Nachweis-Export mit leerem Weg; Wechsel zu anderer Art und zurück. Regression über 575 Fälle, Lage-Messung und Studios unverändert.

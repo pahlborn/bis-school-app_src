@@ -5,7 +5,7 @@
     "previousTask": "BQ-LL2-NACHARBEIT-AUSWAHL12-20261217",
     "source": {
       "file": "docs/prototypen/lernlabor2/auswahl12.mjs",
-      "sha256": "008cd9a50d7786f7d320a18db00206709d0c1356f6935ae641e899976851761a"
+      "sha256": "935fb024343eca27e473d6af43bfe580f9a1d19291b5035d5df308bd3ad6d4e3"
     }
   },
   "partB": {
@@ -113,8 +113,8 @@
   },
   "html": {
     "file": "docs/prototypen/lernlabor2.html",
-    "bytes": 3742496,
-    "sha256": "4124c425116ca06447e95be1a10312e64819d58fc49d823402e07ff0c68eeecc"
+    "bytes": 3742899,
+    "sha256": "ceaf5ef468ed93e8e195ded02e625f72755c74c731d6322eab7b24f293f4bc0b"
   },
   "cssSourceSha256": "3efdec7043b6cb63ebe1bcb6d81dfc81a859bb92bcb921a5784a63384a3a64c6",
   "checks": {
