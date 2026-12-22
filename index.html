@@ -703,6 +703,9 @@ body.bq{padding:0;height:auto;min-height:100vh;background:var(--bq-bg)}body.bq-c
 #aboutBody .pquests .pquest{scroll-margin-block-start:6px;display:block;border:0;border-radius:0;padding:0;background:transparent;box-shadow:none}
 #aboutBody .pquest+.pquest{border-top:1px solid var(--bq-line)}
 #aboutBody .pquests .pquest>summary{display:flex;align-items:center;justify-content:flex-start;flex-wrap:nowrap;gap:12px;min-height:44px;padding:0;margin:0;font:inherit;color:inherit;text-decoration:none;text-align:start;cursor:pointer}
+#aboutBody .pquest>summary .goal-slot{display:flex;flex:0 0 20px;min-width:0;align-items:center;justify-content:center}
+#aboutBody .pquest>summary .goal-slot svg{margin:0}
+#aboutBody .pquest>summary .pqn{min-width:0;overflow-wrap:anywhere}
 #aboutBody .pquests .pquest>summary::after{content:none}
 .pnav-arrow{flex:none}
 .pquest>summary .pnav-arrow{margin-inline:auto 3px}
@@ -791,9 +794,9 @@ body.bq{padding:0;height:auto;min-height:100vh;background:var(--bq-bg)}body.bq-c
 [data-theme=dark] #aboutBody .qh-segments .seen{background:#9cbdd7}
 #aboutBody .qh-history .qh-startblock p{margin:6px 0 0;color:var(--bq-ink)}
 #aboutBody .pquest details[data-part]{margin:0;padding:0;border:0;border-top:1px solid var(--bq-line);border-radius:0;background:transparent}
-#aboutBody .pquest [data-part]>summary{display:flex;align-items:center;justify-content:space-between;padding:14px 3px;min-height:54px;font:550 16px Nunito,system-ui,sans-serif;gap:10px;color:inherit;flex-wrap:nowrap}
-#aboutBody .pquest [data-part]>summary::after{position:static;content:'';border:solid currentColor;border-width:0 2px 2px 0;width:8px;height:8px;transform:rotate(45deg);margin:0 6px 4px auto;flex:none}
-#aboutBody .pquest [data-part][open]>summary::after{transform:rotate(225deg);margin-bottom:-4px}
+#aboutBody .pquest :is([data-part],.phelpq)>summary{display:flex;align-items:center;justify-content:space-between;padding:14px 3px;min-height:54px;font:550 16px Nunito,system-ui,sans-serif;gap:10px;color:inherit;flex-wrap:nowrap}
+#aboutBody .pquest :is([data-part],.phelpq)>summary::after{position:static;content:'';border:solid currentColor;border-width:0 2px 2px 0;width:8px;height:8px;transform:rotate(45deg);margin:0 6px 4px auto;flex:none}
+#aboutBody .pquest :is([data-part],.phelpq)[open]>summary::after{transform:rotate(225deg);margin-bottom:-4px}
 #aboutBody .pquest [data-part]>.bq-inline-body{padding:1px 3px 18px;font-size:15px;line-height:1.55}
 #aboutBody .pquest [data-part]>.bq-inline-body>p{margin:0;max-width:65ch}
 #aboutBody .pquest [data-part]>.bq-inline-body>p+p{margin-top:8px}
@@ -850,6 +853,8 @@ body.bq{padding:0;height:auto;min-height:100vh;background:var(--bq-bg)}body.bq-c
 
 
 .bq p.bq-notice{display:block}.today .bq-practice-icon svg{width:28px;height:28px}
+.bq p.punlock-confirm{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.punlock-confirm>span{overflow-wrap:anywhere}
 .today svg{fill:currentColor}.today .name{display:block}.today .sub{font-family:var(--bq-body)}
 .bq .subject .icon svg,.bq .world .icon svg{width:24px;height:24px}.bq .subject .icon{background:var(--bq-accent);color:var(--bq-on-accent)}
 .bq .profile-btn{justify-content:start}.bq .chipstat{display:flex;align-items:center;gap:6px}.chipstat svg{width:20px;height:20px;fill:currentColor}
@@ -6301,8 +6306,8 @@ function glanceTitle(rank,progress){
     :(m===1?'in another subject':`in ${m} more subjects`);
   const intro=de?` Für <strong>${target}</strong>`:` To become ${article(target)} <strong>${target}</strong>, ${glanceChild()} needs`;
   if(n>0){
-    text+=intro+(de?(n===1?' fehlt noch eine sichere Quest':` fehlen noch ${n===3?'drei':n} sichere Quests`)
-      :(n===1?' one more secure quest':` ${n===3?'three':n} more secure quests`));
+    text+=intro+(de?(n===1?' fehlt noch eine sichere Quest':` fehlen noch ${n===2?'zwei':n===3?'drei':n} sichere Quests`)
+      :(n===1?' one more secure quest':` ${n===2?'two':n===3?'three':n} more secure quests`));
     if(m>0&&m<=n)text+=de?`, davon mindestens eine ${more}${m>1?' je Fach':''}`
       :`, including at least one ${m>1?'in each of '+m+' more subjects':more}`;
     text+='.';
@@ -6546,16 +6551,16 @@ function parentQuestResult(a,proof,prior=false){
   if(!n)return `<p>${none}</p>`;
   const exact=right/n*100,pct=Math.round(exact);
   const threshold=n<6?(de?'Für M sind mindestens 6 gewertete Antworten auf Klassenniveau nötig.':'M requires at least 6 scored grade-level answers.')
-    :!prior&&goal&&a.last&&!a.old&&a.level==='c'?(de?'Für M sind mindestens 80&nbsp;% nötig.':'M requires at least 80%.'):'';
+    :!prior&&goal&&goalStatus(a.k,proof)!=='open'&&a.last&&!a.old&&a.level==='c'?(de?'Für M sind mindestens 80&nbsp;% nötig.':'M requires at least 80%.'):'';
   return `<section class="qh-score"><div class="qh-row"><b>${de?'Aufgaben auf Klassenniveau':'Grade-level questions'}</b>
     <span data-grade-percent>${pct}${de?' %':'%'}</span></div>
     <div class="qh-bar" aria-hidden="true"><i style="width:${goal?exact:pct}%;background:var(--bq-marker-${a.level})"></i><span style="left:50%">C 50%</span><span style="left:80%">M 80%</span></div>
     <p data-grade-score>${sentence}${threshold?' '+threshold:''}</p></section>`;
 }
-function parentJourneyRow(kind,label,note,level,moon=''){
+function parentJourneyRow(kind,label,note,level,moon='',filledSchool=false){
   const school=kind==='school',waiting=level==='na';
   const text=waiting&&PL()==='en'?'Not yet rated':PSTAND[PL()][level];
-  const badge=school?`bq-rating-outline bq-rating-outline--${level}`:waiting?'wait':'pst '+level;
+  const badge=school&&!filledSchool?`bq-rating-outline bq-rating-outline--${level}`:waiting?'wait':'pst '+level;
   return `<li data-milestone="${kind}" style="--mark:var(--bq-marker-${level})"${kind==='current'?' aria-current="step"':''}>${moon}
     <div><b>${label}</b>${note?`<small>${note}</small>`:''}</div>
     <span class="qh-level ${badge}"${waiting?'':` lang="en" data-size-label="${PSTAND[PL()].m}"`}><span>${text}</span></span></li>`;
@@ -6574,7 +6579,7 @@ function parentQuestHistory(a,sch,proof,prior=parentPracticeBeforeSchool(a,sch))
   if(sch){
     const start=a.schoolBase?(de?'Ausgangspunkt für Big Quest':'Starting point for Big Quest'):'';
     rows.push(parentJourneyRow('school',de?'Evaluation der Schule':'School evaluation',
-      [prior?time(sch.day):stamp(sch.day),start].filter(Boolean).join('</small><small>'),SL[sch.st]));
+      [prior?time(sch.day):stamp(sch.day),start].filter(Boolean).join('</small><small>'),SL[sch.st],'',!prior&&goal&&sch.st==='C'));
   }
   if(!prior&&goal&&v?.reached){
     const date=v.reached.kind==='reached'&&stamp(v.reached.day);
@@ -6703,18 +6708,34 @@ function parentSubjectHTML(key){
     const prior=parentPracticeBeforeSchool(a,sch),status=goalStatus(k,proof);
     const subtitle=k==='numbers'&&!de?'Time, number lines, and place value up to 9,999':qInfo(k,0).replace(/\.$/,'');
     return `<details class="pquest bq-disclosure bq-quest-disclosure" lang="${de?'de':'en-US'}" data-parent-quest="${k}" id="parent-quest-${k}">
-      <summary>${parentMark(a)}<span class="pqn" aria-hidden="true">${esc(WORLDS[k].name)}</span>${goalSymbol(status,de)}${parentArrow}</summary>
+      <summary>${parentMark(a)}<span class="goal-slot">${goalSymbol(status,de)}</span><span class="pqn" aria-hidden="true">${esc(WORLDS[k].name)}</span>${parentArrow}</summary>
       <div class="bq-card bq-detail-card pquest-body"><div class="phead bq-row bq-card-head"><div><div class="small">${esc(subtitle)}</div>${goalLine(proof,status,de)}</div></div>`
       +parentQuestHistory(a,sch,proof,prior)+assessment+parentQuestProof(k,a,proof)
       +basisHTML(a,proof,prior)+parentPracticeGuide(a,proof)+helpHTML(a)
       +`<div class="ptags">${classTopics().includes(k)?`<span class="ptag school">${T.school}</span>`:''}
         ${g?`<span class="ptag ${on?'gap':'gapwait'}">${goalSymbol(status,de,true)}Learning goal · ${on?(de?'wird extra geübt':'extra practice'):(de?'kommt danach dran':'next in line')}</span>`:''}
-        ${a.level==='rs'||a.level==='c'?`<span class="ptag need">${T.need}</span>`:''}</div>
+        ${a.level==='rs'?`<span class="ptag need">${T.need}</span>`:''}</div>
         <div class="pq3 bq-detail-footer"><div class="bq-actions"><button type="button" class="bq-button bq-button--text" id="pPreview-${k}" data-ppreview="${k}">👀 ${de?'Aufgaben ansehen':'View tasks'}</button>${teacher?'':`<button type="button" class="bq-button bq-button--text" id="pWorksheet-${k}" data-psheetq="${k}" title="${HQ_T[PL()].sheet}">📄 ${de?'Übungsblatt':'Practice sheet'}</button>`}</div></div></div></details>`;}).join('');
   const locked=s.items.filter(k=>WORLDS[k]&&!isArchived(WORLDS[k])&&isLocked(k));
-  const coming=`<details class="pcard ppreview bq-card bq-card-disclosure" open><summary><h2>🔭 Coming up</h2><span class="bq-muted"> · ${locked.length} ${de?'Quest':'quest'}${locked.length===1?'':'s'} ${de?'noch nicht freigegeben':'not available yet'}</span></summary><div class="bq-stack"><p class="small">${de?`So sieht ${nm} diese Quests: gesperrt, in derselben Reihenfolge. Mit „Freigeben“ übt Big Quest sie mit, auch wenn sie in der Schule noch nicht drankamen.`:'These quests follow the same order as for your child. Turn on a quest to include it in practice, even if it has not come up at school yet.'}</p>${locked.map(k=>`<div class="bq-locked-row" data-coming-quest="${k}"><span class="bq-lock-symbol" aria-hidden="true">🔒</span><div class="bq-locked-copy"><b>${esc(WORLDS[k].name)}</b><div class="small">${esc(qInfo(k,0))}</div>${topicRequestHTML(k,de,teacher)}</div>${teacher?`<span class="small">${T.pvOff}</span>`:`<button type="button" class="bq-button btn small" data-punlock="${k}" aria-pressed="false">${de?'Freigeben':'Turn on'}</button>`}</div>`).join('')}<div class="bq-actions"><button type="button" class="bq-button bq-button--text pquest-link" data-all-unlocks>${de?'Alle Fächer: Evaluations & Aufgabensteuerung › Quests freigeben ›':'All subjects: Evaluations & practice settings › Turn on quests ›'}</button></div></div></details>`;
+  const unlockLabel=de?'Freigeben':'Turn on';
+  const requests=key==='maths'&&!teacher?store.get('topicRequests',{}):{};
+  const comingRows=locked.map(k=>{
+    const questName=esc(WORLDS[k].name);
+    const unlock=teacher?`<span class="small">${T.pvOff}</span>`:
+      `<button type="button" class="bq-button btn small" data-punlock="${k}" aria-pressed="false"${key==='maths'?` aria-label="${unlockLabel}: ${questName.replaceAll('"','&quot;')}"`:''}>${unlockLabel}</button>`;
+    const request=requests[k];
+    const questCopy=`<b>${questName}</b><div class="small">${esc(qInfo(k,0))}</div>`;
+    const rowStart=`<div class="bq-locked-row" data-coming-quest="${k}"><span class="bq-lock-symbol" aria-hidden="true">🔒</span><div class="bq-locked-copy">${questCopy}`;
+    if(!request)return `${rowStart}${topicRequestHTML(k,de,teacher)}</div>${unlock}</div>`;
+    const name=esc(playerName()||viewedKid()||(de?'Ihr Kind':'Your child'));
+    const date=esc(request.day.split('-').slice(1).reverse().join('.'));
+    const notice=`<span class="bq-badge bq-badge--secure">${name}: „We did this at school!“ · ${date}.</span>`;
+    const dismiss=`<button type="button" class="bq-button btn small" data-request-resolve="${k}">${de?'Nicht jetzt':'Not now'}</button>`;
+    return `${rowStart}${notice}<div class="bq-actions">${unlock}${dismiss}</div></div></div>`;
+  }).join('');
+  const coming=`<details class="pcard ppreview bq-card bq-card-disclosure" open><summary><h2>🔭 Coming up</h2><span class="bq-muted"> · ${locked.length} ${de?'Quest':'quest'}${locked.length===1?'':'s'} ${de?'noch nicht freigegeben':'not available yet'}</span></summary><div class="bq-stack"><p class="small">${de?`So sieht ${nm} diese Quests: gesperrt, in derselben Reihenfolge. Mit „Freigeben“ übt Big Quest sie mit, auch wenn sie in der Schule noch nicht drankamen.`:'These quests follow the same order as for your child. Turn on a quest to include it in practice, even if it has not come up at school yet.'}</p>${comingRows}<div class="bq-actions"><button type="button" class="bq-button bq-button--text pquest-link" data-all-unlocks>${de?'Alle Fächer: Evaluations & Aufgabensteuerung › Quests freigeben ›':'All subjects: Evaluations & practice settings › Turn on quests ›'}</button></div></div></details>`;
   const opened=parentUnlockUndo?.scope===parentQuestUnlockScope()&&!teacher?parentUnlockUndo.quest:null;
-  const undo=opened&&s.items.includes(opened)&&!isLocked(opened)?`<p class="bq-notice bq-notice--success punlock-confirm">✓ ${esc(WORLDS[opened].name)} ${de?`ist freigegeben und steht jetzt bei den offenen Quests von ${nm}.`:'is available and now appears with the open quests.'} <button type="button" class="bq-button btn small" data-punlock-undo="${opened}">${de?'Rückgängig':'Undo'}</button></p>`:'';
+  const undo=opened&&s.items.includes(opened)&&!isLocked(opened)?`<p class="bq-notice bq-notice--success punlock-confirm"><span>✓ ${esc(WORLDS[opened].name)} ${de?`ist freigegeben und steht jetzt bei den offenen Quests von ${nm}.`:'is available and now appears with the open quests.'}</span> <button type="button" class="bq-button btn small" data-punlock-undo="${opened}">${de?'Rückgängig':'Undo'}</button></p>`:'';
   return back+`<h1 class="psubjtitle">${esc(s.name)}${['learner','events'].includes(key)?'':' · '+parentCountsText(s)}</h1>${cards?`<div class="pquests bq-card"><h2>${de?'Themen':'Topics'}</h2>${cards}</div>`:''}${coming}${undo}<div class="bq-card pfmode"><div class="bq-row"><span><strong>${de?'Fokus':'Focus'} · ${man?T.fMan:T.fAuto}</strong> <span class="bq-muted">· ${de?'gilt für alle Fächer':'applies to all subjects'}</span> · </span><a class="bq-button bq-button--text" href="#eltern/steuerung" data-practice-go>${de?'Anpassen unter Evaluations & Aufgabensteuerung ›':'Adjust in Evaluations & Practice Settings ›'}</a></span></div></div>${legendHTML(true)}<p class="small psubject-disclaimer">${de?'Learning goals stammen aus den Evaluations der Lehrkraft. Diese Einschätzung sehen Sie und, mit Ihrer Freigabe, eine Lehrkraft.':'Learning goals come from the teacher’s evaluations. You can see this summary – and, with your permission, a teacher.'}</p>`;
 }
 
