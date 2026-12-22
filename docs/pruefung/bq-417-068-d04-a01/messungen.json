@@ -1,0 +1,724 @@
+{
+  "browser": "153.0.8010.0",
+  "clockUtc": "2026-12-16T12:00:00Z",
+  "fixture": {
+    "tasks": [
+      {
+        "day": "2026-10-27",
+        "area": "math",
+        "title": "Synthetic rating",
+        "std": {
+          "M-N1": "C",
+          "M-N4": "C"
+        },
+        "quests": [
+          "numbers",
+          "combos",
+          "wordprob"
+        ],
+        "focusNext": [
+          "numbers"
+        ],
+        "good": {
+          "de": "Synthetische Rückmeldung.",
+          "en": "Synthetic feedback."
+        }
+      }
+    ],
+    "data": {
+      "name": "Mia",
+      "topicRequests": {
+        "elapsed": {
+          "day": "2026-11-26",
+          "at": "2026-11-26T12:00:00Z"
+        }
+      },
+      "locked": [],
+      "ev": {
+        "numbers": [
+          [
+            "2026-11-28",
+            2,
+            1,
+            true
+          ],
+          [
+            "2026-11-28",
+            2,
+            1,
+            true
+          ],
+          [
+            "2026-11-28",
+            2,
+            1,
+            true
+          ],
+          [
+            "2026-11-28",
+            2,
+            1,
+            true
+          ],
+          [
+            "2026-11-28",
+            2,
+            1,
+            true
+          ],
+          [
+            "2026-11-28",
+            2,
+            0,
+            false
+          ],
+          [
+            "2026-12-04",
+            2,
+            1,
+            true
+          ],
+          [
+            "2026-12-04",
+            2,
+            1,
+            true
+          ],
+          [
+            "2026-12-04",
+            2,
+            1,
+            true
+          ],
+          [
+            "2026-12-04",
+            2,
+            1,
+            true
+          ],
+          [
+            "2026-12-04",
+            2,
+            1,
+            true
+          ],
+          [
+            "2026-12-04",
+            2,
+            1,
+            true
+          ]
+        ]
+      },
+      "gaps": {
+        "closed": {
+          "M-N1": {
+            "by": "app",
+            "at": "2026-12-04",
+            "schoolDay": "2026-10-27"
+          }
+        },
+        "hold": {},
+        "active": null,
+        "journey": {
+          "M-N1": {
+            "schoolDay": "2026-10-27",
+            "usedAfter": "",
+            "quests": {
+              "numbers": {
+                "rule": "independent-first.v1",
+                "total": 12,
+                "complete": true,
+                "first": [
+                  {
+                    "ok": true,
+                    "independent": true,
+                    "level": 2
+                  },
+                  {
+                    "ok": true,
+                    "independent": true,
+                    "level": 2
+                  },
+                  {
+                    "ok": true,
+                    "independent": true,
+                    "level": 2
+                  },
+                  {
+                    "ok": true,
+                    "independent": true,
+                    "level": 2
+                  },
+                  {
+                    "ok": true,
+                    "independent": true,
+                    "level": 2
+                  },
+                  {
+                    "ok": false,
+                    "independent": false,
+                    "level": 2
+                  }
+                ],
+                "recent": [
+                  {
+                    "ok": true,
+                    "independent": true,
+                    "level": 2
+                  },
+                  {
+                    "ok": true,
+                    "independent": true,
+                    "level": 2
+                  },
+                  {
+                    "ok": true,
+                    "independent": true,
+                    "level": 2
+                  },
+                  {
+                    "ok": true,
+                    "independent": true,
+                    "level": 2
+                  },
+                  {
+                    "ok": true,
+                    "independent": true,
+                    "level": 2
+                  },
+                  {
+                    "ok": true,
+                    "independent": true,
+                    "level": 2
+                  }
+                ],
+                "checks": [
+                  {
+                    "ok": true,
+                    "independent": true,
+                    "level": 2
+                  },
+                  {
+                    "ok": true,
+                    "independent": true,
+                    "level": 2
+                  },
+                  {
+                    "ok": true,
+                    "independent": true,
+                    "level": 2
+                  },
+                  {
+                    "ok": true,
+                    "independent": true,
+                    "level": 2
+                  },
+                  {
+                    "ok": true,
+                    "independent": true,
+                    "level": 2
+                  },
+                  {
+                    "ok": true,
+                    "independent": true,
+                    "level": 2
+                  }
+                ],
+                "groups": [],
+                "reached": {
+                  "day": "2026-11-28",
+                  "kind": "reached"
+                },
+                "held": {
+                  "day": "2026-12-04",
+                  "rule": "independent-first.v1"
+                }
+              }
+            }
+          }
+        }
+      },
+      "attempts": [
+        {
+          "day": "2026-11-28",
+          "level": 2,
+          "ok": true,
+          "skill": "numbers",
+          "attempt": 1,
+          "qid": "synthetic-0",
+          "help": false
+        },
+        {
+          "day": "2026-11-28",
+          "level": 2,
+          "ok": true,
+          "skill": "numbers",
+          "attempt": 1,
+          "qid": "synthetic-1",
+          "help": false
+        },
+        {
+          "day": "2026-11-28",
+          "level": 2,
+          "ok": true,
+          "skill": "numbers",
+          "attempt": 1,
+          "qid": "synthetic-2",
+          "help": false
+        },
+        {
+          "day": "2026-11-28",
+          "level": 2,
+          "ok": true,
+          "skill": "numbers",
+          "attempt": 1,
+          "qid": "synthetic-3",
+          "help": false
+        },
+        {
+          "day": "2026-11-28",
+          "level": 2,
+          "ok": true,
+          "skill": "numbers",
+          "attempt": 1,
+          "qid": "synthetic-4",
+          "help": false
+        },
+        {
+          "day": "2026-11-28",
+          "level": 2,
+          "ok": false,
+          "skill": "numbers",
+          "attempt": 1,
+          "qid": "synthetic-5",
+          "help": false
+        },
+        {
+          "day": "2026-12-04",
+          "level": 2,
+          "ok": true,
+          "skill": "numbers",
+          "attempt": 1,
+          "qid": "synthetic-6",
+          "help": false
+        },
+        {
+          "day": "2026-12-04",
+          "level": 2,
+          "ok": true,
+          "skill": "numbers",
+          "attempt": 1,
+          "qid": "synthetic-7",
+          "help": false
+        },
+        {
+          "day": "2026-12-04",
+          "level": 2,
+          "ok": true,
+          "skill": "numbers",
+          "attempt": 1,
+          "qid": "synthetic-8",
+          "help": false
+        },
+        {
+          "day": "2026-12-04",
+          "level": 2,
+          "ok": true,
+          "skill": "numbers",
+          "attempt": 1,
+          "qid": "synthetic-9",
+          "help": false
+        },
+        {
+          "day": "2026-12-04",
+          "level": 2,
+          "ok": true,
+          "skill": "numbers",
+          "attempt": 1,
+          "qid": "synthetic-10",
+          "help": false
+        },
+        {
+          "day": "2026-12-04",
+          "level": 2,
+          "ok": true,
+          "skill": "numbers",
+          "attempt": 1,
+          "qid": "synthetic-11",
+          "help": false
+        }
+      ],
+      "due": []
+    }
+  },
+  "preview": {
+    "preset": "dummy",
+    "viewerRole": "parent",
+    "loadState": "normal"
+  },
+  "cases": {
+    "udark2-390": {
+      "R07.31": {
+        "footer": "Lernziele können in einer Evaluation auch ohne Einstufung stehen. Diese Einschätzung sehen Sie und, mit Ihrer Freigabe, eine Lehrkraft.",
+        "text": "☰\nHilfe\nAbmelden\n👪 Elternbereich\nKind\nMia\n▾\n\nLast synced at 2:25 PM\nⓘ\n\n‹ Overview\nMia\nMaths · 5 of 10 quests available for practice\nTopics\nM\nTime & Numbers\nE\nRounding Road\nRS\nNumber Combinations\nC\nWord Problems\n–\nData Detective\n🔭 Coming up\n· 5 Quests noch nicht freigegeben\n\nMia sieht diese Quests unter „Coming up“ als gesperrt. Mit „Freigeben“ übt Big Quest sie mit, auch wenn sie in der Schule noch nicht drankamen.\n\n🔒\nTimes Tables\n\nMalnehmen als gleich große Gruppen und Punktefelder.\n\nFreigeben\n🔒\nFractions\n\nHalbe, Drittel und Viertel.\n\nFreigeben\n🔒\nArea & Perimeter\n\nFläche (Kästchen zählen) und Umfang (einmal rundherum).\n\nFreigeben\n🔒\nTime Passes\n\nZeitspannen: Wie lange dauert es? Minuten und Stunden.\n\nMia: „We did this at school!“ · 26.11.\nFreigeben\n🔒\nMass & Capacity\n\nGewicht in g und kg, Rauminhalt in ml und l.\n\nFreigeben\nAlle Fächer: Evaluations & Aufgabensteuerung › Quests freigeben ›\n\nNach „Freigeben“\n\n✓ Time Passes ist freigegeben und steht jetzt bei den offenen Quests von Mia.\n\nRückgängig\nEach marker represents one quest available for practice.\nRS\nRequires support (RS)\nC\nConsolidating (C)\nM\nMeeting expectations (M)\nE\nExtending (E)\nM\nOutlined · School rating\nM\nSolid color · Big Quest practice level\n–\nGray · Not yet rated\nAt least one learning goal is still open.\nLearning goal reached and confirmed.\n\nLernziele können in einer Evaluation auch ohne Einstufung stehen. Diese Einschätzung sehen Sie und, mit Ihrer Freigabe, eine Lehrkraft.",
+        "menu": "Menü"
+      },
+      "vorher": {
+        "footer": "Lernziele können in einer Evaluation auch ohne Einstufung stehen. You can see this summary – and, with your permission, a teacher.",
+        "footerMark": [
+          6,
+          88.921875,
+          338,
+          60.890625
+        ],
+        "text": "☰\nHelp\nLog out\n👪 Grown-ups area\nChild\nMia\n▾\n\nLast synced at 2:25 PM\nⓘ\n\n‹ Overview\nMia\nMaths · 5 of 10 quests available for practice\nTopics\nM\nTime & Numbers\nE\nRounding Road\nRS\nNumber Combinations\nC\nWord Problems\n–\nData Detective\n🔭 Coming up\n· 5 quests not available yet\n\nThese quests follow the same order as for your child. Turn on a quest to include it in practice, even if it has not come up at school yet.\n\n🔒\nTimes Tables\n\nMultiplication as equal groups and arrays.\n\nTurn on\n🔒\nFractions\n\nHalves, thirds and quarters.\n\nTurn on\n🔒\nArea & Perimeter\n\nArea (count the squares) and perimeter (once around).\n\nTurn on\n🔒\nTime Passes\n\nElapsed time: how long does it take? Minutes and hours.\n\nMia: „We did this at school!“ · 26.11.\nTurn on\nNot now\n🔒\nMass & Capacity\n\nMass in g and kg, capacity in ml and l.\n\nTurn on\nAll subjects: Evaluations & practice settings › Turn on quests ›\n\n✓ Time Passes is available and now appears with the open quests.\n\nUndo\nEach marker represents one quest available for practice.\nRS\nRequires support (RS)\nC\nConsolidating (C)\nM\nMeeting expectations (M)\nE\nExtending (E)\nM\nOutlined · School rating\nM\nSolid color · Big Quest practice level\n–\nGray · Not yet rated\nAt least one learning goal is still open.\nLearning goal reached and confirmed.\n\nLernziele können in einer Evaluation auch ohne Einstufung stehen. You can see this summary – and, with your permission, a teacher.",
+        "menu": "Menu"
+      },
+      "nachher": {
+        "footer": "Learning goals come from the teacher’s evaluations. You can see this summary – and, with your permission, a teacher.",
+        "footerMark": [
+          6,
+          88.921875,
+          338,
+          60.890625
+        ],
+        "text": "☰\nHelp\nLog out\n👪 Grown-ups area\nChild\nMia\n▾\n\nLast synced at 2:25 PM\nⓘ\n\n‹ Overview\nMia\nMaths · 5 of 10 quests available for practice\nTopics\nM\nTime & Numbers\nE\nRounding Road\nRS\nNumber Combinations\nC\nWord Problems\n–\nData Detective\n🔭 Coming up\n· 5 quests not available yet\n\nThese quests follow the same order as for your child. Turn on a quest to include it in practice, even if it has not come up at school yet.\n\n🔒\nTimes Tables\n\nMultiplication as equal groups and arrays.\n\nTurn on\n🔒\nFractions\n\nHalves, thirds and quarters.\n\nTurn on\n🔒\nArea & Perimeter\n\nArea (count the squares) and perimeter (once around).\n\nTurn on\n🔒\nTime Passes\n\nElapsed time: how long does it take? Minutes and hours.\n\nMia: „We did this at school!“ · 26.11.\nTurn on\nNot now\n🔒\nMass & Capacity\n\nMass in g and kg, capacity in ml and l.\n\nTurn on\nAll subjects: Evaluations & practice settings › Turn on quests ›\n\n✓ Time Passes is available and now appears with the open quests.\n\nUndo\nEach marker represents one quest available for practice.\nRS\nRequires support (RS)\nC\nConsolidating (C)\nM\nMeeting expectations (M)\nE\nExtending (E)\nM\nOutlined · School rating\nM\nSolid color · Big Quest practice level\n–\nGray · Not yet rated\nAt least one learning goal is still open.\nLearning goal reached and confirmed.\n\nLearning goals come from the teacher’s evaluations. You can see this summary – and, with your permission, a teacher.",
+        "menu": "Menu"
+      },
+      "p01": "bestanden",
+      "appFooter": "Learning goals come from the teacher’s evaluations. You can see this summary – and, with your permission, a teacher.",
+      "appMark": [
+        6,
+        88.875,
+        354,
+        60.890625
+      ],
+      "d04": "bestanden",
+      "bildvergleichD04": {
+        "pixelmasse": [
+          [
+            748,
+            4438
+          ],
+          [
+            748,
+            4438
+          ]
+        ],
+        "pngBytegleich": false,
+        "rohbildPixelgrenze": [
+          36,
+          4288,
+          683,
+          4396
+        ]
+      }
+    },
+    "ustandard6-390": {
+      "R07.31": {
+        "text": "☰\nHilfe\nAbmelden\n👪 Elternbereich\nKind\nMia\n▾\n\nLast synced at 2:25 PM\nⓘ\n\n‹ Übersicht\nEinstellungen für Mias Bereich\nProfil und Schule\nExtras\nKalender-Erinnerung\nPasswort für Mia ändern\nZugriff und Freigaben\nSicherung und Daten\nMias Konto löschen",
+        "menu": "Menü"
+      },
+      "vorher": {
+        "text": "☰\nHelp\nLog out\n👪 Grown-ups area\nChild\nMia\n▾\n\nLast synced at 2:25 PM\nⓘ\n\n‹ Overview\nSettings for Mia\nProfile and school\nExtras\nCalendar reminder\nChange Mia’s password\nAccess and grants\nBackup and data\nDelete Mia’s account",
+        "menu": "Menu"
+      },
+      "nachher": {
+        "text": "☰\nHelp\nLog out\n👪 Grown-ups area\nChild\nMia\n▾\n\nLast synced at 2:25 PM\nⓘ\n\n‹ Overview\nSettings for Mia\nProfile and school\nExtras\nCalendar reminder\nChange Mia’s password\nAccess and grants\nBackup and data\nDelete Mia’s account",
+        "menu": "Menu"
+      },
+      "p01": "bestanden",
+      "bildvergleichD04": {
+        "pixelmasse": [
+          [
+            748,
+            1604
+          ],
+          [
+            748,
+            1604
+          ]
+        ],
+        "pngBytegleich": true,
+        "rohbildPixelgrenze": null
+      }
+    },
+    "ustandard21-390": {
+      "R07.31": {
+        "text": "☰\nHilfe\nAbmelden\n👪 Elternbereich\nKind\nMia\n▾\n\nLast synced at 2:25 PM\nⓘ\n\n‹ Übersicht\nPersönliche Angaben\nAlex\nZugang und Sicherheit\nMein Konto löschen",
+        "menu": "Menü"
+      },
+      "vorher": {
+        "text": "☰\nHelp\nLog out\n👪 Grown-ups area\nChild\nMia\n▾\n\nLast synced at 2:25 PM\nⓘ\n\n‹ Overview\nPersonal details\nAlex\nAccess and security\nDelete my account",
+        "menu": "Menu"
+      },
+      "nachher": {
+        "text": "☰\nHelp\nLog out\n👪 Grown-ups area\nChild\nMia\n▾\n\nLast synced at 2:25 PM\nⓘ\n\n‹ Overview\nPersonal details\nAlex\nAccess and security\nDelete my account",
+        "menu": "Menu"
+      },
+      "p01": "bestanden",
+      "bildvergleichD04": {
+        "pixelmasse": [
+          [
+            748,
+            1086
+          ],
+          [
+            748,
+            1086
+          ]
+        ],
+        "pngBytegleich": true,
+        "rohbildPixelgrenze": null
+      }
+    },
+    "udark2-1024": {
+      "R07.31": {
+        "footer": "Lernziele können in einer Evaluation auch ohne Einstufung stehen. Diese Einschätzung sehen Sie und, mit Ihrer Freigabe, eine Lehrkraft.",
+        "text": "☰\nHilfe\nAbmelden\n👪 Elternbereich\nKind\nMia\n▾\n\nLast synced at 2:25 PM\nⓘ\n\n‹ Overview\nMia\nMaths · 5 of 10 quests available for practice\nTopics\nM\nTime & Numbers\nE\nRounding Road\nRS\nNumber Combinations\nC\nWord Problems\n–\nData Detective\n🔭 Coming up\n· 5 Quests noch nicht freigegeben\n\nMia sieht diese Quests unter „Coming up“ als gesperrt. Mit „Freigeben“ übt Big Quest sie mit, auch wenn sie in der Schule noch nicht drankamen.\n\n🔒\nTimes Tables\n\nMalnehmen als gleich große Gruppen und Punktefelder.\n\nFreigeben\n🔒\nFractions\n\nHalbe, Drittel und Viertel.\n\nFreigeben\n🔒\nArea & Perimeter\n\nFläche (Kästchen zählen) und Umfang (einmal rundherum).\n\nFreigeben\n🔒\nTime Passes\n\nZeitspannen: Wie lange dauert es? Minuten und Stunden.\n\nMia: „We did this at school!“ · 26.11.\nFreigeben\n🔒\nMass & Capacity\n\nGewicht in g und kg, Rauminhalt in ml und l.\n\nFreigeben\nAlle Fächer: Evaluations & Aufgabensteuerung › Quests freigeben ›\n\nNach „Freigeben“\n\n✓ Time Passes ist freigegeben und steht jetzt bei den offenen Quests von Mia.\n\nRückgängig\nEach marker represents one quest available for practice.\nRS\nRequires support (RS)\nC\nConsolidating (C)\nM\nMeeting expectations (M)\nE\nExtending (E)\nM\nOutlined · School rating\nM\nSolid color · Big Quest practice level\n–\nGray · Not yet rated\nAt least one learning goal is still open.\nLearning goal reached and confirmed.\n\nLernziele können in einer Evaluation auch ohne Einstufung stehen. Diese Einschätzung sehen Sie und, mit Ihrer Freigabe, eine Lehrkraft.",
+        "menu": "Menü"
+      },
+      "vorher": {
+        "footer": "Lernziele können in einer Evaluation auch ohne Einstufung stehen. You can see this summary – and, with your permission, a teacher.",
+        "footerMark": [
+          6,
+          88.609375,
+          956,
+          20.296875
+        ],
+        "text": "☰\nHelp\nLog out\n👪 Grown-ups area\nChild\nMia\n▾\n\nLast synced at 2:25 PM\nⓘ\n\n‹ Overview\nMia\nMaths · 5 of 10 quests available for practice\nTopics\nM\nTime & Numbers\nE\nRounding Road\nRS\nNumber Combinations\nC\nWord Problems\n–\nData Detective\n🔭 Coming up\n· 5 quests not available yet\n\nThese quests follow the same order as for your child. Turn on a quest to include it in practice, even if it has not come up at school yet.\n\n🔒\nTimes Tables\n\nMultiplication as equal groups and arrays.\n\nTurn on\n🔒\nFractions\n\nHalves, thirds and quarters.\n\nTurn on\n🔒\nArea & Perimeter\n\nArea (count the squares) and perimeter (once around).\n\nTurn on\n🔒\nTime Passes\n\nElapsed time: how long does it take? Minutes and hours.\n\nMia: „We did this at school!“ · 26.11.\nTurn on\nNot now\n🔒\nMass & Capacity\n\nMass in g and kg, capacity in ml and l.\n\nTurn on\nAll subjects: Evaluations & practice settings › Turn on quests ›\n\n✓ Time Passes is available and now appears with the open quests.\n\nUndo\nEach marker represents one quest available for practice.\nRS\nRequires support (RS)\nC\nConsolidating (C)\nM\nMeeting expectations (M)\nE\nExtending (E)\nM\nOutlined · School rating\nM\nSolid color · Big Quest practice level\n–\nGray · Not yet rated\nAt least one learning goal is still open.\nLearning goal reached and confirmed.\n\nLernziele können in einer Evaluation auch ohne Einstufung stehen. You can see this summary – and, with your permission, a teacher.",
+        "menu": "Menu"
+      },
+      "nachher": {
+        "footer": "Learning goals come from the teacher’s evaluations. You can see this summary – and, with your permission, a teacher.",
+        "footerMark": [
+          6,
+          88.609375,
+          956,
+          20.296875
+        ],
+        "text": "☰\nHelp\nLog out\n👪 Grown-ups area\nChild\nMia\n▾\n\nLast synced at 2:25 PM\nⓘ\n\n‹ Overview\nMia\nMaths · 5 of 10 quests available for practice\nTopics\nM\nTime & Numbers\nE\nRounding Road\nRS\nNumber Combinations\nC\nWord Problems\n–\nData Detective\n🔭 Coming up\n· 5 quests not available yet\n\nThese quests follow the same order as for your child. Turn on a quest to include it in practice, even if it has not come up at school yet.\n\n🔒\nTimes Tables\n\nMultiplication as equal groups and arrays.\n\nTurn on\n🔒\nFractions\n\nHalves, thirds and quarters.\n\nTurn on\n🔒\nArea & Perimeter\n\nArea (count the squares) and perimeter (once around).\n\nTurn on\n🔒\nTime Passes\n\nElapsed time: how long does it take? Minutes and hours.\n\nMia: „We did this at school!“ · 26.11.\nTurn on\nNot now\n🔒\nMass & Capacity\n\nMass in g and kg, capacity in ml and l.\n\nTurn on\nAll subjects: Evaluations & practice settings › Turn on quests ›\n\n✓ Time Passes is available and now appears with the open quests.\n\nUndo\nEach marker represents one quest available for practice.\nRS\nRequires support (RS)\nC\nConsolidating (C)\nM\nMeeting expectations (M)\nE\nExtending (E)\nM\nOutlined · School rating\nM\nSolid color · Big Quest practice level\n–\nGray · Not yet rated\nAt least one learning goal is still open.\nLearning goal reached and confirmed.\n\nLearning goals come from the teacher’s evaluations. You can see this summary – and, with your permission, a teacher.",
+        "menu": "Menu"
+      },
+      "p01": "bestanden",
+      "appFooter": "Learning goals come from the teacher’s evaluations. You can see this summary – and, with your permission, a teacher.",
+      "appMark": [
+        6,
+        88.8125,
+        824,
+        20.296875
+      ],
+      "d04": "bestanden",
+      "bildvergleichD04": {
+        "pixelmasse": [
+          [
+            1984,
+            3232
+          ],
+          [
+            1984,
+            3232
+          ]
+        ],
+        "pngBytegleich": false,
+        "rohbildPixelgrenze": [
+          67,
+          3164,
+          1677,
+          3190
+        ]
+      }
+    },
+    "ustandard6-1024": {
+      "R07.31": {
+        "text": "☰\nHilfe\nAbmelden\n👪 Elternbereich\nKind\nMia\n▾\n\nLast synced at 2:25 PM\nⓘ\n\n‹ Übersicht\nEinstellungen für Mias Bereich\nProfil und Schule\nExtras\nKalender-Erinnerung\nPasswort für Mia ändern\nZugriff und Freigaben\nSicherung und Daten\nMias Konto löschen",
+        "menu": "Menü"
+      },
+      "vorher": {
+        "text": "☰\nHelp\nLog out\n👪 Grown-ups area\nChild\nMia\n▾\n\nLast synced at 2:25 PM\nⓘ\n\n‹ Overview\nSettings for Mia\nProfile and school\nExtras\nCalendar reminder\nChange Mia’s password\nAccess and grants\nBackup and data\nDelete Mia’s account",
+        "menu": "Menu"
+      },
+      "nachher": {
+        "text": "☰\nHelp\nLog out\n👪 Grown-ups area\nChild\nMia\n▾\n\nLast synced at 2:25 PM\nⓘ\n\n‹ Overview\nSettings for Mia\nProfile and school\nExtras\nCalendar reminder\nChange Mia’s password\nAccess and grants\nBackup and data\nDelete Mia’s account",
+        "menu": "Menu"
+      },
+      "p01": "bestanden",
+      "bildvergleichD04": {
+        "pixelmasse": [
+          [
+            1984,
+            1668
+          ],
+          [
+            1984,
+            1668
+          ]
+        ],
+        "pngBytegleich": true,
+        "rohbildPixelgrenze": null
+      }
+    },
+    "ustandard21-1024": {
+      "R07.31": {
+        "text": "☰\nHilfe\nAbmelden\n👪 Elternbereich\nKind\nMia\n▾\n\nLast synced at 2:25 PM\nⓘ\n\n‹ Übersicht\nPersönliche Angaben\nAlex\nZugang und Sicherheit\nMein Konto löschen",
+        "menu": "Menü"
+      },
+      "vorher": {
+        "text": "☰\nHelp\nLog out\n👪 Grown-ups area\nChild\nMia\n▾\n\nLast synced at 2:25 PM\nⓘ\n\n‹ Overview\nPersonal details\nAlex\nAccess and security\nDelete my account",
+        "menu": "Menu"
+      },
+      "nachher": {
+        "text": "☰\nHelp\nLog out\n👪 Grown-ups area\nChild\nMia\n▾\n\nLast synced at 2:25 PM\nⓘ\n\n‹ Overview\nPersonal details\nAlex\nAccess and security\nDelete my account",
+        "menu": "Menu"
+      },
+      "p01": "bestanden",
+      "bildvergleichD04": {
+        "pixelmasse": [
+          [
+            1984,
+            1134
+          ],
+          [
+            1984,
+            1134
+          ]
+        ],
+        "pngBytegleich": true,
+        "rohbildPixelgrenze": null
+      }
+    }
+  },
+  "errors": [],
+  "build417": {
+    "2": {
+      "Help": 924,
+      "Log out": 933,
+      "Grown-ups area": 1430,
+      "Child": 1456,
+      "Menu": 7206,
+      "5 quests not available yet": 6715,
+      "These quests follow the same order as for your child. Turn on a quest to include it in practice, even if it has not come up at school yet.": 6715,
+      "Multiplication as equal groups and arrays.": 4860,
+      "Halves, thirds and quarters.": 4861,
+      "Area (count the squares) and perimeter (once around).": 4862,
+      "Elapsed time: how long does it take? Minutes and hours.": 4863,
+      "Mass in g and kg, capacity in ml and l.": 4864,
+      "Turn on": 6715,
+      "All subjects: Evaluations & practice settings › Turn on quests ›": 6715,
+      "is available and now appears with the open quests.": 6717,
+      "Undo": 6692,
+      "You can see this summary – and, with your permission, a teacher.": 6718,
+      "Learning goals come from the teacher’s evaluations.": 6718
+    },
+    "6": {
+      "Help": 924,
+      "Log out": 933,
+      "Grown-ups area": 1430,
+      "Child": 1456,
+      "Menu": 7206,
+      "‹ Overview": 6696,
+      "Settings for Mia": 7204,
+      "Profile and school": 4439,
+      "Calendar reminder": 7151,
+      "Change Mia’s password": 7263,
+      "Access and grants": 7238,
+      "Backup and data": 4390,
+      "Delete Mia’s account": 7226
+    },
+    "21": {
+      "Help": 924,
+      "Log out": 933,
+      "Grown-ups area": 1430,
+      "Child": 1456,
+      "Menu": 7206,
+      "‹ Overview": 6696,
+      "Personal details": 7250,
+      "Access and security": 7236,
+      "Delete my account": 7182
+    }
+  },
+  "r06Archiv": {
+    "udark2-1024-ist.webp": {
+      "sha256": "f677b4a4dd7dbe8a6304fae76e5368e237899a1b54e5c17d7b15bf1a3c29d782",
+      "bildmasse": [
+        824,
+        1457
+      ]
+    },
+    "udark2-1024-soll.webp": {
+      "sha256": "37daf669896fc78ff58789737f6e50fc1fd63e56fecebad39dc946a9011c0269",
+      "bildmasse": [
+        860,
+        1625
+      ]
+    },
+    "udark2-390-ist.webp": {
+      "sha256": "67c6daa9a58fa631870cfc2eeca093f97af2dd9e0b1b35e2c84f996ac63dfd8a",
+      "bildmasse": [
+        354,
+        2017
+      ]
+    },
+    "udark2-390-soll.webp": {
+      "sha256": "4d1e1cb03c49b257a7844f15d32fe89400a5417d51309164c0eaf63bcb3bb9ec",
+      "bildmasse": [
+        390,
+        2226
+      ]
+    },
+    "ustandard21-1024-ist.webp": {
+      "sha256": "aa0bd55101c5e9da5bbf4d52a751928720bd27a11d54b8fb3ac6678d92ab5b91",
+      "bildmasse": [
+        824,
+        588
+      ]
+    },
+    "ustandard21-1024-soll.webp": {
+      "sha256": "9427dbc6628b85b87017e7b21eeaec53963faad5d470d04fbbb536859a874c87",
+      "bildmasse": [
+        860,
+        567
+      ]
+    },
+    "ustandard21-390-ist.webp": {
+      "sha256": "f531e4c3a96ae419cee6dd059280913de5420dd5202f73d2ef3ffd8d1b876520",
+      "bildmasse": [
+        354,
+        556
+      ]
+    },
+    "ustandard21-390-soll.webp": {
+      "sha256": "91dcb10688521f058273adf65f4a71a615b607d56d07110d14d53924815cd643",
+      "bildmasse": [
+        390,
+        543
+      ]
+    },
+    "ustandard6-1024-ist.webp": {
+      "sha256": "098396e35f61fbde87366e7f55b8fc611ee6959ed5628e02ef03bad289b609b0",
+      "bildmasse": [
+        824,
+        809
+      ]
+    },
+    "ustandard6-1024-soll.webp": {
+      "sha256": "3de1508ccf2eaf807f96e866a0fdb8782192e9e8d8445bf14b4eeb865eb969e5",
+      "dekodierfehler": "failed to read next frame"
+    },
+    "ustandard6-390-ist.webp": {
+      "sha256": "3a18e29faa9956360224c926348ad27d38fe12b30294cad68f9fc1659cfe1890",
+      "bildmasse": [
+        354,
+        777
+      ]
+    },
+    "ustandard6-390-soll.webp": {
+      "sha256": "1758f764288737ba776e11e03fc6f40c26783981884a7500201b399f175ced4f",
+      "bildmasse": [
+        390,
+        802
+      ]
+    }
+  }
+}
