@@ -158,7 +158,7 @@ function ghsSpeicher({ repo, token, fetch: holer = globalThis.fetch, now = () =>
       if(status===304){if(!etag)throw ghsFehler('ungueltig');zaehler.unveraendert++;return{status,daten:null,etag};}
       let daten=null;try{daten=await request.wait(()=>r.json());}catch{request.check();}
       request.check();
-      if(status===401)throw ghsFehler('zugang');
+      if(status===401)throw ghsFehler('zugang',{ursache:'geraetezugang'});
       if(status>=500||status===0)throw ghsFehler('offline',{ursache:status===0?'offline':'dienst'});
       return{status,daten,etag:r.headers.get('etag')};
     }catch(error){
