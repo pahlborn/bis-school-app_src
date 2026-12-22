@@ -1,6 +1,6 @@
 # Big Quest · Konsolidierter Backlog und V1
 
-Stand 22.12.2026 · Atlas0-BQ · R27 · 8 Initiativen · 30 Epics · 21 nummerierte Styleguide-Seiten und weitere Wege.
+Stand 22.12.2026 · Atlas0-BQ · R28 · 8 Initiativen · 30 Epics · 21 nummerierte Styleguide-Seiten und weitere Wege.
 
 ## Verbindliche Grundlage und Auftrag von Atlas0-BQ
 
@@ -17,6 +17,19 @@ Stand 22.12.2026 · Atlas0-BQ · R27 · 8 Initiativen · 30 Epics · 21 nummerie
 Der genaue Leistungsumfang von V1 ist offen. Die Webversion einschließlich Paket 4 ist die bisherige Arbeitsbasis für den ersten Piloten. Dieser Zwischenstand legt den Umfang von V1 nicht fest. Interner und externer TestFlight sowie App Store sind gesondert ausgewiesen. Offene Umfangsfragen sind keine Entwicklungsfreigaben. [Fahrplan](https://github.com/pahlborn/bis-school-app_src/blob/793b95c5291056023b617595c33992253082731e/docs/konzept/fahrplan.md) · [Backlog R04](https://github.com/pahlborn/bis-school-app_src/blob/a53a87970b83823be88b6f9bf255c033a8c36d72/docs/konzept/backlog-v1.md)
 
 ## Disposition der Elternprüfung für Build 417
+
+**22.12.2026 · R28 · Zwei getrennte Entwürfe.** Fünf der acht beauftragten Positionen liegen als vollständige Entwicklungsrückgabe vor, zwei als Teilstand. Eine Position bleibt unverändert. 56 weitere sind eingeplant. [Klärungsregister](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7941463768) · [Vorgaben und Freigabegrenze](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7941280782).
+
+| Umfang | Bearbeitungsstand | Beleg |
+|---|---|---|
+| BQ-BUG-011, 012, 015, 018, 019 | Im App-Entwurf enthalten. 019 betrifft den offenen Zielzustand. Die Berechnung bleibt erhalten. | [#506](https://github.com/pahlborn/bis-school-app_src/pull/506) · [App-Rückgabe](https://github.com/pahlborn/bis-school-app_src/issues/495#issuecomment-7941642067) · [c0b580d](https://github.com/pahlborn/bis-school-app_src/commit/c0b580d2414117f827ed64d8e9784bb0aa2683c9) |
+| 016 | Im Verlauf sind die sieben Fälle bearbeitet. Die gemeinsame Legende ist wegen der unterschiedlichen Bedeutung in Liste und Verlauf unverändert. | [Geltungsbereich der Legende](https://github.com/pahlborn/bis-school-app_src/pull/506) |
+| 017 | Angehalten. Im belegten Datensatz fehlt die eindeutige Verbindung des Standards M-N1 mit der konkreten Fähigkeit. Kein fester Beispieltext. | [Datenquelle und Grenzen](https://github.com/pahlborn/bis-school-app_src/pull/506) |
+| 068 | Teilstand der drei US-Ansichten. Offen sind die Zwischenüberschrift nach „Freigeben“, der zugängliche Name mit Questtitel und der erste Satz unter der Legende. | [#507](https://github.com/pahlborn/bis-school-app_src/pull/507) · [Vorlagenrückgabe](https://github.com/pahlborn/bis-school-app_src/pull/460#issuecomment-7941726297) · [86f02fd](https://github.com/pahlborn/bis-school-app_src/commit/86f02fd688e2c0c22859669b656a0105721005ba) · [Textbelege und Bilder](https://github.com/pahlborn/bis-school-app_src/blob/86f02fd688e2c0c22859669b656a0105721005ba/docs/pruefung/bq-417-p01/README.md) |
+
+**Abnahme offen** · Die Entwicklungsnachweise stammen von den Bearbeitern. Der erste Versatz bei 011 wurde im Entwurf korrigiert und der Erstbefund erhalten. Das beschädigte 1024-px-Archivbild der US-Einstellungen ist gesondert dokumentiert. Die neue Vorher-Aufnahme stammt aus R07.31. Die Prüfung durch unbeteiligte Personen wird am stabilen Stand für dieselben Ansichten gebündelt. Jede ID braucht ihren eigenen markierten Vorher-/Nachher-Vergleich bei 390 und 1024 px, eine Funktionsprüfung und ein unabhängiges Urteil. Kein Merge, keine Auslieferung, keine persönliche Abnahme.
+
+### Startentscheidung R27
 
 **22.12.2026 · [Startfreigabe von Peter](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7941280782)** · Zwei exklusive Aufträge sind übernommen. Sie umfassen genau acht Positionen und erlauben nur die Arbeit am jeweiligen isolierten Entwurf. 56 weitere Positionen bleiben eingeplant. Keine Integration, Bereitstellung oder persönliche Abnahme.
 
@@ -256,3 +269,5 @@ R25 vom 19.12.2026 führt [R24](https://github.com/pahlborn/bis-school-app_src/b
 R26 vom 22.12.2026 führt [R25](https://github.com/pahlborn/bis-school-app_src/blob/3f8e7b4a88a6aa9dd6dbd63450f25f7a423e52f4/docs/konzept/backlog-v1.md) fort. [Disposition Build 417](bq-417-disposition.md) mit 32 App- und 32 Styleguide-Positionen, 008 im V2-Backlog und vier vertagten Entscheidungen. Die Übergabe R07 ist eingeplant. Alle Arbeiten am Produkt und an der Vorlage bedürfen einer eigenen Freigabe.
 
 R27 vom 22.12.2026 führt [R26](https://github.com/pahlborn/bis-school-app_src/blob/495aef4178bc0ebbe9aaa40c7f2a21317312baf1/docs/konzept/backlog-v1.md) fort. [Startfreigabe](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7941280782) und Übernahmen für acht Positionen auf getrennten Arbeitszweigen. Keine weiteren Freigaben.
+
+R28 vom 22.12.2026 führt [R27](https://github.com/pahlborn/bis-school-app_src/blob/0da37c82bfd4ffa85ee4e857755670304fa05d79/docs/konzept/backlog-v1.md) fort. Die Teilrückgaben [App #506](https://github.com/pahlborn/bis-school-app_src/pull/506) und [Styleguide #507](https://github.com/pahlborn/bis-school-app_src/pull/507) sind zugeordnet. 016, 017 und 068 sind unvollständig. Keine unabhängige Abnahme.
