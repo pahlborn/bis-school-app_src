@@ -1,0 +1,16 @@
+Chromium 153.0.8010.0 | BQ-VIS-417-068-D01 | Synthetische Vorlagendaten Mia, Time Passes | 2026-12-22T09:00:00Z
+DE · 390 px · Bildpaar, Meldung, Schaltfläche, Freigabe und Rücknahme geprüft
+US · 390 px · Bildpaar, Meldung, Schaltfläche, Freigabe und Rücknahme geprüft
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(targetBox.y >= 260 && targetBox.y + targetBox.height <= 555)
+
+    at examine (/workspace/scratch/6674608d8134/guide29/vergleich-068-d01.cjs:69:10)
+    at async /workspace/scratch/6674608d8134/guide29/vergleich-068-d01.cjs:95:26 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
