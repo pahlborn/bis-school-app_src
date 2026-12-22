@@ -2,6 +2,21 @@
 
 **22.12.2026 · Atlas0-BQ · Teil des [V1-Backlogs #473](https://github.com/pahlborn/bis-school-app_src/pull/473) · [Zur Arbeitsübersicht](backlog-v1.md)**
 
+**22.12.2026 · R29 · Freigabebestätigung in Eltern › Maths › Coming up** · [Peters Entscheidung](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7944990819) · [Prüfauftrag A01](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7945031629) · [Rückgabe](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7945197931) · [Unabhängiger Bildvergleich](https://github.com/pahlborn/bis-school-app_src/blob/1eb3228ab68a0899416afc7500d4a05836d67aa6/docs/pruefung/bq-417-068-d01-bug-012/README.md).
+
+| Umfang | Rückgabe und Prüfstand | Ergebnis |
+|---|---|---|
+| [068-D01 · Styleguide](https://github.com/pahlborn/bis-school-app_src/pull/507#issuecomment-7945005285) | [Übernahme](https://github.com/pahlborn/bis-school-app_src/pull/507#issuecomment-7945036533) · [Rückgabe #507](https://github.com/pahlborn/bis-school-app_src/pull/507#issuecomment-7945127463) · [d783fd8](https://github.com/pahlborn/bis-school-app_src/commit/d783fd8dc2ac522c26311669fd7f27032aa1b4a5) | Zwischenüberschrift nach der Freigabe in DE und US ersatzlos entfernt. Teilprüfung bestanden. |
+| [BQ-BUG-012 · App](https://github.com/pahlborn/bis-school-app_src/issues/495#issuecomment-7945005896) | [Übernahme](https://github.com/pahlborn/bis-school-app_src/pull/506#issuecomment-7945023499) · [Rückgabe #506](https://github.com/pahlborn/bis-school-app_src/pull/506#issuecomment-7945117902) · [e07e2a2](https://github.com/pahlborn/bis-school-app_src/commit/e07e2a2fb4eaea66729d407af424707a015cad16) | Die Bestätigung hat einen links umbrechenden Textblock und die rechtsbündige Rücknahme. Teilprüfung bestanden. |
+
+Die Prüfung gilt für diese beiden Nachträge bei 390 und 1024 px in Chromium mit synthetischen Testdaten. Die US-Meldung belegt bei 390 px in der App zwei Zeilen und in der schmaleren Vorlage drei. Die zuvor bestehende deutsche Vorlagenansicht zeigt „Rückgängig“ bei 390 px links unter dem Text. Diese zusätzliche Abweichung ist vermerkt, eine Änderung der deutschen Vorlage wurde nicht beauftragt. Der erste fehlerhafte Bildausschnitt der Entwicklung ist im [Nachweis zur Vorlage](https://github.com/pahlborn/bis-school-app_src/tree/d783fd8dc2ac522c26311669fd7f27032aa1b4a5/docs/pruefung/bq-417-p01/068-d01) dokumentiert.
+
+**Entscheidungen offen** · Bei 068 bleiben die zugängliche Bezeichnung der regulären Schaltfläche „Turn on“ mit dynamischem Questtitel und der erste Satz unter der Legende offen. Das sichtbare „Turn on“ steht bereits in beiden Ansichten. Die englische Vorlage gibt in der Barrierefreiheitsstruktur „Freigeben: Time Passes“ aus, die App „Turn on“. Die Freigabe innerhalb der [separaten Unterrichtsmeldung](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7945202249) wird von der Wortlautfrage zur regulären Taste getrennt. Auch 016 und 017 bleiben offen.
+
+**Umfang** · Die 64 Positionen aus R07 bleiben unverändert gezählt. Der gesonderte App-Befund BQ-BUG-012 kommt hinzu. BQ-VIS-417-012 betrifft weiterhin den Ranghinweis. Die beiden Teilprüfungen bestätigen nur die vorstehend belegten Änderungen. Keine Gesamtfreigabe von 068, P01, P02 oder der beiden PRs. Keine Zusammenführung oder Auslieferung.
+
+### Vorherige Teilrückgaben R28
+
 **22.12.2026 · R28 · Zwei getrennte Entwürfe.** Fünf der acht beauftragten Positionen liegen als vollständige Entwicklungsrückgabe vor, zwei als Teilstand. Eine Position bleibt unverändert. 56 weitere sind eingeplant. [Klärungsregister](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7941463768) · [Vorgaben und Freigabegrenze](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7941280782).
 
 | Umfang | Bearbeitungsstand | Beleg |
@@ -144,7 +159,7 @@ Vor dem englischen Vergleich von Maths, Einstellungen und Profil. Die übrigen e
 
 | ID und Originalauftrag | Ziel | PI/Epic | Gegenstand | R06-Fall | Planung | Umsetzung | 390 px | 1024 px | Funktion | Urteil |
 |---|---|---|---|---|---|---|---|---|---|---|
-| [BQ-VIS-417-068](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L447-L451) | Styleguide | 03.03 · 07.01 · 01.02 | US-Referenz · deutsche Texte | udark2, ustandard6, ustandard21 | zuerst für US | [P01-U01](https://github.com/pahlborn/bis-school-app_src/pull/460#issuecomment-7941306723) · [übernommen](https://github.com/pahlborn/bis-school-app_src/pull/460#issuecomment-7941324830) · [Teilstand #507](https://github.com/pahlborn/bis-school-app_src/pull/507) | offen | offen | offen | offen |
+| [BQ-VIS-417-068](https://github.com/pahlborn/bis-school-app_src/blob/1cb5b60a512243e7da0873fdb499e14cebf9de34/docs/uebergaben/bq-417/BQ-417-Atlas0-Disposition-R07.md#L447-L451) | Styleguide | 03.03 · 07.01 · 01.02 | US-Referenz · deutsche Texte | udark2, ustandard6, ustandard21 | zuerst für US | [P01-U01](https://github.com/pahlborn/bis-school-app_src/pull/460#issuecomment-7941306723) · [übernommen](https://github.com/pahlborn/bis-school-app_src/pull/460#issuecomment-7941324830) · [Teilstand #507](https://github.com/pahlborn/bis-school-app_src/pull/507) · [D01](https://github.com/pahlborn/bis-school-app_src/pull/507#issuecomment-7945127463) | [D01](https://github.com/pahlborn/bis-school-app_src/blob/1eb3228ab68a0899416afc7500d4a05836d67aa6/docs/pruefung/bq-417-068-d01-bug-012/README.md) · Rest offen | [D01](https://github.com/pahlborn/bis-school-app_src/blob/1eb3228ab68a0899416afc7500d4a05836d67aa6/docs/pruefung/bq-417-068-d01-bug-012/README.md) · Rest offen | [D01](https://github.com/pahlborn/bis-school-app_src/blob/1eb3228ab68a0899416afc7500d4a05836d67aa6/docs/pruefung/bq-417-068-d01-bug-012/README.md) · Rest offen | [D01 bestanden](https://github.com/pahlborn/bis-school-app_src/blob/1eb3228ab68a0899416afc7500d4a05836d67aa6/docs/pruefung/bq-417-068-d01-bug-012/README.md) · 068 offen |
 
 <details>
 <summary>P01 · Originalwortlaut einschließlich Bildbezug und Abnahmekriterien</summary>
