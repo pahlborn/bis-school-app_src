@@ -1,0 +1,1474 @@
+{
+ "0-390-m6": {
+  "errors": [],
+  "text": "6\nKind in dieser Ansicht nicht verfügbar · statt der Seite · wenn ein Link zu einem Kind führt, auf das kein Zugriff besteht\n☰\nHilfe\nAbmelden\n👪 Elternbereich\nKind\nMia\n▾\n\n🔄 Zuletzt synchronisiert um 14:25 Uhr\nⓘ\n\nDieses Kind ist in dieser Ansicht nicht verfügbar. Wählen Sie ein Kind, auf das Sie Zugriff haben.",
+  "pos": [
+   [
+    "H2",
+    "6\nKind in dieser Ansicht nicht verfügbar · statt der Seite · wenn ein Link zu einem K",
+    null,
+    26,
+    3732.21875,
+    338,
+    60.5625,
+    0
+   ],
+   [
+    "BUTTON",
+    "☰",
+    null,
+    41,
+    3819.78125,
+    44,
+    44,
+    0
+   ],
+   [
+    "BUTTON",
+    "",
+    null,
+    93,
+    3819.78125,
+    44,
+    44,
+    0
+   ],
+   [
+    "A",
+    "Hilfe",
+    "#seite-3",
+    145,
+    3819.78125,
+    66,
+    44,
+    0
+   ],
+   [
+    "BUTTON",
+    "Abmelden",
+    null,
+    241,
+    3819.78125,
+    108,
+    44,
+    0
+   ],
+   [
+    "A",
+    "Mein Profil",
+    "#seite-21",
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "A",
+    "Meine Familie",
+    "#seite-7",
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "A",
+    "Einstellungen für Mias Bereich",
+    "#seite-6",
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "A",
+    "Evaluations & Aufgabensteuerung",
+    "#seite-4",
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "A",
+    "Über Big Quest",
+    "#seite-16",
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "H2",
+    "👪 Elternbereich",
+    null,
+    41,
+    3898.984375,
+    136,
+    21.59375,
+    0
+   ],
+   [
+    "BUTTON",
+    "Mia\n▾",
+    null,
+    296,
+    3887.78125,
+    53,
+    44,
+    0
+   ],
+   [
+    "BUTTON",
+    "Mia",
+    null,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "BUTTON",
+    "Leo",
+    null,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "BUTTON",
+    "🧪 [Testkind]",
+    null,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "BUTTON",
+    "ⓘ",
+    null,
+    305,
+    3933.78125,
+    44,
+    44,
+    0
+   ]
+  ],
+  "width": [
+   338,
+   338
+  ]
+ },
+ "0-1024-m6": {
+  "errors": [],
+  "text": "6\nKind in dieser Ansicht nicht verfügbar · statt der Seite · wenn ein Link zu einem Kind führt, auf das kein Zugriff besteht\n☰\nHilfe\nAbmelden\n👪 Elternbereich\nKind\nMia\n▾\n\n🔄 Zuletzt synchronisiert um 14:25 Uhr\nⓘ\n\nDieses Kind ist in dieser Ansicht nicht verfügbar. Wählen Sie ein Kind, auf das Sie Zugriff haben.",
+  "pos": [
+   [
+    "H2",
+    "6\nKind in dieser Ansicht nicht verfügbar · statt der Seite · wenn ein Link zu einem K",
+    null,
+    34,
+    3043.53125,
+    956,
+    25.46875,
+    0
+   ],
+   [
+    "BUTTON",
+    "☰",
+    null,
+    53,
+    3100,
+    44,
+    44,
+    0
+   ],
+   [
+    "BUTTON",
+    "",
+    null,
+    105,
+    3100,
+    44,
+    44,
+    0
+   ],
+   [
+    "A",
+    "Hilfe",
+    "#seite-3",
+    157,
+    3100,
+    66,
+    44,
+    0
+   ],
+   [
+    "BUTTON",
+    "Abmelden",
+    null,
+    863,
+    3100,
+    108,
+    44,
+    0
+   ],
+   [
+    "A",
+    "Mein Profil",
+    "#seite-21",
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "A",
+    "Meine Familie",
+    "#seite-7",
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "A",
+    "Einstellungen für Mias Bereich",
+    "#seite-6",
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "A",
+    "Evaluations & Aufgabensteuerung",
+    "#seite-4",
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "A",
+    "Über Big Quest",
+    "#seite-16",
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "H2",
+    "👪 Elternbereich",
+    null,
+    53,
+    3179.203125,
+    136,
+    21.59375,
+    0
+   ],
+   [
+    "BUTTON",
+    "Mia\n▾",
+    null,
+    918,
+    3168,
+    53,
+    44,
+    0
+   ],
+   [
+    "BUTTON",
+    "Mia",
+    null,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "BUTTON",
+    "Leo",
+    null,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "BUTTON",
+    "🧪 [Testkind]",
+    null,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "BUTTON",
+    "ⓘ",
+    null,
+    927,
+    3214,
+    44,
+    44,
+    0
+   ]
+  ],
+  "width": [
+   956,
+   956
+  ]
+ },
+ "1-390-m6": {
+  "errors": [],
+  "text": "6\nAnsicht nicht verfügbar · statt der Seite · wenn der Grund unklar ist\n☰\nHilfe\nAbmelden\n👪 Elternbereich\n\n🔄 Zuletzt synchronisiert um 14:25 Uhr\nⓘ\n\nBQ-2007 · Ansicht nicht verfügbar\n\nBig Quest kann die gewünschte Seite zurzeit nicht öffnen.\nMeldungen und Lösungen ›\n\nErneut prüfen\nÜbersicht 1 öffnen",
+  "pos": [
+   [
+    "H2",
+    "6\nAnsicht nicht verfügbar · statt der Seite · wenn der Grund unklar ist",
+    null,
+    26,
+    3732.21875,
+    338,
+    42.375,
+    0
+   ],
+   [
+    "BUTTON",
+    "☰",
+    null,
+    41,
+    3801.59375,
+    44,
+    44,
+    0
+   ],
+   [
+    "BUTTON",
+    "",
+    null,
+    93,
+    3801.59375,
+    44,
+    44,
+    0
+   ],
+   [
+    "A",
+    "Hilfe",
+    "#seite-3",
+    145,
+    3801.59375,
+    66,
+    44,
+    0
+   ],
+   [
+    "BUTTON",
+    "Abmelden",
+    null,
+    241,
+    3801.59375,
+    108,
+    44,
+    0
+   ],
+   [
+    "A",
+    "Mein Profil",
+    "#seite-21",
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "A",
+    "Meine Familie",
+    "#seite-7",
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "A",
+    "Einstellungen für Mias Bereich",
+    "#seite-6",
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "A",
+    "Evaluations & Aufgabensteuerung",
+    "#seite-4",
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "A",
+    "Über Big Quest",
+    "#seite-16",
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "H2",
+    "👪 Elternbereich",
+    null,
+    41,
+    3869.59375,
+    136,
+    21.59375,
+    0
+   ],
+   [
+    "BUTTON",
+    "Mia",
+    null,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "BUTTON",
+    "Leo",
+    null,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "BUTTON",
+    "🧪 [Testkind]",
+    null,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "BUTTON",
+    "ⓘ",
+    null,
+    305,
+    3893.1875,
+    44,
+    44,
+    0
+   ],
+   [
+    "A",
+    "Meldungen und Lösungen ›",
+    "#seite-3?meldung=BQ-2007",
+    40,
+    4070.9375,
+    196,
+    23.1875,
+    0
+   ],
+   [
+    "BUTTON",
+    "Erneut prüfen",
+    null,
+    26,
+    4114.125,
+    132,
+    44,
+    0
+   ],
+   [
+    "A",
+    "Übersicht 1 öffnen",
+    "#seite-1",
+    26,
+    4170.125,
+    338,
+    44,
+    0
+   ]
+  ],
+  "width": [
+   338,
+   338
+  ],
+  "checked": "BQ-2007 · Ansicht nicht verfügbar\n\nBig Quest kann die gewünschte Seite zurzeit nicht öffnen.\nMeldungen und Lösungen ›\nErneut geprüft. Die Ansicht ist weiterhin nicht verfügbar.",
+  "active": true,
+  "url": "http://styleguide.local/reference#seite-3?meldung=BQ-2007",
+  "destination": "☰\nHilfe\nAbmelden\n👪 Elternbereich\nKind\nMia\n▾\n\nZuletzt synchronisiert um 14:25 Uhr\nⓘ\n\n‹ Übersicht\nHilfe\n👋 Erste Schritte\n\nKompakter Einstieg\n\n🧭 Explain it to me · In Entwicklung\n\nGemeinsam entdecken\n\n❓ Kurz beantwortet\n\nHäufig gestellte Fragen\n\n🛠️ Meldungen und Lösungen\n\nFehler und konkr",
+  "focus": "BQ-2007 · Ansicht nicht verfügbar",
+  "article": [
+   "BQ-2007 · Ansicht nicht verfügbar\nWas ist passiert?\n\nDer Grund ist noch unklar.\n\nWas bedeutet das?\n\nBig Quest kann die gewünschte Seite zurzeit nicht öffnen.\n\nWas Sie tun können\n\nPrüfen Sie erneut, ob sich die Seite öffnen lässt. Bleibt sie unerreichbar, prüfen Sie, mit welchem Konto Sie angemeldet sind. Bitten Sie den Admin um Hilfe und nennen Sie die Meldungsnummer."
+  ]
+ },
+ "1-1024-m6": {
+  "errors": [],
+  "text": "6\nAnsicht nicht verfügbar · statt der Seite · wenn der Grund unklar ist\n☰\nHilfe\nAbmelden\n👪 Elternbereich\n\n🔄 Zuletzt synchronisiert um 14:25 Uhr\nⓘ\n\nBQ-2007 · Ansicht nicht verfügbar\n\nBig Quest kann die gewünschte Seite zurzeit nicht öffnen.\nMeldungen und Lösungen ›\n\nErneut prüfen\nÜbersicht 1 öffnen",
+  "pos": [
+   [
+    "H2",
+    "6\nAnsicht nicht verfügbar · statt der Seite · wenn der Grund unklar ist",
+    null,
+    34,
+    3043.53125,
+    956,
+    25.46875,
+    0
+   ],
+   [
+    "BUTTON",
+    "☰",
+    null,
+    53,
+    3100,
+    44,
+    44,
+    0
+   ],
+   [
+    "BUTTON",
+    "",
+    null,
+    105,
+    3100,
+    44,
+    44,
+    0
+   ],
+   [
+    "A",
+    "Hilfe",
+    "#seite-3",
+    157,
+    3100,
+    66,
+    44,
+    0
+   ],
+   [
+    "BUTTON",
+    "Abmelden",
+    null,
+    863,
+    3100,
+    108,
+    44,
+    0
+   ],
+   [
+    "A",
+    "Mein Profil",
+    "#seite-21",
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "A",
+    "Meine Familie",
+    "#seite-7",
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "A",
+    "Einstellungen für Mias Bereich",
+    "#seite-6",
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "A",
+    "Evaluations & Aufgabensteuerung",
+    "#seite-4",
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "A",
+    "Über Big Quest",
+    "#seite-16",
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "H2",
+    "👪 Elternbereich",
+    null,
+    53,
+    3168,
+    136,
+    21.59375,
+    0
+   ],
+   [
+    "BUTTON",
+    "Mia",
+    null,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "BUTTON",
+    "Leo",
+    null,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "BUTTON",
+    "🧪 [Testkind]",
+    null,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "BUTTON",
+    "ⓘ",
+    null,
+    927,
+    3191.59375,
+    44,
+    44,
+    0
+   ],
+   [
+    "A",
+    "Meldungen und Lösungen ›",
+    "#seite-3?meldung=BQ-2007",
+    780,
+    3276.1875,
+    196,
+    23.1875,
+    0
+   ],
+   [
+    "BUTTON",
+    "Erneut prüfen",
+    null,
+    34,
+    3330.96875,
+    132,
+    44,
+    0
+   ],
+   [
+    "A",
+    "Übersicht 1 öffnen",
+    "#seite-1",
+    34,
+    3386.96875,
+    956,
+    44,
+    0
+   ]
+  ],
+  "width": [
+   956,
+   956
+  ],
+  "checked": "BQ-2007 · Ansicht nicht verfügbar\n\nBig Quest kann die gewünschte Seite zurzeit nicht öffnen.\nMeldungen und Lösungen ›\nErneut geprüft. Die Ansicht ist weiterhin nicht verfügbar.",
+  "active": true,
+  "url": "http://styleguide.local/reference#seite-3?meldung=BQ-2007",
+  "destination": "☰\nHilfe\nAbmelden\n👪 Elternbereich\nKind\nMia\n▾\n\nZuletzt synchronisiert um 14:25 Uhr\nⓘ\n\n‹ Übersicht\nHilfe\n👋 Erste Schritte\n\nKompakter Einstieg\n\n🧭 Explain it to me · In Entwicklung\n\nGemeinsam entdecken\n\n❓ Kurz beantwortet\n\nHäufig gestellte Fragen\n\n🛠️ Meldungen und Lösungen\n\nFehler und konkr",
+  "focus": "BQ-2007 · Ansicht nicht verfügbar",
+  "article": [
+   "BQ-2007 · Ansicht nicht verfügbar\nWas ist passiert?\n\nDer Grund ist noch unklar.\n\nWas bedeutet das?\n\nBig Quest kann die gewünschte Seite zurzeit nicht öffnen.\n\nWas Sie tun können\n\nPrüfen Sie erneut, ob sich die Seite öffnen lässt. Bleibt sie unerreichbar, prüfen Sie, mit welchem Konto Sie angemeldet sind. Bitten Sie den Admin um Hilfe und nennen Sie die Meldungsnummer."
+  ]
+ },
+ "0-390-m7": {
+  "errors": [],
+  "text": "7\nLernstand nicht auf diesem Gerät · statt der Übersicht · wenn der Lernstand des gewählten Kindes auf diesem Gerät fehlt\n☰\nHilfe\nAbmelden\n👪 Elternbereich\nKind\nMia\n▾\n\n🔄 Zuletzt synchronisiert um 14:25 Uhr\nⓘ\n\nDer Lernstand von Mia ist auf diesem Gerät nicht verfügbar.\nMeldungen und Lösungen ›",
+  "pos": [
+   [
+    "H2",
+    "7\nLernstand nicht auf diesem Gerät · statt der Übersicht · wenn der Lernstand des gew",
+    null,
+    26,
+    4104.34375,
+    338,
+    60.5625,
+    0
+   ],
+   [
+    "BUTTON",
+    "☰",
+    null,
+    41,
+    4191.90625,
+    44,
+    44,
+    0
+   ],
+   [
+    "BUTTON",
+    "",
+    null,
+    93,
+    4191.90625,
+    44,
+    44,
+    0
+   ],
+   [
+    "A",
+    "Hilfe",
+    "#seite-3",
+    145,
+    4191.90625,
+    66,
+    44,
+    0
+   ],
+   [
+    "BUTTON",
+    "Abmelden",
+    null,
+    241,
+    4191.90625,
+    108,
+    44,
+    0
+   ],
+   [
+    "A",
+    "Mein Profil",
+    "#seite-21",
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "A",
+    "Meine Familie",
+    "#seite-7",
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "A",
+    "Einstellungen für Mias Bereich",
+    "#seite-6",
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "A",
+    "Evaluations & Aufgabensteuerung",
+    "#seite-4",
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "A",
+    "Über Big Quest",
+    "#seite-16",
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "H2",
+    "👪 Elternbereich",
+    null,
+    41,
+    4271.109375,
+    136,
+    21.59375,
+    0
+   ],
+   [
+    "BUTTON",
+    "Mia\n▾",
+    null,
+    296,
+    4259.90625,
+    53,
+    44,
+    0
+   ],
+   [
+    "BUTTON",
+    "Mia",
+    null,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "BUTTON",
+    "Leo",
+    null,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "BUTTON",
+    "🧪 [Testkind]",
+    null,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "BUTTON",
+    "ⓘ",
+    null,
+    305,
+    4305.90625,
+    44,
+    44,
+    0
+   ],
+   [
+    "A",
+    "Meldungen und Lösungen ›",
+    "#seite-3",
+    40,
+    4429.28125,
+    196,
+    22,
+    0
+   ]
+  ],
+  "width": [
+   338,
+   338
+  ]
+ },
+ "0-1024-m7": {
+  "errors": [],
+  "text": "7\nLernstand nicht auf diesem Gerät · statt der Übersicht · wenn der Lernstand des gewählten Kindes auf diesem Gerät fehlt\n☰\nHilfe\nAbmelden\n👪 Elternbereich\nKind\nMia\n▾\n\n🔄 Zuletzt synchronisiert um 14:25 Uhr\nⓘ\n\nDer Lernstand von Mia ist auf diesem Gerät nicht verfügbar.\nMeldungen und Lösungen ›",
+  "pos": [
+   [
+    "H2",
+    "7\nLernstand nicht auf diesem Gerät · statt der Übersicht · wenn der Lernstand des gew",
+    null,
+    34,
+    3366.984375,
+    956,
+    25.46875,
+    0
+   ],
+   [
+    "BUTTON",
+    "☰",
+    null,
+    53,
+    3423.453125,
+    44,
+    44,
+    0
+   ],
+   [
+    "BUTTON",
+    "",
+    null,
+    105,
+    3423.453125,
+    44,
+    44,
+    0
+   ],
+   [
+    "A",
+    "Hilfe",
+    "#seite-3",
+    157,
+    3423.453125,
+    66,
+    44,
+    0
+   ],
+   [
+    "BUTTON",
+    "Abmelden",
+    null,
+    863,
+    3423.453125,
+    108,
+    44,
+    0
+   ],
+   [
+    "A",
+    "Mein Profil",
+    "#seite-21",
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "A",
+    "Meine Familie",
+    "#seite-7",
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "A",
+    "Einstellungen für Mias Bereich",
+    "#seite-6",
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "A",
+    "Evaluations & Aufgabensteuerung",
+    "#seite-4",
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "A",
+    "Über Big Quest",
+    "#seite-16",
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "H2",
+    "👪 Elternbereich",
+    null,
+    53,
+    3502.65625,
+    136,
+    21.59375,
+    0
+   ],
+   [
+    "BUTTON",
+    "Mia\n▾",
+    null,
+    918,
+    3491.453125,
+    53,
+    44,
+    0
+   ],
+   [
+    "BUTTON",
+    "Mia",
+    null,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "BUTTON",
+    "Leo",
+    null,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "BUTTON",
+    "🧪 [Testkind]",
+    null,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "BUTTON",
+    "ⓘ",
+    null,
+    927,
+    3537.453125,
+    44,
+    44,
+    0
+   ],
+   [
+    "A",
+    "Meldungen und Lösungen ›",
+    "#seite-3",
+    780,
+    3610.453125,
+    196,
+    22,
+    0
+   ]
+  ],
+  "width": [
+   956,
+   956
+  ]
+ },
+ "1-390-m7": {
+  "errors": [],
+  "text": "7\nLernstand nicht auf diesem Gerät · statt der Übersicht · wenn der Lernstand des gewählten Kindes auf diesem Gerät fehlt\n☰\nHilfe\nAbmelden\n👪 Elternbereich\n\n🔄 Zuletzt synchronisiert um 14:25 Uhr\nⓘ\n\nBQ-2004 · Lernstand auf diesem Gerät nicht verfügbar\n\nAuf diesem Gerät lässt sich der Lernstand noch nicht anzeigen.\nMeldungen und Lösungen ›\n\nErneut prüfen",
+  "pos": [
+   [
+    "H2",
+    "7\nLernstand nicht auf diesem Gerät · statt der Übersicht · wenn der Lernstand des gew",
+    null,
+    26,
+    4238.125,
+    338,
+    60.5625,
+    0
+   ],
+   [
+    "BUTTON",
+    "☰",
+    null,
+    41,
+    4325.6875,
+    44,
+    44,
+    0
+   ],
+   [
+    "BUTTON",
+    "",
+    null,
+    93,
+    4325.6875,
+    44,
+    44,
+    0
+   ],
+   [
+    "A",
+    "Hilfe",
+    "#seite-3",
+    145,
+    4325.6875,
+    66,
+    44,
+    0
+   ],
+   [
+    "BUTTON",
+    "Abmelden",
+    null,
+    241,
+    4325.6875,
+    108,
+    44,
+    0
+   ],
+   [
+    "A",
+    "Mein Profil",
+    "#seite-21",
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "A",
+    "Meine Familie",
+    "#seite-7",
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "A",
+    "Einstellungen für Mias Bereich",
+    "#seite-6",
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "A",
+    "Evaluations & Aufgabensteuerung",
+    "#seite-4",
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "A",
+    "Über Big Quest",
+    "#seite-16",
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "H2",
+    "👪 Elternbereich",
+    null,
+    41,
+    4393.6875,
+    136,
+    21.59375,
+    0
+   ],
+   [
+    "BUTTON",
+    "Mia",
+    null,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "BUTTON",
+    "Leo",
+    null,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "BUTTON",
+    "🧪 [Testkind]",
+    null,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "BUTTON",
+    "ⓘ",
+    null,
+    305,
+    4417.28125,
+    44,
+    44,
+    0
+   ],
+   [
+    "A",
+    "Meldungen und Lösungen ›",
+    "#seite-3?meldung=BQ-2004",
+    40,
+    4618.21875,
+    196,
+    23.1875,
+    0
+   ],
+   [
+    "BUTTON",
+    "Erneut prüfen",
+    null,
+    26,
+    4661.40625,
+    132,
+    44,
+    0
+   ]
+  ],
+  "width": [
+   338,
+   338
+  ],
+  "checked": "BQ-2004 · Lernstand auf diesem Gerät nicht verfügbar\n\nAuf diesem Gerät lässt sich der Lernstand noch nicht anzeigen.\nMeldungen und Lösungen ›\nErneut geprüft. Die Ansicht ist weiterhin nicht verfügbar.",
+  "active": true,
+  "url": "http://styleguide.local/reference#seite-3?meldung=BQ-2004",
+  "destination": "☰\nHilfe\nAbmelden\n👪 Elternbereich\nKind\nMia\n▾\n\nZuletzt synchronisiert um 14:25 Uhr\nⓘ\n\n‹ Übersicht\nHilfe\n👋 Erste Schritte\n\nKompakter Einstieg\n\n🧭 Explain it to me · In Entwicklung\n\nGemeinsam entdecken\n\n❓ Kurz beantwortet\n\nHäufig gestellte Fragen\n\n🛠️ Meldungen und Lösungen\n\nFehler und konkr",
+  "focus": "BQ-2004 · Lernstand auf diesem Gerät nicht verfügbar",
+  "article": [
+   "BQ-2004 · Lernstand auf diesem Gerät nicht verfügbar\nWas ist passiert?\n\nSie haben Zugriff. Der Lernstand liegt auf diesem Gerät noch nicht vor.\n\nWas bedeutet das?\n\nAuf diesem Gerät lässt sich der Lernstand noch nicht anzeigen.\n\nWas Sie tun können\n\nWählen Sie oben auf der Seite „Zurück“ oder „Übersicht“, je nachdem, was angezeigt wird. Prüfen Sie den Abgleichstatus in der Kopfzeile, falls er angezeigt wird. Wird BQ-2004 weiterhin angezeigt, wählen Sie unter der Meldung „Erneut prüfen“. Fehlt der Lernstand weiterhin, bitten Sie den Admin um Hilfe und nennen Sie BQ-2004."
+  ]
+ },
+ "1-1024-m7": {
+  "errors": [],
+  "text": "7\nLernstand nicht auf diesem Gerät · statt der Übersicht · wenn der Lernstand des gewählten Kindes auf diesem Gerät fehlt\n☰\nHilfe\nAbmelden\n👪 Elternbereich\n\n🔄 Zuletzt synchronisiert um 14:25 Uhr\nⓘ\n\nBQ-2004 · Lernstand auf diesem Gerät nicht verfügbar\n\nAuf diesem Gerät lässt sich der Lernstand noch nicht anzeigen.\nMeldungen und Lösungen ›\n\nErneut prüfen",
+  "pos": [
+   [
+    "H2",
+    "7\nLernstand nicht auf diesem Gerät · statt der Übersicht · wenn der Lernstand des gew",
+    null,
+    34,
+    3454.96875,
+    956,
+    25.46875,
+    0
+   ],
+   [
+    "BUTTON",
+    "☰",
+    null,
+    53,
+    3511.4375,
+    44,
+    44,
+    0
+   ],
+   [
+    "BUTTON",
+    "",
+    null,
+    105,
+    3511.4375,
+    44,
+    44,
+    0
+   ],
+   [
+    "A",
+    "Hilfe",
+    "#seite-3",
+    157,
+    3511.4375,
+    66,
+    44,
+    0
+   ],
+   [
+    "BUTTON",
+    "Abmelden",
+    null,
+    863,
+    3511.4375,
+    108,
+    44,
+    0
+   ],
+   [
+    "A",
+    "Mein Profil",
+    "#seite-21",
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "A",
+    "Meine Familie",
+    "#seite-7",
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "A",
+    "Einstellungen für Mias Bereich",
+    "#seite-6",
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "A",
+    "Evaluations & Aufgabensteuerung",
+    "#seite-4",
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "A",
+    "Über Big Quest",
+    "#seite-16",
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "H2",
+    "👪 Elternbereich",
+    null,
+    53,
+    3579.4375,
+    136,
+    21.59375,
+    0
+   ],
+   [
+    "BUTTON",
+    "Mia",
+    null,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "BUTTON",
+    "Leo",
+    null,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "BUTTON",
+    "🧪 [Testkind]",
+    null,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "BUTTON",
+    "ⓘ",
+    null,
+    927,
+    3603.03125,
+    44,
+    44,
+    0
+   ],
+   [
+    "A",
+    "Meldungen und Lösungen ›",
+    "#seite-3?meldung=BQ-2004",
+    48,
+    3730.40625,
+    196,
+    23.1875,
+    0
+   ],
+   [
+    "BUTTON",
+    "Erneut prüfen",
+    null,
+    34,
+    3773.59375,
+    132,
+    44,
+    0
+   ]
+  ],
+  "width": [
+   956,
+   956
+  ],
+  "checked": "BQ-2004 · Lernstand auf diesem Gerät nicht verfügbar\n\nAuf diesem Gerät lässt sich der Lernstand noch nicht anzeigen.\nMeldungen und Lösungen ›\nErneut geprüft. Die Ansicht ist weiterhin nicht verfügbar.",
+  "active": true,
+  "url": "http://styleguide.local/reference#seite-3?meldung=BQ-2004",
+  "destination": "☰\nHilfe\nAbmelden\n👪 Elternbereich\nKind\nMia\n▾\n\nZuletzt synchronisiert um 14:25 Uhr\nⓘ\n\n‹ Übersicht\nHilfe\n👋 Erste Schritte\n\nKompakter Einstieg\n\n🧭 Explain it to me · In Entwicklung\n\nGemeinsam entdecken\n\n❓ Kurz beantwortet\n\nHäufig gestellte Fragen\n\n🛠️ Meldungen und Lösungen\n\nFehler und konkr",
+  "focus": "BQ-2004 · Lernstand auf diesem Gerät nicht verfügbar",
+  "article": [
+   "BQ-2004 · Lernstand auf diesem Gerät nicht verfügbar\nWas ist passiert?\n\nSie haben Zugriff. Der Lernstand liegt auf diesem Gerät noch nicht vor.\n\nWas bedeutet das?\n\nAuf diesem Gerät lässt sich der Lernstand noch nicht anzeigen.\n\nWas Sie tun können\n\nWählen Sie oben auf der Seite „Zurück“ oder „Übersicht“, je nachdem, was angezeigt wird. Prüfen Sie den Abgleichstatus in der Kopfzeile, falls er angezeigt wird. Wird BQ-2004 weiterhin angezeigt, wählen Sie unter der Meldung „Erneut prüfen“. Fehlt der Lernstand weiterhin, bitten Sie den Admin um Hilfe und nennen Sie BQ-2004."
+  ]
+ }
+}

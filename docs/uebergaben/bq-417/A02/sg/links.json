@@ -1,0 +1,88 @@
+{
+ "1024-058": {
+  "errors": [],
+  "url": "http://styleguide.local/reference#seite-1",
+  "content": "☰\nHilfe\nAbmelden\n👪 Elternbereich\nKind\nMia\n▾\n\nZuletzt synchronisiert um 14:25 Uhr\nⓘ\n\n📣 Mia meldet: „We did this at school!“ · Time Passes\n\nAnsehen ›\n\nTipp: Sichern Sie den Lernstand von Mia – so bleiben alle Erfolge erhalten.\n\nJetzt sichern\n1 · Auf einen Blick · Mia\nAn 3 der letzten 7 Tage geübt · zuletzt am 13. Dezember\n🌱\nSeit Ihrem letzten Besuch hat Mia das Lernziel „Zahlen runden“ erreicht und zwei Abzeichen erhalten.\n⭐\nZuletzt geübte Themen mit sicherem Übungsstand\nRou",
+  "focus": "1 · Übersicht"
+ },
+ "390-058": {
+  "errors": [],
+  "url": "http://styleguide.local/reference#seite-1",
+  "content": "☰\nHilfe\nAbmelden\n👪 Elternbereich\nKind\nMia\n▾\n\nZuletzt synchronisiert um 14:25 Uhr\nⓘ\n\n📣 Mia meldet: „We did this at school!“ · Time Passes\n\nAnsehen ›\n\nTipp: Sichern Sie den Lernstand von Mia – so bleiben alle Erfolge erhalten.\n\nJetzt sichern\n1 · Auf einen Blick · Mia\nAn 3 der letzten 7 Tage geübt · zuletzt am 13. Dezember\n🌱\nSeit Ihrem letzten Besuch hat Mia das Lernziel „Zahlen runden“ erreicht und zwei Abzeichen erhalten.\n⭐\nZuletzt geübte Themen mit sicherem Übungsstand\nRou",
+  "focus": "1 · Übersicht"
+ },
+ "390-023": {
+  "errors": [],
+  "url": "http://styleguide.local/reference#seite-6?weg=daten",
+  "content": "☰\nHilfe\nAbmelden\n👪 Elternbereich\nKind\nMia\n▾\n\nZuletzt synchronisiert um 14:25 Uhr\nⓘ\n\n‹ Sicherung und Daten\n📄 Daten von Mia\n\nAlles, was zu Mia gespeichert ist – Stand nach dem letzten Abgleich. Die lesbare Seite öffnet jeder Browser; die Datei enthält dasselbe für Programme.\n\n📄 Lesbare Seite sichern\n🗂️ Datei (JSON) sichern",
+  "focus": "6 · Einstellungen für das Kind"
+ },
+ "1024-023": {
+  "errors": [],
+  "url": "http://styleguide.local/reference#seite-6?weg=daten",
+  "content": "☰\nHilfe\nAbmelden\n👪 Elternbereich\nKind\nMia\n▾\n\nZuletzt synchronisiert um 14:25 Uhr\nⓘ\n\n‹ Sicherung und Daten\n📄 Daten von Mia\n\nAlles, was zu Mia gespeichert ist – Stand nach dem letzten Abgleich. Die lesbare Seite öffnet jeder Browser; die Datei enthält dasselbe für Programme.\n\n📄 Lesbare Seite sichern\n🗂️ Datei (JSON) sichern",
+  "focus": "6 · Einstellungen für das Kind"
+ },
+ "390-035": {
+  "errors": [],
+  "url": "http://styleguide.local/reference#seite-7",
+  "content": "☰\nHilfe\nAbmelden\n👪 Elternbereich\nKind\nMia\n▾\n\nZuletzt synchronisiert um 14:25 Uhr\nⓘ\n\n‹ Übersicht\nMeine Familie\nFamilienmitglieder\nKind hinzufügen\nZweiten Elternteil einladen\nOffene Einladungen",
+  "focus": "7 · Meine Familie"
+ },
+ "1024-035": {
+  "errors": [],
+  "url": "http://styleguide.local/reference#seite-7",
+  "content": "☰\nHilfe\nAbmelden\n👪 Elternbereich\nKind\nMia\n▾\n\nZuletzt synchronisiert um 14:25 Uhr\nⓘ\n\n‹ Übersicht\nMeine Familie\nFamilienmitglieder\nKind hinzufügen\nZweiten Elternteil einladen\nOffene Einladungen",
+  "focus": "7 · Meine Familie"
+ },
+ "1024-036": {
+  "errors": [],
+  "error": "locator.click: Timeout 2200ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.sg-preview a[href=\"#seite-6\"]').first()\u001b[22m\n\u001b[2m    - locator resolved to <a href=\"#seite-6\" class=\"bq-button bq-button--secondary bq-parent-item\">Einstellungen für Mias Bereich</a>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    4 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n"
+ },
+ "390-036": {
+  "errors": [],
+  "error": "locator.click: Timeout 2200ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.sg-preview a[href=\"#seite-6\"]').first()\u001b[22m\n\u001b[2m    - locator resolved to <a href=\"#seite-6\" class=\"bq-button bq-button--secondary bq-parent-item\">Einstellungen für Mias Bereich</a>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    4 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n"
+ },
+ "390-067": {
+  "errors": [],
+  "error": "locator.click: Timeout 2200ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.sg-preview [data-l6-entry=\"3\"] a[href=\"#seite-4\"]').first()\u001b[22m\n\u001b[2m    - locator resolved to <a href=\"#seite-4\" class=\"bq-button bq-button--secondary bq-parent-item\">Evaluations & Aufgabensteuerung</a>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    4 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n"
+ },
+ "1024-067": {
+  "errors": [],
+  "error": "locator.click: Timeout 2200ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.sg-preview [data-l6-entry=\"3\"] a[href=\"#seite-4\"]').first()\u001b[22m\n\u001b[2m    - locator resolved to <a href=\"#seite-4\" class=\"bq-button bq-button--secondary bq-parent-item\">Evaluations & Aufgabensteuerung</a>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    4 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n"
+ },
+ "1024-064": {
+  "errors": [],
+  "error": "locator.click: Timeout 2200ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.sg-preview [data-l4-issue=\"BQ-2001\"] > summary').first()\u001b[22m\n"
+ },
+ "390-064": {
+  "errors": [],
+  "error": "locator.click: Timeout 2200ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.sg-preview [data-l4-issue=\"BQ-2001\"] > summary').first()\u001b[22m\n"
+ },
+ "1024-039": {
+  "errors": [],
+  "url": "http://styleguide.local/reference#seite-11",
+  "content": "☰\nHilfe\nAbmelden\n👪 Elternbereich\nKind\nMia\n▾\n\nZuletzt synchronisiert um 14:25 Uhr\nⓘ\n\n‹ Zurück\nSicherung und Daten\n\nEinstellungen für Mia\n\n1\nÜbersicht\n\nSichert den Lernstand von Mia als Datei: Antworten, Sterne, Abzeichen, Übungsblätter, Einstellungen und Aufnahmen. Bewahren Sie die Datei zum Beispiel in „Dateien“ auf oder schicken Sie sie sich selbst. Sichern Sie am besten auf dem Gerät, auf dem Ihr Kind übt, in Big Quest vom Home-Bildschirm.\n\nLetzte Sicherung: noch nie\n\n💾 J",
+  "focus": "3\nSicherung zurückspielen"
+ },
+ "390-039": {
+  "errors": [],
+  "url": "http://styleguide.local/reference#seite-11",
+  "content": "☰\nHilfe\nAbmelden\n👪 Elternbereich\nKind\nMia\n▾\n\nZuletzt synchronisiert um 14:25 Uhr\nⓘ\n\n‹ Zurück\nSicherung und Daten\n\nEinstellungen für Mia\n\n1\nÜbersicht\n\nSichert den Lernstand von Mia als Datei: Antworten, Sterne, Abzeichen, Übungsblätter, Einstellungen und Aufnahmen. Bewahren Sie die Datei zum Beispiel in „Dateien“ auf oder schicken Sie sie sich selbst. Sichern Sie am besten auf dem Gerät, auf dem Ihr Kind übt, in Big Quest vom Home-Bildschirm.\n\nLetzte Sicherung: noch nie\n\n💾 J",
+  "focus": "3\nSicherung zurückspielen"
+ },
+ "1024-053": {
+  "errors": [],
+  "url": "http://styleguide.local/reference#seite-9",
+  "content": "☰\nHilfe\nAbmelden\n👪 Elternbereich\nKind\nMia\n▾\n\nZuletzt synchronisiert um 14:25 Uhr\nⓘ\n\n‹ Evaluations\nEvaluation übernehmen\n\nMia · Evaluations & Aufgabensteuerung › Evaluations\n\n1\nText holen\n1 · Text holen\n📥 Aus Toddle\n\nBig Quest übernimmt die in Toddle geöffnete Evaluation direkt.\n\nAus Toddle holen\n📋 Text einfügen\n\nIn Toddle die Evaluation öffnen, den Text kopieren und hier einfügen.\n\nClaude ist in der aktuellen iPad-Hülle verfügbar. Hier können Sie die Angaben lokal eingeben",
+  "focus": "Big Quest · Styleguide 8\nVerzeichnis\nAlle Seiten\nBausteine\nÄnderungen\n⚙ Bedienfe",
+  "result": "4\nBestätigt\n✅ Evaluation übernommen\n\nWirkt in Big Quest: Learning goal (RS) → Word Problems, wird extra geübt · Learning goal (C) → Time & Numbers, kommt danach dran · Areas of Development → Number Combinations, Fractions\n\nFractions ist noch nicht freigegeben. Erst nach der Freigabe übt Big Quest es mit.\nFreigeben\nDer Fokus steht auf Manuell. Diese Evaluation ändert ihn nicht.\nZu Automatisch wechseln\nFertig"
+ },
+ "390-053": {
+  "errors": [],
+  "url": "http://styleguide.local/reference#seite-9",
+  "content": "☰\nHilfe\nAbmelden\n👪 Elternbereich\nKind\nMia\n▾\n\nZuletzt synchronisiert um 14:25 Uhr\nⓘ\n\n‹ Evaluations\nEvaluation übernehmen\n\nMia · Evaluations & Aufgabensteuerung › Evaluations\n\n1\nText holen\n1 · Text holen\n📥 Aus Toddle\n\nBig Quest übernimmt die in Toddle geöffnete Evaluation direkt.\n\nAus Toddle holen\n📋 Text einfügen\n\nIn Toddle die Evaluation öffnen, den Text kopieren und hier einfügen.\n\nClaude ist in der aktuellen iPad-Hülle verfügbar. Hier können Sie die Angaben lokal eingeben",
+  "focus": "Big Quest · Styleguide 8\nVerzeichnis\nAlle Seiten\nBausteine\nÄnderungen\n⚙ Bedienfe",
+  "result": "4\nBestätigt\n✅ Evaluation übernommen\n\nWirkt in Big Quest: Learning goal (RS) → Word Problems, wird extra geübt · Learning goal (C) → Time & Numbers, kommt danach dran · Areas of Development → Number Combinations, Fractions\n\nFractions ist noch nicht freigegeben. Erst nach der Freigabe übt Big Quest es mit.\nFreigeben\nDer Fokus steht auf Manuell. Diese Evaluation ändert ihn nicht.\nZu Automatisch wechseln\nFertig"
+ }
+}
