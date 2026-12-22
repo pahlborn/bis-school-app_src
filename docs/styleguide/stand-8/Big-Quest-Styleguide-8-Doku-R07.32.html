@@ -565,7 +565,7 @@ fieldset.bq-fieldset { min-width: 0; margin: 0; padding: 10px; border: var(--bq-
 .bq-locked-copy .bq-badge { margin-top: 4px; }
 .bq-lock-symbol { display: flex; align-items: center; justify-content: center; border-radius: 10px; background: var(--bq-disabled-bg); width: 34px; height: 34px; flex: 0 0 34px; }
 .bq-locked-row > .bq-button { flex: 0 0 auto; }
-.bq-locked-row > .bq-button[aria-pressed="true"] { outline: 3px solid var(--bq-focus); outline-offset: 2px; }
+.bq-locked-row > .bq-button[aria-pressed="true"], [data-l2-school-actions] > .bq-button[aria-pressed="true"] { outline: 3px solid var(--bq-focus); outline-offset: 2px; }
 .bq-step-list { list-style: none; padding: 0; margin: 0; }
 .bq-step-row { display: grid; grid-template-columns: 26px minmax(0,1fr) auto; align-items: start; gap: 10px; padding-block: 8px; border-bottom: 1px solid var(--bq-line); }
 .bq-step-row:last-child { border-bottom: 0; }
@@ -1539,13 +1539,21 @@ const lockedQuests = [
  ['Time Passes','Zeitspannen: Wie lange dauert es? Minuten und Stunden.','Elapsed time: how long does it take? Minutes and hours.','[Name]: „We did this at school!“ · 26.11.'],
  ['Mass & Capacity','Gewicht in g und kg, Rauminhalt in ml und l.','Mass in g and kg, capacity in ml and l.']
 ];
-function lockedRow(q,ui,us068){return '<div class="bq-locked-row"><span class="bq-lock-symbol" aria-hidden="true">🔒</span><div class="bq-locked-copy"><strong>'+ui.esc(q[0])+'</strong>'+muted(ui.esc(q[us068?2:1]))+(q[3]?ui.badge(q[3],'secure'):'')+'</div>'+(ui.isTeacher()?'<span class="bq-muted">nicht freigegeben</span>':ui.btn(us068?'Turn on':'Freigeben','primary bq-button--small','data-l2-unlock aria-pressed="false" aria-label="'+(us068?'Turn on':'Freigeben')+': '+ui.esc(q[0])+'"'))+'</div>';}
+function lockedRow(q,ui,us068,showSchoolActions=false){
+ const teacher=ui.isTeacher();
+ const label=us068?'Turn on':'Freigeben';
+ const unlock=teacher?'<span class="bq-muted">nicht freigegeben</span>':ui.btn(label,'primary bq-button--small','data-l2-unlock aria-pressed="false" aria-label="'+label+': '+ui.esc(q[0])+'"');
+ const schoolBadge=q[3]?ui.badge(q[3],'secure'):'';
+ const withSchoolActions=showSchoolActions && schoolBadge && !teacher;
+ const schoolActions=withSchoolActions?'<div class="bq-actions" data-l2-school-actions>'+unlock+ui.btn(us068?'Not now':'Nicht jetzt','secondary bq-button--small','data-l2-not-now')+'</div>':'';
+ return '<div class="bq-locked-row"><span class="bq-lock-symbol" aria-hidden="true">🔒</span><div class="bq-locked-copy"><strong>'+ui.esc(q[0])+'</strong>'+muted(ui.esc(q[us068?2:1]))+schoolBadge+schoolActions+'</div>'+(withSchoolActions?'':unlock)+'</div>';
+}
 /* 2.3, H01: expanded quest evidence, as in gapJourneyHTML (PR #387).
    The numerical evidence shown here is an isolated synthetic example. */
 function page2(ui){
  const us068=ui.isUs068(2),text=(de,en)=>us068?en:de;
  return '<div class="bq sg-preview bq-stack" data-bq-page="2">'+ui.parentHead(2)+navBack(ui,'Mia').replace('‹ Übersicht',window.f17back()).replace('#seite-1',window.back23())+'<h1>Maths · '+window.f17count(5,10)+'</h1>'+window.f17index()
-  +'<details class="bq-card bq-card-disclosure" open><summary><h2>🔭 Coming up</h2><span class="bq-muted">· '+text('5 Quests noch nicht freigegeben','5 quests not available yet')+'</span></summary><div class="bq-stack"><p>'+text('Mia sieht diese Quests unter „Coming up“ als gesperrt. Mit „Freigeben“ übt Big Quest sie mit, auch wenn sie in der Schule noch nicht drankamen.','These quests follow the same order as for your child. Turn on a quest to include it in practice, even if it has not come up at school yet.')+'</p>'+lockedQuests.map(q=>lockedRow(q,ui,us068)).join('')+(ui.isTeacher()?'':ui.link(text('Alle Fächer: Evaluations &amp; Aufgabensteuerung › Quests freigeben ›','All subjects: Evaluations &amp; practice settings › Turn on quests ›'),'#seite-4','text'))+'</div></details>'
+  +'<details class="bq-card bq-card-disclosure" open><summary><h2>🔭 Coming up</h2><span class="bq-muted">· '+text('5 Quests noch nicht freigegeben','5 quests not available yet')+'</span></summary><div class="bq-stack"><p>'+text('Mia sieht diese Quests unter „Coming up“ als gesperrt. Mit „Freigeben“ übt Big Quest sie mit, auch wenn sie in der Schule noch nicht drankamen.','These quests follow the same order as for your child. Turn on a quest to include it in practice, even if it has not come up at school yet.')+'</p>'+lockedQuests.map(q=>lockedRow(q,ui,us068,true)).join('')+(ui.isTeacher()?'':ui.link(text('Alle Fächer: Evaluations &amp; Aufgabensteuerung › Quests freigeben ›','All subjects: Evaluations &amp; practice settings › Turn on quests ›'),'#seite-4','text'))+'</div></details>'
   +(ui.isTeacher()?'':ui.notice('success','✓ <span data-l2-unlock-message>Time Passes</span> '+text('ist freigegeben und steht jetzt bei den offenen Quests von Mia.','is available and now appears with the open quests.'),ui.btn(text('Rückgängig','Undo'),'secondary bq-button--small','data-l2-unlock-undo')))
   +ui.legend('topics')+muted(text('Lernziele können in einer Evaluation auch ohne Einstufung stehen. Diese Einschätzung sehen Sie und, mit Ihrer Freigabe, eine Lehrkraft.','Lernziele können in einer Evaluation auch ohne Einstufung stehen. You can see this summary – and, with your permission, a teacher.'))+'</div>';
 }
@@ -1696,6 +1704,14 @@ function handle23Click(event){
   const row=t.closest('.bq-locked-row'),name=row?.querySelector('.bq-locked-copy strong')?.textContent||'Time Passes';
   page.querySelectorAll('[data-l2-unlock]').forEach(x=>x.setAttribute('aria-pressed',String(x===t)));
   const message=page.querySelector('[data-l2-unlock-message]');if(message)message.textContent=name;
+  return true;
+ }
+ if(t.hasAttribute('data-l2-not-now')){
+  const row=t.closest('.bq-locked-row');
+  const schoolActions=t.closest('[data-l2-school-actions]');
+  row.append(schoolActions.querySelector('[data-l2-unlock]'));
+  row.querySelector('.bq-locked-copy > .bq-badge--secure').remove();
+  schoolActions.remove();
   return true;
  }
  if(t.hasAttribute('data-l2-unlock-undo')){
