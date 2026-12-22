@@ -1,6 +1,6 @@
 # Big Quest · Konsolidierter Backlog und V1
 
-Stand 22.12.2026 · Atlas0-BQ · R34 · 8 Initiativen · 30 Epics · 21 nummerierte Styleguide-Seiten und weitere Wege.
+Stand 22.12.2026 · Atlas0-BQ · R35 · 8 Initiativen · 30 Epics · 21 nummerierte Styleguide-Seiten und weitere Wege.
 
 ## Verbindliche Grundlage und Auftrag von Atlas0-BQ
 
@@ -17,6 +17,22 @@ Stand 22.12.2026 · Atlas0-BQ · R34 · 8 Initiativen · 30 Epics · 21 nummerie
 Der genaue Leistungsumfang von V1 ist offen. Die Webversion einschließlich Paket 4 ist die bisherige Arbeitsbasis für den ersten Piloten. Dieser Zwischenstand legt den Umfang von V1 nicht fest. Interner und externer TestFlight sowie App Store sind gesondert ausgewiesen. Offene Umfangsfragen sind keine Entwicklungsfreigaben. [Fahrplan](https://github.com/pahlborn/bis-school-app_src/blob/793b95c5291056023b617595c33992253082731e/docs/konzept/fahrplan.md) · [Backlog R04](https://github.com/pahlborn/bis-school-app_src/blob/a53a87970b83823be88b6f9bf255c033a8c36d72/docs/konzept/backlog-v1.md)
 
 ## Disposition der Elternprüfung für Build 417
+
+**22.12.2026 · R35 · Rückgaben zum [Parallelauftrag](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7949928237)** · [Unabhängige Testleitung](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7949960463)
+
+**BQ-BUG-012 · SG-DE · PI 03 E03, 04.04 · Bestanden** · [Umsetzung in #507](https://github.com/pahlborn/bis-school-app_src/pull/460#issuecomment-7950037643) · [Prüfurteil](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7950084006) · [Bilder und Gegenproben](https://github.com/pahlborn/bis-school-app_src/blob/6fbb218a24bdc91257f62d62ba1bd64509ac6cab/docs/pruefung/bq-417-sg-de-a01/README.md). Die deutsche Freigabebestätigung verwendet bis 390 px die freigegebene Anordnung. „Rückgängig“ steht rechts und vertikal mittig. Der Bestätigungstext bricht im Beispiel links in vier Zeilen um. Die Demo ließ sich wieder zurücknehmen. Die Ausschnitte bei 1024 px in DE und bei beiden Breiten in US blieben unverändert. Nach einem zu breit gefassten Prüfschritt im Erstlauf wurde die Freigabetaste im Prüfskript gezielt angesprochen. Die Prüfanforderungen blieben erhalten.
+
+**P02 · Vorlage** · [Rückgabe in #460](https://github.com/pahlborn/bis-school-app_src/pull/460#issuecomment-7950133769) · [Prüfung](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7950272781) · [Bildpaare](https://github.com/pahlborn/bis-school-app_src/blob/651b7e0c7fb19a199643aa65e6a4118a6c2cc377/docs/pruefung/bq-417-p02-sg-a01/README.md). 001 entfernt die zweite Namenszeile vor Maths und behält den Namen im Kopf. 011 zeigt „3 von 2“ im aktiven Beispiel und in beiden Pausenansichten. Bei 013 folgt nach „Weitere“ der Doppelpunkt. 014 stellt die beiden Erklärungen bei 1024 px nebeneinander. Die schmale Ansicht bleibt unverändert.
+
+**P03 · App** · [Teilrückgabe zu #508](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7950118149) · [Prüfung](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7950403840) · [Bildpaare](https://github.com/pahlborn/bis-school-app_src/blob/73afb1f9356e72e579639b6c9b04d769b5acccce/docs/pruefung/bq-417-p03-app-a01/README.md). Bei 021 entfällt die zusätzliche Elternnamenszeile, die Kindzuordnung bleibt erhalten. Bei 032 ändert sich nur die Darstellung der Schaltfläche für die Entfernung eines Kindergeräts. Text und Ablauf bleiben unverändert.
+
+**Prüfumfang** · Chromium, DE und US, je 390 und 1024 px. Die Testleitung belegte bei 021 die Auswahl eines anderen Kindes, die Rückgabe des Fokus und den unveränderten Kopf bei der Lehrkraft. Bei 032 erreichte die Taste in beiden Ständen dieselbe simulierte Geräteaktion. Der Rückweg schloss die Ansicht. Keine echte Geräteentfernung, keine Aussage zum Live-Betrieb. Fehler beim Aufbau und beim Ansprechen der Bedienelemente im Prüflauf sind mit den gezielten Gegenproben in den jeweiligen Nachweisen dokumentiert. Bei den historischen 390-px-Bildern sind die Rückzeile vor „Maths“ im Styleguide (001) und der Zahlenbereich in der App (011) beschädigt. Die Testleitung belegt beide Änderungen mit frischen Vorher-/Nachher-Bildern der Vorlage in beiden Breiten. Für 011 belegen außerdem die 1024-px-Aufnahme der App und die Quelle von Build 417 den Pausenfall. [Getrennte Nachweise und Grenzen](https://github.com/pahlborn/bis-school-app_src/blob/651b7e0c7fb19a199643aa65e6a4118a6c2cc377/docs/pruefung/bq-417-p02-sg-a01/README.md).
+
+**Offene Einzelentscheidung zur Sprache** · In R07.31 fehlen für 027 (Zugang neu absichern), 030 (weiteres Gerät), 034 (offene Einladung) und 037 (Startcode) eindeutige freigegebene US-Texte. [Atlas1-BQ hat die vier Stellen vor der Änderung angehalten](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7950118149). Empfehlung an Peter für diese vier Stellen ist, zunächst nur die eindeutig beschriebene deutsche Fassung umzusetzen und die US-Fassung unverändert zu lassen. Keine eigene Übersetzung. Bei 030 zusätzlich die Sichtbarkeit des Links bei QR-Anzeige und gescheitertem Kopieren getrennt entscheiden. Die bisherigen Fragen 016 und 017 bleiben offen.
+
+Die Urteile gelten für die jeweils verlinkten Stände mit synthetischen Testdaten. Kein Merge, keine Bereitstellung auf TEST, keine persönliche Abnahme. 068 bleibt abgeschlossen. Der Nachtrag zur deutschen Rücknahme bleibt von der Zählung der 64 R07-Positionen getrennt.
+
+### Vorheriger Stand R34 bei der Vergabe
 
 **22.12.2026 · R34 · Deutsche Freigabebestätigung und parallele Umsetzung P02/P03** · [Entscheidung von Peter, Aufträge und verbindliche Einzelvorgaben](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7949928237)
 
@@ -381,3 +397,5 @@ R32 vom 22.12.2026 führt [R31](https://github.com/pahlborn/bis-school-app_src/b
 R33 vom 22.12.2026 führt [R32](https://github.com/pahlborn/bis-school-app_src/blob/f2dff24013fc1cc3f543ca55fdf3ddcbb7b25442/docs/konzept/backlog-v1.md) fort. [Freigabe 068-D04](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7949428378) · [Unabhängige Prüfung und englischer Vergleich](https://github.com/pahlborn/bis-school-app_src/blob/02a6961e9ca94fb3d68ad152ae99b6dbc47b97a3/docs/pruefung/bq-417-068-d04-a01/README.md). 068-D04 und der englische Vergleich für 068 haben die unabhängige Prüfung bestanden. Die US-Textkorrekturen aus P01 sind abgeschlossen.
 
 R34 vom 22.12.2026 führt [R33](https://github.com/pahlborn/bis-school-app_src/blob/d6c774a1f4007b48f0eeb1e8763b96127a964fd4/docs/konzept/backlog-v1.md) fort. [Deutsche Bestätigung, P02-Vorlage und P03-App](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7949928237) parallel vergeben. Die Arbeitsstände und unabhängigen Prüfaufträge sind getrennt.
+
+R35 vom 22.12.2026 führt [R34](https://github.com/pahlborn/bis-school-app_src/blob/65a0c07f21cc6653bb9187c53affb2a0183dfa66/docs/konzept/backlog-v1.md) fort. [Deutsche Freigabebestätigung](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7950084006) und [Rückgaben der parallelen Umsetzung](bq-417-disposition.md). Fünf Vorlagenänderungen und zwei App-Änderungen in den Entwürfen unabhängig bestätigt. Für 027, 030, 034 und 037 steht die Sprachentscheidung aus.
