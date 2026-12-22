@@ -1,0 +1,17 @@
+# BQ-417-A02 · P02 · #506
+
+[Auftrag und Vorgaben](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7950875075) · [Übernahme](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7950912548) · [Quellvergleich](https://github.com/pahlborn/bis-school-app_src/compare/f2de6d13787270dd24dfedda2c5ddc403def2926...a021cbc1dc7fb0e784d44dd0c5ec92b9d47bb61c)
+
+Atlas-4-Test-BQ, unabhängig von der Entwicklung. Geprüfte Git-Blobs von index.html b250f8c1a4fa81c243b69aaa202227a88f7f97b4 → 291639716046a11a9e39a662d1ffb01a85f789c3. Bildzuordnung R06 51ce7fdfa48bd4adc5eabdf5d59a0ffa2832ae0d, Vorgabe R07.31 bd8f28f34eaa85120d3172e7b797d97fddb9d39b. Synthetische Elternansicht Mia, Mathematik, 16.12.2026 12 Uhr UTC, Chromium 153, DPR 1, Höhe 950 CSS-px. Je Paar Daten, Rolle, Uhrzeit und Sprache identisch. DE/US hell, für die Position der Ziele auch dunkel. QP01–04 R01 gemäß R06 als vier Prüfperspektiven dieses Laufs.
+
+| ID, R06 und Urteil | Beobachtung und Gegenprobe | Vorher / nachher |
+|---|---|---|
+| BQ-BUG-011 · b4 · bestanden | Time & Numbers mit Pfeil, Number Combinations und Word Problems ohne Pfeil, Rounding Road und Data Detective mit leerem Platz. Fünf Namen auf gleicher x-Position, auch bei 150 % und Umbruch. Drei Zielscheiben bündig. Rollenbeschriftungen, Status und Namen unverändert. | [390](BUG-011-390.png) · [1024](BUG-011-1024.png) |
+| BQ-VIS-417-012 · lx0 · bestanden | Originalfunktion glanceTitle im Kartencontainer, Mia Investigator → Scientist, 4 von 6, 3 von 2. Nur „2“ im Satz wird „zwei“ bzw. „two“. Rest 1, 3 und 4 mit passendem Singular und Plural, Tabelle unverändert. | [390](012-390.png) · [1024](012-1024.png) |
+| BQ-VIS-417-015 · nv0–15 · bestanden | Alle 16 Hilfezeilen mit Gewicht 550 wie in der Vorlage und Pfeil nach unten, Klick öffnet, Pfeil dreht nach oben, Enter schließt und stellt den Ausgangszustand wieder her. Titel mit Mia und Entwicklungskennzeichnung identisch. | [390](015-390.png) · [1024](015-1024.png) |
+| BQ-VIS-417-018 · nv1/4/9/14 · bestanden | „braucht Übung“ und „needs practice“ entfallen, Consolidating (C) bleibt in allen vier Fällen. Keine weitere Textdifferenz außer 019 in nv14. | [390](018-390.png) · [1024](018-1024.png) |
+| BQ-VIS-417-019 · nv14 · bestanden | Offenes Ziel, 6/8 und 75 %, M 80% unverändert. Nur Zusatzsatz zur Schwelle entfällt. Bei nv1 bleibt dieser Satz. Quellvergleich zeigt keine Änderung der Berechnung. | [390](019-390.png) · [1024](019-1024.png) |
+
+[Erstlauf](data.json) · [Sichtbarkeit](body.json) · [Vergleiche](check.py). In den ersten Messungen bezeichnet Feld 4 der Hilfszeile nur die geometrische Höhe des Nachbarelements. Diese war auch geschlossen positiv. Deshalb separat am tatsächlichen Hilfetext mit isVisible geprüft, in allen 64 Fällen unsichtbar → sichtbar → unsichtbar. Keine Laufzeitfehler. Keine Aussage zu Live-Abgleich, physischem iPad, Nutzerfreigabe, 016/017 oder separatem Nachtrag im selben Entwurf.
+
+Zur Reproduktion den Stand #506 in einem separaten Prüfverzeichnis mit before.html aus Build 417 ergänzen. Skripte unter p02/proof ablegen, p02/raw erstellen. Playwright und Chromium unter /tmp/chromium. Vom Stamm aus node p02/proof/run.cjs, node p02/proof/body.cjs, python p02/proof/check.py und node p02/proof/board.cjs. Die synthetische Datenfunktion stammt aus tests/bq-417-p02.mjs mit Blob 9ee92cdecf929dac78c031038e8f0227efd5d521. Eigenständiger Browserablauf und Vergleich der Beobachtungen.
