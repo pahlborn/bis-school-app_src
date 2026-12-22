@@ -1,0 +1,320 @@
+{
+  "files": [
+    "sg33/Big-Quest-Styleguide-8-Doku-R07.32.html",
+    "sg34/sg-de/Big-Quest-Styleguide-8-Doku-R07.32.html"
+  ],
+  "gitBlobs": [
+    "d60f7a4ba73431b3f72d06675e863c6cb633d236",
+    "60584559b1b31a22ffd01ddb60bf2d0831bc48b3"
+  ],
+  "clock": "2026-12-16T12:00:00Z",
+  "cases": {
+    "de-390-dark": {
+      "before": {
+        "key": "de-390-dark-vorher",
+        "errors": [],
+        "list": [
+          "Times Tables",
+          "Fractions",
+          "Area & Perimeter",
+          "Time Passes",
+          "Mass & Capacity"
+        ],
+        "error": "locator.getAttribute: Error: strict mode violation: locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button') resolved to 2 elements:\n    1) <button type=\"button\" data-l2-unlock=\"\" aria-pressed=\"false\" aria-label=\"Freigeben: Time Passes\" class=\"bq-button bq-button--primary bq-button--small\">Freigeben</button> aka getByRole('button', { name: 'Freigeben: Time Passes' })\n    2) <button type=\"button\" data-l2-not-now=\"\" class=\"bq-button bq-button--secondary bq-button--small\">Nicht jetzt</button> aka getByRole('button', { name: 'Nicht jetzt' })\n\nCall log:\n\u001b[2m  - waiting for locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button')\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/sg-de.mjs:73:27)\n    at async file:///workspace/scratch/6674608d8134/qa34/sg-de.mjs:102:13"
+      },
+      "after": {
+        "key": "de-390-dark-nachher",
+        "errors": [],
+        "list": [
+          "Times Tables",
+          "Fractions",
+          "Area & Perimeter",
+          "Time Passes",
+          "Mass & Capacity"
+        ],
+        "error": "locator.getAttribute: Error: strict mode violation: locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button') resolved to 2 elements:\n    1) <button type=\"button\" data-l2-unlock=\"\" aria-pressed=\"false\" aria-label=\"Freigeben: Time Passes\" class=\"bq-button bq-button--primary bq-button--small\">Freigeben</button> aka getByRole('button', { name: 'Freigeben: Time Passes' })\n    2) <button type=\"button\" data-l2-not-now=\"\" class=\"bq-button bq-button--secondary bq-button--small\">Nicht jetzt</button> aka getByRole('button', { name: 'Nicht jetzt' })\n\nCall log:\n\u001b[2m  - waiting for locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button')\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/sg-de.mjs:73:27)\n    at async file:///workspace/scratch/6674608d8134/qa34/sg-de.mjs:102:47"
+      }
+    },
+    "en-390-dark": {
+      "before": {
+        "key": "en-390-dark-vorher",
+        "errors": [],
+        "list": [
+          "Times Tables",
+          "Fractions",
+          "Area & Perimeter",
+          "Time Passes",
+          "Mass & Capacity"
+        ],
+        "error": "locator.getAttribute: Error: strict mode violation: locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button') resolved to 2 elements:\n    1) <button type=\"button\" data-l2-unlock=\"\" aria-pressed=\"false\" aria-label=\"Turn on: Time Passes\" class=\"bq-button bq-button--primary bq-button--small\">Turn on</button> aka getByRole('button', { name: 'Turn on: Time Passes' })\n    2) <button type=\"button\" data-l2-not-now=\"\" class=\"bq-button bq-button--secondary bq-button--small\">Not now</button> aka getByRole('button', { name: 'Not now' })\n\nCall log:\n\u001b[2m  - waiting for locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button')\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/sg-de.mjs:73:27)\n    at async file:///workspace/scratch/6674608d8134/qa34/sg-de.mjs:102:13"
+      },
+      "after": {
+        "key": "en-390-dark-nachher",
+        "errors": [],
+        "list": [
+          "Times Tables",
+          "Fractions",
+          "Area & Perimeter",
+          "Time Passes",
+          "Mass & Capacity"
+        ],
+        "error": "locator.getAttribute: Error: strict mode violation: locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button') resolved to 2 elements:\n    1) <button type=\"button\" data-l2-unlock=\"\" aria-pressed=\"false\" aria-label=\"Turn on: Time Passes\" class=\"bq-button bq-button--primary bq-button--small\">Turn on</button> aka getByRole('button', { name: 'Turn on: Time Passes' })\n    2) <button type=\"button\" data-l2-not-now=\"\" class=\"bq-button bq-button--secondary bq-button--small\">Not now</button> aka getByRole('button', { name: 'Not now' })\n\nCall log:\n\u001b[2m  - waiting for locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button')\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/sg-de.mjs:73:27)\n    at async file:///workspace/scratch/6674608d8134/qa34/sg-de.mjs:102:47"
+      }
+    },
+    "de-1024-dark": {
+      "before": {
+        "key": "de-1024-dark-vorher",
+        "errors": [],
+        "list": [
+          "Times Tables",
+          "Fractions",
+          "Area & Perimeter",
+          "Time Passes",
+          "Mass & Capacity"
+        ],
+        "error": "locator.getAttribute: Error: strict mode violation: locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button') resolved to 2 elements:\n    1) <button type=\"button\" data-l2-unlock=\"\" aria-pressed=\"false\" aria-label=\"Freigeben: Time Passes\" class=\"bq-button bq-button--primary bq-button--small\">Freigeben</button> aka getByRole('button', { name: 'Freigeben: Time Passes' })\n    2) <button type=\"button\" data-l2-not-now=\"\" class=\"bq-button bq-button--secondary bq-button--small\">Nicht jetzt</button> aka getByRole('button', { name: 'Nicht jetzt' })\n\nCall log:\n\u001b[2m  - waiting for locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button')\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/sg-de.mjs:73:27)\n    at async file:///workspace/scratch/6674608d8134/qa34/sg-de.mjs:102:13"
+      },
+      "after": {
+        "key": "de-1024-dark-nachher",
+        "errors": [],
+        "list": [
+          "Times Tables",
+          "Fractions",
+          "Area & Perimeter",
+          "Time Passes",
+          "Mass & Capacity"
+        ],
+        "error": "locator.getAttribute: Error: strict mode violation: locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button') resolved to 2 elements:\n    1) <button type=\"button\" data-l2-unlock=\"\" aria-pressed=\"false\" aria-label=\"Freigeben: Time Passes\" class=\"bq-button bq-button--primary bq-button--small\">Freigeben</button> aka getByRole('button', { name: 'Freigeben: Time Passes' })\n    2) <button type=\"button\" data-l2-not-now=\"\" class=\"bq-button bq-button--secondary bq-button--small\">Nicht jetzt</button> aka getByRole('button', { name: 'Nicht jetzt' })\n\nCall log:\n\u001b[2m  - waiting for locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button')\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/sg-de.mjs:73:27)\n    at async file:///workspace/scratch/6674608d8134/qa34/sg-de.mjs:102:47"
+      }
+    },
+    "en-1024-dark": {
+      "before": {
+        "key": "en-1024-dark-vorher",
+        "errors": [],
+        "list": [
+          "Times Tables",
+          "Fractions",
+          "Area & Perimeter",
+          "Time Passes",
+          "Mass & Capacity"
+        ],
+        "error": "locator.getAttribute: Error: strict mode violation: locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button') resolved to 2 elements:\n    1) <button type=\"button\" data-l2-unlock=\"\" aria-pressed=\"false\" aria-label=\"Turn on: Time Passes\" class=\"bq-button bq-button--primary bq-button--small\">Turn on</button> aka getByRole('button', { name: 'Turn on: Time Passes' })\n    2) <button type=\"button\" data-l2-not-now=\"\" class=\"bq-button bq-button--secondary bq-button--small\">Not now</button> aka getByRole('button', { name: 'Not now' })\n\nCall log:\n\u001b[2m  - waiting for locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button')\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/sg-de.mjs:73:27)\n    at async file:///workspace/scratch/6674608d8134/qa34/sg-de.mjs:102:13"
+      },
+      "after": {
+        "key": "en-1024-dark-nachher",
+        "errors": [],
+        "list": [
+          "Times Tables",
+          "Fractions",
+          "Area & Perimeter",
+          "Time Passes",
+          "Mass & Capacity"
+        ],
+        "error": "locator.getAttribute: Error: strict mode violation: locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button') resolved to 2 elements:\n    1) <button type=\"button\" data-l2-unlock=\"\" aria-pressed=\"false\" aria-label=\"Turn on: Time Passes\" class=\"bq-button bq-button--primary bq-button--small\">Turn on</button> aka getByRole('button', { name: 'Turn on: Time Passes' })\n    2) <button type=\"button\" data-l2-not-now=\"\" class=\"bq-button bq-button--secondary bq-button--small\">Not now</button> aka getByRole('button', { name: 'Not now' })\n\nCall log:\n\u001b[2m  - waiting for locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button')\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/sg-de.mjs:73:27)\n    at async file:///workspace/scratch/6674608d8134/qa34/sg-de.mjs:102:47"
+      }
+    },
+    "de-390-light": {
+      "before": {
+        "key": "de-390-light-vorher",
+        "errors": [],
+        "list": [
+          "Times Tables",
+          "Fractions",
+          "Area & Perimeter",
+          "Time Passes",
+          "Mass & Capacity"
+        ],
+        "error": "locator.getAttribute: Error: strict mode violation: locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button') resolved to 2 elements:\n    1) <button type=\"button\" data-l2-unlock=\"\" aria-pressed=\"false\" aria-label=\"Freigeben: Time Passes\" class=\"bq-button bq-button--primary bq-button--small\">Freigeben</button> aka getByRole('button', { name: 'Freigeben: Time Passes' })\n    2) <button type=\"button\" data-l2-not-now=\"\" class=\"bq-button bq-button--secondary bq-button--small\">Nicht jetzt</button> aka getByRole('button', { name: 'Nicht jetzt' })\n\nCall log:\n\u001b[2m  - waiting for locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button')\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/sg-de.mjs:73:27)\n    at async file:///workspace/scratch/6674608d8134/qa34/sg-de.mjs:102:13"
+      },
+      "after": {
+        "key": "de-390-light-nachher",
+        "errors": [],
+        "list": [
+          "Times Tables",
+          "Fractions",
+          "Area & Perimeter",
+          "Time Passes",
+          "Mass & Capacity"
+        ],
+        "error": "locator.getAttribute: Error: strict mode violation: locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button') resolved to 2 elements:\n    1) <button type=\"button\" data-l2-unlock=\"\" aria-pressed=\"false\" aria-label=\"Freigeben: Time Passes\" class=\"bq-button bq-button--primary bq-button--small\">Freigeben</button> aka getByRole('button', { name: 'Freigeben: Time Passes' })\n    2) <button type=\"button\" data-l2-not-now=\"\" class=\"bq-button bq-button--secondary bq-button--small\">Nicht jetzt</button> aka getByRole('button', { name: 'Nicht jetzt' })\n\nCall log:\n\u001b[2m  - waiting for locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button')\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/sg-de.mjs:73:27)\n    at async file:///workspace/scratch/6674608d8134/qa34/sg-de.mjs:102:47"
+      }
+    },
+    "en-390-light": {
+      "before": {
+        "key": "en-390-light-vorher",
+        "errors": [],
+        "list": [
+          "Times Tables",
+          "Fractions",
+          "Area & Perimeter",
+          "Time Passes",
+          "Mass & Capacity"
+        ],
+        "error": "locator.getAttribute: Error: strict mode violation: locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button') resolved to 2 elements:\n    1) <button type=\"button\" data-l2-unlock=\"\" aria-pressed=\"false\" aria-label=\"Turn on: Time Passes\" class=\"bq-button bq-button--primary bq-button--small\">Turn on</button> aka getByRole('button', { name: 'Turn on: Time Passes' })\n    2) <button type=\"button\" data-l2-not-now=\"\" class=\"bq-button bq-button--secondary bq-button--small\">Not now</button> aka getByRole('button', { name: 'Not now' })\n\nCall log:\n\u001b[2m  - waiting for locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button')\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/sg-de.mjs:73:27)\n    at async file:///workspace/scratch/6674608d8134/qa34/sg-de.mjs:102:13"
+      },
+      "after": {
+        "key": "en-390-light-nachher",
+        "errors": [],
+        "list": [
+          "Times Tables",
+          "Fractions",
+          "Area & Perimeter",
+          "Time Passes",
+          "Mass & Capacity"
+        ],
+        "error": "locator.getAttribute: Error: strict mode violation: locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button') resolved to 2 elements:\n    1) <button type=\"button\" data-l2-unlock=\"\" aria-pressed=\"false\" aria-label=\"Turn on: Time Passes\" class=\"bq-button bq-button--primary bq-button--small\">Turn on</button> aka getByRole('button', { name: 'Turn on: Time Passes' })\n    2) <button type=\"button\" data-l2-not-now=\"\" class=\"bq-button bq-button--secondary bq-button--small\">Not now</button> aka getByRole('button', { name: 'Not now' })\n\nCall log:\n\u001b[2m  - waiting for locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button')\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/sg-de.mjs:73:27)\n    at async file:///workspace/scratch/6674608d8134/qa34/sg-de.mjs:102:47"
+      }
+    },
+    "de-1024-light": {
+      "before": {
+        "key": "de-1024-light-vorher",
+        "errors": [],
+        "list": [
+          "Times Tables",
+          "Fractions",
+          "Area & Perimeter",
+          "Time Passes",
+          "Mass & Capacity"
+        ],
+        "error": "locator.getAttribute: Error: strict mode violation: locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button') resolved to 2 elements:\n    1) <button type=\"button\" data-l2-unlock=\"\" aria-pressed=\"false\" aria-label=\"Freigeben: Time Passes\" class=\"bq-button bq-button--primary bq-button--small\">Freigeben</button> aka getByRole('button', { name: 'Freigeben: Time Passes' })\n    2) <button type=\"button\" data-l2-not-now=\"\" class=\"bq-button bq-button--secondary bq-button--small\">Nicht jetzt</button> aka getByRole('button', { name: 'Nicht jetzt' })\n\nCall log:\n\u001b[2m  - waiting for locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button')\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/sg-de.mjs:73:27)\n    at async file:///workspace/scratch/6674608d8134/qa34/sg-de.mjs:102:13"
+      },
+      "after": {
+        "key": "de-1024-light-nachher",
+        "errors": [],
+        "list": [
+          "Times Tables",
+          "Fractions",
+          "Area & Perimeter",
+          "Time Passes",
+          "Mass & Capacity"
+        ],
+        "error": "locator.getAttribute: Error: strict mode violation: locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button') resolved to 2 elements:\n    1) <button type=\"button\" data-l2-unlock=\"\" aria-pressed=\"false\" aria-label=\"Freigeben: Time Passes\" class=\"bq-button bq-button--primary bq-button--small\">Freigeben</button> aka getByRole('button', { name: 'Freigeben: Time Passes' })\n    2) <button type=\"button\" data-l2-not-now=\"\" class=\"bq-button bq-button--secondary bq-button--small\">Nicht jetzt</button> aka getByRole('button', { name: 'Nicht jetzt' })\n\nCall log:\n\u001b[2m  - waiting for locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button')\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/sg-de.mjs:73:27)\n    at async file:///workspace/scratch/6674608d8134/qa34/sg-de.mjs:102:47"
+      }
+    },
+    "en-1024-light": {
+      "before": {
+        "key": "en-1024-light-vorher",
+        "errors": [],
+        "list": [
+          "Times Tables",
+          "Fractions",
+          "Area & Perimeter",
+          "Time Passes",
+          "Mass & Capacity"
+        ],
+        "error": "locator.getAttribute: Error: strict mode violation: locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button') resolved to 2 elements:\n    1) <button type=\"button\" data-l2-unlock=\"\" aria-pressed=\"false\" aria-label=\"Turn on: Time Passes\" class=\"bq-button bq-button--primary bq-button--small\">Turn on</button> aka getByRole('button', { name: 'Turn on: Time Passes' })\n    2) <button type=\"button\" data-l2-not-now=\"\" class=\"bq-button bq-button--secondary bq-button--small\">Not now</button> aka getByRole('button', { name: 'Not now' })\n\nCall log:\n\u001b[2m  - waiting for locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button')\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/sg-de.mjs:73:27)\n    at async file:///workspace/scratch/6674608d8134/qa34/sg-de.mjs:102:13"
+      },
+      "after": {
+        "key": "en-1024-light-nachher",
+        "errors": [],
+        "list": [
+          "Times Tables",
+          "Fractions",
+          "Area & Perimeter",
+          "Time Passes",
+          "Mass & Capacity"
+        ],
+        "error": "locator.getAttribute: Error: strict mode violation: locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button') resolved to 2 elements:\n    1) <button type=\"button\" data-l2-unlock=\"\" aria-pressed=\"false\" aria-label=\"Turn on: Time Passes\" class=\"bq-button bq-button--primary bq-button--small\">Turn on</button> aka getByRole('button', { name: 'Turn on: Time Passes' })\n    2) <button type=\"button\" data-l2-not-now=\"\" class=\"bq-button bq-button--secondary bq-button--small\">Not now</button> aka getByRole('button', { name: 'Not now' })\n\nCall log:\n\u001b[2m  - waiting for locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button')\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/sg-de.mjs:73:27)\n    at async file:///workspace/scratch/6674608d8134/qa34/sg-de.mjs:102:47"
+      }
+    }
+  },
+  "errors": [
+    {
+      "key": "de-390-dark-vorher",
+      "error": "locator.getAttribute: Error: strict mode violation: locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button') resolved to 2 elements:\n    1) <button type=\"button\" data-l2-unlock=\"\" aria-pressed=\"false\" aria-label=\"Freigeben: Time Passes\" class=\"bq-button bq-button--primary bq-button--small\">Freigeben</button> aka getByRole('button', { name: 'Freigeben: Time Passes' })\n    2) <button type=\"button\" data-l2-not-now=\"\" class=\"bq-button bq-button--secondary bq-button--small\">Nicht jetzt</button> aka getByRole('button', { name: 'Nicht jetzt' })\n\nCall log:\n\u001b[2m  - waiting for locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button')\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/sg-de.mjs:73:27)\n    at async file:///workspace/scratch/6674608d8134/qa34/sg-de.mjs:102:13"
+    },
+    {
+      "key": "de-390-dark-nachher",
+      "error": "locator.getAttribute: Error: strict mode violation: locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button') resolved to 2 elements:\n    1) <button type=\"button\" data-l2-unlock=\"\" aria-pressed=\"false\" aria-label=\"Freigeben: Time Passes\" class=\"bq-button bq-button--primary bq-button--small\">Freigeben</button> aka getByRole('button', { name: 'Freigeben: Time Passes' })\n    2) <button type=\"button\" data-l2-not-now=\"\" class=\"bq-button bq-button--secondary bq-button--small\">Nicht jetzt</button> aka getByRole('button', { name: 'Nicht jetzt' })\n\nCall log:\n\u001b[2m  - waiting for locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button')\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/sg-de.mjs:73:27)\n    at async file:///workspace/scratch/6674608d8134/qa34/sg-de.mjs:102:47"
+    },
+    {
+      "key": "de-390-dark",
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(!a.error&&!b.error)\n\n    at file:///workspace/scratch/6674608d8134/qa34/sg-de.mjs:105:14"
+    },
+    {
+      "key": "en-390-dark-vorher",
+      "error": "locator.getAttribute: Error: strict mode violation: locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button') resolved to 2 elements:\n    1) <button type=\"button\" data-l2-unlock=\"\" aria-pressed=\"false\" aria-label=\"Turn on: Time Passes\" class=\"bq-button bq-button--primary bq-button--small\">Turn on</button> aka getByRole('button', { name: 'Turn on: Time Passes' })\n    2) <button type=\"button\" data-l2-not-now=\"\" class=\"bq-button bq-button--secondary bq-button--small\">Not now</button> aka getByRole('button', { name: 'Not now' })\n\nCall log:\n\u001b[2m  - waiting for locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button')\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/sg-de.mjs:73:27)\n    at async file:///workspace/scratch/6674608d8134/qa34/sg-de.mjs:102:13"
+    },
+    {
+      "key": "en-390-dark-nachher",
+      "error": "locator.getAttribute: Error: strict mode violation: locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button') resolved to 2 elements:\n    1) <button type=\"button\" data-l2-unlock=\"\" aria-pressed=\"false\" aria-label=\"Turn on: Time Passes\" class=\"bq-button bq-button--primary bq-button--small\">Turn on</button> aka getByRole('button', { name: 'Turn on: Time Passes' })\n    2) <button type=\"button\" data-l2-not-now=\"\" class=\"bq-button bq-button--secondary bq-button--small\">Not now</button> aka getByRole('button', { name: 'Not now' })\n\nCall log:\n\u001b[2m  - waiting for locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button')\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/sg-de.mjs:73:27)\n    at async file:///workspace/scratch/6674608d8134/qa34/sg-de.mjs:102:47"
+    },
+    {
+      "key": "en-390-dark",
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(!a.error&&!b.error)\n\n    at file:///workspace/scratch/6674608d8134/qa34/sg-de.mjs:105:14"
+    },
+    {
+      "key": "de-1024-dark-vorher",
+      "error": "locator.getAttribute: Error: strict mode violation: locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button') resolved to 2 elements:\n    1) <button type=\"button\" data-l2-unlock=\"\" aria-pressed=\"false\" aria-label=\"Freigeben: Time Passes\" class=\"bq-button bq-button--primary bq-button--small\">Freigeben</button> aka getByRole('button', { name: 'Freigeben: Time Passes' })\n    2) <button type=\"button\" data-l2-not-now=\"\" class=\"bq-button bq-button--secondary bq-button--small\">Nicht jetzt</button> aka getByRole('button', { name: 'Nicht jetzt' })\n\nCall log:\n\u001b[2m  - waiting for locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button')\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/sg-de.mjs:73:27)\n    at async file:///workspace/scratch/6674608d8134/qa34/sg-de.mjs:102:13"
+    },
+    {
+      "key": "de-1024-dark-nachher",
+      "error": "locator.getAttribute: Error: strict mode violation: locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button') resolved to 2 elements:\n    1) <button type=\"button\" data-l2-unlock=\"\" aria-pressed=\"false\" aria-label=\"Freigeben: Time Passes\" class=\"bq-button bq-button--primary bq-button--small\">Freigeben</button> aka getByRole('button', { name: 'Freigeben: Time Passes' })\n    2) <button type=\"button\" data-l2-not-now=\"\" class=\"bq-button bq-button--secondary bq-button--small\">Nicht jetzt</button> aka getByRole('button', { name: 'Nicht jetzt' })\n\nCall log:\n\u001b[2m  - waiting for locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button')\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/sg-de.mjs:73:27)\n    at async file:///workspace/scratch/6674608d8134/qa34/sg-de.mjs:102:47"
+    },
+    {
+      "key": "de-1024-dark",
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(!a.error&&!b.error)\n\n    at file:///workspace/scratch/6674608d8134/qa34/sg-de.mjs:105:14"
+    },
+    {
+      "key": "en-1024-dark-vorher",
+      "error": "locator.getAttribute: Error: strict mode violation: locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button') resolved to 2 elements:\n    1) <button type=\"button\" data-l2-unlock=\"\" aria-pressed=\"false\" aria-label=\"Turn on: Time Passes\" class=\"bq-button bq-button--primary bq-button--small\">Turn on</button> aka getByRole('button', { name: 'Turn on: Time Passes' })\n    2) <button type=\"button\" data-l2-not-now=\"\" class=\"bq-button bq-button--secondary bq-button--small\">Not now</button> aka getByRole('button', { name: 'Not now' })\n\nCall log:\n\u001b[2m  - waiting for locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button')\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/sg-de.mjs:73:27)\n    at async file:///workspace/scratch/6674608d8134/qa34/sg-de.mjs:102:13"
+    },
+    {
+      "key": "en-1024-dark-nachher",
+      "error": "locator.getAttribute: Error: strict mode violation: locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button') resolved to 2 elements:\n    1) <button type=\"button\" data-l2-unlock=\"\" aria-pressed=\"false\" aria-label=\"Turn on: Time Passes\" class=\"bq-button bq-button--primary bq-button--small\">Turn on</button> aka getByRole('button', { name: 'Turn on: Time Passes' })\n    2) <button type=\"button\" data-l2-not-now=\"\" class=\"bq-button bq-button--secondary bq-button--small\">Not now</button> aka getByRole('button', { name: 'Not now' })\n\nCall log:\n\u001b[2m  - waiting for locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button')\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/sg-de.mjs:73:27)\n    at async file:///workspace/scratch/6674608d8134/qa34/sg-de.mjs:102:47"
+    },
+    {
+      "key": "en-1024-dark",
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(!a.error&&!b.error)\n\n    at file:///workspace/scratch/6674608d8134/qa34/sg-de.mjs:105:14"
+    },
+    {
+      "key": "de-390-light-vorher",
+      "error": "locator.getAttribute: Error: strict mode violation: locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button') resolved to 2 elements:\n    1) <button type=\"button\" data-l2-unlock=\"\" aria-pressed=\"false\" aria-label=\"Freigeben: Time Passes\" class=\"bq-button bq-button--primary bq-button--small\">Freigeben</button> aka getByRole('button', { name: 'Freigeben: Time Passes' })\n    2) <button type=\"button\" data-l2-not-now=\"\" class=\"bq-button bq-button--secondary bq-button--small\">Nicht jetzt</button> aka getByRole('button', { name: 'Nicht jetzt' })\n\nCall log:\n\u001b[2m  - waiting for locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button')\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/sg-de.mjs:73:27)\n    at async file:///workspace/scratch/6674608d8134/qa34/sg-de.mjs:102:13"
+    },
+    {
+      "key": "de-390-light-nachher",
+      "error": "locator.getAttribute: Error: strict mode violation: locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button') resolved to 2 elements:\n    1) <button type=\"button\" data-l2-unlock=\"\" aria-pressed=\"false\" aria-label=\"Freigeben: Time Passes\" class=\"bq-button bq-button--primary bq-button--small\">Freigeben</button> aka getByRole('button', { name: 'Freigeben: Time Passes' })\n    2) <button type=\"button\" data-l2-not-now=\"\" class=\"bq-button bq-button--secondary bq-button--small\">Nicht jetzt</button> aka getByRole('button', { name: 'Nicht jetzt' })\n\nCall log:\n\u001b[2m  - waiting for locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button')\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/sg-de.mjs:73:27)\n    at async file:///workspace/scratch/6674608d8134/qa34/sg-de.mjs:102:47"
+    },
+    {
+      "key": "de-390-light",
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(!a.error&&!b.error)\n\n    at file:///workspace/scratch/6674608d8134/qa34/sg-de.mjs:105:14"
+    },
+    {
+      "key": "en-390-light-vorher",
+      "error": "locator.getAttribute: Error: strict mode violation: locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button') resolved to 2 elements:\n    1) <button type=\"button\" data-l2-unlock=\"\" aria-pressed=\"false\" aria-label=\"Turn on: Time Passes\" class=\"bq-button bq-button--primary bq-button--small\">Turn on</button> aka getByRole('button', { name: 'Turn on: Time Passes' })\n    2) <button type=\"button\" data-l2-not-now=\"\" class=\"bq-button bq-button--secondary bq-button--small\">Not now</button> aka getByRole('button', { name: 'Not now' })\n\nCall log:\n\u001b[2m  - waiting for locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button')\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/sg-de.mjs:73:27)\n    at async file:///workspace/scratch/6674608d8134/qa34/sg-de.mjs:102:13"
+    },
+    {
+      "key": "en-390-light-nachher",
+      "error": "locator.getAttribute: Error: strict mode violation: locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button') resolved to 2 elements:\n    1) <button type=\"button\" data-l2-unlock=\"\" aria-pressed=\"false\" aria-label=\"Turn on: Time Passes\" class=\"bq-button bq-button--primary bq-button--small\">Turn on</button> aka getByRole('button', { name: 'Turn on: Time Passes' })\n    2) <button type=\"button\" data-l2-not-now=\"\" class=\"bq-button bq-button--secondary bq-button--small\">Not now</button> aka getByRole('button', { name: 'Not now' })\n\nCall log:\n\u001b[2m  - waiting for locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button')\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/sg-de.mjs:73:27)\n    at async file:///workspace/scratch/6674608d8134/qa34/sg-de.mjs:102:47"
+    },
+    {
+      "key": "en-390-light",
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(!a.error&&!b.error)\n\n    at file:///workspace/scratch/6674608d8134/qa34/sg-de.mjs:105:14"
+    },
+    {
+      "key": "de-1024-light-vorher",
+      "error": "locator.getAttribute: Error: strict mode violation: locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button') resolved to 2 elements:\n    1) <button type=\"button\" data-l2-unlock=\"\" aria-pressed=\"false\" aria-label=\"Freigeben: Time Passes\" class=\"bq-button bq-button--primary bq-button--small\">Freigeben</button> aka getByRole('button', { name: 'Freigeben: Time Passes' })\n    2) <button type=\"button\" data-l2-not-now=\"\" class=\"bq-button bq-button--secondary bq-button--small\">Nicht jetzt</button> aka getByRole('button', { name: 'Nicht jetzt' })\n\nCall log:\n\u001b[2m  - waiting for locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button')\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/sg-de.mjs:73:27)\n    at async file:///workspace/scratch/6674608d8134/qa34/sg-de.mjs:102:13"
+    },
+    {
+      "key": "de-1024-light-nachher",
+      "error": "locator.getAttribute: Error: strict mode violation: locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button') resolved to 2 elements:\n    1) <button type=\"button\" data-l2-unlock=\"\" aria-pressed=\"false\" aria-label=\"Freigeben: Time Passes\" class=\"bq-button bq-button--primary bq-button--small\">Freigeben</button> aka getByRole('button', { name: 'Freigeben: Time Passes' })\n    2) <button type=\"button\" data-l2-not-now=\"\" class=\"bq-button bq-button--secondary bq-button--small\">Nicht jetzt</button> aka getByRole('button', { name: 'Nicht jetzt' })\n\nCall log:\n\u001b[2m  - waiting for locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button')\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/sg-de.mjs:73:27)\n    at async file:///workspace/scratch/6674608d8134/qa34/sg-de.mjs:102:47"
+    },
+    {
+      "key": "de-1024-light",
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(!a.error&&!b.error)\n\n    at file:///workspace/scratch/6674608d8134/qa34/sg-de.mjs:105:14"
+    },
+    {
+      "key": "en-1024-light-vorher",
+      "error": "locator.getAttribute: Error: strict mode violation: locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button') resolved to 2 elements:\n    1) <button type=\"button\" data-l2-unlock=\"\" aria-pressed=\"false\" aria-label=\"Turn on: Time Passes\" class=\"bq-button bq-button--primary bq-button--small\">Turn on</button> aka getByRole('button', { name: 'Turn on: Time Passes' })\n    2) <button type=\"button\" data-l2-not-now=\"\" class=\"bq-button bq-button--secondary bq-button--small\">Not now</button> aka getByRole('button', { name: 'Not now' })\n\nCall log:\n\u001b[2m  - waiting for locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button')\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/sg-de.mjs:73:27)\n    at async file:///workspace/scratch/6674608d8134/qa34/sg-de.mjs:102:13"
+    },
+    {
+      "key": "en-1024-light-nachher",
+      "error": "locator.getAttribute: Error: strict mode violation: locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button') resolved to 2 elements:\n    1) <button type=\"button\" data-l2-unlock=\"\" aria-pressed=\"false\" aria-label=\"Turn on: Time Passes\" class=\"bq-button bq-button--primary bq-button--small\">Turn on</button> aka getByRole('button', { name: 'Turn on: Time Passes' })\n    2) <button type=\"button\" data-l2-not-now=\"\" class=\"bq-button bq-button--secondary bq-button--small\">Not now</button> aka getByRole('button', { name: 'Not now' })\n\nCall log:\n\u001b[2m  - waiting for locator('.sg-preview .bq-locked-row').filter({ hasText: 'Time Passes' }).getByRole('button')\u001b[22m\n\n    at stage (/workspace/scratch/6674608d8134/qa34/sg-de.mjs:73:27)\n    at async file:///workspace/scratch/6674608d8134/qa34/sg-de.mjs:102:47"
+    },
+    {
+      "key": "en-1024-light",
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(!a.error&&!b.error)\n\n    at file:///workspace/scratch/6674608d8134/qa34/sg-de.mjs:105:14"
+    }
+  ],
+  "browser": "153.0.8010.0"
+}

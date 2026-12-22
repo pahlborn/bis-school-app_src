@@ -1,0 +1,607 @@
+{
+  "files": [
+    "sg33/Big-Quest-Styleguide-8-Doku-R07.32.html",
+    "sg34/sg-de/Big-Quest-Styleguide-8-Doku-R07.32.html"
+  ],
+  "gitBlobs": [
+    "d60f7a4ba73431b3f72d06675e863c6cb633d236",
+    "60584559b1b31a22ffd01ddb60bf2d0831bc48b3"
+  ],
+  "clock": "2026-12-16T12:00:00Z",
+  "cases": {
+    "de-390-dark": {
+      "before": {
+        "key": "de-390-dark-vorher",
+        "errors": [],
+        "list": [
+          "Times Tables",
+          "Fractions",
+          "Area & Perimeter",
+          "Time Passes",
+          "Mass & Capacity"
+        ],
+        "initial": "false",
+        "initialImage": "qa34/sg-de/de-390-dark-vorher-initial.png",
+        "ax": "- button \"Rückgängig\"",
+        "measure": {
+          "width": 338,
+          "height": 114.375,
+          "display": "flex",
+          "button": {
+            "x": 14,
+            "y": 62.375,
+            "width": 107,
+            "height": 44
+          },
+          "right": 203,
+          "center": -27.188,
+          "lines": 2,
+          "gap": -295,
+          "textLeft": 0,
+          "textFits": true,
+          "text": "✓ Time Passes ist freigegeben und steht jetzt bei den offenen Quests von Mia.",
+          "buttonName": "Rückgängig"
+        },
+        "file": "qa34/sg-de/de-390-dark-vorher.png",
+        "tabsToUndo": 4,
+        "restored": "false"
+      },
+      "after": {
+        "key": "de-390-dark-nachher",
+        "errors": [],
+        "list": [
+          "Times Tables",
+          "Fractions",
+          "Area & Perimeter",
+          "Time Passes",
+          "Mass & Capacity"
+        ],
+        "initial": "false",
+        "initialImage": "qa34/sg-de/de-390-dark-nachher-initial.png",
+        "ax": "- button \"Rückgängig\"",
+        "measure": {
+          "width": 338,
+          "height": 108.75,
+          "display": "grid",
+          "button": {
+            "x": 217,
+            "y": 32.375,
+            "width": 107,
+            "height": 44
+          },
+          "right": 0,
+          "center": 0,
+          "lines": 4,
+          "gap": 43,
+          "textLeft": 0,
+          "textFits": true,
+          "text": "✓ Time Passes ist freigegeben und steht jetzt bei den offenen Quests von Mia.",
+          "buttonName": "Rückgängig"
+        },
+        "file": "qa34/sg-de/de-390-dark-nachher.png",
+        "tabsToUndo": 4,
+        "restored": "false"
+      }
+    },
+    "en-390-dark": {
+      "before": {
+        "key": "en-390-dark-vorher",
+        "errors": [],
+        "list": [
+          "Times Tables",
+          "Fractions",
+          "Area & Perimeter",
+          "Time Passes",
+          "Mass & Capacity"
+        ],
+        "initial": "false",
+        "initialImage": "qa34/sg-de/en-390-dark-vorher-initial.png",
+        "ax": "- button \"Undo\"",
+        "measure": {
+          "width": 338,
+          "height": 85.5625,
+          "display": "flex",
+          "button": {
+            "x": 260,
+            "y": 20.78125,
+            "width": 64,
+            "height": 44
+          },
+          "right": 0,
+          "center": 0,
+          "lines": 3,
+          "gap": 23,
+          "textLeft": 0,
+          "textFits": true,
+          "text": "✓ Time Passes is available and now appears with the open quests.",
+          "buttonName": "Undo"
+        },
+        "file": "qa34/sg-de/en-390-dark-vorher.png",
+        "tabsToUndo": 4,
+        "restored": "false"
+      },
+      "after": {
+        "key": "en-390-dark-nachher",
+        "errors": [],
+        "list": [
+          "Times Tables",
+          "Fractions",
+          "Area & Perimeter",
+          "Time Passes",
+          "Mass & Capacity"
+        ],
+        "initial": "false",
+        "initialImage": "qa34/sg-de/en-390-dark-nachher-initial.png",
+        "ax": "- button \"Undo\"",
+        "measure": {
+          "width": 338,
+          "height": 85.5625,
+          "display": "flex",
+          "button": {
+            "x": 260,
+            "y": 20.78125,
+            "width": 64,
+            "height": 44
+          },
+          "right": 0,
+          "center": 0,
+          "lines": 3,
+          "gap": 23,
+          "textLeft": 0,
+          "textFits": true,
+          "text": "✓ Time Passes is available and now appears with the open quests.",
+          "buttonName": "Undo"
+        },
+        "file": "qa34/sg-de/en-390-dark-nachher.png",
+        "tabsToUndo": 4,
+        "restored": "false"
+      }
+    },
+    "de-1024-dark": {
+      "before": {
+        "key": "de-1024-dark-vorher",
+        "errors": [],
+        "list": [
+          "Times Tables",
+          "Fractions",
+          "Area & Perimeter",
+          "Time Passes",
+          "Mass & Capacity"
+        ],
+        "initial": "false",
+        "initialImage": "qa34/sg-de/de-1024-dark-vorher-initial.png",
+        "ax": "- button \"Rückgängig\"",
+        "measure": {
+          "width": 956,
+          "height": 60,
+          "display": "flex",
+          "button": {
+            "x": 835,
+            "y": 8,
+            "width": 107,
+            "height": 44
+          },
+          "right": 0,
+          "center": 0,
+          "lines": 1,
+          "gap": 254,
+          "textLeft": 0,
+          "textFits": true,
+          "text": "✓ Time Passes ist freigegeben und steht jetzt bei den offenen Quests von Mia.",
+          "buttonName": "Rückgängig"
+        },
+        "file": "qa34/sg-de/de-1024-dark-vorher.png",
+        "tabsToUndo": 4,
+        "restored": "false"
+      },
+      "after": {
+        "key": "de-1024-dark-nachher",
+        "errors": [],
+        "list": [
+          "Times Tables",
+          "Fractions",
+          "Area & Perimeter",
+          "Time Passes",
+          "Mass & Capacity"
+        ],
+        "initial": "false",
+        "initialImage": "qa34/sg-de/de-1024-dark-nachher-initial.png",
+        "ax": "- button \"Rückgängig\"",
+        "measure": {
+          "width": 956,
+          "height": 60,
+          "display": "flex",
+          "button": {
+            "x": 835,
+            "y": 8,
+            "width": 107,
+            "height": 44
+          },
+          "right": 0,
+          "center": 0,
+          "lines": 1,
+          "gap": 254,
+          "textLeft": 0,
+          "textFits": true,
+          "text": "✓ Time Passes ist freigegeben und steht jetzt bei den offenen Quests von Mia.",
+          "buttonName": "Rückgängig"
+        },
+        "file": "qa34/sg-de/de-1024-dark-nachher.png",
+        "tabsToUndo": 4,
+        "restored": "false"
+      }
+    },
+    "en-1024-dark": {
+      "before": {
+        "key": "en-1024-dark-vorher",
+        "errors": [],
+        "list": [
+          "Times Tables",
+          "Fractions",
+          "Area & Perimeter",
+          "Time Passes",
+          "Mass & Capacity"
+        ],
+        "initial": "false",
+        "initialImage": "qa34/sg-de/en-1024-dark-vorher-initial.png",
+        "ax": "- button \"Undo\"",
+        "measure": {
+          "width": 956,
+          "height": 60,
+          "display": "flex",
+          "button": {
+            "x": 878,
+            "y": 8,
+            "width": 64,
+            "height": 44
+          },
+          "right": 0,
+          "center": 0,
+          "lines": 1,
+          "gap": 384,
+          "textLeft": 0,
+          "textFits": true,
+          "text": "✓ Time Passes is available and now appears with the open quests.",
+          "buttonName": "Undo"
+        },
+        "file": "qa34/sg-de/en-1024-dark-vorher.png",
+        "tabsToUndo": 4,
+        "restored": "false"
+      },
+      "after": {
+        "key": "en-1024-dark-nachher",
+        "errors": [],
+        "list": [
+          "Times Tables",
+          "Fractions",
+          "Area & Perimeter",
+          "Time Passes",
+          "Mass & Capacity"
+        ],
+        "initial": "false",
+        "initialImage": "qa34/sg-de/en-1024-dark-nachher-initial.png",
+        "ax": "- button \"Undo\"",
+        "measure": {
+          "width": 956,
+          "height": 60,
+          "display": "flex",
+          "button": {
+            "x": 878,
+            "y": 8,
+            "width": 64,
+            "height": 44
+          },
+          "right": 0,
+          "center": 0,
+          "lines": 1,
+          "gap": 384,
+          "textLeft": 0,
+          "textFits": true,
+          "text": "✓ Time Passes is available and now appears with the open quests.",
+          "buttonName": "Undo"
+        },
+        "file": "qa34/sg-de/en-1024-dark-nachher.png",
+        "tabsToUndo": 4,
+        "restored": "false"
+      }
+    },
+    "de-390-light": {
+      "before": {
+        "key": "de-390-light-vorher",
+        "errors": [],
+        "list": [
+          "Times Tables",
+          "Fractions",
+          "Area & Perimeter",
+          "Time Passes",
+          "Mass & Capacity"
+        ],
+        "initial": "false",
+        "initialImage": "qa34/sg-de/de-390-light-vorher-initial.png",
+        "ax": "- button \"Rückgängig\"",
+        "measure": {
+          "width": 338,
+          "height": 114.375,
+          "display": "flex",
+          "button": {
+            "x": 14,
+            "y": 62.375,
+            "width": 107,
+            "height": 44
+          },
+          "right": 203,
+          "center": -27.188,
+          "lines": 2,
+          "gap": -295,
+          "textLeft": 0,
+          "textFits": true,
+          "text": "✓ Time Passes ist freigegeben und steht jetzt bei den offenen Quests von Mia.",
+          "buttonName": "Rückgängig"
+        },
+        "file": "qa34/sg-de/de-390-light-vorher.png",
+        "tabsToUndo": 4,
+        "restored": "false"
+      },
+      "after": {
+        "key": "de-390-light-nachher",
+        "errors": [],
+        "list": [
+          "Times Tables",
+          "Fractions",
+          "Area & Perimeter",
+          "Time Passes",
+          "Mass & Capacity"
+        ],
+        "initial": "false",
+        "initialImage": "qa34/sg-de/de-390-light-nachher-initial.png",
+        "ax": "- button \"Rückgängig\"",
+        "measure": {
+          "width": 338,
+          "height": 108.75,
+          "display": "grid",
+          "button": {
+            "x": 217,
+            "y": 32.375,
+            "width": 107,
+            "height": 44
+          },
+          "right": 0,
+          "center": 0,
+          "lines": 4,
+          "gap": 43,
+          "textLeft": 0,
+          "textFits": true,
+          "text": "✓ Time Passes ist freigegeben und steht jetzt bei den offenen Quests von Mia.",
+          "buttonName": "Rückgängig"
+        },
+        "file": "qa34/sg-de/de-390-light-nachher.png",
+        "tabsToUndo": 4,
+        "restored": "false"
+      }
+    },
+    "en-390-light": {
+      "before": {
+        "key": "en-390-light-vorher",
+        "errors": [],
+        "list": [
+          "Times Tables",
+          "Fractions",
+          "Area & Perimeter",
+          "Time Passes",
+          "Mass & Capacity"
+        ],
+        "initial": "false",
+        "initialImage": "qa34/sg-de/en-390-light-vorher-initial.png",
+        "ax": "- button \"Undo\"",
+        "measure": {
+          "width": 338,
+          "height": 85.5625,
+          "display": "flex",
+          "button": {
+            "x": 260,
+            "y": 20.78125,
+            "width": 64,
+            "height": 44
+          },
+          "right": 0,
+          "center": 0,
+          "lines": 3,
+          "gap": 23,
+          "textLeft": 0,
+          "textFits": true,
+          "text": "✓ Time Passes is available and now appears with the open quests.",
+          "buttonName": "Undo"
+        },
+        "file": "qa34/sg-de/en-390-light-vorher.png",
+        "tabsToUndo": 4,
+        "restored": "false"
+      },
+      "after": {
+        "key": "en-390-light-nachher",
+        "errors": [],
+        "list": [
+          "Times Tables",
+          "Fractions",
+          "Area & Perimeter",
+          "Time Passes",
+          "Mass & Capacity"
+        ],
+        "initial": "false",
+        "initialImage": "qa34/sg-de/en-390-light-nachher-initial.png",
+        "ax": "- button \"Undo\"",
+        "measure": {
+          "width": 338,
+          "height": 85.5625,
+          "display": "flex",
+          "button": {
+            "x": 260,
+            "y": 20.78125,
+            "width": 64,
+            "height": 44
+          },
+          "right": 0,
+          "center": 0,
+          "lines": 3,
+          "gap": 23,
+          "textLeft": 0,
+          "textFits": true,
+          "text": "✓ Time Passes is available and now appears with the open quests.",
+          "buttonName": "Undo"
+        },
+        "file": "qa34/sg-de/en-390-light-nachher.png",
+        "tabsToUndo": 4,
+        "restored": "false"
+      }
+    },
+    "de-1024-light": {
+      "before": {
+        "key": "de-1024-light-vorher",
+        "errors": [],
+        "list": [
+          "Times Tables",
+          "Fractions",
+          "Area & Perimeter",
+          "Time Passes",
+          "Mass & Capacity"
+        ],
+        "initial": "false",
+        "initialImage": "qa34/sg-de/de-1024-light-vorher-initial.png",
+        "ax": "- button \"Rückgängig\"",
+        "measure": {
+          "width": 956,
+          "height": 60,
+          "display": "flex",
+          "button": {
+            "x": 835,
+            "y": 8,
+            "width": 107,
+            "height": 44
+          },
+          "right": 0,
+          "center": 0,
+          "lines": 1,
+          "gap": 254,
+          "textLeft": 0,
+          "textFits": true,
+          "text": "✓ Time Passes ist freigegeben und steht jetzt bei den offenen Quests von Mia.",
+          "buttonName": "Rückgängig"
+        },
+        "file": "qa34/sg-de/de-1024-light-vorher.png",
+        "tabsToUndo": 4,
+        "restored": "false"
+      },
+      "after": {
+        "key": "de-1024-light-nachher",
+        "errors": [],
+        "list": [
+          "Times Tables",
+          "Fractions",
+          "Area & Perimeter",
+          "Time Passes",
+          "Mass & Capacity"
+        ],
+        "initial": "false",
+        "initialImage": "qa34/sg-de/de-1024-light-nachher-initial.png",
+        "ax": "- button \"Rückgängig\"",
+        "measure": {
+          "width": 956,
+          "height": 60,
+          "display": "flex",
+          "button": {
+            "x": 835,
+            "y": 8,
+            "width": 107,
+            "height": 44
+          },
+          "right": 0,
+          "center": 0,
+          "lines": 1,
+          "gap": 254,
+          "textLeft": 0,
+          "textFits": true,
+          "text": "✓ Time Passes ist freigegeben und steht jetzt bei den offenen Quests von Mia.",
+          "buttonName": "Rückgängig"
+        },
+        "file": "qa34/sg-de/de-1024-light-nachher.png",
+        "tabsToUndo": 4,
+        "restored": "false"
+      }
+    },
+    "en-1024-light": {
+      "before": {
+        "key": "en-1024-light-vorher",
+        "errors": [],
+        "list": [
+          "Times Tables",
+          "Fractions",
+          "Area & Perimeter",
+          "Time Passes",
+          "Mass & Capacity"
+        ],
+        "initial": "false",
+        "initialImage": "qa34/sg-de/en-1024-light-vorher-initial.png",
+        "ax": "- button \"Undo\"",
+        "measure": {
+          "width": 956,
+          "height": 60,
+          "display": "flex",
+          "button": {
+            "x": 878,
+            "y": 8,
+            "width": 64,
+            "height": 44
+          },
+          "right": 0,
+          "center": 0,
+          "lines": 1,
+          "gap": 384,
+          "textLeft": 0,
+          "textFits": true,
+          "text": "✓ Time Passes is available and now appears with the open quests.",
+          "buttonName": "Undo"
+        },
+        "file": "qa34/sg-de/en-1024-light-vorher.png",
+        "tabsToUndo": 4,
+        "restored": "false"
+      },
+      "after": {
+        "key": "en-1024-light-nachher",
+        "errors": [],
+        "list": [
+          "Times Tables",
+          "Fractions",
+          "Area & Perimeter",
+          "Time Passes",
+          "Mass & Capacity"
+        ],
+        "initial": "false",
+        "initialImage": "qa34/sg-de/en-1024-light-nachher-initial.png",
+        "ax": "- button \"Undo\"",
+        "measure": {
+          "width": 956,
+          "height": 60,
+          "display": "flex",
+          "button": {
+            "x": 878,
+            "y": 8,
+            "width": 64,
+            "height": 44
+          },
+          "right": 0,
+          "center": 0,
+          "lines": 1,
+          "gap": 384,
+          "textLeft": 0,
+          "textFits": true,
+          "text": "✓ Time Passes is available and now appears with the open quests.",
+          "buttonName": "Undo"
+        },
+        "file": "qa34/sg-de/en-1024-light-nachher.png",
+        "tabsToUndo": 4,
+        "restored": "false"
+      }
+    }
+  },
+  "errors": [],
+  "browser": "153.0.8010.0"
+}

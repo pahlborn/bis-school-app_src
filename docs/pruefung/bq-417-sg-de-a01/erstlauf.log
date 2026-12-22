@@ -1,0 +1,96 @@
+de-390-dark AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(!a.error&&!b.error)
+
+    at file:///workspace/scratch/6674608d8134/qa34/sg-de.mjs:105:14 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+en-390-dark AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(!a.error&&!b.error)
+
+    at file:///workspace/scratch/6674608d8134/qa34/sg-de.mjs:105:14 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+de-1024-dark AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(!a.error&&!b.error)
+
+    at file:///workspace/scratch/6674608d8134/qa34/sg-de.mjs:105:14 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+en-1024-dark AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(!a.error&&!b.error)
+
+    at file:///workspace/scratch/6674608d8134/qa34/sg-de.mjs:105:14 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+de-390-light AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(!a.error&&!b.error)
+
+    at file:///workspace/scratch/6674608d8134/qa34/sg-de.mjs:105:14 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+en-390-light AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(!a.error&&!b.error)
+
+    at file:///workspace/scratch/6674608d8134/qa34/sg-de.mjs:105:14 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+de-1024-light AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(!a.error&&!b.error)
+
+    at file:///workspace/scratch/6674608d8134/qa34/sg-de.mjs:105:14 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+en-1024-light AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(!a.error&&!b.error)
+
+    at file:///workspace/scratch/6674608d8134/qa34/sg-de.mjs:105:14 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
