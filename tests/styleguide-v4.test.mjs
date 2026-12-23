@@ -118,12 +118,25 @@ test('V4 actual adapter preserves authored variants, independent checks and nati
  const helpCard=p.locator('#pQuickAnswers');
  for(const theme of['light','dark']){await p.emulateMedia({colorScheme:theme});await p.waitForFunction(t=>document.documentElement.dataset.theme===t,theme);const canonical=await reference(f,theme,'<details class="bq-card bq-card-disclosure" open><summary><h2>Quick answers</h2></summary><div>Content</div></details>');assert.deepEqual(await paint(helpCard,['paddingTop','paddingBottom','borderRadius','boxShadow']),await paint(canonical.locator('details'),['paddingTop','paddingBottom','borderRadius','boxShadow']));assert.deepEqual(await paint(helpCard.locator(':scope > summary'),['paddingTop','paddingBottom']),{paddingTop:'0px',paddingBottom:'0px'});await canonical.close();}
  await capture(p,'p3-mapping-open');
- assert.equal(await p.locator('#pLearnMore').evaluate(e=>e.tagName),'SECTION');assert.equal(await p.locator('#pLearnMore .bq-guide-tile').count(),4);await capture(p,'p3-more-topics');
+ // VIS-003 · the catalogue deep link opens Quick answers only.
+ const chapters=p.locator('#pLearnMore'),tiles=chapters.locator('.bq-guide-tile');
+ assert.deepEqual(await chapters.evaluate(e=>[e.tagName,e.open]),['DETAILS',false]);
+ assert.deepEqual(await tiles.evaluateAll(xs=>xs.map(e=>e.dataset.parentManual)),['practice-focus','rewards','evaluations','data']);
+ assert.deepEqual(await tiles.evaluateAll(xs=>xs.map(e=>e.checkVisibility())),[false,false,false,false]);
+ await chapters.locator(':scope > summary').click();
+ assert.deepEqual(await tiles.evaluateAll(xs=>xs.map(e=>e.checkVisibility())),[true,true,true,true]);
+ await capture(p,'p3-more-topics');
  await elternMenueAktion(p,'#pSettings');await p.locator('[data-settings-page="child"]').waitFor();assert.ok(await p.locator('.e8 > section:last-child [data-kloesch]').isVisible());assert.equal(await p.locator('#kKindAnlegen').count(),0);assert.equal(await p.locator('[data-focused-setting]').count(),0);assert.equal(await p.locator('#pSetBack').evaluate(e=>e.tagName),'A');await capture(p,'p6-settings');await elternSeite(p,'settings');await expand(p,'.pprofile-edit');await capture(p,'p8-profile-open');
  await elternSeite(p,'backup');await p.locator('#pRestoreFile').setInputFiles({name:'synthetic-invalid.json',mimeType:'application/json',buffer:Buffer.from('{}')});await p.waitForFunction(()=>{
     const msg=document.querySelector('#pBackupMsg');
-    return msg?.dataset.backupError==='BQ-5001' && !!msg.innerText.trim() && !/BQ-\d{4}/.test(msg.innerText);
-  });assert.equal(await p.locator('#pBackupMsg').evaluate(e=>getComputedStyle(e).fontSize),'16px');await capture(p,'p11-invalid-restore');
+    return !!msg?.dataset.backupError;
+  });
+ // VIS-040 · fail on the first reported error, including a code hidden in metadata.
+ const message=p.locator('#pBackupMsg');
+ assert.ok(await message.isVisible());
+ assert.equal(await message.getAttribute('data-backup-error'),'BQ-5001');
+ assert.equal(await message.innerText(),'BQ-5001 · Das ist keine Sicherung von Big Quest.');
+ assert.equal(await message.evaluate(e=>getComputedStyle(e).fontSize),'16px');await capture(p,'p11-invalid-restore');
  await elternSeite(p,'aboutapp');assert.equal(await p.locator('#pAboutBack').evaluate(e=>e.tagName),'BUTTON','exact About-back consumer remains a button');
  await elternSeite(p,'grants');await p.locator('[data-grant-form]').click();const required=p.locator('[data-native-check=pGrantLearn]');assert.equal(await required.isDisabled(),true);assert.equal(await required.getAttribute('aria-checked'),'true');assert.equal((await paint(required)).boxShadow,'none');await capture(p,'p10-grants-disabled-check');
  await elternSeite(p,'family');assert.equal(await p.locator('[data-e8="mitglieder"]').count(),1);await capture(p,'p7-family');await p.locator('#kElternEinladen').click();await p.locator('#kElternLogin').fill('synthetic-v4-invite');await p.locator('#kElternGo').click();await p.locator('#kQrFertig').click();await p.locator('[data-e8="offen"]').click();assert.equal(await p.locator('.bq-table-row [data-kzurueck]').count(),1);await capture(p,'p7-pending-invitation');
