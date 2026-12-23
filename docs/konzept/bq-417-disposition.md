@@ -2,6 +2,12 @@
 
 **22.12.2026 · Atlas0-BQ · Teil des [V1-Backlogs #473](https://github.com/pahlborn/bis-school-app_src/pull/473) · [Zur Arbeitsübersicht](backlog-v1.md)**
 
+**23.12.2026 · R51 · Anwenderhandbuch in Entwicklung** · [Entscheidung von Peter](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7986401759) · Die zwölf zusätzlichen Verweise am Kapitelende werden in [Paket 5](backlog-v1.md#paket-5-englisch-und-handbuch) gemeinsam entfernt. Die Umsetzung steht aus. Quick Answers, Kapitelwahl, Inhaltsverzeichnis und „Zurück“ bleiben erhalten. Für Build 417 ergibt sich daraus kein weiterer Änderungsauftrag.
+
+**Stand der 64 V1-Positionen** · 62 im jeweiligen Entwurf unabhängig bestätigt, 004 entfallen, [017 teilweise bestätigt](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7986131427). Die Zuordnung des konkreten Zieltexts zur Schulevaluation ist offen. Die Statusanzeige ist entschieden. 008 bleibt in V2. 020, 028, 031 und 057 bleiben vertagt. Keine Integration oder Auslieferung.
+
+### Vorheriger Stand R50
+
 **23.12.2026 · R50 · 017 teilweise bestätigt · Statusanzeige angenommen** · [Entscheidung](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7986131427) · [Auftrag](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7985810693) · [R49](https://github.com/pahlborn/bis-school-app_src/blob/e15b38bacec3e098593833d8e2249d51d9b56880/docs/konzept/bq-417-disposition.md)
 
 **[017 · Lernzieltext](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7985810693)** · Peter hat die Anzeige bei fehlender eindeutiger Zuordnung bestätigt. Wenn das Lernziel mit seinem konkreten Text eindeutig für das betreffende Kind und Thema vorliegt, gilt der tatsächliche Inhalt. Ist nur der Status belegt, wird ausschließlich dieser angezeigt. Keine Übernahme der allgemeinen Standardbeschreibung und kein fest eingebauter Ziffernwert-Satz. Kein Lernziel bleibt ohne Lernzielanzeige. Die [Regeln aus F-022](https://github.com/pahlborn/bis-school-app_src/issues/477#issuecomment-7839489211) für Berechnung und Bestätigung bleiben unverändert.
@@ -473,7 +479,7 @@ Für die vier vertagten IDs keine Umsetzung einplanen und keine Empfehlungen aus
 
 ## Klärungen vor einer Umsetzung
 
-**Geltender Stand R50** · [017 · Statusanzeige angenommen](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7986131427). Die konkrete Zuordnung zu einem deutsch- und englischsprachigen Zieltext ist weiter offen. 004 entfällt, 005 im Entwurf bestätigt, 022 separat dokumentiert. Die [Sprachregel aus R38](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7952416556) gilt weiterhin.
+**Geltender Stand R51** · [Anwenderhandbuch](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7986401759) · zwölf zusätzliche Verweise in [Paket 5](backlog-v1.md#paket-5-englisch-und-handbuch) entfernen. Quick Answers und Kapitelbedienung bleiben erhalten. [017 · Statusanzeige angenommen](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7986131427). Die konkrete Zuordnung zu einem deutsch- und englischsprachigen Zieltext ist weiter offen. 004 entfällt, 005 im Entwurf bestätigt, 022 separat dokumentiert. Die [Sprachregel aus R38](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7952416556) gilt weiterhin.
 
 ## Nachweise zu den Einzelpositionen
 
@@ -971,6 +977,8 @@ Die Aktionen im Rücknahmedialog bei 390 px untereinander anordnen.
 ## P06
 
 ### Hilfe, Handbuch und Konzept
+
+**[R51](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7986401759)** · Die zwölf zusätzlichen Verweise sind abschließend [Paket 5](backlog-v1.md#paket-5-englisch-und-handbuch) zugeordnet. 004 entfällt. 005 ist im Entwurf entfernt. 022 bleibt für die Bedienung des Handbuchs gültig. Die folgenden Originalvorgaben sind historische Belege.
 
 **Atlas1-BQ** · 5 App-Positionen. **Atlas-4-Worker-BQ** · 3 Vorlagenpositionen. **Atlas-4-Test-BQ** · unabhängige Prüfung aller 8 Positionen.
 
