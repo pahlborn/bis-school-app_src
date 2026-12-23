@@ -2,6 +2,7 @@
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import assert from 'node:assert/strict';
+import {withoutI04,invertI04Functions} from './bq-417-i04-inversen.mjs';
 import pin from './fixtures/bq-417-i03.json' with {type:'json'};
 
 const sha=s=>createHash('sha256').update(s).digest('hex');
@@ -39,6 +40,7 @@ export function restore417(source){
 }
 
 export function without417(file,source){
+  source=withoutI04(file,source);
   // VIS-060 · only a 401 has this extra device-access reason. Keep the
   // generic access error, surrounding transport and all other codes pinned.
   if(file==='src/module/github.mjs'&&sha(source)==='f8a8825f7e67c4262790dfbd35129b8f9bcf1a1d66f265e988373b83eb797805'){
@@ -51,6 +53,7 @@ export function without417(file,source){
 }
 
 export function invert417Functions(actual){
+  actual=invertI04Functions(actual);
   const result={...actual};
   for(const [name,[range,digest]] of Object.entries(pin.functions)){
     if(typeof actual[name]!=='string'||sha(actual[name])!==digest)continue;
