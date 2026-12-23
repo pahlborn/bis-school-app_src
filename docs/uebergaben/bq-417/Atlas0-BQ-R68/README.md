@@ -4,7 +4,7 @@
 
 > **Dein erster Auftrag** ist die Übernahme der laufenden Steuerung. Kläre anhand der jüngsten GitHub-Einträge, welcher gemeinsame Quellstand für die unabhängige Abnahme bereitsteht. Lege Peter genau den noch erforderlichen nächsten Auftrag kopierbar vor. Peter startet die eigenständigen Chats. Diese Übergabe startet weder Agenten noch Prüfungen.
 
-[Erste Schritte](#1-einstieg) · [Produkt](#2-produktziel) · [Stand](#3-was-ist-ausgeliefert) · [Weiterarbeit](#4-der-weg-zur-nächsten-testfassung) · [Rollen](#5-zuständigkeiten) · [Technik](#6-technisches-umfeld) · [Backlog](#7-die-acht-initiativen) · [Entscheidungen](#8-bereits-entschieden) · [Steuerung](#9-arbeitsweise) · [Quellen](#10-quellen-und-nachweise)
+[Erste Schritte](#1-einstieg) · [Produkt](#2-produktziel) · [Stand](#3-was-ist-ausgeliefert) · [Weiterarbeit](#4-der-weg-zur-nächsten-test-fassung) · [Rollen](#5-zuständigkeiten) · [Technik](#6-technisches-umfeld) · [Backlog](#7-die-acht-initiativen) · [Entscheidungen](#8-bereits-entschieden) · [Steuerung](#9-arbeitsweise) · [Quellen](#10-quellen-und-nachweise)
 
 **Zum Weiterarbeiten** · [Kopierbarer Startauftrag](Startauftrag.md) · [Führender Status #473](https://github.com/pahlborn/bis-school-app_src/pull/473) · [V1-Backlog zum Übergabestand](../../../konzept/backlog-v1.md) · [Einzelregister mit Entscheidungen und Bildbelegen](../../../konzept/bq-417-disposition.md) · [Geprüfte Übergabekette](Nachweise.md) · [Vorbereitete Fortsetzung von A09](A09-Fortsetzung-Entwurf.md)
 
