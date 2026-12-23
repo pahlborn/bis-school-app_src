@@ -1,6 +1,6 @@
 # Big Quest · Konsolidierter Backlog und V1
 
-Stand 23.12.2026 · Atlas0-BQ · R50 · 8 Initiativen · 30 Epics · 21 nummerierte Styleguide-Seiten und weitere Wege.
+Stand 23.12.2026 · Atlas0-BQ · R51 · 8 Initiativen · 30 Epics · 21 nummerierte Styleguide-Seiten und weitere Wege.
 
 ## Verbindliche Grundlage und Auftrag von Atlas0-BQ
 
@@ -17,6 +17,12 @@ Stand 23.12.2026 · Atlas0-BQ · R50 · 8 Initiativen · 30 Epics · 21 nummerie
 Der genaue Leistungsumfang von V1 ist offen. Die Webversion einschließlich Paket 4 ist die bisherige Arbeitsbasis für den ersten Piloten. Dieser Zwischenstand legt den Umfang von V1 nicht fest. Interner und externer TestFlight sowie App Store sind gesondert ausgewiesen. Offene Umfangsfragen sind keine Entwicklungsfreigaben. [Fahrplan](https://github.com/pahlborn/bis-school-app_src/blob/793b95c5291056023b617595c33992253082731e/docs/konzept/fahrplan.md) · [Backlog R04](https://github.com/pahlborn/bis-school-app_src/blob/a53a87970b83823be88b6f9bf255c033a8c36d72/docs/konzept/backlog-v1.md)
 
 ## Disposition der Elternprüfung für Build 417
+
+**23.12.2026 · R51 · Anwenderhandbuch in Entwicklung** · [Entscheidung von Peter](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7986401759) · Die zwölf zusätzlichen Verweise am Kapitelende werden in [Paket 5](#paket-5-englisch-und-handbuch) gemeinsam entfernt. Die Umsetzung steht aus. Quick Answers, Kapitelwahl, Inhaltsverzeichnis und „Zurück“ bleiben erhalten. Für Build 417 ergibt sich daraus kein weiterer Änderungsauftrag.
+
+**Stand der 64 V1-Positionen** · 62 im jeweiligen Entwurf unabhängig bestätigt, 004 entfallen, [017 teilweise bestätigt](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7986131427). Die Zuordnung des konkreten Zieltexts zur Schulevaluation ist offen. Die Statusanzeige ist entschieden. 008 bleibt in V2. 020, 028, 031 und 057 bleiben vertagt. Keine Integration oder Auslieferung.
+
+### Vorheriger Stand R50
 
 **23.12.2026 · R50 · 017 teilweise bestätigt · Statusanzeige angenommen** · [Entscheidung](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7986131427) · [Auftrag](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7985810693) · [R49](https://github.com/pahlborn/bis-school-app_src/blob/e15b38bacec3e098593833d8e2249d51d9b56880/docs/konzept/bq-417-disposition.md)
 
@@ -525,7 +531,7 @@ IDs folgen [#459](https://github.com/pahlborn/bis-school-app_src/issues/459) · 
 | Epic · Kapitel | Zweck und Stand | Für V1 offen | Zuständig · Belege |
 |---|---|---|---|
 | **BQ-PI07-E01 · Navigation** · 1, 3, 6, 7, 20, 21 | Menü, Rollenansicht, Kindwechsel, Rückwege und Klappverhalten. Grundnavigation auf TEST. D-US03 und Pisolala gestalterisch entschieden. [Z01](https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7864966935) als Dokumentation in #501 angenommen. Nach abgelehntem [G02/A02](https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7851810232) ist [G03 auf #499](https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7864997992) bestanden. D06-01–04 im belegten Umfang angenommen. | **Teilabnahme** · 004/005, Menü, Geräte- und Hilfewege sowie benachbarte und verschachtelte Klappbereiche im dokumentierten Umfang angenommen. Auf TEST 417 ausgeliefert. Weitere Rollen, Eingaben, reale Geräte und Varianten im bestehenden Plan #483 fortführen. [Teilentscheidung Elternnavigation](https://github.com/pahlborn/bis-school-app_src/issues/483#issuecomment-7866399140). **Build 417** · [P01](bq-417-disposition.md#p01) · [P03](bq-417-disposition.md#p03) · [P04](bq-417-disposition.md#p04) · [P06](bq-417-disposition.md#p06) · [417 · R46 · 068, 021, 058, 003, 022](bq-417-disposition.md#nachweise-zu-den-einzelpositionen) · [Handbuch](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7961518289) · 022 ist als Kapitelbedienung separat dokumentiert. Keine Änderung an der Navigation. | ENT → QA · [Entscheidung](https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7865096498) · [I02](https://github.com/pahlborn/bis-school-app_src/issues/477#issuecomment-7865184193) · [Ziel](https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7850844007) · [#483](https://github.com/pahlborn/bis-school-app_src/issues/483) |
-| **BQ-PI07-E02 · Hilfe und Handbuch** · 3, 19, Handbuch | Erste Schritte, FAQ, Meldungshilfe, Anwenderhandbuch. Lernziel-FAQ und Handbuch DE/US im geprüften Umfang akzeptiert. [D-06-Hilfe](https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7865096498) DE/US für BQ-2002–2007 im belegten Umfang angenommen. Folgetab BQ-2004 in U03 bestätigt. Geänderte Hilfen auf TEST 417. E02-Zielentwurf dokumentiert. | **Teilabnahme** · Gerätehilfe, Pisolala, Namen der Info-Tasten, BQ-2004 und Handbuch DE/US abgeglichen. In Kapitel 19 sind Hilfe und Rückweg für einzelne und kombinierte Gründe einschließlich 002 belegt. Varianten der Hilfestufen 3.5/3.6/3.19 und Prüfkriterium Nr. 197 bei der nächsten Bearbeitung berücksichtigen. Paket 5 vor externen Familien. [U03 A03](https://github.com/pahlborn/bis-school-app_src/issues/495#issuecomment-7866448523) · [Teilentscheidung Elternnavigation](https://github.com/pahlborn/bis-school-app_src/issues/483#issuecomment-7866399140). **Build 417** · [P04](bq-417-disposition.md#p04) · [P06](bq-417-disposition.md#p06) · [P07](bq-417-disposition.md#p07) · [417 · R50 · 040, 041, 042, 060, 063, 058, 059, 061, 064, 003, 004, 005, 022, 002, 044](bq-417-disposition.md#nachweise-zu-den-einzelpositionen) · **417** · 004 entfällt. [005 · A06 bestätigt](https://github.com/pahlborn/bis-school-app_src/blob/0eae15ebb0be1aa0857b24ae231e65a2163f9b62/docs/uebergaben/bq-417/A06/README.md). 022 unverändert. [Zwölf Verweise](https://github.com/pahlborn/bis-school-app_src/blob/5970cf6bbed50c76b71ac78ceb75522083cb5ad0/index.html#L7945-L8095) zur Entscheidung vorgelegt. | PL → ENT + QA · [Teilabnahme](https://github.com/pahlborn/bis-school-app_src/issues/477#issuecomment-7863950227) · [BUG-002](https://github.com/pahlborn/bis-school-app_src/issues/495#issuecomment-7851286556) · [#483](https://github.com/pahlborn/bis-school-app_src/issues/483) · [Zielentwurf](https://github.com/pahlborn/bis-school-app_src/blob/bab4dd58e0b95371cc9b6c62252e0dc566e3abb7/docs/styleguide/stand-8/PI-04-Learning-Goals-R01.md) |
+| **BQ-PI07-E02 · Hilfe und Handbuch** · 3, 19, Handbuch | Erste Schritte, FAQ, Meldungshilfe, Anwenderhandbuch. Lernziel-FAQ und Handbuch DE/US im geprüften Umfang akzeptiert. [D-06-Hilfe](https://github.com/pahlborn/bis-school-app_src/issues/456#issuecomment-7865096498) DE/US für BQ-2002–2007 im belegten Umfang angenommen. Folgetab BQ-2004 in U03 bestätigt. Geänderte Hilfen auf TEST 417. E02-Zielentwurf dokumentiert. | **Teilabnahme** · Gerätehilfe, Pisolala, Namen der Info-Tasten, BQ-2004 und Handbuch DE/US abgeglichen. In Kapitel 19 sind Hilfe und Rückweg für einzelne und kombinierte Gründe einschließlich 002 belegt. Varianten der Hilfestufen 3.5/3.6/3.19 und Prüfkriterium Nr. 197 bei der nächsten Bearbeitung berücksichtigen. [Paket 5](#paket-5-englisch-und-handbuch) vor externen Familien. Anwenderhandbuch in Entwicklung. [U03 A03](https://github.com/pahlborn/bis-school-app_src/issues/495#issuecomment-7866448523) · [Teilentscheidung Elternnavigation](https://github.com/pahlborn/bis-school-app_src/issues/483#issuecomment-7866399140). **Build 417** · [P04](bq-417-disposition.md#p04) · [P06](bq-417-disposition.md#p06) · [P07](bq-417-disposition.md#p07) · [417 · R51 · 040, 041, 042, 060, 063, 058, 059, 061, 064, 003, 004, 005, 022, 002, 044](bq-417-disposition.md#nachweise-zu-den-einzelpositionen) · **417** · 004 entfällt. [005 · A06 bestätigt](https://github.com/pahlborn/bis-school-app_src/blob/0eae15ebb0be1aa0857b24ae231e65a2163f9b62/docs/uebergaben/bq-417/A06/README.md). 022 unverändert. [Entschieden R51](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7986401759) · zwölf zusätzliche Verweise im Handbuch in [Paket 5](#paket-5-englisch-und-handbuch) entfernen. Quick Answers und Handbuchnavigation bleiben erhalten. | PL → ENT + QA · [Teilabnahme](https://github.com/pahlborn/bis-school-app_src/issues/477#issuecomment-7863950227) · [BUG-002](https://github.com/pahlborn/bis-school-app_src/issues/495#issuecomment-7851286556) · [#483](https://github.com/pahlborn/bis-school-app_src/issues/483) · [Zielentwurf](https://github.com/pahlborn/bis-school-app_src/blob/bab4dd58e0b95371cc9b6c62252e0dc566e3abb7/docs/styleguide/stand-8/PI-04-Learning-Goals-R01.md) |
 | **BQ-PI07-E03 · Konzept und Produktinformation** · 16, 17 | Das Konzept von Big Quest, Über Big Quest und Versionsinformationen. Paket 2 mit #315 auf TEST. Konzept, Quellen und Produktinformation vorhanden. | **Bestand** · Nur geänderte Namen, Regeln und Quellen mit der gemeinsamen Fassung abgleichen. Fachliche Schlussdurchsicht vor externen Familien. **Build 417** · [P06](bq-417-disposition.md#p06) · [417 · R37 · 006, 007, 023, 065](bq-417-disposition.md#nachweise-zu-den-einzelpositionen) | PL · [#315](https://github.com/pahlborn/bis-school-app_src/pull/315) · [Fahrplan](https://github.com/pahlborn/bis-school-app_src/blob/793b95c5291056023b617595c33992253082731e/docs/konzept/fahrplan.md) |
 
 ### 8 · Betrieb und Daten
@@ -574,13 +580,55 @@ I02-RA-01 bleibt gesondert. Die bedingt vorgemerkte 007 ist nicht als Produktfeh
 | Lernlabor | Oxford PYP 3 und Ontario Grade 3 bilden das Jahresziel. Die früheren Muster und Prüfungen sind in R04 dokumentiert. Aktueller Entwurf #491 nach #484 und Prüfung #487. |
 | Dokumentationszweige | [R07.31](https://github.com/pahlborn/bis-school-app_src/blob/83d1a7b9b1f79a6d044041b428943847f72f8f6f/docs/styleguide/stand-8/Big-Quest-Styleguide-8-Doku-R07.31.html) in #460 ist die gemeinsame Dokumentationsreferenz mit Z01 und V02-N04. Frühere Vergleiche behalten ihren jeweiligen Prüfstand. |
 
+<a id="paket-5-englisch-und-handbuch"></a>
+
+### Paket 5 · Englisch und Handbuch · BQ-PI07-E02
+
+[Entscheidung R51](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7986401759) · **Für Paket 5 eingeplant. Umsetzung offen.**
+
+**Entscheidung von Peter · 23.12.2026** · Das Anwenderhandbuch ist in Entwicklung. Die bereits geprüften Inhalte in Deutsch und US-Englisch sind eine Teilabnahme. Bei der Fertigstellung in [Paket 5 „Englisch und Handbuch“](fahrplan.md#L82) vor dem [externen TestFlight](fahrplan.md#L68) sind die zwölf zusätzlichen Verweise am Ende der fünf Handbuchkapitel gebündelt aus beiden Sprachfassungen zu entfernen. Die Entscheidung ist getroffen. Die Umsetzung in Paket 5 steht aus.
+
+**Umfang** · [Zwölf Verweise im App-Entwurf](https://github.com/pahlborn/bis-school-app_src/blob/c7d1698ef92605eae358f5561fc3024f4846a5ec/index.html#L7930-L8097). Je nach Berechtigung und verfügbaren Funktionen sieht eine Person nur einen Teil davon. Die Nummern ordnen die Verweise diesem gemeinsamen Auftrag zu.
+
+| Nr. | Handbuchkapitel | Deutsch | US-Englisch |
+| --- | --- | --- | --- |
+| 1 | Steuerung und Übungsstand | Evaluations & Aufgabensteuerung | Evaluations & Practice Settings |
+| 2 | Steuerung und Übungsstand | Wie kann ich mein Kind unterstützen? | How can I support my child? |
+| 3 | Steuerung und Übungsstand | Wie Learning goals funktionieren | How Learning goals work |
+| 4 | Belohnungen | Wie Belohnungen funktionieren | How rewards work |
+| 5 | Belohnungen | Den Übungsstand verstehen | Understanding practice status |
+| 6 | Evaluations | Alle Evaluations | All evaluations |
+| 7 | Evaluations | Zuordnung der Standards zu Quests | How standards map to quests |
+| 8 | Daten und Sicherheit | Mein Profil öffnen | Open my profile |
+| 9 | Daten und Sicherheit | Sicherung und Daten | Backup and data |
+| 10 | Daten und Sicherheit | Zugriff und Freigaben | Access and grants |
+| 11 | Daten und Sicherheit | Datenschutz | Privacy |
+| 12 | Tagesfrage | Zur Tagesfrage | Go to the daily question |
+
+**Abgrenzung** · Quick Answers („Kurz beantwortet“), die übrige Hilfe, die verlinkten Zielseiten und deren Funktionen bleiben unverändert. Kapitelwahl, Inhaltsverzeichnis und „Zurück“ bleiben gemäß [022](https://github.com/pahlborn/bis-school-app_src/blob/a1d1e452dbb1df3f428e4c1262d9a7103140a448/docs/konzept/bq-417-disposition.md#L1023-L1027) erhalten. Der zusätzliche Querverweis „Den Übungsstand verstehen“ innerhalb des Kapitels Belohnungen gehört zu den zwölf. Der Entfall von 004 und die bestätigte Entfernung von „Abzeichen ansehen“ aus 005 gelten weiter. Keine neue Entscheidung oder gesonderte Umsetzung im Paket zu Build 417.
+
+**Abnahme in Paket 5** · Atlas0-BQ führt die Aufgabe unter BQ-PI07-E02. Den [gemeinsamen Abgleich mit dem Konzept](handbuch-notizen.md#L135-L136) und die [Vorgaben für das vollständige Handbuch](handbuch-notizen.md#L147-L155) beibehalten. Die unabhängige Prüfung belegt an den fünf Kapiteln in beiden Sprachen, dass alle zwölf zusätzlichen Verweise entfallen sind und die vereinbarte Navigation sowie Quick Answers erhalten bleiben. Die vorhandenen Nachweise zu 004, 005 und 022 bleiben als frühere Stände erhalten.
+
+```text
+Verbindlich für sämtliche Folgeaufträge:
+- Exakte Umsetzung der dokumentierten Einzelvorgaben.
+- Keine eigenständigen Interpretationen oder Optimierungen.
+- Keinerlei ungenehmigte Abweichungen.
+- Bei Unklarheiten vor Umsetzung Rückfrage an Peter.
+- Unabhängige Prüfung mit Vorher-/Nachher-Bildvergleich je ID.
+- Vollständige Nachverfolgbarkeit im GitHub-Backlog.
+
+Diese Vorgaben unverändert an alle beteiligten Agenten
+und Subagenten weitergeben.
+```
+
 ## Stufen und zurückgestellte Arbeit
 
 | Zeitpunkt laut Projektplanung | Inhalt |
 |---|---|
 | Vor dem ersten Familientest mit Kindern | Anwenderabnahme und dokumentierte Wiederherstellung aus einer echten älteren Sicherung einschließlich Lernfortschritt. |
 | Interner TestFlight-Stand | Paket 6. A9 und A13 in der Prüfliste. Der Fahrplan zieht A2 und A3 für das lokale App-Paket und Updates bereits hier vor, die ältere Prüfliste nennt extern. Diese Differenz bei der Terminierung klären. |
-| Vor externen Familien | Paket 5, fachliche Durchsicht und Datenschutz. A1, A5, A6, A8, A14, A17 einschließlich Elternschutz, Toddle, KI und Rollenbestätigung. A10–A12 als Bestand erneut prüfen. |
+| Vor externen Familien | [Paket 5](#paket-5-englisch-und-handbuch) · Englisch und Handbuch, fachliche Durchsicht und Datenschutz. A1, A5, A6, A8, A14, A17 einschließlich Elternschutz, Toddle, KI und Rollenbestätigung. A10–A12 als Bestand erneut prüfen. |
 | App Store | A4 Speicher, A7 Marken, A15 freiwillige Beiträge, A16 bisherige Produktentscheidung zur Kostenfreiheit. Vor Umsetzung die geltenden Anforderungen neu prüfen. |
 
 **Spätestens V2 · PI 08 · [BQ-QA-001](https://github.com/pahlborn/bis-school-app_src/issues/485)** · Zusätzliche Smoke-Tests für die wichtigsten Nutzerwege einplanen. Vorhandene Start-, Abgleich- und Versionsprüfungen einbeziehen. Umfang und Ausführung am bereitgestellten Teststand im Ticket konkretisieren. Noch kein Entwicklungsstart.
@@ -672,3 +720,5 @@ R48 vom 23.12.2026 führt [R47](https://github.com/pahlborn/bis-school-app_src/b
 R49 vom 23.12.2026 führt [R48](https://github.com/pahlborn/bis-school-app_src/blob/d1022dd0b3e8cc5b0c4d42af8620a0072fe45ab9/docs/konzept/backlog-v1.md) fort. [017 · Entscheidung und Auftrag](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7985810693) an [U07](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7985841803) und [A07](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7985831735).
 
 R50 vom 23.12.2026 führt [R49](https://github.com/pahlborn/bis-school-app_src/blob/e15b38bacec3e098593833d8e2249d51d9b56880/docs/konzept/backlog-v1.md) fort. [017 · A07](https://github.com/pahlborn/bis-school-app_src/blob/76c7e6a5d307d16246e0fc5348978ce5e021daf8/docs/uebergaben/bq-417/A07/README.md) im belegten Statusumfang angenommen. Die Zuordnung zum konkreten Zieltext bleibt offen.
+
+R51 vom 23.12.2026 führt [R50](https://github.com/pahlborn/bis-school-app_src/blob/a1d1e452dbb1df3f428e4c1262d9a7103140a448/docs/konzept/backlog-v1.md) fort. [Peters Entscheidung](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7986401759) zur Fertigstellung des Anwenderhandbuchs ist im Abschnitt [Paket 5](#paket-5-englisch-und-handbuch) und bei BQ-PI07-E02 eingetragen.
