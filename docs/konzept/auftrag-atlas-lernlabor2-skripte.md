@@ -2,6 +2,8 @@
 
 **Status: von Peter angefordert am 23.12.; Atlas startet erst, wenn Peter ihn weitergibt.**
 
+**Vor dem Start zu ergänzen:** Seit dem 23.12. sind zusätzlich die Wege-Entscheidungen eingebaut ([Prüfbericht](../pruefung/claude-lernlabor2-gestaltung.md), letzter Nachtrag). Bei 14 Arten hat sich die Wegliste geändert, bei zwei weiteren verlangt das Nachstellen der Uhr jetzt eine Uhrzeit. Die Commit-Angaben und Weglisten unten stammen von davor.
+
 ## Worum es geht
 
 [PR 491](https://github.com/pahlborn/bis-school-app_src/pull/491) (Claude, Entwurf) baut die Oberfläche von Lernlabor 2 um. Er baut auf deinem Stand `fix/lernlabor2-gemeinsam-r2` auf ([PR 484](https://github.com/pahlborn/bis-school-app_src/pull/484)). Deine Modellprüfungen laufen auf dem Stand von PR 491 unverändert durch. Deine **Browserskripte** hat aber niemand auf diesem Stand laufen lassen. Claude hat es in einer Kopie versucht und nach drei Anläufen abgebrochen: Die Skripte verlangen Pfade auf deinem Rechner (`/workspace/work/…/playwright`, `/usr/bin/chromium`) und ein Git-Verzeichnis.

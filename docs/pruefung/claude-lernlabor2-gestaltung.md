@@ -177,3 +177,38 @@ Auf Peters Wunsch gilt der Umbau von „Zahlen lesen“ jetzt für alle Arten.
   - Atlas' Modellprüfungen `R2A-modell`, `R2B-modell`, `auswahl12-modell`: Ausgabe vorher und nachher gleich (sie prüfen die Familienmodule, nicht den Umbau).
 - **Nicht geprüft:** Atlas' Browserskripte. Sie verlangen feste Pfade seines Rechners (Playwright, `/usr/bin/chromium`) und ein Git-Verzeichnis; nach drei Anläufen in einer Kopie habe ich abgebrochen. Skripte, die `#route-switch-paper` oder einen Papierweg im Export erwarten, schlagen voraussichtlich fehl. iPad, Touch, Testerin ebenfalls nicht geprüft.
 
+## Nachtrag 23.12.: Wege-Entscheidungen eingebaut
+
+Peter hat am 23.12. alle Vorschläge aus den [Entscheidungen je Aufgabenart](../konzept/lernlabor2-wege-entscheidungen.md) freigegeben und den Einbau ins Labor gewünscht. BQ selbst ist unverändert.
+
+**Eingebaut**
+
+- **Auf einen Weg zusammengelegt (8):** Gerade und ungerade, Paarregeln, Über den Zehner (mit echtem Zehnerfeld als Hilfe zum Ein- und Ausblenden), Ganze und Reste verteilen, Zahlenmaschine, Code schrittweise lesen, Datenfrage planen, Chancenmodell gestalten.
+- **Wege ausgetauscht oder umgestellt (6):** Rechenwege vergleichen (erst bis zum Hunderter / nach Stellen), Gleichzeitig oder nacheinander (Gemeinsamer Takt zuerst, Takttabelle weg), Waagenskala (gerade Skala zuerst), Uhr stellen (ziehen / eintragen), Balken- und Bilddiagramm (Stapel als Einstieg ohne Beschriftungsfelder, danach das Diagramm).
+- **Im Weg geändert (4):** Ausgleichen (vorgerechnetes Beispiel und Verweis auf „Zerlegen“), Mengen vergleichen (zwei maßstäbliche Balken), Stundenzeiger deuten und Zeigeruhr ablesen (auch beim Nachstellen die Uhrzeit eintragen).
+- **17 neutrale Aufgabentexte**, je zwei Beispiele, deutsch und englisch. „Schriftlich addieren“, Beispiel 2, nannte bisher als einziges die Stellenwerttafel; jetzt gleicher Wortlaut wie Beispiel 1.
+- **Kleine Korrekturen:** neutraler Balken bei drei Aufgaben, Wegname „Mit Gruppen und Rest rechnen“, Zahlen ordnen durch Antippen (7 statt 13 Felder), Eckpunkt-Knöpfe A1–G7 passend zum Raster.
+- **Zeile über den Wegknöpfen** nach Regel (`wege-regeln.mjs`): Folge „Fang links an …“, Vergleichen „Probiere beide Wege …“, Schritte „Erst …, dann …“. Sonst weiter „So könntest du arbeiten:“. Kein Weg ist gesperrt.
+
+**Beim Ansehen der Bilder zusätzlich geändert**
+
+- Über den Zehner: Zahlenstrahl zeigt nur noch die Zehner rund um die Aufgabe statt 0–200; die Zahlen lagen sonst übereinander.
+- Karten und Stapel: Knöpfe stehen über den Würfeln, weil sie beim Legen sonst um bis zu 37 px wegrutschten.
+
+**Abweichungen von den Entscheidungen**
+
+- „Ausgleichen“ und „Rechenwege vergleichen“ sollten erst kommen, wenn das Kind die Bausteine kann. Das Labor merkt sich keinen Lernstand; statt einer Sperre gibt es bei „Ausgleichen“ Beispiel und Verweis, bei „Rechenwege vergleichen“ je Weg einen Satz zur Anleitung.
+- Aufgaben mit der Regel „wählen“ starten weiter mit dem ersten Weg. Ohne Vorauswahl startet nur „Zahlen lesen“.
+
+**Geprüft** (Chromium offline, lokal, kein CI-Lauf; Skripte liegen nicht im Repo)
+
+- 40 geänderte Arten, jeder Weg außer den drei unten genannten, beide Beispiele, zusammen 140 Fälle: richtig bearbeitet → angenommen, ein gezielter Fehler → „noch einmal prüfen“, leer → nicht angenommen. Je einmal bei 1280, 820 und 390 px deutsch und bei 1280 px englisch: 0 durchgefallen, 0 Seitenfehler, kein Seitwärtsrollen.
+- Lage beim Bedienen: höchstens 9 px Versatz (Daten in Striche und Anzahlen, 820 px), sonst 0.
+- Alle 129 Arten, jeder Weg mit Hinweis, Beispiel, Lösung und Vergleich: 2628 Ansichten bei 390 und 820 px deutsch und 390 px englisch, keine Seitenfehler, keine fehlenden Texte.
+- Vorher/Nachher aller 129 Arten: 75 Arten haben gleiche Wege, Wegnamen, Aufgabentexte und gleich langen Kartentext; bei 54 hat sich etwas geändert, davon bei einem Teil nur die Zeile über den Wegknöpfen.
+- Atlas' vier Modellprüfungen (`R2A-modell`, `R2B-modell`, `auswahl12-modell`, `gemeinsam-karten-modell`): Exit 0.
+
+**Nicht geprüft**
+
+- Richtig/falsch im Weg „Zwei Befehlsstreifen bauen“ und in den Wegen, die unverändert blieben (Zahlkarten bei „Zahlen ordnen“, Papierweg der Waage).
+- iPad, Touch, Kind, Testerin. Atlas' Browserskripte (Pfade seines Rechners). Skripte, die entfallene Wege anklicken, schlagen voraussichtlich fehl.

@@ -113,8 +113,8 @@ export const NUMERIK_GELD_TYPES = [
      ]
     },
     "prompt": {
-     "de": "Welche Werte haben die beiden 4 in 404? Zeige den Unterschied mit Material.",
-     "en": "What values do the two 4 s have in 404? Show the difference using materials."
+     "de": "Welche Werte haben die beiden 4 in 404? Zeige den Unterschied.",
+     "en": "What values do the two 4s have in 404? Show the difference."
     }
    },
    {
@@ -127,8 +127,8 @@ export const NUMERIK_GELD_TYPES = [
      ]
     },
     "prompt": {
-     "de": "Welche Werte haben die beiden 3 in 303? Zeige den Unterschied mit Material.",
-     "en": "What values do the two 3s have in 303? Show the difference using materials."
+     "de": "Welche Werte haben die beiden 3 in 303? Zeige den Unterschied.",
+     "en": "What values do the two 3s have in 303? Show the difference."
     }
    }
   ],
@@ -379,7 +379,6 @@ export const NUMERIK_GELD_TYPES = [
   "modelKind": "parity",
   "routes": [
    "pairing",
-   "pair-grid",
    "paper"
   ],
   "examples": [
@@ -424,7 +423,6 @@ export const NUMERIK_GELD_TYPES = [
   "modelKind": "parity",
   "routes": [
    "pairing",
-   "pair-grid",
    "paper"
   ],
   "examples": [
@@ -555,7 +553,6 @@ export const NUMERIK_GELD_TYPES = [
   "family": "numerik-geld",
   "modelKind": "arithmetic",
   "routes": [
-   "ten-frame",
    "jumps",
    "paper"
   ],
@@ -690,8 +687,8 @@ export const NUMERIK_GELD_TYPES = [
   "family": "numerik-geld",
   "modelKind": "arithmetic",
   "routes": [
-   "jumps",
-   "equations",
+   "fill-up",
+   "by-place",
    "paper"
   ],
   "examples": [
@@ -745,8 +742,8 @@ export const NUMERIK_GELD_TYPES = [
      "b": 26
     },
     "prompt": {
-     "de": "Zeige 137+26 auf einem offenen Zahlenstrahl.",
-     "en": "Show 137+26 on an open number line."
+     "de": "Rechne 137+26. Zeige deinen Weg.",
+     "en": "Calculate 137+26. Show your way."
     }
    },
    {
@@ -756,8 +753,8 @@ export const NUMERIK_GELD_TYPES = [
      "b": 37
     },
     "prompt": {
-     "de": "Zeige 126+37 auf einem offenen Zahlenstrahl.",
-     "en": "Show 126+37 on an open number line."
+     "de": "Rechne 126+37. Zeige deinen Weg.",
+     "en": "Calculate 126+37. Show your way."
     }
    }
   ],
@@ -831,8 +828,8 @@ export const NUMERIK_GELD_TYPES = [
      "b": 157
     },
     "prompt": {
-     "de": "Addiere 268+157. Zeige mit Material, wo Überträge entstehen.",
-     "en": "Add 268+157. Show where regrouping occurs using materials."
+     "de": "Addiere 268+157. Zeige, wo Überträge entstehen.",
+     "en": "Add 268+157. Show where regrouping occurs."
     }
    },
    {
@@ -842,8 +839,8 @@ export const NUMERIK_GELD_TYPES = [
      "b": 248
     },
     "prompt": {
-     "de": "Rechne 176+248 mit der Stellenwerttafel. Zeige jeden Tausch.",
-     "en": "Calculate 176+248 using a place-value chart. Show every exchange."
+     "de": "Addiere 176+248. Zeige, wo Überträge entstehen.",
+     "en": "Add 176+248. Show where regrouping occurs."
     }
    }
   ],
@@ -1046,8 +1043,8 @@ export const NUMERIK_GELD_TYPES = [
      "b": 7
     },
     "prompt": {
-     "de": "Lege 4 Reihen mit je 7 Plättchen und schreibe zwei passende Malgleichungen.",
-     "en": "Build 4 rows of 7 counters and write two matching multiplication equations."
+     "de": "4 Reihen mit je 7 Plättchen: Wie viele sind es? Schreibe zwei passende Malgleichungen.",
+     "en": "4 rows of 7 counters: how many are there? Write two matching multiplication equations."
     }
    },
    {
@@ -1057,8 +1054,8 @@ export const NUMERIK_GELD_TYPES = [
      "b": 8
     },
     "prompt": {
-     "de": "Lege 3 Reihen mit je 8 Plättchen. Schreibe zwei passende Malgleichungen.",
-     "en": "Build 3 rows of 8 counters. Write two matching multiplication equations."
+     "de": "3 Reihen mit je 8 Plättchen: Wie viele sind es? Schreibe zwei passende Malgleichungen.",
+     "en": "3 rows of 8 counters: how many are there? Write two matching multiplication equations."
     }
    }
   ],
@@ -1217,8 +1214,8 @@ export const NUMERIK_GELD_TYPES = [
      ]
     },
     "prompt": {
-     "de": "Löse 4×23 mit 4×20 und 4×3. Zeige die Teilprodukte in einem Raster.",
-     "en": "Solve 4×23 using 4×20 and 4×3. Show the partial products on a grid."
+     "de": "Löse 4×23 mit 4×20 und 4×3. Zeige die Teilprodukte.",
+     "en": "Solve 4×23 using 4×20 and 4×3. Show the partial products."
     }
    },
    {
@@ -1231,8 +1228,8 @@ export const NUMERIK_GELD_TYPES = [
      ]
     },
     "prompt": {
-     "de": "Löse 3×24 mit 3×20 und 3×4. Zeige die Teilprodukte in einem Raster.",
-     "en": "Solve 3×24 using 3×20 and 3×4. Show the partial products on a grid."
+     "de": "Löse 3×24 mit 3×20 und 3×4. Zeige die Teilprodukte.",
+     "en": "Solve 3×24 using 3×20 and 3×4. Show the partial products."
     }
    }
   ],
@@ -1569,8 +1566,8 @@ export const NUMERIK_GELD_TYPES = [
      ]
     },
     "prompt": {
-     "de": "Vergleiche 1/3 und 1/6 mit gleichlangen Streifen. Welcher Anteil ist größer?",
-     "en": "Compare 1/3 and 1/6 using equal-length strips. Which share is larger?"
+     "de": "Vergleiche 1/3 und 1/6. Welcher Anteil ist größer?",
+     "en": "Compare 1/3 and 1/6. Which share is larger?"
     }
    },
    {
@@ -1585,8 +1582,8 @@ export const NUMERIK_GELD_TYPES = [
      ]
     },
     "prompt": {
-     "de": "Vergleiche 1/4 und 1/8 mit gleichlangen Streifen. Welcher Anteil ist größer?",
-     "en": "Compare 1/4 and 1/8 using equal-length strips. Which share is larger?"
+     "de": "Vergleiche 1/4 und 1/8. Welcher Anteil ist größer?",
+     "en": "Compare 1/4 and 1/8. Which share is larger?"
     }
    }
   ],
@@ -1617,8 +1614,8 @@ export const NUMERIK_GELD_TYPES = [
      "d": 4
     },
     "prompt": {
-     "de": "Markiere 7/4 auf einer Zahlengeraden von 0 bis 2 und schreibe die gemischte Zahl.",
-     "en": "Mark 7/4 on a number line from 0 to 2 and write the mixed number."
+     "de": "Zeige 7/4 und schreibe die gemischte Zahl.",
+     "en": "Show 7/4 and write the mixed number."
     }
    },
    {
@@ -1628,8 +1625,8 @@ export const NUMERIK_GELD_TYPES = [
      "d": 3
     },
     "prompt": {
-     "de": "Markiere 5/3 auf einer Zahlengeraden von 0 bis 2 und schreibe die gemischte Zahl.",
-     "en": "Mark 5/3 on a number line from 0 to 2 and write the mixed number."
+     "de": "Zeige 5/3 und schreibe die gemischte Zahl.",
+     "en": "Show 5/3 and write the mixed number."
     }
    }
   ],
@@ -1660,8 +1657,8 @@ export const NUMERIK_GELD_TYPES = [
      "factor": 2
     },
     "prompt": {
-     "de": "Zeige mit Streifen, warum 3/5 und 6/10 gleich viel sind.",
-     "en": "Use strips to show why 3/5 and 6/10 represent the same amount."
+     "de": "Zeige, warum 3/5 und 6/10 gleich viel sind.",
+     "en": "Show why 3/5 and 6/10 represent the same amount."
     }
    },
    {
@@ -1671,8 +1668,8 @@ export const NUMERIK_GELD_TYPES = [
      "factor": 2
     },
     "prompt": {
-     "de": "Zeige mit gleichlangen Streifen, warum 2/3 und 4/6 gleich viel sind.",
-     "en": "Use equal-length strips to show why 2/3 and 4/6 represent the same amount."
+     "de": "Zeige, warum 2/3 und 4/6 gleich viel sind.",
+     "en": "Show why 2/3 and 4/6 represent the same amount."
     }
    }
   ],
@@ -1691,7 +1688,6 @@ export const NUMERIK_GELD_TYPES = [
   "family": "numerik-geld",
   "modelKind": "fraction-share",
   "routes": [
-   "fraction-groups",
    "strips",
    "paper"
   ],
@@ -2278,8 +2274,8 @@ export const NUMERIK_GELD_TYPES = [
      ]
     },
     "prompt": {
-     "de": "Ersetze das Muster 2,2,5,2,2,5 durch ein Formmuster mit demselben Kern.",
-     "en": "Translate 2, 2, 5, 2, 2, 5 into a shape pattern with the same core."
+     "de": "Zeige das Muster 2, 2, 5, 2, 2, 5 auf andere Art, mit demselben Kern.",
+     "en": "Show the pattern 2, 2, 5, 2, 2, 5 in another way, with the same core."
     }
    },
    {
@@ -2295,8 +2291,8 @@ export const NUMERIK_GELD_TYPES = [
      ]
     },
     "prompt": {
-     "de": "Ersetze 3,8,8,3,8,8 durch ein Form- oder Bewegungsmuster mit demselben Kern.",
-     "en": "Translate 3, 8, 8, 3, 8, 8 into a shape or action pattern with the same core."
+     "de": "Zeige das Muster 3, 8, 8, 3, 8, 8 auf andere Art, mit demselben Kern.",
+     "en": "Show the pattern 3, 8, 8, 3, 8, 8 in another way, with the same core."
     }
    }
   ],
@@ -2365,7 +2361,6 @@ export const NUMERIK_GELD_TYPES = [
   "modelKind": "function",
   "routes": [
    "function-table",
-   "equations",
    "paper"
   ],
   "examples": [
@@ -2438,8 +2433,8 @@ export const NUMERIK_GELD_TYPES = [
      "count": 4
     },
     "prompt": {
-     "de": "Figur 1 hat 3 Plättchen, jede nächste Figur 3 mehr. Baue Figur 4 und die Tabelle für 1 bis 4.",
-     "en": "Figure 1 has 3 tiles and each next figure has 3 more. Build figure 4 and the table for 1 to 4."
+     "de": "Figur 1 hat 3 Plättchen, jede nächste Figur 3 mehr. Wie viele haben die Figuren 1 bis 4?",
+     "en": "Figure 1 has 3 tiles and each next figure has 3 more. How many do figures 1 to 4 have?"
     }
    },
    {
@@ -2448,8 +2443,8 @@ export const NUMERIK_GELD_TYPES = [
      "count": 4
     },
     "prompt": {
-     "de": "Figur 1 hat 4 Plättchen. Jede nächste hat 4 mehr. Baue Figur 4 und die Tabelle 1 bis 4.",
-     "en": "Figure 1 has 4 tiles. Each next has 4 more. Build figure 4 and the table for 1 to 4."
+     "de": "Figur 1 hat 4 Plättchen, jede nächste Figur 4 mehr. Wie viele haben die Figuren 1 bis 4?",
+     "en": "Figure 1 has 4 tiles and each next figure has 4 more. How many do figures 1 to 4 have?"
     }
    }
   ],

@@ -42,7 +42,7 @@ export function createR2BAdapters(){
    const original=base.generate(id,v);if(id!==NET&&id!==CODE)return original;
    const t=clone(original);
    if(id===NET)t.seed.candidates=candidates(t.seed,v%2?2:1);
-   else{t.seed.cardsPerStrip=3+v%2;t.routes=['code-build',...t.routes];t.defaultRoute='code-build';}
+   else{t.seed.cardsPerStrip=3+v%2;t.routes=[...t.routes,'code-build'];t.defaultRoute=t.routes[0];}
    return frozen(t);
   }
   function initial(t,r){

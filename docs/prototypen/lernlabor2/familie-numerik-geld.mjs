@@ -11,7 +11,7 @@ export function createNumerikGeldModule(typesSubset){
  const integer=(n,min=0,max=10000)=>Number.isSafeInteger(n)&&n>=min&&n<=max;
  const out=(status,code,evidence='model-and-entered-answer')=>({status,code:'nmg-'+code,evidence});
  const apply=(a,op,b)=>op==='+'?a+b:op==='−'?a-b:op==='×'?a*b:op==='÷'&&b!==0?a/b:NaN;
- const jumpRoute=r=>['jumps','count-up','checkout'].includes(r);
+ const jumpRoute=r=>['jumps','count-up','checkout','fill-up','by-place'].includes(r);
  function assertRoute(t,r){if(!t.routes.includes(r))throw new Error(`Route ${r} is not part of ${t.id}`);}
  function generate(typeId,variant=0){
   const t=types.get(typeId);if(!t)throw new Error(`Unknown Numerik/Geld type: ${typeId}`);
@@ -26,6 +26,8 @@ export function createNumerikGeldModule(typesSubset){
   if(k==='place')return {start:0,change:s.number,answer:s.number,axis:[0,1100]};
   if(k==='arithmetic'){
    if(s.mode==='subtract')return r==='count-up'?{start:s.b,change:s.a-s.b,answer:s.a-s.b,axis:[0,Math.ceil(s.a/10)*10+20]}:{start:s.a,change:-s.b,answer:s.a-s.b,axis:[0,Math.ceil(s.a/10)*10+20]};
+   if(s.mode==='bridge')return {start:s.a,change:s.b,answer:s.a+s.b,axis:[Math.floor(s.a/10)*10,Math.ceil((s.a+s.b)/10)*10]};
+   if(s.mode==='strategy')return {start:s.a,change:s.b,answer:s.a+s.b,axis:[Math.floor(s.a/100)*100,Math.ceil((s.a+s.b)/100)*100]};
    return {start:s.a,change:s.b,answer:s.a+s.b,axis:[0,Math.ceil((s.a+s.b+100)/100)*100]};
   }
   if(k==='array')return {start:0,change:s.a*s.b,answer:s.a*s.b,axis:[0,100]};
@@ -38,10 +40,10 @@ export function createNumerikGeldModule(typesSubset){
   assertRoute(t,r);const p=t.seed,k=t.modelKind,b={answer:'',notes:'',error:null,history:[],fields:{}};
   const fields=(keys)=>Object.fromEntries(keys.map(x=>[x,'']));
   if(r==='paper')return b;
-  if(jumpRoute(r))return {...b,paths:Array.from({length:k==='money'&&p.mode==='change'?2:1},()=>[]),drafts:Array.from({length:k==='money'&&p.mode==='change'?2:1},()=>''),start:String(jumpConfig(t,r).start),fields:k==='pattern-ops'?{}:k==='array'?fields(['reverse']):{}};
+  if(jumpRoute(r))return {...b,paths:Array.from({length:k==='money'&&p.mode==='change'?2:1},()=>[]),drafts:Array.from({length:k==='money'&&p.mode==='change'?2:1},()=>''),start:String(jumpConfig(t,r).start),fields:k==='pattern-ops'?{}:k==='array'?fields(['reverse']):{},...(p.mode==='bridge'?{frameHelp:t.exampleIndex===0}:{})};
   if(k==='place')return {...b,counts:[p.mode==='rename'||p.mode==='remove'?digits(p.number):[0,0,0]],removed:[0,0,0],exchanges:[],fields:fields(['h','z','e','h2','z2','e2'])};
   if(k==='digit-value')return {...b,counts:[[0,0,0],[0,0,0]],cardPlaces:['',''],fields:fields(['v0','v1'])};
-  if(k==='order')return {...b,order:p.numbers.map((_,i)=>i),direction:'asc',orders:{},fields:fields(['nearest','between','d0','d1','p0','p1','p2','asc0','asc1','asc2','desc0','desc1','desc2'])};
+  if(k==='order')return {...b,order:p.numbers.map((_,i)=>i),direction:'asc',orders:{},fields:fields(['nearest','between','d0','d1','p0','p1','p2'])};
   if(k==='digit-order')return {...b,order:p.digits.map((_,i)=>i),fields:fields(['d0','d1','d2','d3'])};
   if(k==='count'||k==='pattern-ops')return {...b,fields:fields(Array.from({length:p.count},(_,i)=>'v'+i))};
   if(k==='round')return {...b,bundles:p.units.flatMap(()=>[0,0]),trays:p.units.flatMap(()=>[[],[]]),fields:fields(p.units.flatMap((_,i)=>['lo','hi','mid','rounded','dl','dh'].map(x=>x+i)))};
@@ -87,7 +89,8 @@ export function createNumerikGeldModule(typesSubset){
   const remember=()=>{const old=copy(previous);delete old.history;s.history=[...previous.history,old].slice(-80);s.error=null;};
   const idx=(x,len)=>integer(x,0,len-1);
   if(a.type==='reset')return initial(t,r);
-  if(a.type==='undo'){if(s.history.length){const h=s.history.pop();return {...h,history:s.history,error:null};}return s;}
+  if(a.type==='undo'){if(s.history.length){const h=s.history.pop();return {...h,history:s.history,error:null,...('frameHelp' in s?{frameHelp:s.frameHelp}:{})};}return s;}
+  if(a.type==='frame-help'&&'frameHelp' in s){s.frameHelp=!s.frameHelp;s.error=null;return s;}
   if(a.type==='answer'||a.type==='notes'){
    const text=String(a.value??'');if(text.length>(a.type==='notes'?1000:80))return fail('limit');
    if(a.type==='answer'&&text!==''&&!/^[+−-]?\d*(?:[.,]\d*)?$/.test(text))return fail();
@@ -142,6 +145,10 @@ export function createNumerikGeldModule(typesSubset){
    if(!idx(a.index,2)||!idx(a.place,3))return fail();remember();s.cardPlaces[a.index]=a.place;return s;
   }
   if(k==='order'&&a.type==='order-direction'){if(r!=='number-cards'||!['asc','desc'].includes(a.direction))return fail();remember();s.direction=a.direction;return s;}
+  if(k==='order'&&a.type==='order-tap'){
+   if(r!=='positions'||!['asc','desc'].includes(a.direction)||!idx(a.index,p.numbers.length))return fail();
+   remember();const row=s.orders[a.direction]||[];s.orders[a.direction]=row.includes(a.index)?row.filter(i=>i!==a.index):[...row,a.index];return s;
+  }
   if(k==='order'&&a.type==='record-order'){if(r!=='number-cards')return fail();remember();s.orders[s.direction]=copy(s.order);return s;}
   if(a.type==='move-card'&&s.order){
    if(!idx(a.index,s.order.length)||![-1,1].includes(a.direction)||!idx(a.index+a.direction,s.order.length))return fail();
@@ -157,7 +164,7 @@ export function createNumerikGeldModule(typesSubset){
    }
   }
   if(k==='parity'){
-   if(a.type==='pair-ten'){if(r!=='pair-grid'||!idx(a.index,p.numbers.length)||s.paired[a.index]*2+10>p.numbers[a.index])return fail();remember();s.paired[a.index]+=5;return s;}
+   if(a.type==='pair-ten'){if(!idx(a.index,p.numbers.length)||s.paired[a.index]*2+10>p.numbers[a.index])return fail();remember();s.paired[a.index]+=5;return s;}
    if(a.type==='pair'){if(!idx(a.index,p.numbers.length)||s.paired[a.index]*2+2>p.numbers[a.index])return fail();remember();s.paired[a.index]++;return s;}
    if(a.type==='merge'){if(p.numbers.length!==2||s.merged||p.numbers.some((n,i)=>n-s.paired[i]*2!==1))return fail();remember();s.merged=true;return s;}
   }
@@ -334,6 +341,11 @@ export function createNumerikGeldModule(typesSubset){
    if(k==='arithmetic'){
     const path=paths[0],points=path.reduce((a,n)=>[...a,a.at(-1)+n],[start]);
     if(path.length<2)return out('revise','path');
+    if(r==='fill-up'&&!points.slice(1,-1).includes(Math.ceil(p.a/100)*100))return out('revise','fill-up');
+    if(r==='by-place'){
+     const place=n=>[100,10,1].find(w=>n>0&&n%w===0&&n/w<10),parts=weights.map(w=>sum(path.filter(n=>place(n)===w)));
+     if(path.some(n=>!place(n))||!eq(parts,digits(p.b).map((n,i)=>n*weights[i])))return out('revise','by-place');
+    }
     if(p.mode==='bridge'&&!points.slice(1,-1).includes(Math.ceil(p.a/10)*10))return out('revise','bridge');
     if(p.mode==='compensate'&&!(path.some(n=>n>p.b)&&path.some(n=>n<0)))return out('revise','compensate');
    }
@@ -368,8 +380,8 @@ export function createNumerikGeldModule(typesSubset){
   }
   if(k==='order'){
    if(!all(['nearest','d0','d1']))return out('incomplete','need');const ordered=s.order.map(i=>p.numbers[i]);
-   if(r==='number-cards'&&(!s.orders.asc||!s.orders.desc||!eq(s.orders.asc.map(i=>p.numbers[i]),expected(t))||!eq(s.orders.desc.map(i=>p.numbers[i]),[...expected(t)].reverse())))return out('revise','revise');
-   if(r==='positions'&&(p.numbers.some((n,i)=>N('p'+i)!==n)||expected(t).some((n,i)=>N('asc'+i)!==n)||[...expected(t)].reverse().some((n,i)=>N('desc'+i)!==n)))return out('revise','revise');
+   if((!s.orders.asc||!s.orders.desc||!eq(s.orders.asc.map(i=>p.numbers[i]),expected(t))||!eq(s.orders.desc.map(i=>p.numbers[i]),[...expected(t)].reverse())))return out('revise','revise');
+   if(r==='positions'&&p.numbers.some((n,i)=>N('p'+i)!==n))return out('revise','revise');
    if(N('between')!==expected(t)[1])return out('revise','revise');
    const d=p.numbers.slice(0,2).map(n=>Math.abs(n-p.benchmark));
    return N('nearest')===p.numbers[d[0]<d[1]?0:1]&&N('d0')===d[0]&&N('d1')===d[1]?ok():out('revise','revise');
@@ -590,7 +602,12 @@ export function createNumerikGeldModule(typesSubset){
   else if(k==='related')push(`${p.a}+${p.b}=${p.a+p.b}; ${p.a*10}+${p.b*10}=${result[0]}; ${p.offset+p.a}+${p.b}=${result[1]}. Die Einheit ist zuerst zehn, dann eins.`,`${p.a}+${p.b}=${p.a+p.b}; ${p.a*10}+${p.b*10}=${result[0]}; ${p.offset+p.a}+${p.b}=${result[1]}. The unit is first ten, then one.`);
   else if(k==='arithmetic'){
    if(p.mode==='subtract')push(`${p.a} − ${Math.floor(p.b/10)*10} − ${p.b%10} = ${result}. Vorwärts von ${p.b} bis ${p.a} ist der Abstand ebenfalls ${result}.`,`${p.a} − ${Math.floor(p.b/10)*10} − ${p.b%10} = ${result}. Counting up from ${p.b} to ${p.a} gives the same distance, ${result}.`);
-   else if(p.mode==='compensate'||p.mode==='strategy'){const friendly=Math.ceil(p.b/10)*10;push(`${p.a} + ${friendly} − ${friendly-p.b} = ${result}. Der letzte Schritt nimmt die zusätzlich addierte Menge zurück.`,`${p.a} + ${friendly} − ${friendly-p.b} = ${result}. The final step removes the extra quantity added.`);if(p.mode==='strategy')push(`${Math.ceil(p.a/100)*100} + ${p.b} − ${Math.ceil(p.a/100)*100-p.a} = ${result}. Hier wird der erste Summand vereinfacht.`,`${Math.ceil(p.a/100)*100} + ${p.b} − ${Math.ceil(p.a/100)*100-p.a} = ${result}. This method simplifies the first addend.`);}
+   else if(p.mode==='strategy'){
+    const top=Math.ceil(p.a/100)*100,parts=digits(p.b).map((n,i)=>n*weights[i]).filter(Boolean);
+    push(`Erst bis ${top}: ${p.a} + ${top-p.a} + ${p.b-(top-p.a)} = ${result}. Dieser Weg nutzt die Nähe zu ${top}.`,`First to ${top}: ${p.a} + ${top-p.a} + ${p.b-(top-p.a)} = ${result}. This way uses how close ${p.a} is to ${top}.`);
+    push(`Nach Stellen: ${p.a} + ${parts.join(' + ')} = ${result}. Dieser Weg passt immer, braucht hier aber mehr Schritte.`,`By place value: ${p.a} + ${parts.join(' + ')} = ${result}. This way always works, but takes more steps here.`);
+   }
+   else if(p.mode==='compensate'){const friendly=Math.ceil(p.b/10)*10;push(`${p.a} + ${friendly} − ${friendly-p.b} = ${result}. Der letzte Schritt nimmt die zusätzlich addierte Menge zurück.`,`${p.a} + ${friendly} − ${friendly-p.b} = ${result}. The final step removes the extra quantity added.`);}
    else {const path=p.mode==='bridge'?[10-p.a%10,p.b-(10-p.a%10)]:digits(p.b).map((n,i)=>n*weights[i]).filter(Boolean);push(`${p.a} + ${path.join(' + ')} = ${result}. Die Teilschritte ergeben zusammen ${p.b}.`,`${p.a} + ${path.join(' + ')} = ${result}. The partial steps add up to ${p.b}.`);}
   }else if(k==='reorder'){const ns=[p.numbers[0],p.numbers[2],p.numbers[1],p.numbers[3]];push(`(${ns[0]}+${ns[1]})+(${ns[2]}+${ns[3]})=${result}. Jede Karte bleibt genau einmal erhalten.`,`(${ns[0]}+${ns[1]})+(${ns[2]}+${ns[3]})=${result}. Every card is still used exactly once.`);}
   else if(k==='column'){
@@ -641,7 +658,7 @@ export function createNumerikGeldModule(typesSubset){
   if(k==='place')visual={kind:'material',boards:p.mode==='read'?[digits(p.number)]:p.mode==='remove'?[digits(p.number),digits(p.end)]:[digits(p.number),[digits(p.number)[0]-1,digits(p.number)[1]+10,digits(p.number)[2]]]};
   if(k==='digit-value')visual={kind:'material',boards:[[p.digits[0],0,0],[0,0,p.digits[2]]]};
   if(k==='arithmetic'){
-   let path;if(p.mode==='subtract')path=[-Math.floor(p.b/10)*10,-p.b%10];else if(p.mode==='compensate'||p.mode==='strategy')path=[Math.ceil(p.b/10)*10,p.b-Math.ceil(p.b/10)*10];else if(p.mode==='bridge')path=[10-p.a%10,p.b-(10-p.a%10)];else path=digits(p.b).map((n,i)=>n*weights[i]).filter(Boolean);
+   let path;if(p.mode==='subtract')path=[-Math.floor(p.b/10)*10,-p.b%10];else if(p.mode==='strategy'){const gap=Math.ceil(p.a/100)*100-p.a;path=[gap,p.b-gap];}else if(p.mode==='compensate')path=[Math.ceil(p.b/10)*10,p.b-Math.ceil(p.b/10)*10];else if(p.mode==='bridge')path=[10-p.a%10,p.b-(10-p.a%10)];else path=digits(p.b).map((n,i)=>n*weights[i]).filter(Boolean);
    visual={kind:'jumps',start:p.a,path:path.filter(n=>n!==0),axis:jumpConfig(t,'jumps').axis};
   }
   if(k==='column'){

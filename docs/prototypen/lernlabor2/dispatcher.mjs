@@ -33,7 +33,7 @@ export function createFamilyDispatcher(DATA,specs,makeHelpers,materials){
    paper:(task,...args)=>call('paper',task,...args)||task.paper?.[language]||task.paper||'',
    prompt:(task,...args)=>call('prompt',task,...args)||task.prompt?.[language]||task.prompt||view(task.typeId,language).C.types?.[task.typeId]?.prompt||meta.get(task.typeId)?.syntheticSeed?.prompt?.[language]||'',
    text:(id)=>view(id,language).C,helpers:(id)=>view(id,language).H,
-   routeLabel:(task,route)=>{const tc=view(task.typeId,language).C;return tc.routes?.[route]||tc.types?.[task.typeId]?.routes?.[route]||route;}
+   routeLabel:(task,route)=>{const tc=view(task.typeId,language).C;return tc.types?.[task.typeId]?.routes?.[route]||tc.routes?.[route]||route;}
   };
  }
  model.netProof=(task,choice)=>family(task.typeId).model.netProof(task,choice);

@@ -4,7 +4,9 @@ Stand 23.12.2026 · Claude · Grundlage: [Leitfaden „Wege“](lernlabor2-wege-
 
 **Freigabe durch Peter am 23.12.2026:** Die Bereiche „Zahlen und Stellenwert“, „Rechnen“ und „Brüche und Geld“ (50 Aufgabenarten) einzeln je Bereich, alle übrigen Vorschläge (79) pauschal, ohne dass Peter sie selbst durchgetestet hat.
 
-**Was das nicht ist:** Im Labor ist davon noch nichts umgesetzt. Es gab keinen Test mit einem Kind und keinen Gerätetest. Ob zwei Wege „wirklich verschieden“ sind, ist eine Einschätzung nach dem Auslesen aller 252 Wege im laufenden Labor, keine Messung.
+**Umsetzung:** Seit 23.12.2026 im Labor eingebaut (PR 491). Abweichungen und Prüfumfang stehen im [Prüfbericht](../pruefung/claude-lernlabor2-gestaltung.md), letzter Nachtrag. Die Spalte „Wege heute“ in Abschnitt 4 zeigt den Stand **vor** dem Einbau.
+
+**Was das nicht ist:** Es gab keinen Test mit einem Kind und keinen Gerätetest. Ob zwei Wege „wirklich verschieden“ sind, ist eine Einschätzung nach dem Auslesen aller 252 Wege im laufenden Labor, keine Messung.
 
 **Überblick:** 129 Aufgabenarten · 18 Änderungen an Wegen · 17 Aufgabentexte neutral formulieren · 3 Balkenbilder korrigieren · 1 Weg umbenennen · 1 Bedienung vereinfachen.
 

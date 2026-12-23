@@ -15,13 +15,11 @@ export const DATEN_LOGIK_TYPES = [
       "en": "Start at {start}. Follow the calculation cards in order. Predict the next value before each step."
     },
     "interactionRoutes": [
-      "code-trace",
-      "trace-table"
-    ],
+      "code-trace"
+     ],
     "routes": [
-      "code-trace",
-      "trace-table"
-    ],
+      "code-trace"
+     ],
     "variants": [
       {
         "id": "main"
@@ -130,12 +128,12 @@ export const DATEN_LOGIK_TYPES = [
     },
     "interactionRoutes": [
       "parallel-tracks",
-      "beat-table"
-    ],
+      "code-build"
+     ],
     "routes": [
       "parallel-tracks",
-      "beat-table"
-    ],
+      "code-build"
+     ],
     "variants": [
       {
         "id": "main"
@@ -251,13 +249,11 @@ export const DATEN_LOGIK_TYPES = [
       "en": "You want to know which toy material is most common in a model room. Write a question and define the population, data type, method and categories."
     },
     "interactionRoutes": [
-      "data-plan",
-      "table-plan"
-    ],
+      "data-plan"
+     ],
     "routes": [
-      "data-plan",
-      "table-plan"
-    ],
+      "data-plan"
+     ],
     "variants": [
       {
         "id": "main"
@@ -293,8 +289,8 @@ export const DATEN_LOGIK_TYPES = [
       "en": "Record individual observations"
     },
     "prompt": {
-      "de": "Beobachte jeden der zehn Bausteine im Modellbild. Trage seine Farbe einzeln ein und kennzeichne Methode und Quelle. Das Bild ist synthetisch.",
-      "en": "Observe each of the ten blocks in the model picture. Record each color and label the method and source. The picture is synthetic."
+      "de": "Beobachte zehn Dinge. Trage jedes einzeln ein und nenne Methode und Quelle.",
+      "en": "Observe ten things. Record each one separately and name the method and source."
     },
     "interactionRoutes": [
       "data-collector",
@@ -339,8 +335,8 @@ export const DATEN_LOGIK_TYPES = [
       "en": "Translate data into tallies and counts"
     },
     "prompt": {
-      "de": "Ordne die Modellliste in Kategorien. Setze für jeden Wert genau einen Strich und trage die Häufigkeiten ein.",
-      "en": "Organize the model list into categories. Make exactly one tally for each value and record the frequencies."
+      "de": "Ordne die Modellliste in Kategorien. Wie oft kommt jede Farbe vor?",
+      "en": "Organize the model list into categories. How often does each color appear?"
     },
     "interactionRoutes": [
       "tally-table",
@@ -491,8 +487,8 @@ export const DATEN_LOGIK_TYPES = [
       "en": "Build a classification tree"
     },
     "prompt": {
-      "de": "Baue alle Kombinationen aus Form, Farbe und Größe. Ergänze jeden Endpfad nur einmal. Wie viele Kombinationen sind möglich?",
-      "en": "Build every combination of shape, color and size. Record each end path once. How many combinations are possible?"
+      "de": "Baue alle Kombinationen aus Form, Farbe und Größe, jede nur einmal. Wie viele sind möglich?",
+      "en": "Build every combination of shape, color and size, each one only once. How many are possible?"
     },
     "interactionRoutes": [
       "classification-tree",
@@ -571,13 +567,13 @@ export const DATEN_LOGIK_TYPES = [
       "en": "Build a bar graph for model values {values} with scale steps of {key}. Add a title, axis labels and the source “model values”."
     },
     "interactionRoutes": [
-      "bar-graph",
-      "data-strips"
-    ],
+      "data-strips",
+      "bar-graph"
+     ],
     "routes": [
-      "bar-graph",
-      "data-strips"
-    ],
+      "data-strips",
+      "bar-graph"
+     ],
     "variants": [
       {
         "id": "main"
@@ -609,13 +605,13 @@ export const DATEN_LOGIK_TYPES = [
       "en": "Show model values {values} as a pictograph. One full picture represents {key}. Use half pictures too and add a title, categories and source."
     },
     "interactionRoutes": [
-      "pictograph",
-      "data-strips"
-    ],
+      "data-strips",
+      "pictograph"
+     ],
     "routes": [
-      "pictograph",
-      "data-strips"
-    ],
+      "data-strips",
+      "pictograph"
+     ],
     "variants": [
       {
         "id": "main"
@@ -1043,13 +1039,11 @@ export const DATEN_LOGIK_TYPES = [
       "en": "Color eight equal sectors: {most} most likely; {least} least likely among possible colors; {possible} possible; {impossible} impossible. There is more than one solution."
     },
     "interactionRoutes": [
-      "spinner-builder",
-      "bag-builder"
-    ],
+      "spinner-builder"
+     ],
     "routes": [
-      "spinner-builder",
-      "bag-builder"
-    ],
+      "spinner-builder"
+     ],
     "variants": [
       {
         "id": "main"

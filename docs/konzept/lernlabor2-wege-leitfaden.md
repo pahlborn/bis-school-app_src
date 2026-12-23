@@ -1,6 +1,6 @@
 # Leitfaden: Wege in Lernlabor 2
 
-Stand 22.12.2026 · Grundlage: beide Quellen **vollständig gelesen** · Entwurf zur Entscheidung durch Peter, nichts davon ist im Labor umgesetzt.
+Stand 22.12.2026 · Grundlage: beide Quellen **vollständig gelesen** · von Peter am 23.12.2026 freigegeben und in der Fassung der [Entscheidungen je Aufgabenart](lernlabor2-wege-entscheidungen.md) im Labor eingebaut. Der Text unten beschreibt den Stand davor.
 
 **Gelesen wurde:**
 

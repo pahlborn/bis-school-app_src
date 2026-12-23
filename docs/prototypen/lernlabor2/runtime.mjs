@@ -100,9 +100,16 @@ export function mountLernlabor2(DATA,registry){
  }
  // Papierhinweis unter jedem Weg; Arten mit eigenem Hinweis im Weg (Zahlen lesen) bringen ihn selbst mit.
  function wayWithPaper(r,route,html){if(!r.task.paperInWays||html.includes('ll2-paper-hint'))return html;return html+`<div class='ll2-paper-hint' data-for='${route}'><p><strong>${esc(C.paperHintLabel)}</strong> ${esc(C.paperHint)}</p>${textButton('paper',C.paper,`id='open-paper-${route}'`)}</div>`;}
+ function routeLine(r){
+  const id=r.task.typeId,rules=DATA.wayRules,name=i=>R.routeLabel(r.task,r.task.routes[i]);
+  if(rules.folge.includes(id))return C.routeSequence;
+  if(rules.vergleich.includes(id))return r.task.routes.length>2?C.routeCompareAll:C.routeCompare;
+  if(rules.schritte.includes(id))return C.routeSteps.replace('{a}',()=>name(0)).replace('{b}',()=>name(1));
+  return C.routeQuestion;
+ }
  function wayControls(r){
   const many=r.task.routes.length>1,showPaper=!r.task.paperInWays&&(!r.task.routes.includes('paper')||r.compare||r.route==='paper');
-  return `<div class='ll2-way-tools'>${many?`<p class='ll2-label' id='route-question'>${esc(C.routeQuestion)}</p><div class='bq-segments' aria-labelledby='route-question'>${r.task.routes.map(route=>`<button class='bq-button' type='button' id='route-switch-${route}' data-action='route' data-route='${route}' aria-pressed='${r.route===route}'>${esc(R.routeLabel(r.task,route))}</button>`).join('')}</div>`:''}<div class='ll2-way-extras'>${many?textButton('compare',r.compare?C.closeCompare:C.compare,`id='compare-ways' aria-pressed='${r.compare}'`):''}${showPaper?textButton('paper',C.paper,`id='open-paper' aria-expanded='${r.paper.open}'`):''}</div></div>`;
+  return `<div class='ll2-way-tools'>${many?`<p class='ll2-label' id='route-question'>${esc(routeLine(r))}</p><div class='bq-segments' aria-labelledby='route-question'>${r.task.routes.map(route=>`<button class='bq-button' type='button' id='route-switch-${route}' data-action='route' data-route='${route}' aria-pressed='${r.route===route}'>${esc(R.routeLabel(r.task,route))}</button>`).join('')}</div>`:''}<div class='ll2-way-extras'>${many?textButton('compare',r.compare?C.closeCompare:C.compare,`id='compare-ways' aria-pressed='${r.compare}'`):''}${showPaper?textButton('paper',C.paper,`id='open-paper' aria-expanded='${r.paper.open}'`):''}</div></div>`;
  }
  // Lage halten: Der bediente Knopf bzw. das Eingabefeld bleibt nach dem Neuzeichnen an derselben Stelle im Bild.
  function keepSpot(el){

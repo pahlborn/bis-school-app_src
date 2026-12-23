@@ -353,8 +353,8 @@ export const RAUM_MESSEN_TYPES = [
       1
     ],
     "implementedRoutes": [
-      "scale-dial",
       "scale-line",
+      "scale-dial",
       "paper"
     ],
     "componentStatus": "implemented-local-checks-independent-review-open"
@@ -440,7 +440,7 @@ export const RAUM_MESSEN_TYPES = [
       1
     ],
     "implementedRoutes": [
-      "clock-set",
+      "clock-drag",
       "time-fields",
       "paper"
     ],

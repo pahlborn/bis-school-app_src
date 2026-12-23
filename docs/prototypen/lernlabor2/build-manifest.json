@@ -5,14 +5,14 @@
     "previousTask": "BQ-LL2-NACHARBEIT-AUSWAHL12-20261217",
     "source": {
       "file": "docs/prototypen/lernlabor2/auswahl12.mjs",
-      "sha256": "f2286f25c3a7a6be8b0b4c99bedd2f6650174cd1885d356ff588a1a00cd02325"
+      "sha256": "a30425758839f7d8cbede612f2925b81b8f06dcfaae65c4740441eec2b6e2b56"
     }
   },
   "partB": {
     "task": "BQ-LL2-NACHARBEIT-R2-20261217",
     "source": {
       "file": "docs/prototypen/lernlabor2/r2-teil-b.mjs",
-      "sha256": "ce62c38a2601f086d287756bec810a39f56251bdbdf334122fb453dc32ae413a"
+      "sha256": "d7be123f6b5bec980fe9a6036f7a650c9a7e0bf87542b919e4f1ac8503479152"
     }
   },
   "version": "R2-gemeinsam",
@@ -39,51 +39,51 @@
   "moduleSourceHashes": [
     {
       "file": "docs/prototypen/lernlabor2/familie-numerik-geld.mjs",
-      "sha256": "c6adf79ce56b2c6d9919a1a66259d3783f10006149fdd23198dc24df1dd6d2be"
+      "sha256": "7eef71b74c29529d4e3fba038bc2d36b3cffd4f1fe5275c5f3ed090cb4ec57be"
     },
     {
       "file": "docs/prototypen/lernlabor2/renderer-numerik-geld.mjs",
-      "sha256": "1169c245b1a530a0f22e7f38792804d04fa2156110619393082cadf700a287a9"
+      "sha256": "ff8634fc77ce564a6a278a3adf0752f752ed3ed48a55cbd8f452bc166f1f24c4"
     },
     {
       "file": "docs/prototypen/lernlabor2/texte-numerik-geld.mjs",
-      "sha256": "bee2991fa2c3a94c9f68180d4fbfed4f226aa86352e478773a5bfd82103c4f2c"
+      "sha256": "00af5fcedc18a19754490dd1fc5f932feb0e9fc23b45b53bb7efcd44c3abe04b"
     },
     {
       "file": "docs/prototypen/lernlabor2/arten-numerik-geld.mjs",
-      "sha256": "246f47095e49d1e021f737e251d2101e8b0306b255f578ed8449520e2123f6dc"
+      "sha256": "6438717dcb4bd6b11542a006c115f0c0866e2914369c6fa9fd45b2fa75718d1e"
     },
     {
       "file": "docs/prototypen/lernlabor2/familie-raum-messen.mjs",
-      "sha256": "84147eb4eb9548ec6ea35121837daaa81c50a362b5f5dee63972d1c5b4c6d9bd"
+      "sha256": "4490ebe8a68c344d2f0ce2b5f621fb9f2355e34a3c1af206ccaee19d987d49ae"
     },
     {
       "file": "docs/prototypen/lernlabor2/renderer-raum-messen.mjs",
-      "sha256": "411bb585e299bd13b5f9a80b72749cb093c40e50129e7f98a0ee0e99f09ee7e2"
+      "sha256": "7b13c9f450ab0b17060ddc3648e2dd537d9ca3adb4a7a6ebd8ee5920aff2c643"
     },
     {
       "file": "docs/prototypen/lernlabor2/texte-raum-messen.mjs",
-      "sha256": "e636547577cf03f3007a41d200f371bdba245b7b024a39516df6843aa8a4bcde"
+      "sha256": "44ec6e92800ddfc08a91141448e2254020b1b34b93b0a3b770fc9beb314258ed"
     },
     {
       "file": "docs/prototypen/lernlabor2/arten-raum-messen.mjs",
-      "sha256": "989fc767386e3f8d38e58cc8d5bbf4e03880865cf506f151be1c2917221ff894"
+      "sha256": "8d08df9f9b885d68e74b6b02e1de944d5e8da73847bb9a53484223daa8427014"
     },
     {
       "file": "docs/prototypen/lernlabor2/familie-daten-logik.mjs",
-      "sha256": "f1f9d11c87e09527a1070c8f0826f81288bc9cc622f6d17cf1b63e84c95b7d27"
+      "sha256": "861e8986c1884160b0467a4af535933f301444d23f65f5f455e9b6b41b75fea7"
     },
     {
       "file": "docs/prototypen/lernlabor2/renderer-daten-logik.mjs",
-      "sha256": "ac15f590793e8106d07f9f0fecd841074e747132704898c381534f460b039d38"
+      "sha256": "2eb3628160114545380fc6d9a1d442c5777385594f1031a5215a2ffccfcf583d"
     },
     {
       "file": "docs/prototypen/lernlabor2/texte-daten-logik.mjs",
-      "sha256": "ea725b741938e3f39d1486964fbee815930a53daf46f21210874dc35fe791a36"
+      "sha256": "3d5f95b8f7446c63634b962702de642d0261ab4f3d869cd8ffc17e3fe577960c"
     },
     {
       "file": "docs/prototypen/lernlabor2/arten-daten-logik.mjs",
-      "sha256": "58cc1ebf06a4072ad7cb467f5d267c88f7f282bf4aaf841a225b6b421bf364b8"
+      "sha256": "b45aef10e9a74a602fb46a5d53bc8ae6f1a1b438de8b675a7f045435e7ac743d"
     }
   ],
   "boundary": "Module presence is not independent approval or proof of learning.",
@@ -113,8 +113,8 @@
   },
   "html": {
     "file": "docs/prototypen/lernlabor2.html",
-    "bytes": 3748541,
-    "sha256": "f62c807b6105d8554c5189db3742fe82816a98d371c1d56ba0e5016edfca83b2"
+    "bytes": 3757345,
+    "sha256": "f434598d4368747f49d6d49d8bf1fc3990d50baab84f150957a950b600753114"
   },
   "cssSourceSha256": "3efdec7043b6cb63ebe1bcb6d81dfc81a859bb92bcb921a5784a63384a3a64c6",
   "checks": {

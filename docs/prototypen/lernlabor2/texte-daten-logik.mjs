@@ -121,7 +121,7 @@ export const DATEN_LOGIK_TEXTS = {
       "G3-DATA-COLLECT": {
         "title": "Beobachtungen einzeln erfassen",
         "goal": "Beobachtungen einzeln erfassen",
-        "prompt": "Beobachte jeden der zehn Bausteine im Modellbild. Trage seine Farbe einzeln ein und kennzeichne Methode und Quelle. Das Bild ist synthetisch.",
+        "prompt": "Beobachte zehn Dinge. Trage jedes einzeln ein und nenne Methode und Quelle.",
         "hints": [
           "Wähle einen noch nicht erfassten Baustein. Welche Farbe hat genau dieser?",
           "Vergleiche die Zahl deiner Einträge mit der Zahl der Bausteine. Ein Modellbild ist keine Befragung."
@@ -134,7 +134,7 @@ export const DATEN_LOGIK_TEXTS = {
       "G3-DATA-TALLY": {
         "title": "Daten in Striche und Anzahlen übersetzen",
         "goal": "Daten in Striche und Anzahlen übersetzen",
-        "prompt": "Ordne die Modellliste in Kategorien. Setze für jeden Wert genau einen Strich und trage die Häufigkeiten ein.",
+        "prompt": "Ordne die Modellliste in Kategorien. Wie oft kommt jede Farbe vor?",
         "hints": [
           "Streiche gedanklich nur den Wert ab, den du gerade erfasst hast.",
           "Eine Fünfergruppe enthält vier senkrechte Striche und einen Querstrich. Zähle auch den Rest."
@@ -178,7 +178,7 @@ export const DATEN_LOGIK_TEXTS = {
       "G3-DATA-TREE": {
         "title": "Einen Klassifikationsbaum bauen",
         "goal": "Einen Klassifikationsbaum bauen",
-        "prompt": "Baue alle Kombinationen aus Form, Farbe und Größe. Ergänze jeden Endpfad nur einmal. Wie viele Kombinationen sind möglich?",
+        "prompt": "Baue alle Kombinationen aus Form, Farbe und Größe, jede nur einmal. Wie viele sind möglich?",
         "hints": [
           "Halte die erste Wahl fest und prüfe dafür alle Möglichkeiten der nächsten Wahl.",
           "Wie stellst du sicher, dass kein Endpfad fehlt und keiner doppelt vorkommt?"
@@ -393,6 +393,9 @@ export const DATEN_LOGIK_TEXTS = {
       "dlc-explain": "Die geschlossenen Angaben passen. Ergänze deine Erklärung für die gemeinsame Besprechung.",
       "dlc-discuss": "Die benannten Modellangaben passen. Besprecht deine Erklärung; ihr Inhalt wurde nicht automatisch bewertet.",
       "dlc-closed-match": "Die geprüften Modellhandlungen und geschlossenen Angaben passen zu diesem Auftrag.",
+      "dlc-stacks-ready": "Deine Stapel stimmen. Baue jetzt daraus das Diagramm.",
+      "dlc-stacks-revise": "Vergleiche jeden Stapel mit seinem Wert in der Aufgabe.",
+      "dlc-stacks-needed": "Lege zuerst für jeden Wert Würfel.",
       "dlc-revise-result": "Vergleiche deine Zahl mit den Ausgangsdaten und deinem eigenen Weg.",
       "dlc-real-discuss": "Besprecht deinen Bericht und die tatsächliche Tätigkeit mit einem Menschen. Eine reale Durchführung wurde hier nicht geprüft.",
       "dlc-model-needed": "Halte Fragen, Annahmen, Maße, Versuch und Überarbeitung fest. Teste den digitalen Plan vor und nach einer eigenen Änderung.",
@@ -596,6 +599,8 @@ export const DATEN_LOGIK_TEXTS = {
       "addHalf": "Ein halbes Bild hinzufügen",
       "removeHalf": "Ein halbes Bild entfernen",
       "addUnit": "Einen Einzelwert hinzufügen",
+      "stackIntro": "Lege zuerst für jeden Wert Würfel. Ein voller Stapel hat {n} Würfel.",
+      "toGraph": "Weiter: {name}",
       "removeUnit": "Einen Einzelwert entfernen",
       "bundle": "Fünf Einzelwerte hinzufügen",
       "units": "Einzelwerte in selbst gebauten Bündeln",
@@ -812,7 +817,7 @@ export const DATEN_LOGIK_TEXTS = {
       "G3-DATA-COLLECT": {
         "title": "Record individual observations",
         "goal": "Record individual observations",
-        "prompt": "Observe each of the ten blocks in the model picture. Record each color and label the method and source. The picture is synthetic.",
+        "prompt": "Observe ten things. Record each one separately and name the method and source.",
         "hints": [
           "Choose a block you have not recorded yet. What color is that block?",
           "Compare the number of entries with the blocks. A model picture is not an interview."
@@ -825,7 +830,7 @@ export const DATEN_LOGIK_TEXTS = {
       "G3-DATA-TALLY": {
         "title": "Translate data into tallies and counts",
         "goal": "Translate data into tallies and counts",
-        "prompt": "Organize the model list into categories. Make exactly one tally for each value and record the frequencies.",
+        "prompt": "Organize the model list into categories. How often does each color appear?",
         "hints": [
           "Cross off only the value you are recording now.",
           "A group of five has four upright marks and a crossing mark. Count any marks left over too."
@@ -869,7 +874,7 @@ export const DATEN_LOGIK_TEXTS = {
       "G3-DATA-TREE": {
         "title": "Build a classification tree",
         "goal": "Build a classification tree",
-        "prompt": "Build every combination of shape, color and size. Record each end path once. How many combinations are possible?",
+        "prompt": "Build every combination of shape, color and size, each one only once. How many are possible?",
         "hints": [
           "Keep the first choice fixed and try every possibility for the next choice.",
           "How can you check that no end path is missing or duplicated?"
@@ -1084,6 +1089,9 @@ export const DATEN_LOGIK_TEXTS = {
       "dlc-explain": "The closed responses fit. Add your explanation for discussion.",
       "dlc-discuss": "The named model responses fit. Discuss your explanation; its content was not automatically graded.",
       "dlc-closed-match": "The checked model actions and closed responses fit this task.",
+      "dlc-stacks-ready": "Your stacks are right. Now use them to build the graph.",
+      "dlc-stacks-revise": "Compare each stack with its value in the task.",
+      "dlc-stacks-needed": "Lay out cubes for each value first.",
       "dlc-revise-result": "Compare your number with the source data and your own work.",
       "dlc-real-discuss": "Discuss your report and the real activity with a person. A real activity was not verified here.",
       "dlc-model-needed": "Record questions, assumptions, dimensions, a trial and a revision. Check the digital plan before and after your own change.",
@@ -1287,6 +1295,8 @@ export const DATEN_LOGIK_TEXTS = {
       "addHalf": "Add half a picture",
       "removeHalf": "Remove half a picture",
       "addUnit": "Add one unit",
+      "stackIntro": "Start by laying out cubes for each value. A full stack has {n} cubes.",
+      "toGraph": "Next: {name}",
       "removeUnit": "Remove one unit",
       "bundle": "Add five units",
       "units": "Units in bundles you built",
