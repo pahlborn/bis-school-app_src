@@ -39,6 +39,17 @@ Die PNG-Dateien zeigen die vollständige Themenkarte im jeweiligen Viewport. Der
 
 Zusätzlich zu nv8 erhielt die Probe „ambiguous“ auf Basis von nv14 einen dokumentweiten Text sowie zwei verschiedene Kriterien für M-N1. „foreign“ verwendet einen getrennten synthetischen Schuleintrag für ein fremdes Kind und ein Dokument zum anderen Standard M-N4 beim betrachteten Kind. Beide Proben ergeben „noch offen“ bzw. „still open“. Kein Dokumenttext und kein fremder oder mehrdeutiger Inhalt erscheint als Fähigkeit. Diese Proben speisen lokale Schuldaten ein und belegen keine Übernahme aus einem Dienst.
 
+## Ergänzender Vergleich · geöffneter Lernzielnachweis nv14
+
+Nach den Fachrückgaben prüfte Atlas-4-Test-BQ gezielt die geöffnete Lernzielkarte im selben Fall nv14. Diese Ergänzung ist getrennt von den 60 Paaren und den früheren Fachurteilen ausgewiesen. Kein weiterer Fall wurde dafür neu ausgeführt.
+
+| Breite | DE | en-US |
+|---|---|---|
+| 390 px | [Vorher](before-proof-390-nv14-de.png) · [Nachher](after-proof-390-nv14-de.png) | [Vorher](before-proof-390-nv14-en.png) · [Nachher](after-proof-390-nv14-en.png) |
+| 1024 px | [Vorher](before-proof-1024-nv14-de.png) · [Nachher](after-proof-1024-nv14-de.png) | [Vorher](before-proof-1024-nv14-en.png) · [Nachher](after-proof-1024-nv14-en.png) |
+
+Bei DE → en-US → DE blieb der Abschnitt offen. In sechs Paaren mit identischem Datenstand entfiel im sichtbaren und zugänglichen Abschnitt genau die zusätzliche Zeile mit der allgemeinen Standardbeschreibung. „Noch nicht erreicht“ bzw. „Not yet reached“ und der übrige Belegtext blieben gleich. [Aufnahmen, zugänglicher Text und Prüfroutine](Nachweis-nv14.zip).
+
 ## Warum der Positivfall offen ist
 
 Der [Ziffernwert in R07.31](https://github.com/pahlborn/bis-school-app_src/blob/83d1a7b9b1f79a6d044041b428943847f72f8f6f/docs/styleguide/stand-8/Big-Quest-Styleguide-8-Doku-R07.31.html#L2983-L2994) ist eine Beispielangabe. Das [P02-Testmaterial](https://github.com/pahlborn/bis-school-app_src/blob/c7d1698ef92605eae358f5561fc3024f4846a5ec/tests/bq-417-p02.mjs#L12-L36) hat keinen zugeordneten Zieltext. Das [Ereignisformat](https://github.com/pahlborn/bis-school-app_src/blob/c7d1698ef92605eae358f5561fc3024f4846a5ec/src/module/ereignisse.mjs#L33-L44) kennt einen dokumentweiten String und Kriterien mit Standard. Die [Projektion](https://github.com/pahlborn/bis-school-app_src/blob/c7d1698ef92605eae358f5561fc3024f4846a5ec/src/module/ableitung.mjs#L476-L494) liefert daraus kein Paar von Zieltexten für ein bestimmtes Thema. [stdRating](https://github.com/pahlborn/bis-school-app_src/blob/c7d1698ef92605eae358f5561fc3024f4846a5ec/index.html#L2811-L2814) gibt nur Einstufung und Datum zurück. [goalLine](https://github.com/pahlborn/bis-school-app_src/blob/c7d1698ef92605eae358f5561fc3024f4846a5ec/index.html#L6472-L6479) nimmt nur Status und Sprache entgegen. Somit gibt es in diesem Pfad keinen belegten Positivfall. Ein Standard, Datum oder Fokus reicht nicht aus. Keine Erfindung eines Testfeldes und keine Änderung der gespeicherten Daten. Eine gesonderte Änderung außerhalb der Darstellung fällt nicht unter R49.
