@@ -2,6 +2,12 @@
 
 **22.12.2026 · Atlas0-BQ · Teil des [V1-Backlogs #473](https://github.com/pahlborn/bis-school-app_src/pull/473) · [Zur Arbeitsübersicht](backlog-v1.md)**
 
+**23.12.2026 · R52 · F-007 und BQ-3002 bei Wartefrist** · [Einordnung in #495](https://github.com/pahlborn/bis-school-app_src/issues/495#issuecomment-7986582661) · [Regel vom 08./10.12.](https://github.com/pahlborn/bis-school-app_src/blob/376b5e298942ae5086e3e73f78f407692e14ecda/docs/fehler-backlog.md#L84-L92). Die Rückfrage aus R51 entfällt. Eine Wartefrist erledigt eine noch ungelesene Zurückweisung nicht. Bei fortbestehender Berechtigung bleibt „Details und Lösung“ erreichbar. Die dokumentierte Abweichung wird unter F-007 gebündelt. Die Abnahme von [063](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7953769269) für gleichzeitige Meldungen bleibt gültig. Für den Folgeabruf fehlt eine Bestätigung am gemeinsamen Stand.
+
+**Stand der Elternprüfung** · 62 der 64 ursprünglichen V1-Positionen im jeweiligen Entwurf bestätigt, 004 entfallen, 017 teilweise bestätigt. Das Anwenderhandbuch bleibt in [Paket 5](backlog-v1.md#paket-5-englisch-und-handbuch). Keine Produktänderung oder Auslieferung.
+
+### Vorheriger Stand R51
+
 **23.12.2026 · R51 · Anwenderhandbuch in Entwicklung** · [Entscheidung von Peter](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7986401759) · Die zwölf zusätzlichen Verweise am Kapitelende werden in [Paket 5](backlog-v1.md#paket-5-englisch-und-handbuch) gemeinsam entfernt. Die Umsetzung steht aus. Quick Answers, Kapitelwahl, Inhaltsverzeichnis und „Zurück“ bleiben erhalten. Für Build 417 ergibt sich daraus kein weiterer Änderungsauftrag.
 
 **Stand der 64 V1-Positionen** · 62 im jeweiligen Entwurf unabhängig bestätigt, 004 entfallen, [017 teilweise bestätigt](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7986131427). Die Zuordnung des konkreten Zieltexts zur Schulevaluation ist offen. Die Statusanzeige ist entschieden. 008 bleibt in V2. 020, 028, 031 und 057 bleiben vertagt. Keine Integration oder Auslieferung.
@@ -479,7 +485,7 @@ Für die vier vertagten IDs keine Umsetzung einplanen und keine Empfehlungen aus
 
 ## Klärungen vor einer Umsetzung
 
-**Geltender Stand R51** · [Anwenderhandbuch](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7986401759) · zwölf zusätzliche Verweise in [Paket 5](backlog-v1.md#paket-5-englisch-und-handbuch) entfernen. Quick Answers und Kapitelbedienung bleiben erhalten. [017 · Statusanzeige angenommen](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7986131427). Die konkrete Zuordnung zu einem deutsch- und englischsprachigen Zieltext ist weiter offen. 004 entfällt, 005 im Entwurf bestätigt, 022 separat dokumentiert. Die [Sprachregel aus R38](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7952416556) gilt weiterhin.
+**Geltender Stand R52** · [F-007](https://github.com/pahlborn/bis-school-app_src/issues/495#issuecomment-7986582661) ist für die Wartefrist entschieden. [Anwenderhandbuch](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7986401759) · zwölf zusätzliche Verweise in [Paket 5](backlog-v1.md#paket-5-englisch-und-handbuch) entfernen. Quick Answers und Kapitelbedienung bleiben erhalten. [017 · Statusanzeige angenommen](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7986131427). Die konkrete Zuordnung zu einem deutsch- und englischsprachigen Zieltext ist weiter offen. 004 entfällt, 005 im Entwurf bestätigt, 022 separat dokumentiert. Die [Sprachregel aus R38](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7952416556) gilt weiterhin.
 
 ## Nachweise zu den Einzelpositionen
 
