@@ -38,9 +38,9 @@ test('UI trajectory: actual evaluation/answers distinguish school source, six-an
  assert.equal(await p.locator('#pContentFeedback li').count(),0);assert.equal(await p.locator('#pContentFeedback .bq-interest-label').evaluate(e=>getComputedStyle(e).fontVariantCaps),'all-small-caps');assert.deepEqual(await k.evaluate(()=>({total:window.__step2.read('total',0),ev:window.__step2.read('ev',{}),attempts:window.__step2.read('attempts',[])})),before,'content choice has no learning/reward mutation');
  await evaluation(p);await p.evaluate(()=>window.__step2.kontoAbgleich());await k.evaluate(()=>window.__step2.kontoAbgleich());
  async function point(n){await k.evaluate(()=>window.__step2.kontoAbgleich());await p.evaluate(()=>window.__step2.kontoAbgleich());await p.waitForFunction(n=>window.__uiFix.assessQuest('numbers').n===n,n);await elternSeite(p,'home');await p.locator('[data-psubj="maths"]').click();await expand(p,'#parent-quest-numbers');
-  const facts=await p.evaluate(()=>{const card=document.querySelector('#parent-quest-numbers'),assessment=window.__uiFix.assessQuest('numbers'),styles={};for(const state of ['done','current','future']){const x=document.createElement('span');x.className='bq-learning-step bq-learning-step--'+state;document.body.append(x);const cs=getComputedStyle(x);styles[state]={background:cs.backgroundColor,color:cs.color};x.remove();}return {assessment,steps:[...card.querySelectorAll('.pjourney-mini > span')].map(e=>({label:e.textContent,states:['done','current','future'].filter(x=>e.classList.contains('bq-learning-step--'+x)),background:getComputedStyle(e).backgroundColor,color:getComputedStyle(e).color})),styles,school:{label:card.querySelector('[data-milestone=school] .bq-rating-outline')?.textContent,background:card.querySelector('[data-milestone=school] .bq-rating-outline')&&getComputedStyle(card.querySelector('[data-milestone=school] .bq-rating-outline')).backgroundColor},segments:card.querySelectorAll('.bq-answer-segments > i').length,answered:card.querySelectorAll('.bq-answer-segment--done').length,open:window.__uiFix.openGaps().map(g=>g.s),journey:window.__uiFix.gapData().journey?.['M-N1']?.quests.numbers};});
+  const facts=await p.evaluate(()=>{const card=document.querySelector('#parent-quest-numbers'),assessment=window.__uiFix.assessQuest('numbers'),styles={};for(const state of ['done','current','future']){const x=document.createElement('span');x.className='bq-learning-step bq-learning-step--'+state;document.body.append(x);const cs=getComputedStyle(x);styles[state]={background:cs.backgroundColor,color:cs.color};x.remove();}return {assessment,steps:[...card.querySelectorAll('.pjourney-mini > span')].map(e=>({label:e.textContent,states:['done','current','future'].filter(x=>e.classList.contains('bq-learning-step--'+x)),background:getComputedStyle(e).backgroundColor,color:getComputedStyle(e).color})),styles,school:{label:card.querySelector('[data-milestone=school] .qh-level.pst.c')?.textContent,background:card.querySelector('[data-milestone=school] .qh-level.pst.c')&&getComputedStyle(card.querySelector('[data-milestone=school] .qh-level.pst.c')).backgroundColor},segments:card.querySelectorAll('.bq-answer-segments > i').length,answered:card.querySelectorAll('.bq-answer-segment--done').length,open:window.__uiFix.openGaps().map(g=>g.s),journey:window.__uiFix.gapData().journey?.['M-N1']?.quests.numbers};});
   const expected=n===0?['done','future','future','future']:n<6?['done','done','current','future']:n<18?['done','done','done','current']:['done','done','done','done'];assert.deepEqual(facts.steps.map(x=>x.states),expected.map(x=>[x]));facts.steps.forEach((x,i)=>assert.deepEqual({background:x.background,color:x.color},facts.styles[expected[i]],'visible state uses canonical computed appearance'));
-  assert.equal(facts.school.label,'Consolidating (C)');assert.equal(facts.school.background,'rgba(0, 0, 0, 0)','school provenance remains outlined');assert.equal(facts.assessment.schoolBase,n<6);assert.equal(facts.segments,n>0&&n<6?6:0);if(n<6)assert.equal(facts.answered,n);
+  assert.equal(facts.school.label,'Consolidating (C)');assert.notEqual(facts.school.background,'rgba(0, 0, 0, 0)','VIS-016 filled school C');assert.equal(facts.assessment.schoolBase,n<6);assert.equal(facts.segments,n>0&&n<6?6:0);if(n<6)assert.equal(facts.answered,n);
   if(n>0){
     assert.deepEqual(await cardStats(p).evaluateAll(xs=>xs.map(e=>e.dataset.practiceCount)),['right','wrong','hint','example','solution','answered','firstRight']);
     assert.equal(await cardStats(p).nth(5).locator('td').evaluate(e=>e.firstChild.textContent.trim()),String(n));
@@ -66,12 +66,26 @@ test('UI trajectory: actual evaluation/answers distinguish school source, six-an
    }
   }
 
-  assert.equal(await p.locator('#parent-quest-numbers .bq-rating-outline').count(),1);
-  if(n<6){for(const width of[390,1280])for(const colorScheme of['light','dark']){await p.setViewportSize({width,height:900});await p.emulateMedia({colorScheme});await p.waitForFunction(mode=>document.documentElement.dataset.theme===mode,colorScheme);const geometry=await p.locator('#parent-quest-numbers .qh-history .bq-rating-outline').evaluate(e=>{
-    const ref=e.closest('.pquest').querySelector('[data-milestone="school"] .bq-rating-outline');
+  assert.equal(await p.locator('#parent-quest-numbers .bq-rating-outline').count(),0);
+  assert.equal(await p.locator('#parent-quest-numbers [data-milestone=school] .qh-level').count(),1);
+  if(n<6){for(const width of[390,1280])for(const colorScheme of['light','dark']){await p.setViewportSize({width,height:900});await p.emulateMedia({colorScheme});await p.waitForFunction(mode=>document.documentElement.dataset.theme===mode,colorScheme);const geometry=await p.locator('#parent-quest-numbers .qh-history [data-milestone=school] .qh-level.pst.c').evaluate(e=>{
+    const ref=e.cloneNode(true);
+    ref.className='qh-level bq-rating-outline bq-rating-outline--c';
+    ref.style.visibility='hidden';
+    // Compare both recipes in the identical grid slot.
+    const host=e.parentElement;
+    const actual=e.getBoundingClientRect();
+    const probe=document.createElement('span');
+    probe.style.backgroundColor='var(--bq-c)';
+    host.append(probe);
+    const color=getComputedStyle(probe).backgroundColor;
+    probe.remove();
+    e.replaceWith(ref);
     const box=n=>{const r=n.getBoundingClientRect();return [r.width,r.height,r.left];};
-    return {text:e.textContent,actual:box(e),expected:box(ref),fits:e.scrollWidth<=e.clientWidth&&e.scrollHeight<=e.clientHeight};
-  });assert.equal(geometry.text,'Consolidating (C)');assert.deepEqual(geometry.actual,geometry.expected,'same dimensions and alignment as the source');assert.ok(geometry.fits);}}
+    const expected=box(ref);
+    ref.replaceWith(e);
+    return {text:e.textContent,actual:[actual.width,actual.height,actual.left],expected,color,paint:getComputedStyle(e).backgroundColor,fits:e.scrollWidth<=e.clientWidth&&e.scrollHeight<=e.clientHeight};
+  });assert.equal(geometry.paint,geometry.color);assert.equal(geometry.text,'Consolidating (C)');assert.deepEqual(geometry.actual,geometry.expected,'same dimensions and alignment as the source');assert.ok(geometry.fits);}}
   if(n===12){assert.equal(facts.journey.checks.filter(x=>x.ok&&x.independent).length,4);assert.ok(facts.open.includes('M-N1'));assert.equal(!!facts.journey.held,false);}
   if(n===18){assert.equal(facts.journey.checks.filter(x=>x.ok&&x.independent).length,5);assert.equal(facts.journey.groups.length,1);assert.ok(facts.journey.held);assert.ok(!facts.open.includes('M-N1'));}
  }

@@ -92,7 +92,11 @@ test('V4 actual adapter preserves authored variants, independent checks and nati
  assert.ok(await body.isVisible());
  assert.equal(await body.locator(':scope > [data-part=school] > *').count(),2);
  const school=body.locator(':scope > .qh-history [data-milestone=school]');
- assert.equal(await school.locator('.bq-rating-outline').count(),1);
+ // VIS-016 · only the active C school source is filled. RS retains its outline.
+ assert.deepEqual(await school.locator('.qh-level').allTextContents(),['Consolidating (C)']);
+ assert.equal(await school.locator('.qh-level.pst.c').count(),1);
+ assert.equal(await school.locator('.bq-rating-outline').count(),0);
+ assert.equal(await p.locator('#parent-quest-round [data-milestone=school] .bq-rating-outline--rs').count(),1);
  assert.equal(await school.locator(':scope > *').count(),2);
  assert.deepEqual(await p.locator('[data-ppreview=numbers]').evaluate(e=>{
   const style=getComputedStyle(e);
