@@ -1,13 +1,14 @@
 # Lösungswege: Was die Forschung sagt
 
-Stand 23.12.2026 · Claude · Ergänzung zum [Leitfaden „Wege“](lernlabor2-wege-leitfaden.md).
+Stand 23.12.2026, am selben Tag berichtigt · Claude · Ergänzung zum [Leitfaden „Wege“](lernlabor2-wege-leitfaden.md).
 
 ## Worum es geht
 
 Der Leitfaden stützt sich auf zwei Bücher: Ontario Grade 3 und Oxford PYP 3. Dieses Dokument prüft, was die Forschung zu derselben Frage sagt: **Welche Wege soll eine App einem Kind der 3. Klasse anbieten, in welcher Reihenfolge, und wann soll das Kind wählen oder vergleichen?**
 
 **Kennzeichnung:**
-- [Sicher]: Ich habe die Quelle selbst gelesen, die Abstract- oder Volltextstelle ist genannt.
+- [Sicher]: Die Aussage steht so in der Quelle, und ich habe die Stelle im Volltext gelesen.
+- [Sicher, Abstract]: Die Aussage steht so in der Zusammenfassung der Studie. Den Volltext habe ich nicht gelesen. Methode und Einschränkungen kann ich deshalb nicht beurteilen.
 - [Wahrscheinlich]: Nur über Sekundärquellen oder Suchauszüge belegt.
 - [Vorschlag]: Meine Folgerung für die App.
 
@@ -16,14 +17,14 @@ Alle Inhalte sind in eigenen Worten wiedergegeben. Wörtliche Zitate gibt es nic
 ## Kurzfassung
 
 1. **Wenige, gut gewählte Darstellungen sind besser als viele.** Sie sollen zum Inhalt passen und über alle Aufgaben hinweg gleich bleiben. [Sicher, IES 2021]
-2. **Darstellung und Zahl immer verbinden.** Wer mit Material oder Bild arbeitet, schreibt die Zahl oder Gleichung dazu. [Sicher, IES 2021; Fyfe u. a. 2014]
-3. **Reihenfolge Material → Bild → Zahl** ist gut begründet. Das Material wird erst weggelassen, wenn das Kind sicher richtig rechnet. Später kommt man immer wieder darauf zurück. [Sicher, IES 2021; Fyfe u. a. 2014]
-4. **Das Material muss den Wert sichtbar machen.** Beispiele sind Zehnerstangen und Hunderterplatten in passender Größe. Bunte, „echte“ Gegenstände lenken eher ab. [Sicher, IES 2021; Lafay u. a. 2022; McNeil u. a. 2009]
+2. **Darstellung und Zahl immer verbinden.** Wer mit Material oder Bild arbeitet, schreibt die Zahl oder Gleichung dazu. [Sicher, IES 2021; Fyfe u. a. 2014 nur Abstract]
+3. **Reihenfolge Material → Bild → Zahl** ist gut begründet. Das Material wird erst weggelassen, wenn das Kind sicher richtig rechnet. Später kommt man immer wieder darauf zurück. [Sicher, IES 2021; Fyfe u. a. 2014 nur Abstract]
+4. **Das Material muss den Wert sichtbar machen.** Beispiele sind Zehnerstangen und Hunderterplatten in passender Größe. Bunte, „echte“ Gegenstände lenken eher ab. [Sicher, IES 2021; Lafay u. a. 2022 und McNeil u. a. 2009 nur Abstract]
 5. **Der Zahlenstrahl ist die am besten belegte Darstellung** für Größe, Runden, Brüche und Zeitspannen. [Sicher, IES 2021: starke Evidenz; IES 2010: mittlere Evidenz für Brüche]
-6. **Mehrere Wege vergleichen macht flexibler**, aber erst, wenn das Kind einen Weg schon kann. Bei Kindern ohne dieses Vorwissen gab es auch negative Effekte. [Sicher, IES 2012; Rittle-Johnson & Star 2007]
-7. **Selbst finden oder gezeigt bekommen:** In Klasse 3 wirken beide ähnlich gut. Selbst gefundene Wege halten länger. Schwierige Wege muss man zeigen, weil Kinder sie kaum selbst finden. [Sicher, Heinze u. a. 2018]
-8. **Gemischtes Üben mit Vergleichsfragen** fördert die passende Wahl des Weges, gemessen bei Drittklässlern. [Sicher, Nemeth u. a. 2019]
-9. **Kinder nutzen mehrere Wege nebeneinander.** Welcher Weg passt, hängt von den Zahlen ab. Ein einziger „richtiger“ Weg widerspricht dem Befund. [Sicher, Caviola u. a. 2018]
+6. **Mehrere Wege kennen und vergleichen macht flexibler.** [Sicher, IES 2012; Rittle-Johnson & Star 2007 nur Abstract] Wer das Verfahren noch gar nicht kannte, hatte in drei Studien auch Nachteile. Diese drei Studien betrafen Algebra. [Sicher, IES 2012] Dass man deshalb auch in Klasse 3 erst nach einem sicheren Weg vergleichen soll, ist eine Übertragung. [Wahrscheinlich]
+7. **Selbst finden oder gezeigt bekommen:** In Klasse 3 wirken beide ähnlich gut. Selbst gefundene Wege halten länger. Schwierige Wege muss man zeigen, weil Kinder sie kaum selbst finden. [Sicher, Abstract, Heinze u. a. 2018]
+8. **Gemischtes Üben mit Vergleichsfragen** fördert die passende Wahl des Weges, gemessen bei Drittklässlern. [Sicher, Abstract, Nemeth u. a. 2019]
+9. **Kinder nutzen mehrere Wege nebeneinander.** Welcher Weg passt, hängt von den Zahlen ab. Ein einziger „richtiger“ Weg widerspricht dem Befund. [Sicher, Abstract, Caviola u. a. 2018]
 
 **Was das für die App heißt** [Vorschlag]:
 - Je Aufgabe höchstens zwei bis drei Wege, über die App hinweg dieselben Darstellungen.
@@ -62,7 +63,7 @@ Fuchs u. a., *Assisting Students Struggling with Mathematics: Intervention in th
 
 ### 2. IES-Praxisleitfaden 2012: Problemlösen, Klasse 4–8 [Sicher]
 
-Woodward u. a., *Improving Mathematical Problem Solving in Grades 4 Through 8*. Abschnitt zu Empfehlung 4 gelesen.
+Woodward u. a., *Improving Mathematical Problem Solving in Grades 4 Through 8*. Abschnitt zu Empfehlung 4 und die Studienübersicht in Anhang D (S. 63–64) gelesen.
 
 - **Empfehlung 3, Visuelle Darstellungen lehren:** starke Evidenz.
 - **Empfehlung 4, Mehrere Lösungswege kennenlernen:** mittlere Evidenz (S. 32–33).
@@ -73,7 +74,10 @@ Woodward u. a., *Improving Mathematical Problem Solving in Grades 4 Through 8*. 
   - mehrere Wege lehren;
   - Wege an gelösten Beispielen vergleichen;
   - Kinder eigene Wege finden und vorstellen lassen.
-- **Grenze:** Klasse 4–8. Klasse 3 ist nicht erfasst.
+- **Alter der Kinder:** Der Leitfaden gilt für Klasse 4–8. Seine Belege reichen aber weiter (S. 63–64):
+  - Eine Stichprobe umfasst auch Klasse 3 und 4, mit positivem Effekt auf das Rechnen.
+  - Ainsworth u. a. 1998 untersuchten 8- bis 9-Jährige am Computer. Die Kinder suchten verschiedene Münzkombinationen für denselben Betrag und wurden dadurch deutlich flexibler. Das passt direkt zur Aufgabenart G3-MONEY-MAKE.
+- **Grenze:** Die drei Studien mit Nachteilen betrafen alle Algebra. Ob das für Rechnen in Klasse 3 genauso gilt, ist nicht direkt belegt.
 
 ### 3. IES-Praxisleitfaden 2010: Brüche [Sicher]
 
@@ -187,8 +191,9 @@ Siegler u. a., *Developing Effective Fractions Instruction for Kindergarten Thro
 
 - **Uhr, Daten, Geometrie, Messen:** Zu einzelnen Wegen dieser Themen habe ich keine belastbaren Vergleichsstudien gefunden. Dort bleiben Ontario und Oxford die Grundlage.
 - **Apps:** Keine der Quellen untersucht Wege in einer Lern-App mit dieser Aufgabenauswahl. Das Übertragen von Unterricht auf Tablet ist eine Annahme.
-- **Altersbereich:** Die stärksten Belege zum Vergleichen stammen aus Klasse 4–8 (IES 2012) oder Klasse 7 (Rittle-Johnson & Star). Direkte Belege für Klasse 3 liefern Heinze u. a. 2018 und Nemeth u. a. 2019, beide zu Addition und Subtraktion.
-- **Nicht im Volltext gelesen** (nur Abstract oder Sekundärquelle): Carbonneau 2013, Fyfe 2014, Rittle-Johnson & Star 2007, Verschaffel 2009, Heinze 2018. Die Volltexte liegen hinter Bezahlschranken oder Hosts, die diese Umgebung nicht erreicht.
+- **Altersbereich:** Die meisten Belege zum Vergleichen stammen aus Klasse 4–8 (IES 2012) oder Klasse 7 (Rittle-Johnson & Star). Einzelne Studien im IES-Leitfaden betreffen 8- bis 9-Jährige. Direkte Belege für Klasse 3 liefern Heinze u. a. 2018 und Nemeth u. a. 2019, beide zu Addition und Subtraktion.
+- **Nur die Zusammenfassung gelesen (zehn Studien):** Carbonneau 2013, Fyfe 2014, Lafay 2022, McNeil 2009, Schiffman 2018, James-Brabham 2024, Rittle-Johnson & Star 2007, Heinze 2018, Nemeth 2019, Caviola 2018. Lafay, Schiffman, Nemeth und Caviola sind frei zugänglich und lassen sich im Volltext nachlesen.
+- **Nur aus zweiter Hand:** Verschaffel 2009.
 
 ## Regeln für die Entscheidungstabelle [Vorschlag]
 
@@ -201,7 +206,7 @@ Die Regeln W/F/V aus dem Leitfaden bleiben. Die Forschung präzisiert sie:
 | **R3** | Material zuerst, wenn der Inhalt neu ist; Zahlenweg erst bei Sicherheit; später zurückkehren können. | IES 2021, S. 27; Fyfe 2014 |
 | **R4** | Material schlicht und durchschaubar: Bündel sichtbar, maßstäblich, keine Fotos echter Dinge. | IES 2021, S. 23; Lafay 2022; McNeil 2009 |
 | **R5** | Zahlenstrahl anbieten, wo es um Größe, Abstand, Runden, Brüche oder Zeitspannen geht. | IES 2021, S. 29; IES 2010 |
-| **R6** | Vergleichen erst, wenn ein Weg sitzt; nie beim ersten Kontakt. | IES 2012, S. 32–33; Rittle-Johnson & Star 2007 |
+| **R6** | Vergleichen erst, wenn ein Weg sitzt; nicht beim ersten Kontakt. Übertragen aus Algebra-Studien. | IES 2012, S. 32–33, 63–64; Rittle-Johnson & Star 2007 |
 | **R7** | Einfache Wege darf das Kind selbst wählen und finden. Schwierige Wege werden vorgezeigt. | Heinze 2018 |
 | **R8** | Beim Üben mischen und fragen „Welcher Weg passt hier?“ | Nemeth 2019 |
 | **R9** | Jeden richtigen Weg anerkennen, keinen als den einzig richtigen behandeln. | Caviola 2018; Ontario S. 65–66 |
