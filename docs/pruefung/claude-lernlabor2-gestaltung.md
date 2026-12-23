@@ -203,7 +203,7 @@ Peter hat am 23.12. alle Vorschläge aus den [Entscheidungen je Aufgabenart](../
 **Geprüft** (Chromium offline, lokal, kein CI-Lauf; Skripte liegen nicht im Repo)
 
 - 40 geänderte Arten, jeder Weg außer den drei unten genannten, beide Beispiele, zusammen 140 Fälle: richtig bearbeitet → angenommen, ein gezielter Fehler → „noch einmal prüfen“, leer → nicht angenommen. Je einmal bei 1280, 820 und 390 px deutsch und bei 1280 px englisch: 0 durchgefallen, 0 Seitenfehler, kein Seitwärtsrollen.
-- Lage beim Bedienen: höchstens 9 px Versatz (Daten in Striche und Anzahlen, 820 px), sonst 0.
+- Lage beim Bedienen: höchstens 17 px Versatz (Chancenmodell gestalten, 390 px) und 9 px (Daten in Striche und Anzahlen, 820 px), sonst 0.
 - Alle 129 Arten, jeder Weg mit Hinweis, Beispiel, Lösung und Vergleich: 2628 Ansichten bei 390 und 820 px deutsch und 390 px englisch, keine Seitenfehler, keine fehlenden Texte.
 - Vorher/Nachher aller 129 Arten: 75 Arten haben gleiche Wege, Wegnamen, Aufgabentexte und gleich langen Kartentext; bei 54 hat sich etwas geändert, davon bei einem Teil nur die Zeile über den Wegknöpfen.
 - Atlas' vier Modellprüfungen (`R2A-modell`, `R2B-modell`, `auswahl12-modell`, `gemeinsam-karten-modell`): Exit 0.
