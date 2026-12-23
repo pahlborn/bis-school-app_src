@@ -6469,13 +6469,13 @@ function goalGroup(keys){
   const states=keys.map(k=>goalStatus(k));
   return ['open','reached','held'].find(state=>states.includes(state))||'';
 }
-function goalLine(proof,state,de){
-  const content=proof&&(de?STANDARD_TEXT:STANDARD_TEXT_EN)[proof.s];
-  if(!state||!content)return '';
+function goalLine(state,de){
+  // The school standard and the document-wide goal cannot identify a localized goal for this quest.
+  if(!['open','reached','held'].includes(state))return '';
   const label=de?'Lernziel':'Learning goal';
-  const verb=state==='reached'?(de?'wurde erreicht':'reached'):(de?'wurde gehalten':'maintained');
-  const topic=esc(content);
-  return `<p class="goal-line" style="margin:12px 0 0;line-height:1.45"><strong>${label}</strong> ${state==='open'?'· '+topic+(/[.!?]$/.test(topic)?'':'.'):verb+' ('+topic+')'}</p>`;
+  const status=state==='open'?(de?'noch offen':'still open')
+    :state==='reached'?(de?'wurde erreicht':'reached'):(de?'wurde gehalten':'maintained');
+  return `<p class="goal-line" style="margin:12px 0 0;line-height:1.45"><strong>${label}</strong> ${status}</p>`;
 }
 function parentGoalProof(k){
   const s=mainStd(k),r=stdRating(s);
@@ -6623,11 +6623,10 @@ function parentQuestProof(k,a,proof){
   const steps=labels.map((t,i)=>`<span class="bq-learning-step bq-learning-step--${done[i]?'done':practiced&&i===done.indexOf(false)?'current':'future'}${done[i]?' done':''}">${t}</span>`).join('');
   const mini=`<div class="pjourney-mini" aria-label="${de?'Lernverlauf':'Learning journey'}">${steps}</div>`;
   const title=goalSymbol(status,de,true)+'<span>'+(de?'Lernziel erreichen und bestätigen':'Reaching and confirming the learning goal')+'</span>';
-  const content=(de?STANDARD_TEXT:STANDARD_TEXT_EN)[s];
   const description=held?(de?'Erreicht und bestätigt':'Reached and confirmed'):reached
     ?(de?'Erreicht, noch nicht bestätigt':'Reached, awaiting confirmation'):!a.schoolBase&&['m','e'].includes(a.level)
       ?parentProofText(GAP_TEXT[PL()]).currentSecure:(de?'Noch nicht erreicht':'Not yet reached');
-  const lead=`<p><strong>${de?'Lernziel':'Learning goal'}</strong> · ${esc(content)}</p><p><strong>${description}</strong></p>`;
+  const lead=`<p><strong>${description}</strong></p>`;
   let summary='';
   if(held){
     const exact=day=>parentRecordedDay(day)&&day<=dayKey();
@@ -6710,7 +6709,7 @@ function parentSubjectHTML(key){
     const subtitle=k==='numbers'&&!de?'Time, number lines, and place value up to 9,999':qInfo(k,0).replace(/\.$/,'');
     return `<details class="pquest bq-disclosure bq-quest-disclosure" lang="${de?'de':'en-US'}" data-parent-quest="${k}" id="parent-quest-${k}">
       <summary>${parentMark(a)}<span class="goal-slot">${goalSymbol(status,de)}</span><span class="pqn" aria-hidden="true">${esc(WORLDS[k].name)}</span>${parentArrow}</summary>
-      <div class="bq-card bq-detail-card pquest-body"><div class="phead bq-row bq-card-head"><div><div class="small">${esc(subtitle)}</div>${goalLine(proof,status,de)}</div></div>`
+      <div class="bq-card bq-detail-card pquest-body"><div class="phead bq-row bq-card-head"><div><div class="small">${esc(subtitle)}</div>${goalLine(status,de)}</div></div>`
       +parentQuestHistory(a,sch,proof,prior)+assessment+parentQuestProof(k,a,proof)
       +basisHTML(a,proof,prior)+parentPracticeGuide(a,proof)+helpHTML(a)
       +`<div class="ptags">${classTopics().includes(k)?`<span class="ptag school">${T.school}</span>`:''}
