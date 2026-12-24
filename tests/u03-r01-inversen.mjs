@@ -1,4 +1,5 @@
 // #495 U03 R01 · Feed the historical guards only the exact prior revision.
+import {without417,invert417Functions} from './bq-417-i03-inversen.mjs';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
@@ -42,11 +43,13 @@ function removeR02InfoClass(source,previous){
   return restored;
 }
 export function withoutR01(file,source){
+  source=without417(file,source);
   if(file!=='index.html')return source;
   if(sha(source)===r02Source)source=removeR02InfoClass(source,after);
   return sha(source)===after?reviewedU03():source;
 }
 export function invertR01Functions(actual){
+  actual=invert417Functions(actual);
   const result={...actual};
   for(const [name,digest] of Object.entries(functions)){
     let fn=actual[name];

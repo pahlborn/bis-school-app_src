@@ -144,6 +144,8 @@ test('A9: Kind traegt sein Blatt selbst ein – Ansicht wie Practise Today, Numm
 
 test('A10: Elternseite zeigt nur den Stand – keine Eingabeknoepfe; leeres Blatt verwerfen; Hinweis in der Uebersicht', async t => {
   const { ctx, page, fehler } = await app();
+  // 045 · This local, account-free fixture has no profile name by default.
+  await page.evaluate(()=>localStorage.setItem('bq2_name',JSON.stringify('Nora')));
   await neuesBlatt(page);
   await page.clock.setFixedTime(new Date(Date.now() + 60000));   // the sheet id contains the time
   await neuesBlatt(page);
@@ -156,11 +158,21 @@ test('A10: Elternseite zeigt nur den Stand – keine Eingabeknoepfe; leeres Blat
   await elternOeffnen(page);
   // calm note on the overview, says where the child enters; the button only shows the state
   assert.match(await page.textContent('.psheet-note'), /2 Übungsblätter sind noch offen.*Ihr Kind trägt die Antworten selbst ein: Startseite → „My sheets“/);
-  await page.locator('.psheet-note button').click();
+  const progress=page.locator('.psheet-note button[data-opensheet]');
+  assert.equal(await progress.getAttribute('data-opensheet'),String(b2.id));
+  await progress.click();
+  assert.equal(new URL(page.url()).hash.split('?')[0],'#eltern/steuerung');
   const d2 = page.locator(`details.psheet[data-sheetid="${b2.id}"]`);
   assert.ok(await d2.evaluate((d) => d.open), 'sheet opened');
   assert.equal(await page.locator('#aboutBody button[data-res]').count(), 0, 'no entering by grown-ups');
-  assert.match(await page.textContent('#aboutBody'), /Ihr Kind trägt die Antworten selbst ein: Startseite → „My sheets“/);
+  const child=await page.locator('.phdr .bq-parent-child').innerText();
+  assert.equal(child,'Nora');
+  assert.equal(await page.locator('[data-parent-sheet-intro]').innerText(),
+    `Mit den Übungsblättern kann ${child} auf Papier üben. Für ein gemischtes Blatt wählt Big Quest Aufgaben aus denselben Themen wie bei „Practise Today“. ${child} kann die Antworten anschließend unter „My sheets“ eintragen. Die App berücksichtigt die Ergebnisse beim Übungsstand. Hier sehen Sie, wie ${child} die einzelnen Aufgaben gelöst hat.`);
+  const sheets=page.locator('#pPracticeSheets');
+  assert.equal(await sheets.locator('h2 button[data-help="sheets"]').isVisible(),true);
+  assert.equal((await sheets.innerText()).split('My sheets').length-1,1);
+  assert.doesNotMatch(await sheets.innerText(),/Ihr Kind trägt die Antworten selbst ein:/);
   assert.match(await d2.locator('summary').textContent(), /Blatt 2 · .*noch nicht angefangen/);
   const d1 = page.locator(`details.psheet[data-sheetid="${b1.id}"]`);
   const guide=await part2Guide(t,page.context().browser()),reference=guide.locator('[data-bq-page="4"] .bq-sheet-row').filter({hasText:'Blatt 2 ·'}).locator('.bq-sheet-status .bq-badge');
@@ -175,7 +187,13 @@ test('A10: Elternseite zeigt nur den Stand – keine Eingabeknoepfe; leeres Blat
   assert.deepEqual((await lies(page, 'sheets')).map((s) => s.id), [b1.id]);
   await elternMenueAktion(page,'.phdr [data-plang="en"]');
   const englishPartial=page.locator(`details.psheet[data-sheetid="${b1.id}"]`);assert.match(await englishPartial.locator('summary').textContent(),/Sheet 1 ·/);assert.equal(await englishPartial.locator('progress').evaluate(e=>e.value),3);assert.equal(await englishPartial.locator('progress').evaluate(e=>e.max),6);assert.equal(await englishPartial.locator('.bq-sheet-progress > span').textContent(),'3 of 6');assert.equal(await englishPartial.locator('.psheet-st').textContent(),'In progress');
-  assert.match(await page.textContent('#aboutBody'), /Your child enters the answers: start page → “My sheets”/);
+  assert.equal(await sheets.locator('[data-parent-sheet-intro]').innerText(),
+    `With practice sheets, ${child} can practice on paper. For a mixed sheet, Big Quest selects questions from the same topics as “Practise Today.” ${child} can then enter the answers under “My sheets.” The app counts the results toward the practice level. Here you can see how ${child} answered each question.`);
+  assert.equal(await sheets.locator('h2 button[data-help="sheets"]').isVisible(),true);
+  assert.equal((await sheets.innerText()).split('My sheets').length-1,1);
+  assert.doesNotMatch(await sheets.innerText(),/Your child enters the answers: start page/);
+  await page.locator('#pPracticeBack').click();
+  assert.match(await page.locator('.psheet-note').innerText(),/Your child enters the answers: start page → “My sheets”/);
   assert.deepEqual(fehler, []);
   await ctx.close();
 });

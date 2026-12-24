@@ -65,7 +65,7 @@ test('F011 native cancellation finishes the old E1 batch with real rejection met
  assert.equal(await p.evaluate(()=>window.__f011.active),0);
  const warning=p.locator('.bq-parent-head > .phdr > #kSync + [data-parent-load-notice][data-sync-error="BQ-3001"]');
  const de=await p.locator('.phdr [data-plang="en"]').count()===1;
- assert.equal(await warning.locator('.bq-sync-count').innerText(),de?'1 Eintrag wurde zurückgewiesen.':'1 entry was rejected.');
+ assert.equal(await warning.locator('.bq-sync-count').innerText(),de?'BQ-3002 · 1 Eintrag wurde zurückgewiesen.':'BQ-3002 · 1 entry was rejected.');
  await warning.locator('#pSyncHelp').click();
  const choices=warning.locator('[data-sync-help-panel]');
  assert.equal(await choices.isVisible(),true);
@@ -76,8 +76,8 @@ test('F011 native cancellation finishes the old E1 batch with real rejection met
  assert.equal(await current.count(),1);
  const time=await p.evaluate(({am,de})=>new Date(am).toLocaleString(de?'de-DE':'en-US'),{am:record.am,de});
  assert.deepEqual(await current.locator('p').allInnerTexts(),de?
-  [time+' · Beim zuletzt beobachteten Abgleich zurückgewiesen.','Grund: Das Format des Eintrags wurde nicht übernommen.']:
-  [time+' · Rejected during the last observed sync.','Reason: The entry format was not accepted.']);
+  [time+' · Beim Abgleich zurückgewiesen.','Grund: Das Format des Eintrags wurde nicht übernommen.']:
+  [time+' · Rejected during sync.','Reason: The entry format was not accepted.']);
  await p.locator('#pHelpBack').click();
  assert.equal(await warning.isVisible(),true,'help return preserves the incomplete sync and its retry');
  const history=await p.evaluate(()=>window.__f011Probe.observation().history);await p.evaluate(()=>{window.__f011.onObserved=null;window.__f011.mode='normal';});await p.locator('[data-parent-load-retry]').click();await p.locator('[data-parent-load-notice]').waitFor({state:'detached'});assert.equal(await p.evaluate(()=>window.__f011Probe.observation().current),0);assert.equal(await p.evaluate(()=>window.__f011Probe.observation().history),history);assert.equal(await p.evaluate(()=>window.__f011.maximum),1);assert.deepEqual(f.errors,[]);

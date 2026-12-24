@@ -1,3 +1,4 @@
+import {compactHelp,openHelpSection} from './bq-417-hilfe.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {styledFixture,expand} from './paket-s-teil3-schritt1-hilfen.mjs';
@@ -14,11 +15,14 @@ for(const lang of ['de','en'])test('SG-CR-003–006 · '+lang+' · help, chapter
   assert.deepEqual(await p.locator('.phelp-heading > .bq-muted').allTextContents(),lang==='de'
     ?['Kompakter Einstieg','Gemeinsam entdecken','Häufig gestellte Fragen','Fehler und konkrete Hilfestellungen','Bedienung, Funktionen und Interpretation der Ergebnisse','Grundlagen, Philosophie und Methodik']
     :['A quick start','Explore together','Frequently asked questions','What went wrong and what to do','How to use Big Quest and understand the results','Foundations, philosophy, and methods']);
+  await compactHelp(p);
+  await openHelpSection(p,'pFirstSteps');
   assert.ok((await p.locator('#pFirstSteps li p').first().innerText()).startsWith(lang==='de'?'Erstellen Sie ein Profil für Ihr Kind.':'Create a profile for your child.'));
   const helpHash=new URL(p.url()).hash,query=helpHash.split('?')[1];
   assert.ok(new URLSearchParams(query).get('kind'));
   await expand(p,'#pQuickAnswers');await expand(p,'[data-faq="support"]');
   assert.match(await p.locator('[data-faq="colors"]').textContent(),lang==='de'?/sechs gewertete Einträge/:/six scored entries/);
+  await openHelpSection(p,'pLearnMore');
   for(const key of chapters){
     const link=p.locator('#pLearnMore [data-parent-manual="'+key+'"]');
     assert.equal(await link.getAttribute('href'),'#eltern/handbuch/'+key+'?'+query);

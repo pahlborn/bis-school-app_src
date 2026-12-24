@@ -127,6 +127,11 @@ test('A Einladung per Link: Adresse leer, alter Zugangscode ersetzt, ohne Rollen
   await A.page.locator('[data-e8="sicherheit"]').click();
   await A.page.locator('[data-e8="geraete"]').click();
   await A.page.locator('#kVerbindenQr').click();
+  assert.equal(await A.page.locator('#kVerbQr').isVisible(),false);
+  assert.equal(await A.page.locator('#kVerbLink').isVisible(),false);
+  assert.equal(await A.page.locator('#kVerbCopy').isVisible(),true);
+  await A.page.locator('#kVerbShow').click();
+  assert.equal(await A.page.locator('#kVerbShow').getAttribute('aria-expanded'),'true');
   await A.page.waitForSelector('#kVerbQr svg');
   const d = await A.page.locator('#kVerbQr path').getAttribute('d');
   assert.equal(d, /<path fill="#000" d="([^"]*)"/.exec(qrSvg(server.url + '#zugang=' + TOKEN, { ecc: 'M', rand: 4 }))[1]);

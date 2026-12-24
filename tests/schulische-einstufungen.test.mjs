@@ -21,7 +21,8 @@ import { SCHOOL_STANDARD_CATALOG } from '../src/module/standardkatalog.mjs';
 import { konto, kontenServer, oeffnen, anmelden, passwortSetzen } from './konten-hilfen.mjs';
 
 const C = { mia: 'ABCD-EFGH', papa: 'PAPA-2345', frau: 'TEAC-HER2' };
-const tag = (d) => new Date(Date.now() + d * 864e5).toISOString().slice(0, 10);
+function schulDaten(stichtag) {
+const tag = (d) => new Date(Date.parse(stichtag+'T12:00:00Z') + d * 864e5).toISOString().slice(0, 10);
 const txt = (de, en) => ({ de, en });
 // 60 invented assignments, every 5 days from 3 days ago back to ~10 months ago (so some lie before 1 August)
 const AREAS = ['math', 'english', 'science', 'learner', 'deutsch'];
@@ -40,6 +41,9 @@ const AUFGABEN = Array.from({ length: 60 }, (_, i) => {
 const WARTET = { day: tag(-1), area: 'english', title: 'Glows check', std: {}, quests: [], focusNext: [], pending: true, good: txt('', ''), next: txt('', '') };
 const ASOF = tag(-1);
 const SCHULE = { version: 1, kinder: { mia: { asOf: ASOF, tasks: [...AUFGABEN, WARTET] } } };
+return { SCHULE, AUFGABEN, ASOF, tag };
+}
+const { SCHULE, AUFGABEN } = schulDaten(new Date().toISOString().slice(0,10));
 const GLIEDERUNG = { de: ['Standards', 'Assessment Criteria', 'Strengths', 'Areas of Development'], en: ['Standards', 'Assessment Criteria', 'Strengths', 'Areas of Development'] };
 const WORT = { de: { rs: 'Requires support (RS)', c: 'Consolidating (C)', m: 'Meeting expectations (M)', e: 'Extending (E)' }, en: { rs: 'Requires support (RS)', c: 'Consolidating (C)', m: 'Meeting expectations (M)', e: 'Extending (E)' } };
 const LV = { RS: 'rs', N: 'rs', C: 'c', M: 'm', E: 'e' }, ORDER = ['rs', 'c', 'm', 'e'];
@@ -47,7 +51,7 @@ const LV = { RS: 'rs', N: 'rs', C: 'c', M: 'm', E: 'e' }, ORDER = ['rs', 'c', 'm
 // the expectation, computed here (not taken from the app)
 const tage = (a, b) => Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 864e5);
 const schwach = (t) => { const l = Object.values(t.std).map((r) => ORDER.indexOf(LV[r])); return l.length ? Math.min(...l) : 4; };
-function erwartet(f, heute) {
+function erwartet(f, heute, AUFGABEN) {
   const [y, m] = heute.split('-').map(Number), jahr = (m >= 8 ? y : y - 1) + '-08-01';
   let l = AUFGABEN.map((t, i) => ({ t, i }));
   if (f.area) l = l.filter((x) => (x.t.area==='math'?'maths':x.t.area) === f.area);
@@ -61,13 +65,16 @@ function erwartet(f, heute) {
 }
 
 let browser, server;
+async function schulServer(SCHULE) {
+  return kontenServer({ users: [await konto('mia', 'student', C.mia), await konto('papa', 'parent', C.papa, { kinder: ['mia'] }), await konto('frau', 'teacher', C.frau)] }, { schule: SCHULE, anpassen: source=>source.replace(/\}\)\(\);\s*<\/script>/, 'window.__part2School={filtered:f=>schoolFiltered(schoolData(),f,dayKey()).map(x=>x.i),sort:sort=>{state.sfilt={...(state.sfilt||SCHOOL_FILTER0),sort};renderSheets();}};})();</script>') });
+}
 before(async () => {
-  server = await kontenServer({ users: [await konto('mia', 'student', C.mia), await konto('papa', 'parent', C.papa, { kinder: ['mia'] }), await konto('frau', 'teacher', C.frau)] }, { schule: SCHULE, anpassen: source=>source.replace(/\}\)\(\);\s*<\/script>/, 'window.__part2School={filtered:f=>schoolFiltered(schoolData(),f,dayKey()).map(x=>x.i),sort:sort=>{state.sfilt={...(state.sfilt||SCHOOL_FILTER0),sort};renderSheets();}};})();</script>') });
+  server = await schulServer(SCHULE);
   browser = await browserStarten();
 });
 after(async () => { await browser?.close(); server?.close(); });
 
-const ID = (n) => server.konten.users.find((u) => u.user === n).id;
+
 async function kindAnmelden(page) {
   await anmelden(page, 'student', 'mia', C.mia); await passwortSetzen(page, 'Tiger-Lamp-River-4271');
   await page.waitForSelector('#home:not([hidden])');
@@ -171,8 +178,51 @@ test('EV3: alle Lernbereiche nach Fach, ohne Quest mit Hinweis, DE/EN und per Ta
   await ctx.close();
 });
 
-test('T1–T3 table, filters, sorting and fixed outline (German, 60 assignments)', async () => {
-  const { ctx, page, fehler } = await oeffnen(browser, server, { viewport: { width: 1000, height: 900 } });
+// 047/048 · isolated clocks for the original comparison and each boundary.
+async function amStichtag(t, day = '2026-12-23') {
+  const data = schulDaten(day);
+  const local = await schulServer(data.SCHULE);
+  t.after(() => local.close());
+  const opened = await oeffnen(browser, local, { viewport: { width: 1000, height: 900 }, timezoneId: 'UTC' });
+  await opened.page.clock.setFixedTime(new Date(day+'T12:00:00Z'));
+  return { ...opened, ...data, ID: n => local.konten.users.find(u => u.user === n).id };
+}
+async function schoolYearThenAll(page, AUFGABEN, day = '2026-12-23'){
+
+  const k=kapitel(page),period=k.locator('select[data-psf="period"]');
+  const today=await page.evaluate(()=>{const d=new Date(),pad=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());});
+  assert.equal(today,day);
+  assert.equal(await k.locator('select[data-psf="area"]').inputValue(),'');
+  assert.equal(await k.locator('input[data-psf="weak"]').isChecked(),false);
+  assert.equal(await period.inputValue(),'year');
+  assert.equal(await k.locator('section.psrow').count(), {'2026-12-23':29,'2026-07-31':60,'2026-08-01':0}[day]);
+  assert.deepEqual(await zeilen(page),erwartet({period:'year'},today,AUFGABEN),'047 · current year from 1 August');
+  assert.equal(await k.locator('.pscount').count(),0);
+  await period.selectOption('all');
+  assert.equal(await period.inputValue(),'all');
+  assert.deepEqual(await zeilen(page),erwartet({},today,AUFGABEN),'explicit All gives complete source rows');
+  assert.equal(await k.locator('.pscount').count(),0);
+}
+
+for (const day of ['2026-07-31','2026-08-01']) {
+  test('047/048 Stichtag '+day, async t => {
+    const {ctx,page,fehler,AUFGABEN} = await amStichtag(t,day);
+    try {
+      await kindAnmelden(page); await erwachsen(page,'papa'); await kapitelOeffnen(page);
+      await schoolYearThenAll(page,AUFGABEN,day);
+      await filtern(page,{period:'8w'});
+      assert.deepEqual(await zeilen(page),erwartet({period:'8w'},day,AUFGABEN));
+      assert.equal((await zeilen(page)).length,11);
+      await filtern(page,{area:'learner',period:'all',weak:true});
+      await kapitel(page).locator('[data-psreset]').click();
+      await schoolYearThenAll(page,AUFGABEN,day);
+      assert.deepEqual(fehler,[]);
+    } finally { await ctx.close(); }
+  });
+}
+
+test('T1–T3 table, filters, sorting and fixed outline (German, 60 assignments)', async t => {
+  const { ctx, page, fehler, AUFGABEN, ASOF } = await amStichtag(t);
   await kindAnmelden(page); await erwachsen(page, 'papa');
   await kapitelOeffnen(page);
   const heute = await page.evaluate(() => { const d = new Date(), p = (n) => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); });
@@ -186,8 +236,8 @@ test('T1–T3 table, filters, sorting and fixed outline (German, 60 assignments)
   assert.ok(!(await k.locator('.pstab').innerText()).includes('Glows check'));
   // T1: one row per evaluated assignment, newest first, columns in this order
   assert.deepEqual(await k.locator('.pstab > .pslabels > span').allTextContents().then((x) => x.slice(0, 4)), ['Datum', 'Fach', 'Aufgabe', 'Einstufung']);
-  assert.deepEqual(await zeilen(page), erwartet({}, heute));
-  assert.equal((await k.locator('.pscount').innerText()).trim(), '60 von 60 Aufgaben');
+  await schoolYearThenAll(page,AUFGABEN);
+  assert.equal(await k.locator('section.psrow').count(),60);
   const erste = AUFGABEN[(await zeilen(page))[0]];
   const header=k.locator('section.psrow').first().locator(':scope > .bq-card-head');assert.equal(await header.locator('h2').innerText(),erste.title);assert.equal(await header.locator('p').innerText(),fmtDe(erste.day)+' · '+{math:'Maths',english:'English',science:'Science',learner:'Lernen',deutsch:'Deutsch'}[erste.area]);
   // ratings in words, weakest first, with the number of standards; never letter codes
@@ -206,20 +256,21 @@ test('T1–T3 table, filters, sorting and fixed outline (German, 60 assignments)
   for (const f of faelle) {
     const voll = { area: '', period: 'all', weak: false, sort: 'date', ...f };
     await filtern(page, voll);
-    assert.deepEqual(await page.evaluate(f=>window.__part2School.filtered(f),voll),erwartet(voll,heute),'all original helper filter/sort rules remain unchanged '+JSON.stringify(f));
-    const soll = erwartet({...voll,sort:'date'}, heute);
+    assert.deepEqual(await page.evaluate(f=>window.__part2School.filtered(f),voll),erwartet(voll,heute,AUFGABEN),'all original helper filter/sort rules remain unchanged '+JSON.stringify(f));
+    const soll = erwartet({...voll,sort:'date'}, heute,AUFGABEN);
     assert.ok(soll.length > 0, 'test data cover ' + JSON.stringify(f));
     assert.deepEqual(await zeilen(page), soll, JSON.stringify(f));
-    assert.equal((await k.locator('.pscount').innerText()).trim(), `${soll.length} von 60 Aufgaben`);
+    assert.equal(await k.locator('.pscount').count(),0);
+    assert.equal(await k.locator('section.psrow').count(),soll.length);
   }
-  assert.notDeepEqual(erwartet({sort:'subject'},heute),erwartet({sort:'date'},heute),'counterexample: date rendering differs from old subject order');
-  assert.notDeepEqual(erwartet({sort:'level'},heute),erwartet({sort:'date'},heute),'counterexample: date rendering differs from old rating order');
-  assert.ok(erwartet({ period: '8w' }, heute).length < erwartet({ period: 'year' }, heute).length && erwartet({ period: 'year' }, heute).length < 60, 'periods differ');
+  assert.notDeepEqual(erwartet({sort:'subject'},heute,AUFGABEN),erwartet({sort:'date'},heute,AUFGABEN),'counterexample: date rendering differs from old subject order');
+  assert.notDeepEqual(erwartet({sort:'level'},heute,AUFGABEN),erwartet({sort:'date'},heute,AUFGABEN),'counterexample: date rendering differs from old rating order');
+  assert.ok(erwartet({ period: '8w' }, heute,AUFGABEN).length < erwartet({ period: 'year' }, heute,AUFGABEN).length && erwartet({ period: 'year' }, heute,AUFGABEN).length < 60, 'periods differ');
   // nothing matches: a clear sentence and "reset"
   await filtern(page, { area: 'learner', period: 'all', weak: true, sort: 'date' });
   assert.match(await k.locator('#psList').innerText(), /Keine Aufgabe passt zu diesem Filter/);
   await k.locator('[data-psreset]').click();
-  assert.deepEqual(await zeilen(page), erwartet({}, heute));
+  await schoolYearThenAll(page,AUFGABEN);
   assert.equal(await k.locator('select[data-psf="area"]').inputValue(), '');
   assert.equal(await k.locator('input[data-psf="weak"]').isChecked(), false);
   // T3: details - the same outline for EVERY assignment; verbatim teacher text; rubric side by side
@@ -265,14 +316,15 @@ test('T1–T3 table, filters, sorting and fixed outline (German, 60 assignments)
   await ctx.close();
 });
 
-test('T4 English: the same view, no German', async () => {
-  const { ctx, page, fehler } = await oeffnen(browser, server, { viewport: { width: 1000, height: 900 } });
+test('T4 English: the same view, no German', async t => {
+  const { ctx, page, fehler, AUFGABEN } = await amStichtag(t);
   await kindAnmelden(page); await erwachsen(page, 'papa');
   await elternMenueAktion(page,'.phdr [data-plang="en"]');
   await kapitelOeffnen(page);
   const k = kapitel(page);
   assert.deepEqual(await k.locator('.pstab > .pslabels > span').allTextContents().then((x) => x.slice(0, 4)), ['Date', 'Subject', 'Assignment', 'Rating']);
-  assert.equal((await k.locator('.pscount').innerText()).trim(), '60 of 60 assignments');
+  await schoolYearThenAll(page,AUFGABEN);
+  assert.equal(await k.locator('section.psrow').count(),60);
   for (const {i,g} of await k.locator('div.psdet').evaluateAll(r=>r.map(x=>({i:Number(x.dataset.psdetrow),g:[...x.querySelectorAll('h3.bq-mini-title')].map(h=>h.textContent)}))))
     assert.deepEqual(g, AUFGABEN[i].atl ? ['Standards','Further assessments',...GLIEDERUNG.en.slice(1)] : GLIEDERUNG.en);
   await k.locator('section.psrow[data-psrow="0"] [data-psdet]').click();
@@ -298,7 +350,7 @@ test('T4 English: the same view, no German', async () => {
   // option labels/values/disabled states remain exactly the same.
   await period.evaluate(e=>{e.insertBefore(e.querySelector('[value="all"]'),e.firstElementChild);e.value='all';});assert.equal(await period.inputValue(),'all');await assert.rejects(periodDisplay.bind(null,'all'),assert.AssertionError,'old All/8w/year display order fails the unchanged Guide order');await period.evaluate(e=>{e.append(e.querySelector('[value="all"]'));e.value='all';});await periodDisplay('all');
   const today=await page.evaluate(()=>{const d=new Date(),pad=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());});
-  for(const value of['year','8w','all']){await period.selectOption(value);await periodDisplay(value);const expected=erwartet({period:value},today);assert.deepEqual(await zeilen(page),expected,'original independent period filtering stays correct in English');assert.equal((await k.locator('.pscount').innerText()).trim(),`${expected.length} of 60 assignments`);}
+  for(const value of['year','8w','all']){await period.selectOption(value);await periodDisplay(value);const expected=erwartet({period:value},today,AUFGABEN);assert.deepEqual(await zeilen(page),expected,'original independent period filtering stays correct in English');assert.equal(await k.locator('.pscount').count(),0);assert.equal(await k.locator('section.psrow').count(),expected.length);}
 
   assert.deepEqual(fehler, []);
   await ctx.close();
@@ -324,8 +376,8 @@ test('T5 iPhone width: cards instead of the table, nothing sticks out', async ()
   await ctx.close();
 });
 
-test('T6 the child sees none of it; a teacher only with the grant "school data" - then the same view', async () => {
-  const { ctx, page, fehler } = await oeffnen(browser, server, { viewport: { width: 1000, height: 900 } });
+test('T6 the child sees none of it; a teacher only with the grant "school data" - then the same view', async t => {
+  const { ctx, page, fehler, AUFGABEN, tag, ID } = await amStichtag(t);
   await kindAnmelden(page);
   const kind = await page.evaluate(() => document.body.innerText);
   for (const w of ['Evaluations', 'Evaluations', 'Task 01', 'Glows check', 'Stand der Daten', 'Data as of']) assert.ok(!kind.includes(w), 'child sees ' + w);
@@ -338,6 +390,7 @@ test('T6 the child sees none of it; a teacher only with the grant "school data" 
   await freigabe(['learning', 'school']);
   await erwachsen(page, 'frau', 'Moon-Glass-Paper-8812');
   await kapitelOeffnen(page);
+  await schoolYearThenAll(page,AUFGABEN);
   assert.equal(await kapitel(page).locator('section.psrow').count(), 60, 'the same table');
   await kapitel(page).locator('select[data-psf="area"]').selectOption('maths');
   assert.equal(await kapitel(page).locator('section.psrow').count(), 12, 'the teacher can filter');

@@ -430,7 +430,21 @@ test('5 Erwachsene sehen den Abgleich: letzter, kein Netz, Zugang, Limit (warten
   P.S.ablage.set('bqt_gh', FALSCH); P.S.lauf(() => P.S.holen('kontoZug=null'));
   await W.uhr.vor(30000);
   const z = P.zeile();
-  assert.match(z,/Gerät neu verbinden/);assert.match(P.S.lauf(()=>P.S.$('#aboutBody').textContent),/Der Zugriff fehlt/);
+  assert.match(z,/Gerät neu verbinden/);const device=P.S.lauf(()=>P.S.$('#aboutBody').textContent);
+  assert.match(device,/Der Zugangscode dieses Geräts passt nicht mehr \(abgelaufen oder ungültig\)\./);
+  assert.doesNotMatch(device,/Der Zugriff fehlt/);
+  const family=P.S.lauf(()=>{
+    const state=P.S.holen('kontoStatus'),old=state.fehler;
+    try{
+      assert.equal(old,'geraetezugang');
+      const reason=P.S.holen('parentSyncReason');
+      assert.equal(reason(true),'🔑 Der Zugangscode dieses Geräts passt nicht mehr (abgelaufen oder ungültig).');
+      assert.equal(reason(false),'🔑 This device’s access code has expired or is invalid.');
+      state.fehler='zugang';
+      return [reason(true),reason(false)];
+    }finally{state.fehler=old;}
+  });
+  assert.deepEqual(family,['Der Zugriff fehlt.','Access is unavailable.'],'family access denial differs from an invalid device');
   for (const x of [FALSCH, TOKEN, 'github_pat', '401', '403', 'zugang', 'Bearer']) assert.equal(P.S.lauf(() => P.S.$('#aboutBody').innerHTML).includes(x), false, 'nicht in der Anzeige: ' + x);
   P.klick('#kTokenNeu');
   await P.wartenAuf('#kTokenForm');
@@ -454,7 +468,20 @@ test('5 Erwachsene sehen den Abgleich: letzter, kein Netz, Zugang, Limit (warten
   // nicht Uebernommenes: ein entferntes Geraet von Kathie schreibt weiter -> Zahl mit ⓘ
   const K2 = geraet(t, W, { name: 'Familien-iPhone', ua: UA.iphone });
   await anmelden(K2, 'student', 'kathie', K.pw);
-  await K2.warten(() => K2.sitzung(), 'Kathie auf dem iPhone');
+  // 060 · Distinguish sign-in, actual sync and session readiness on this new device.
+  // Read only coarse state. Keep the original deadline and allow any failure to propagate.
+  try{
+    await K2.warten(() => K2.sitzung(), 'Kathie auf dem iPhone');
+  }finally{
+    const stage=K2.S.lauf(()=>({
+      authenticated:K2.S.holen('kontoOffen').has(K.kennung),
+      checking:!!K2.S.$('#kidStart'),waiting:!!K2.S.$('#kidWait'),
+      syncRunning:!!K2.S.holen('kontoLauf'),report:!!K2.S.holen('kontoBericht')?.bericht,
+      state:K2.S.holen('kontoStatus').stand,session:!!K2.sitzung(),
+      pendingRequests:K2.anfragen.liste.filter(e=>!e.status).length
+    }));
+    t.diagnostic('060 · K2 · '+JSON.stringify(stage));
+  }
   await K2.sync(); await P.sync();
   P.einstellungen('geraete');
   P.klick(`[data-kweg="${K.kennung}|${K2.geraetId()}"]`);
@@ -470,7 +497,7 @@ test('5 Erwachsene sehen den Abgleich: letzter, kein Netz, Zugang, Limit (warten
   const fresh=githubSpeicher({repo:REPO,token:TOKEN,basis:W.N.basis}).geraet('d_SyntheticCurrentReport');await fresh.put('person:'+P.kennung,'d_SyntheticCurrentReport',{nr:1,inhalt:{v:0}});const observed=await P.sync();
   assert.ok(observed.runden>=2,'actual accepted input caused real internal follow-up reads');assert.equal(observed.bericht.verworfen.length,1,'the completed outer report retains its actual fresh rejection');
   const headerCount=()=>P.S.lauf(()=>P.S.$('#aboutBody').querySelector('.phdr .bq-sync-count')?.textContent);
-  assert.equal(headerCount(),'1 Eintrag wurde zurückgewiesen.');
+  assert.equal(headerCount(),'BQ-3002 · 1 Eintrag wurde zurückgewiesen.');
   assert.equal(P.S.lauf(()=>P.S.holen('scopedRejectionCount')()),1,'one actual fresh report, one displayed rejection');
 
   // ⓘ (im Browser oeffnet ein Klick darauf die Hilfe ueber den Klick-Waechter am Dokument)
@@ -481,14 +508,14 @@ test('5 Erwachsene sehen den Abgleich: letzter, kein Netz, Zugang, Limit (warten
   // Englisch
   P.S.lauf(() => P.S.holen('setLang')('en'));
   assert.match(P.zeile(), /Last synced at (?:[1-9]|1[0-2]):[0-5]\d(?::[0-5]\d)? (?:AM|PM)/,P.zeile());
-  assert.equal(headerCount(),'1 entry was rejected.');
+  assert.equal(headerCount(),'BQ-3002 · 1 entry was rejected.');
   P.S.lauf(()=>P.S.holen('navigateParent')('#eltern/hilfe/BQ-3002'));assert.equal(P.S.lauf(()=>P.S.ctx.document.querySelectorAll('[data-sync-current]').length),1,'same completed observation: header1 and list1');
   const history=P.S.ablage.get('bq_abgleichVerworfen'),later=await P.sync();assert.equal(later.bericht.bereiche['person:'+P.kennung].vollstaendig,true,'next separate real sync completed the same area');assert.equal(later.bericht.verworfen.length,0);assert.equal(headerCount(),undefined,'the current count is cleared only after separate success');assert.equal(P.S.lauf(()=>P.S.ctx.document.querySelectorAll('[data-sync-current]').length),0,'only the next separate completed sync clears header and list');assert.equal(P.S.ablage.get('bq_abgleichVerworfen'),history,'separate success preserves actual rejection history');
   // das Kind: auch bei Problemen nichts vom Abgleich (offline, Zugang)
   K.S.sichtbarkeit(true); K.netz = false; await W.uhr.vor(MIN);
   K.S.ablage.set('bqt_gh', FALSCH); K.S.lauf(() => K.S.holen('kontoZug=null')); K.netz = true;
   await runde(K, W, 10000); await W.uhr.vor(MIN);
-  assert.equal(K.wert('kontoStatus.fehler'), 'zugang');
+  assert.equal(K.wert('kontoStatus.fehler'), 'geraetezugang');
   assert.doesNotMatch(K.kindText(), /Abgleich|sync|Netz|connection|Speicher|storage|Zugang|access key/i, 'das Kind sieht nichts davon');
   assert.equal(K.S.lauf(() => K.S.$('#home').querySelector('#kSync')), null);
   for (const G of [P, K]) assert.deepEqual(G.wert('kontoFehlerListe'), [], G.name + ': keine Fehler');

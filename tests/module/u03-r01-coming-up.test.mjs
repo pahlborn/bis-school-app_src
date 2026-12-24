@@ -1,3 +1,4 @@
+import {comingUpRequest} from '../bq-417-coming-up.mjs';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {elternSeite,focusQuest} from '../app-hilfen.mjs';
@@ -67,7 +68,7 @@ test('SP01 Nr. 9 · Coming up report, availability and separate focus on the sam
   assert.equal(reported.locked,true);
   assert.equal(reported.events.filter(e=>e.type==='topic_requested').length,1);
   await openReport();
-  await page.locator(`[data-coming-quest="${quest}"] [data-request-enable]`).click();
+  await (await comingUpRequest(page)).click();
   const immediateUndo=await page.locator(`[data-punlock-undo="${quest}"]`).isVisible();
   assert.equal(immediateUndo,true,'the release from the child report shows the same immediate Undo');
   assert.match(await page.locator('.punlock-confirm').innerText(),/ist freigegeben/);
@@ -86,9 +87,15 @@ test('SP01 Nr. 9 · Coming up report, availability and separate focus on the sam
   await childMath();
   assert.deepEqual(await childOrder(),beforeOrder);
 
+  // Without a report, only the ordinary release is present. Then report again.
+  await parentMath();
+  const ordinary=page.locator(`[data-coming-quest="${quest}"]`);
+  assert.equal(await ordinary.locator('button').count(),1);
+  assert.equal(await ordinary.locator('[data-request-resolve],.bq-badge--secure').count(),0);
+  assert.ok(await ordinary.getByRole('button',{name:'Freigeben: Times Tables',exact:true}).isVisible());
   await childReport();
   await openReport();
-  await page.locator(`[data-punlock="${quest}"]`).click();
+  await (await comingUpRequest(page)).click();
   assert.equal(await page.locator(`[data-punlock-undo="${quest}"]`).isVisible(),true,'Coming up standard enable exposes Undo');
   const acceptedAgain=await pair('standard Coming up enable',page);
   assert.equal(acceptedAgain.locked,false);

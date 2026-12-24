@@ -1,3 +1,4 @@
+import {compactHelp,openHelpSection} from '../bq-417-hilfe.mjs';
 // #451 · Actual managed accounts and isolated storage. No real GitHub request.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
@@ -37,6 +38,7 @@ test('#451 · E3 profile, family, devices and direct help paths in DE and EN-US'
   for(const de of [true,false]){
     await elternMenueAktion(p,de?'[data-plang="de"]':'[data-plang="en"]');
     await p.locator('#pHelp').click();
+    await compactHelp(p);await openHelpSection(p,'pFirstSteps');
     await p.locator('#pFirstSteps [data-help-go="family"]').click();
     await p.locator('#kKindName').waitFor();
     assert.equal(urlChild(p),kid);

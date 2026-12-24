@@ -1,3 +1,4 @@
+import {compactHelp,openHelpSection} from './bq-417-hilfe.mjs';
 // Paket B2 (Konzept Elternbereich 5.6, 5.7, 7.5): ? Hilfe als eigene Ansicht.
 //  - ? öffnet die Anleitung der eigenen Rolle (unverändert) in einer eigenen Ansicht; das Kapitel in der Übersicht entfällt.
 //  - Route #eltern/hilfe; Browser-Zurück und „← Zurück“ führen zur Übersicht; ⚙ ↔ ? stapelt keine Verlaufseinträge.
@@ -34,7 +35,8 @@ test('B2 ? opens the guide of the own role in a view of its own; no guide chapte
   assert.equal(await page.locator('#aboutBody details.psec[data-psec="app"]').count(), 0, 'no guide chapter on the overview');
   await hilfe(page);
   assert.match(await page.textContent('#aboutBody h1.psubjtitle'), /Hilfe/);
-  assert.equal(await page.locator('#pFirstSteps').evaluate(d=>d.open),true,'First steps starts open');
+  await compactHelp(page);
+  await openHelpSection(page,'pFirstSteps');
   const t = await page.locator('.phelp-view').innerText();
   assert.ok(t.includes('Erste Schritte') && t.includes('Kind anlegen'), 'parents guide');
   assert.equal(await page.locator('.psubject, details.psec').count(), 0, 'nothing else in the help view');

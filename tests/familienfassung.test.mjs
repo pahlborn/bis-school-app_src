@@ -488,7 +488,7 @@ test('Sandbox: current rejection count uses one observed dataset, retained legac
   refresh();
   assert.equal(JSON.parse(P.S.ablage.get('bqf_abgleichBeobachtung')).aktuell.length,4,'the observation contains the foreign rejection too');
   assert.equal(P.S.lauf(()=>P.S.holen('scopedRejectionCount')()),3,'only current records in authorized areas count');
-  assert.equal(count()?.textContent,'3 Einträge wurden zurückgewiesen.','the parent header counts exactly the three authorized current entries');
+  assert.equal(count()?.textContent,'BQ-3002 · 3 Einträge wurden zurückgewiesen.','the parent header counts exactly the three authorized current entries');
 });
 
 test('Kathies App (Live-Bau): nichts davon - kein Export/Loeschen, kein Abschnitt dazu, Schuldaten weiter aus dem Bau', () => {

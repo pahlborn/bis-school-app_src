@@ -55,7 +55,12 @@ function profile(lang,std={'M-N1':'C'},prior,date=day){
   };
   return {app,get,store,practice,observe,card};
 }
-function verifyCard(html,status){
+// 017 · These synthetic records contain standards, no localized goal for this quest.
+const statusOnly={
+  de:{open:'Lernziel noch offen',reached:'Lernziel wurde erreicht',held:'Lernziel wurde gehalten'},
+  en:{open:'Learning goal still open',reached:'Learning goal reached',held:'Learning goal maintained'},
+};
+function verifyCard(html,status,lang){
   const summary=html.match(/<summary>([\s\S]*?)<\/summary>/)?.[1];
   assert.deepEqual(statuses(summary),status?[status]:[]);
   const proof=html.match(/<details\b[^>]*data-part="proof"[^>]*><summary>([\s\S]*?)<\/summary>/g)||[];
@@ -66,9 +71,8 @@ function verifyCard(html,status){
     const line=html.match(/<p class="goal-line[^"]*"[^>]*>([\s\S]*?)<\/p>/);
     assert.ok(line&&line.index<html.indexOf('class="qh-history'),'goal visible before the learning history');
     const words=text(line[1]).trim();
-    assert.match(words,{open:/^(Lernziel|Learning goal)\s*· /,reached:/^(Lernziel wurde erreicht|Learning goal reached) \(/,
-      held:/^(Lernziel wurde gehalten|Learning goal maintained) \(/}[status]);
-    if(html.includes('data-quest-journey="numbers"'))assert.match(words,/Stellenwert|Place value/);
+    assert.equal(words,statusOnly[lang][status],lang+' · synthetic school standard without a quest-specific goal · '+status);
+    assert.doesNotMatch(proofText(html),/Stellenwert|Place value/);
   }else assert.doesNotMatch(html,/class="goal-line\b/);
 }
 
@@ -76,8 +80,8 @@ for(const lang of ['de','en']){
   test('F-022 T01 '+lang+' · no goal from school M/E alone',()=>{
     for(const grade of ['M','E']){
       const {card}=profile(lang,{'M-N1':grade});
-      verifyCard(card(),null);
-      verifyCard(card('round'),null);
+      verifyCard(card(),null,lang);
+      verifyCard(card('round'),null,lang);
     }
   });
 
@@ -107,7 +111,7 @@ for(const lang of ['de','en']){
   test('F-022 T02–05 '+lang+' · reach M, then 5 independent successes in 6 follow-ups',()=>{
     const {get,practice,card}=profile(lang);
     const trace=()=>get('parentGoalProof')('numbers').v;
-    verifyCard(card(),'open');
+    verifyCard(card(),'open',lang);
     const marker=()=>get('questCard')('numbers','maths').innerHTML;
     assert.deepEqual(statuses(marker()),['open']);
     assert.doesNotMatch(marker(),/🧩|🎯/);
@@ -125,15 +129,15 @@ for(const lang of ['de','en']){
     };
     counter(0);
     assert.deepEqual(statuses(marker()),['reached']);
-    verifyCard(card(),'reached');
+    verifyCard(card(),'reached',lang);
     practice('11111');
     counter(5);
-    verifyCard(card(),'reached');
+    verifyCard(card(),'reached',lang);
     counter(5);
     practice('0');
     assert.equal(trace().checks.filter(r=>r.ok&&r.independent).length,5);
     assert.equal(get('stdRating')('M-N1').st,'C');
-    verifyCard(card(),'held');
+    verifyCard(card(),'held',lang);
     assert.match(card(),/data-milestone="held"/);
     assert.match(text(card()),/Consolidating \(C\)/);
     assert.ok(statuses(get('practiceSettingsHTML')()).includes('held'));
@@ -156,12 +160,12 @@ for(const lang of ['de','en']){
     assert.equal(trace().total,6);
     assert.ok(!trace().reached);
     assert.equal(trace().checks.length,0);
-    verifyCard(card(),'open');
+    verifyCard(card(),'open',lang);
     practice('1');
     assert.equal(get('standOf')('numbers'),'M');
     assert.equal(trace().reached.kind,'reached');
     assert.equal(trace().checks.length,0);
-    verifyCard(card(),'reached');
+    verifyCard(card(),'reached',lang);
     practice('11110');
     assert.equal(trace().checks.length,5);
     get('observeAttempt')({world:'numbers',level:2},true,'correct');
@@ -175,7 +179,7 @@ for(const lang of ['de','en']){
     assert.equal(store.get('ev',{}).numbers.length,12);
     assert.equal(trace().total,12);
     assert.equal(trace().checks.length,5);
-    verifyCard(card(),'reached');
+    verifyCard(card(),'reached',lang);
     base();
     const checks=trace().checks;
     assert.equal(trace().total,13);
@@ -183,14 +187,14 @@ for(const lang of ['de','en']){
     assert.equal(checks.at(-1).level,1);
     assert.equal(checks.at(-1).independent,true);
     assert.equal(checks.filter(c=>c.independent).length,5);
-    verifyCard(card(),'held');
+    verifyCard(card(),'held',lang);
   });
 
   test('F-022 T03 '+lang+' · aided correctness cannot turn four into five',()=>{
     const {get,practice,card}=profile(lang,{'M-N1':'RS'});
     practice('1111111111h0');
     assert.equal(get('parentGoalProof')('numbers').held,false);
-    verifyCard(card(),'reached');
+    verifyCard(card(),'reached',lang);
   });
 
   test('F-022 D03 '+lang+' · topic legend and subject legend have distinct scope',()=>{
@@ -214,15 +218,15 @@ for(const lang of ['de','en']){
     observe('combos','111111111111');
     assert.equal(get('mainStd')('combos'),get('mainStd')('wordprob'));
     assert.equal(get('parentGoalProof')('combos').held,true);
-    verifyCard(card('combos'),'held');
-    verifyCard(card('wordprob'),'open');
+    verifyCard(card('combos'),'held',lang);
+    verifyCard(card('wordprob'),'open',lang);
     const sibling=proofText(card('wordprob'));
     assert.equal(get('parentGoalProof')('wordprob').held,false);
     assert.ok(!get('openGaps')().some(g=>g.s==='M-N4'));
     assert.ok(sibling.includes(siblingReason(lang)),sibling);
     assert.ok(!proofText(card('combos')).includes(siblingReason(lang)));
     assert.equal(get('goalGroup')(['combos','wordprob']),'open');
-    verifyCard(card(),'open');
+    verifyCard(card(),'open',lang);
     assert.equal(get('activeGap')().s,'M-N1');
     const tile=get('parentHomeHTML')().split('id="parent-subject-maths"')[1].split('</button>')[0];
     assert.equal(statuses(tile)[0],'open');
@@ -234,18 +238,18 @@ for(const lang of ['de','en']){
   test('F-022 D02 '+lang+' · extra practice can resume without resetting confirmation',()=>{
     const {get,practice,card}=profile(lang);
     practice('111111111110');
-    verifyCard(card(),'held');
+    verifyCard(card(),'held',lang);
     const before=JSON.stringify(get('parentGoalProof')('numbers').v);
     get('parentAccess=true');
     get('gapAct')('hold','M-N1');
     assert.ok(get('openGaps')().some(g=>g.s==='M-N1'&&g.held));
-    verifyCard(card(),'held');
+    verifyCard(card(),'held',lang);
     const extra=lang==='de'?'Zusätzliches Üben · von Ihnen offen gehalten':'Extra practice · kept open by you';
     assert.ok(text(card()).includes(extra));
     assert.equal(JSON.stringify(get('parentGoalProof')('numbers').v),before);
     get('gapAct')('close','M-N1');
     assert.ok(!get('openGaps')().some(g=>g.s==='M-N1'));
-    verifyCard(card(),'held');
+    verifyCard(card(),'held',lang);
     assert.ok(!text(card()).includes(extra));
   });
 
@@ -255,13 +259,13 @@ for(const lang of ['de','en']){
     get('parentAccess=true');
     get('gapAct')('close','M-N1');
     assert.equal(get('parentGoalProof')('numbers').v.checks.length,5);
-    verifyCard(card(),'reached');
+    verifyCard(card(),'reached',lang);
     assert.ok(proofText(card()).includes(parentReason(lang)),proofText(card()));
     get('gapAct')('hold','M-N1');
-    verifyCard(card(),'reached');
+    verifyCard(card(),'reached',lang);
     assert.ok(!proofText(card()).includes(parentReason(lang)));
     practice('1');
-    verifyCard(card(),'held');
+    verifyCard(card(),'held',lang);
     assert.ok(!proofText(card()).includes(parentReason(lang)));
   });
 
@@ -271,15 +275,15 @@ for(const lang of ['de','en']){
     get('parentAccess=true');
     get('gapAct')('close','M-N1');
     assert.equal(get('gapData')().closed['M-N1'].by,'parents');
-    verifyCard(card(),'open');
+    verifyCard(card(),'open',lang);
     assert.ok(proofText(card()).includes(parentReason(lang)),proofText(card()));
     assert.ok(!get('openGaps')().some(g=>g.s==='M-N1'));
     get('gapAct')('hold','M-N1');
     assert.ok(get('openGaps')().some(g=>g.s==='M-N1'&&g.held));
-    verifyCard(card(),'open');
+    verifyCard(card(),'open',lang);
     store.set('focusMode','manual');
     assert.equal(get('focusManualMode')(),true);
-    verifyCard(card(),'open');
+    verifyCard(card(),'open',lang);
     assert.doesNotMatch(get('practiceSettingsHTML')(),/data-goal-status="held"/);
   });
 
@@ -289,10 +293,10 @@ for(const lang of ['de','en']){
     assert.equal(get('openGaps')().length,0);
     practice('00000000');
     assert.equal(get('standOf')('numbers'),'C');
-    verifyCard(card(),'held');
+    verifyCard(card(),'held',lang);
     const next=profile(lang,{'M-N1':'C'},app,'2026-12-19');
     assert.equal(next.get('openGaps')().length,1);
-    verifyCard(next.card(),'open');
+    verifyCard(next.card(),'open',lang);
   });
 
   test('F-022 T09–10 '+lang+' · FAQ distinguishes ratings, manual states the confirmation rule',()=>{
@@ -389,7 +393,8 @@ async function proofCard(p){
   assert.ok(await line.isVisible());
   assert.ok(await card.evaluate(e=>e.querySelector('.goal-line').getBoundingClientRect().bottom<=
     e.querySelector('.qh-history').getBoundingClientRect().top+1));
-  assert.match(await line.innerText(),de?/Lernziel wurde gehalten.*Stellenwert/:/Learning goal maintained.*Place value/);
+  assert.equal(await line.innerText(),statusOnly[de?'de':'en'].held);
+  assert.doesNotMatch(await proof.textContent(),/Stellenwert|Place value/);
   assert.equal(await summary.locator('svg').first().getAttribute('aria-hidden'),'true');
   await activate(summary);
   assert.ok(await proof.evaluate(e=>e.open&&document.activeElement===e.querySelector('summary')));

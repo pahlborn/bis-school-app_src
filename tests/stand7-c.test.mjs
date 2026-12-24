@@ -84,7 +84,9 @@ test('SG-CR-008–010 · window, RS/E, missing data, mixed school sources, uncer
   assert.match(await card.locator('[data-part=school]').innerText(),/Rating DE[\s\S]*Areas of Development[\s\S]*Separate source/);
   assert.doesNotMatch(await card.locator('[data-part=school]').innerText(),/Area DE/);
   assert.equal(await card.locator('[data-moon]').count(),0);
-  assert.equal(await card.locator('[data-milestone=school] .bq-rating-outline--c').count(),1);
+  // VIS-016 · mixed school data still uses the primary C rating, not the separate RS source.
+  assert.equal(await card.locator('[data-milestone=school] .bq-rating-outline').count(),0);
+  assert.deepEqual(await card.locator('[data-milestone=school] .qh-level.pst.c').allTextContents(),['Consolidating (C)']);
   assert.match(await card.locator('[data-grade-score]').innerText(),/^2 von 3/);
   await set({n:0,right:0,held:false});assert.equal(await card.locator('[data-grade-percent]').count(),0);
   await set({n:24,right:7,held:false});

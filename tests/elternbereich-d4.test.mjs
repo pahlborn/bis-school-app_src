@@ -1,3 +1,4 @@
+import {practiceManual,returnFromPracticeManual} from './bq-417-aufgabenhilfe.mjs';
 import {elternSeite,focusOeffnen,elternMenueAktion,browserStarten,detailsOeffnen} from './app-hilfen.mjs';
 // Paket D4 (Konzept Elternbereich 6.6, R10, R11): die Lücke für Eltern. Erfundene Schuldaten, keine echten.
 //  T19: „Jetzt angehen“, „Als geschlossen markieren“, „Weiter üben“ wirken und werden vermerkt; Lehrkraft sieht keine Knöpfe.
@@ -117,11 +118,13 @@ test('T19/T17 parents: work on it now, mark as closed, keep practising - with no
   await page.waitForSelector('[data-gapact="hold"][data-gapstd="M-N1"]');assert.match(await goalText(page,'M-N1'),/Sie haben „Nicht mehr extra üben“ gewählt\./);
   g = await lies(page);
   assert.equal(g.closed['M-N1'].by, 'parents'); assert.ok(!g.hold['M-N1']);
-  // ⓘ explains, honestly (R11), without time words
-  await page.locator('.pfmode .info-btn[data-help="gaps"]').click();
-  const h = await page.locator('#helpDlg').innerText();
-  assert.match(h, /nächsten 6 Aufgaben zum Thema/); assert.ok(!/fällig|Rückstand|verpasst/.test(h));
-  await page.locator('#helpClose').click();
+  const chapter=await practiceManual(page,'de');
+  const confirmation=chapter.locator('[data-learning-goals] details').filter({hasText:'Wie wird das Lernziel bestätigt?'});
+  await confirmation.locator('summary').click();
+  const h=await confirmation.innerText();
+  assert.match(h,/die nächsten sechs gewerteten Aufgaben derselben Quest/);
+  assert.match(h,/Fünf der sechs Aufgaben müssen im ersten Versuch/);assert.doesNotMatch(h,/fällig|Rückstand|verpasst/);
+  await returnFromPracticeManual(page);
   // English
   await elternMenueAktion(page,'.phdr [data-plang="en"]');
   const closedEnglish=await liste(page);assert.match(closedEnglish,/Learning goal · completed[\s\S]*You chose “Stop extra practice\.”/);assert.match(closedEnglish,/Learning goal closed[\s\S]*You chose “Stop extra practice\.”/);

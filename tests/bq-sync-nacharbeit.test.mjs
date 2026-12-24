@@ -7,6 +7,7 @@ import {elternMenueAktion,frageBeantworten} from './app-hilfen.mjs';
 
 const decorate=html=>html.replace(/\}\)\(\);\s*<\/script>/,()=>`
   window.correction={
+    storedName:kontoEigenerName,
     status:()=>({...kontoStatus}), profileReady:kontoProfilSchreibbereit,
     change:()=>{pendingUpdate='synthetic';},home:()=>show('home'),
     pending:()=>pendingUpdate,
@@ -52,7 +53,9 @@ for(const de of [true,false])test('A1 · '+(de?'DE':'EN-US')+' · a storage fail
   await profile(p);
   const input=p.locator('#kDisplayName'),button=p.locator('#kMeinProfilForm [type="submit"]');
   const status=p.locator('#kDisplayStatus'),header=p.locator('#kSync');
-  const name=await p.locator('#kOwnName').textContent();
+  assert.equal(await p.locator('#kOwnName').count(),0);
+  const name=await p.evaluate(()=>correction.storedName());
+  assert.equal(await input.inputValue(),name);
   const previousStatus=await header.locator('[data-sync-line]').innerText();
   assert.match(previousStatus,de?/^Zuletzt synchronisiert um /:/^Last synced at /);
   const last=await p.evaluate(()=>{correction.block('profile');return correction.status().letzter;});
@@ -64,7 +67,7 @@ for(const de of [true,false])test('A1 · '+(de?'DE':'EN-US')+' · a storage fail
     warning:(de?/Anzeigenamen nicht gespeichert/:/Display name change not saved/).test(await header.textContent()),
     noSuccess:!/(Auf diesem Gerät gespeichert|Saved on this device|Zuletzt geprüft|Last checked)/.test(await header.textContent()),
     previousSuccess:(await header.locator('[data-sync-line]').innerText()).split(' · ').filter(part=>/^(Zuletzt synchronisiert|Last synced) /.test(part)).join('')===previousStatus,
-    unchanged:(await p.locator('#kOwnName').textContent())===name,
+    unchanged:(await p.evaluate(()=>correction.storedName()))===name&&await p.locator('#kOwnName').count()===0,
     value:(await input.inputValue())==='Synthetic change',
     time:(await p.evaluate(()=>correction.status().letzter))===last,
     ...await p.evaluate(()=>correction.sample())
@@ -93,6 +96,8 @@ for(const de of [true,false])test('A1 · '+(de?'DE':'EN-US')+' · a storage fail
     const edits=log.filter(e=>e.type==='person_set'&&e.payload.field==='displayName'&&e.payload.value==='Synthetic change');
     return [edits.length,edits.filter(e=>ids.includes(e.id)).length];
   },info);
+  assert.equal(await p.evaluate(()=>correction.storedName()),'Synthetic change');
+  assert.equal(await p.locator('#kOwnName').count(),0);
   const result={first,after,stored,persisted,recovered:renewed>last&&saved===(de?'Gespeichert.':'Saved.'),reload:await input.inputValue()==='Synthetic change'};
   t.diagnostic(JSON.stringify(result));
   const failed={error:true,warning:true,noSuccess:true,previousSuccess:true,unchanged:true,value:true,time:true,attempts:1,count:0,same:true};
