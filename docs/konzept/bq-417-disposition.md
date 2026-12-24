@@ -2,6 +2,12 @@
 
 **22.12.2026 · Atlas0-BQ · Teil des [V1-Backlogs #473](https://github.com/pahlborn/bis-school-app_src/pull/473) · [Zur Arbeitsübersicht](backlog-v1.md)**
 
+**24.12.2026 · R69 · Projektleitung übernommen** · [I05 · Auftrag R69 für Atlas1-BQ](../uebergaben/bq-417/I05/R69-Prueffassung.md) ist vorbereitet. Der Start durch Peter steht aus. Die [gemeinsame Rückgabe A, B und C](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7995193844) bleibt angenommen. Seit dieser Rückgabe am 23.12. um 14:54 MEZ ist in [#473](https://github.com/pahlborn/bis-school-app_src/pull/473), [#495](https://github.com/pahlborn/bis-school-app_src/issues/495), [#508](https://github.com/pahlborn/bis-school-app_src/pull/508) und [#509](https://github.com/pahlborn/bis-school-app_src/pull/509) einschließlich nachträglicher Bearbeitungen keine weitere Freigabe, Festschreibung oder Gesamtabnahme belegt. [TEST 0.166.13-beta · Build 417](https://github.com/pahlborn/bis-school-app_src/pull/504#issuecomment-7867031760) bleibt unverändert. Persönliche Gesamtabnahme offen.
+
+[Prüfstand und Zuständigkeiten](backlog-v1.md#i05-und-a09-am-24122026) · Keine Änderung der Einzelvorgaben oder Bildreferenzen. Für F-007 und 063 gilt [R03](https://github.com/pahlborn/bis-school-app_src/issues/495#issuecomment-7992522348) nur zum Wortlaut. Die Bedienwege und BQ-BUG-013 bleiben Teil der unabhängigen Prüfung am festen I05-Stand.
+
+### Vorheriger Stand R68
+
 **23.12.2026 · R68 · Gemeinsame Entwicklungsrückgabe** · [Atlas1-BQ hat I05 A, B und C gemeinsam zurückgegeben](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7995193844). Die Entwicklung hat alle 92 Erstfälle zugeordnet. Die Rückgabe ist als Grundlage für A09 angenommen. [#509](https://github.com/pahlborn/bis-school-app_src/pull/509) steht noch auf `31b3eb37`. Die Festschreibung des Kandidaten und seine unabhängige Gesamtabnahme sind offen. TEST bleibt auf 0.166.13-beta, Build 417.
 
 [Einarbeitungsauftrag Atlas0-BQ](../uebergaben/bq-417/Atlas0-BQ-R68/README.md) · [Nachweiskette und fünf Archive](../uebergaben/bq-417/Atlas0-BQ-R68/Nachweise.md) · [Vorbereitete Fortsetzung A09](../uebergaben/bq-417/Atlas0-BQ-R68/A09-Fortsetzung-Entwurf.md)
