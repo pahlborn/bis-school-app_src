@@ -1,0 +1,18 @@
+# Big Quest · I05 · Übergabe R65 für A, B und C
+
+**Verbindlicher Bereitstellungsweg ab R66** · [ZIP mit gemeinsamer Basis und allen drei Teilübergaben](BQ-I05-R65-Uebergabe.zip) · [START.md](START.md) · [Frühere Prüfprotokolle](Protokolle.md) · [Auftragsregister #473](https://github.com/pahlborn/bis-school-app_src/pull/473)
+
+Die Übergabe erfolgt auf Peters Anweisung über GitHub. Das ersetzt für diese Aufträge die Verweise auf die private Ablage in den älteren Übergabetexten. Keine zusätzliche Datei von Peter anfordern. Das bestehende ZIP bleibt bytegenau erhalten. A und B haben bereits übernommen. Diese Berichtigung löst weder einen neuen Auftrag noch einen weiteren Testlauf aus.
+
+| Paket | Nach dem Entpacken lesen | Aktueller Stand |
+|---|---|---|
+| [A · Atlas1-BQ](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7993009926) | START.md, BQ-I05-Basis.zip und BQ-I05-A-Uebergabe.zip | [Teilrückgabe](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7993891206) · Serienprüfungen und Integration ausschließlich bei A. Für 1.5 die zwei Stopps in [den Protokollen](Protokolle.md) getrennt berücksichtigen. |
+| [B · eigener Codex-Chat](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7993013248) | START.md, BQ-I05-Basis.zip und BQ-I05-B-Uebergabe.zip | [Übernahme](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7993915091) · 1.289 am bisherigen Datum bestanden. Gegenprobe zur Schuljahresgrenze bleibt offen. |
+| [C · separater Codex-Chat](https://github.com/pahlborn/bis-school-app_src/pull/473#issuecomment-7993016417) | START.md, BQ-I05-Basis.zip und BQ-I05-C-Uebergabe.zip | Keine Doppelbearbeitung von B. Der genaue Abbruch von 1.56 steht in [den Protokollen](Protokolle.md). |
+
+## Zugriff für Arbeitsumgebungen mit GitHub-Anbindung
+
+1. Im Repository `pahlborn/bis-school-app_src` die Datei `docs/uebergaben/bq-417/I05/R65/BQ-I05-R65-Uebergabe.zip` über den Commit aus #473 lesen. Bei binären Inhalten in der GitHub-Dateiabfrage `encoding=base64` verwenden. Vollständigen Inhalt dekodieren. Alternativ die ZIP-Datei in der GitHub-Ansicht als Rohdatei herunterladen. Der Quellstand für die Anwendung ist separat zu laden.
+2. ZIP mit **247863 Bytes**, Git-Blob `fc1efdbe7b1be0dd17d3d33822af7edf73be57a2`, SHA-256 `39971605e7e598a68528ea50448bee31e1d93bcb57b0dffb182f81eeb6cdbe9b`. Gegen die SHA256SUMS im Archiv prüfen. Das Basisarchiv hat SHA-256 `4cedde055ef90fc8d1b802bc707eae573349be3430f6e72ee8ea40bf91b44c03`. Nur das eigene Paket und die Basis entpacken.
+3. [Originalstand 31b3eb37](https://github.com/pahlborn/bis-school-app_src/tree/31b3eb3746fe66d53ff6cd94136fe8f7022e0051) verwenden. In einer eigenen Kopie nach README der Basis vorgehen. Die Änderung aus R62 ist enthalten. Kein zweites Einspielen. Die 26 beim früheren Transport nur lokal abgeglichenen Originaldateien sind mit den in Dateien.json verzeichneten Git-Kennungen über GitHub abrufbar. Die benötigten Zeilenverweise wurden in diesen Originalen gefunden. Dieser Abgleich belegt die Verfügbarkeit der Quellen. Die Prüfung der vollständigen Wiederherstellung obliegt der jeweiligen Zielumgebung.
+4. Übernahme beziehungsweise Fortsetzung und Ergebnis im [Register #473](https://github.com/pahlborn/bis-school-app_src/pull/473) festhalten. Rückgaben als abrufbare GitHub-Artefakte mit Commit, Pfad, SHA-256 und Umfang im bestehenden Vorgang belegen. Die Zuordnung der Arbeitsdateien und das Verbot eigenständiger Änderungen an #509, main, CI und TEST bleiben bestehen. Keine privaten Links, persönlichen Daten, Geräteprofile oder Zugangsdaten veröffentlichen. Die unabhängige Abnahme bleibt bei Atlas-4-Test-BQ.
