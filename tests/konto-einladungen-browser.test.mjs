@@ -93,6 +93,8 @@ test('Browser: Kind anlegen -> Start-QR-Code -> Kind startet sofort; Schluessel 
   assert.equal(await P.page.locator('#kKindLogin').inputValue(), 'kathie');
   await P.page.locator('#kKindGo').click();
   await P.page.waitForSelector('#kQr svg', { timeout: 30000 });
+  assert.equal(await P.page.locator('h1.e8head[data-account-title]').innerText(),'Startcode für Kathie');
+  assert.equal(await P.page.locator('[data-account-panel="qr"] > p:first-child').innerText(),'Jetzt meldet sich Ihr Kind zum ersten Mal an und wählt ein eigenes Passwort. Wählen Sie, wo Ihr Kind übt.');
   const box = await P.page.locator('#kQr svg').boundingBox();
   assert.ok(box.width >= 200 && Math.abs(box.width - box.height) < 2, 'QR-Code gross genug und quadratisch: ' + JSON.stringify(box));
   const code = (await P.page.locator('#kCode').textContent()).trim();
@@ -118,20 +120,16 @@ test('Browser: Kind anlegen -> Start-QR-Code -> Kind startet sofort; Schluessel 
   // Device handoff shows a copyable link AND the same exact URL inside its QR graphic.
   // This works for another browser/WebView on the same tablet, not only a second screen.
   await P.page.locator('#kVerbindenQr').click();
-  await P.page.locator('#kVerbQr svg').waitFor();
-  // On a tablet the copy action must appear before the large QR, without requiring
-  // the parent to discover content hidden below the QR image.
-  assert.equal(await P.page.locator('#kVerbLink').count(), 1, 'PR194: device connection link control exists');
-  assert.equal(await P.page.locator('#kVerbLink').evaluate(e => e.readOnly), true);
-  assert.equal(await P.page.locator('#kVerbCopyStatus').getAttribute('role'), 'status');
-  const linkBox = await P.page.locator('#kVerbLink').boundingBox();
-  const qrBox = await P.page.locator('#kVerbQr').boundingBox();
-  assert.ok(linkBox && qrBox && linkBox.y < qrBox.y, 'device link appears above QR');
+  const qr=P.page.locator('#kVerbQr'),show=P.page.locator('#kVerbShow'),link=P.page.locator('#kVerbLink');
+  assert.equal(await show.getAttribute('aria-expanded'),'false');
+  assert.equal(await qr.isVisible(),false);
+  assert.equal(await link.isVisible(),false);
+  assert.equal(await link.count(),1);
+  assert.equal(await link.evaluate(e=>e.readOnly),true);
+  assert.equal(await P.page.locator('#kVerbCopyStatus').getAttribute('role'),'status');
   const deviceLink = await P.page.locator('#kVerbLink').inputValue();
   assert.ok(deviceLink === anmEinladungslink(server.url, { zugang: TOKEN }), 'device link uses the existing invitation URL');
   assert.ok(new URL(deviceLink).hash.startsWith('#zugang='), 'device link has the existing access fragment');
-  const qrPath = await P.page.locator('#kVerbQr path').getAttribute('d');
-  assert.equal(qrPath, /<path fill="#000" d="([^"]*)"/.exec(qrSvg(deviceLink, { ecc: 'M', rand: 4 }))[1]);
   // Deterministic Clipboard API probes: no real clipboard permission is assumed.
   for (const mode of ['success', 'missing', 'rejected']) {
     await P.page.evaluate(mode => {
@@ -144,15 +142,25 @@ test('Browser: Kind anlegen -> Start-QR-Code -> Kind startet sofort; Schluessel 
     await P.page.locator('#kVerbCopy').click();
     const expected = mode === 'success' ? 'Link kopiert.' : 'Link ist markiert: Kopieren wählen.';
     await P.page.waitForFunction(expected => document.querySelector('#kVerbCopyStatus')?.textContent === expected, expected);
-    assert.equal(await P.page.locator('#kVerbLink').evaluate(e => document.activeElement === e && e.selectionStart === 0 && e.selectionEnd === e.value.length), true, 'copy action selects the full link');
-    if (mode === 'success') assert.equal(await P.page.evaluate(() => window.__pr194Copied === document.querySelector('#kVerbLink').value), true, 'Clipboard API receives the visible link');
+    assert.equal(await qr.isVisible(),false,'copy never reveals QR');
+    assert.equal(await link.isVisible(),mode!=='success');
+    if(mode==='success')assert.ok(await P.page.evaluate(()=>window.__pr194Copied===document.querySelector('#kVerbLink').value));
+    else assert.ok(await link.evaluate(e=>document.activeElement===e&&e.selectionStart===0&&e.selectionEnd===e.value.length));
   }
+  await show.click();
+  await P.page.locator('#kVerbQr svg').waitFor();
+  assert.equal(await show.getAttribute('aria-expanded'),'true');
+  const linkBox=await link.boundingBox(),qrBox=await qr.boundingBox();
+  assert.ok(linkBox&&qrBox&&linkBox.y<qrBox.y,'manual copy is still above QR');
+  const qrPath = await P.page.locator('#kVerbQr path').getAttribute('d');
+  assert.equal(qrPath, /<path fill="#000" d="([^"]*)"/.exec(qrSvg(deviceLink, { ecc: 'M', rand: 4 }))[1]);
   await P.page.locator('#kBack').click();
 
   await P.page.locator('#pSetBack').click();
   await P.page.locator('#kErneuern').click();
   await P.page.waitForSelector('#kErnForm');
-  assert.match(await P.page.locator('#aboutBody').textContent(), /Zugang neu absichern[\s\S]*Wiederherstellungscode[\s\S]*anderen Geräten melden Sie sich danach mit dem neuen Passwort neu an/);
+  assert.equal(await P.page.locator('h1.e8head[data-account-title]').innerText(),'Zugang neu absichern');
+  assert.equal(await P.page.locator('[data-account-panel="erneuern"] > p:first-child').innerText(),'Wenn jemand Ihr Passwort kennen könnte, sichern Sie Ihren Zugang neu ab. Sie wählen ein neues Passwort und erhalten einen neuen Wiederherstellungscode. Bewahren Sie ihn sicher auf. Melden Sie sich auf Ihren anderen Geräten mit dem neuen Passwort an.');
   assert.deepEqual(await attr(P.page, '#kErnForm input[autocomplete="username"]'), { autocomplete: 'username', name: 'username', type: 'text' });
   assert.deepEqual(await attr(P.page, '#kErnAlt'), { autocomplete: 'current-password', name: null, type: 'password' });
   assert.equal(await P.page.locator('#kErnForm input[autocomplete="new-password"]').count(), 2);

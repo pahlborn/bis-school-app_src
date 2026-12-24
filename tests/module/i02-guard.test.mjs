@@ -105,5 +105,5 @@ test('#473 I03 · restore every Build 417 byte, independently check each changed
     assert.equal(invert417Functions({[name]:b})[name],a,name);
     assert.equal(invert417Functions({[name]:b+' '})[name],b+' ',name);
   }
-  assert.deepEqual(changed.sort(),[...Object.keys(pin417.functions),'scopedSyncRejections'].sort());
+  assert.deepEqual(changed.sort(),[...Object.keys(pin417.functions),'scopedSyncRejections','syncRejectionsHTML'].sort());
 });

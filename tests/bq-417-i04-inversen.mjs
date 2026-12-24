@@ -1,3 +1,4 @@
+import {withoutI05} from './bq-417-i05-inversen.mjs';
 // #473 R56 · I04. Restore only the approved deltas to 0e5de0e before
 // applying the unchanged I03 and E1 comparisons. No fuzzy matching.
 import assert from 'node:assert/strict';
@@ -24,6 +25,8 @@ function revert(text,[,,match,added]){
 }
 export function invertI04Functions(actual){
   const result={...actual};
+  if(Object.hasOwn(actual,'syncRejectionsHTML'))
+    result.syncRejectionsHTML=withoutI05('syncRejectionsHTML',actual.syncRejectionsHTML);
   for(const [name,edit] of Object.entries(changes)){
     const text=actual[name];
     if(typeof text!=='string'||sha(text)!==edit[0])continue;
@@ -33,6 +36,7 @@ export function invertI04Functions(actual){
   return result;
 }
 export function withoutI04(file,source){
+  if(file==='index.html')source=withoutI05(file,source);
   if(file==='index.html'&&sha(source)==='4e4fe99de46391b832f5e2a945151d754580315d50702caae43c50b10a4f6b58'){
     for(const edit of Object.values(changes))source=revert(source,edit);
     assert.equal(sha(source),'caa6e88ea03dbb2c9f0a229072a92b10d790bc6ec466cb138a922da55e43de2a');

@@ -1,3 +1,4 @@
+import {compactHelp,openHelpSection} from './bq-417-hilfe.mjs';
 // Authorized local synthetic profiles; no external requests or production data.
 import {test,before,after} from 'node:test';
 import assert from 'node:assert/strict';
@@ -6,18 +7,19 @@ let browser,server;
 before(async()=>{browser=await browserStarten();server=await appServer({anpassen:h=>h.replace(/\}\)\(\);\s*<\/script>/,()=>`window.__fixCheck={migrRetry,canRetry:migrCanRetry,lock:parentLock};})();</script>`)});});
 after(async()=>{await browser?.close();server?.close();});
 async function open(viewport={width:768,height:1024}){const a=await appOeffnen(browser,server.url,{viewport,hasTouch:true});await elternOeffnen(a.page);return a;}
-async function expand(page,selector){const d=page.locator(selector);if(selector==='#pLearnMore'){assert.equal(await d.evaluate(e=>e.matches('section.bq-card')),true);return;}if(!await d.evaluate(d=>d.open))await d.locator(':scope > summary').click();}
+async function expand(page,selector){const d=page.locator(selector);if(selector==='#pLearnMore')return openHelpSection(page,'pLearnMore');if(!await d.evaluate(d=>d.open))await d.locator(':scope > summary').click();}
 for(const lang of ['en','de'])test(`${lang}: actual concept route, browser back/forward and app back restore help reading and disclosures`,async()=>{
  const{ctx,page,fehler}=await open();try{
   await elternMenueAktion(page,`.phdr [data-plang="${lang}"]`);await page.locator('#pHelp').click();
-  assert.deepEqual(await page.locator('.phelp-view > details[open]').evaluateAll(xs=>xs.map(x=>x.id)),['pFirstSteps'],'only the approved First steps starts open');
+  await compactHelp(page);
+  assert.equal(await page.locator('.phelp-view > details[open]').count(),0);
   await expand(page,'#pQuickAnswers');await expand(page,'[data-faq="colors"]');await expand(page,'#pLearnMore');
   const link=page.locator('#pLearnMore [data-parent-manual="rewards"]');assert.equal(await link.evaluate(x=>x.tagName),'A');
   await link.scrollIntoViewIfNeeded();const y=await page.evaluate(()=>scrollY);await link.click();
   assert.match(page.url(),/handbuch\/rewards$/);await page.locator('[data-manual-chapter="rewards"] [href*="/konzept/rewards"]').click();
   assert.match(page.url(),/konzept\/rewards$/);assert.equal(await page.locator('[data-concept-anchor="rewards"]').isVisible(),true);assert.ok(await page.locator('[data-concept-anchor="rewards"]').evaluate(el=>el.getBoundingClientRect().top>=document.querySelector('.phdr').getBoundingClientRect().bottom),'passage is below the sticky header');
   await page.goBack();await page.waitForSelector('[data-manual-chapter="rewards"]');
-  await page.goBack();await page.waitForSelector('#pLearnMore.bq-card');assert.equal(await page.locator('[data-faq="colors"]').evaluate(x=>x.open),true);assert.ok(Math.abs(await page.evaluate(()=>scrollY)-y)<5);
+  await page.goBack();await page.waitForSelector('#pLearnMore.phelp-section[open]');assert.equal(await page.locator('[data-faq="colors"]').evaluate(x=>x.open),true);assert.ok(Math.abs(await page.evaluate(()=>scrollY)-y)<5);
   await page.goForward();await page.waitForSelector('[data-manual-chapter="rewards"]');
   await page.goForward();await page.waitForSelector('[data-parent-concept]');await page.locator('#pHelp').click();await page.waitForSelector('#pHelpBack');await page.locator('#pHelpBack').click();await page.waitForSelector('#pWhere');assert.equal(await page.locator('[data-parent-concept]').count(),0,'Overview-labelled link reaches Overview');
   assert.deepEqual(fehler,[]);

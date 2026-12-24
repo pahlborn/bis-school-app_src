@@ -180,7 +180,7 @@ test('1 Familie: Kind anlegen (Start-QR), Kind wartet bis zur Aufnahme; zweiter 
   // vorher und nachher abgeglichen: die Einladung (invite_set) ist schon gesendet, wenn der QR-Code erscheint
   const pst = JSON.parse(P.S.ablage.get('bq_abgleich'))['person:' + P.kennung];
   assert.ok(pst.log.some((x) => x.event.type === 'invite_set') && pst.ausgang.length === 0, 'Einladung schon im Speicher');
-  assert.equal(/✅ Kathie ist angelegt/.test(P.eltern()), true, 'Guide child-created heading');
+  assert.equal(P.im('h1.e8head[data-account-title]').textContent,'Startcode für Kathie','037 · dynamic child name');
   assert.equal(/Jetzt meldet sich Ihr Kind zum ersten Mal an und wählt ein eigenes Passwort\. Wählen Sie, wo Ihr Kind übt\./.test(P.eltern()), true, 'Guide child-created explanation and where-to-practice choice');
   assert.match(P.im('#kQrStatus').textContent, /Antwort steht noch aus/);
   assert.ok(kq.link.endsWith('/' + P.fp), 'der QR-Code traegt die Pruefwoerter (Fingerabdruck) des Elternteils');
@@ -275,7 +275,9 @@ test('1 Familie: Kind anlegen (Start-QR), Kind wartet bis zur Aufnahme; zweiter 
   P.einstellungen('sicherheit');assert.match(P.eltern(), /Passwort ändern und Zugang neu absichern/);
   P.klick('#kErneuern');
   await P.wartenAuf('#kErnForm');
-  assert.equal(/Zugang neu absichern[\s\S]*Sie setzen ein neues Passwort[\s\S]*Wiederherstellungscode[\s\S]*anderen Geräten melden Sie sich danach mit dem neuen Passwort neu an/.test(P.eltern()), true, 'existing account explanation matches');
+  // 027 · R07.31, p. 6, line 3890. Keep the full explanation and every form check.
+  assert.equal(P.im('h1.e8head[data-account-title]').textContent,'Zugang neu absichern');
+  assert.equal(P.im('[data-account-panel="erneuern"] p').textContent,'Wenn jemand Ihr Passwort kennen könnte, sichern Sie Ihren Zugang neu ab. Sie wählen ein neues Passwort und erhalten einen neuen Wiederherstellungscode. Bewahren Sie ihn sicher auf. Melden Sie sich auf Ihren anderen Geräten mit dem neuen Passwort an.');
   assert.equal(P.im('#kErnForm input[autocomplete="username"]').value, 'peter.a');
   assert.equal(P.im('#kErnAlt').getAttribute('autocomplete'), 'current-password');
   assert.equal(P.S.lauf(() => P.S.$('#aboutBody').querySelectorAll('#kErnForm input[autocomplete="new-password"]').length), 2);

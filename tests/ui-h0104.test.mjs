@@ -1,3 +1,4 @@
+import {practiceManual,returnFromPracticeManual} from './bq-417-aufgabenhilfe.mjs';
 // Peter05.12 / merged PR388: actual retained disclosures/counts and three primary consumers.
 // Local modern accounts and synthetic evaluations; no provider/network side effects.
 import {test} from 'node:test';
@@ -102,8 +103,16 @@ test('H04 actual retained legacy M/E/parent history and help are reachable in bo
     await p.emulateMedia({colorScheme:theme});await p.waitForFunction(t=>document.documentElement.dataset.theme===t,theme);
     for(const [standard,label]of[['M-N1','school-M'],['M-N3','school-E'],['M-N2','parent-closed']]){await school.locator('[data-journey="'+standard+'"] [data-stage="4"]').scrollIntoViewIfNeeded();await capture(p,label+'-'+lang,width);}
    }
-   await elternSeite(p,'sheets');await p.locator('[data-help="gaps"]').first().click();assert.ok((await p.locator('#helpText > p').nth(2).innerText()).includes(lang==='en'?'With “Resume extra practice,”':'Mit „Wieder extra üben“'));
-   for(const theme of['light','dark']){await p.emulateMedia({colorScheme:theme});await p.waitForFunction(t=>document.documentElement.dataset.theme===t,theme);await p.locator('#helpText > p').nth(2).scrollIntoViewIfNeeded();await capture(p,'learning-goals-help-'+lang,width);}await p.locator('#helpClose').click();
+   await elternSeite(p,'sheets');
+   const chapter=await practiceManual(p,lang);
+   const more=chapter.locator('[data-learning-goals] details').filter({hasText:lang==='en'?'What happens next and what can I change?':'Was passiert danach und was kann ich ändern?'});
+   await more.locator('summary').click();
+   assert.ok((await more.innerText()).includes(lang==='en'?'“Resume extra practice” reopens the goal':'„Wieder extra üben“ öffnet das Ziel erneut'));
+   for(const theme of['light','dark']){
+     await p.emulateMedia({colorScheme:theme});await p.waitForFunction(t=>document.documentElement.dataset.theme===t,theme);
+     await more.scrollIntoViewIfNeeded();await capture(p,'learning-goals-help-'+lang,width);
+   }
+   await returnFromPracticeManual(p);
    await p.locator('#pHelp').click();await p.locator('#pReadConcept').click();await aboutAbschnitt(p,lang==='en'?'Reaching learning goals':'Learning goals erreichen');
    const closed=p.locator('[data-concept-anchor="goals"] + p + ul > li:nth-child(3)');assert.ok((await closed.innerText()).includes(lang==='en'?'You can also end extra practice yourself:':'Sie können das Extra-Üben auch selbst beenden:'));
    assert.equal(await p.locator('[data-concept-anchor="goals"] + p + ul > li:nth-child(4)').innerText(),lang==='en'?'Closed stays closed. With “Resume extra practice,” Big Quest practices it extra again until you choose “Stop extra practice.” Later mistakes produce a note; the learning goal stays closed. A learning goal never ends because time has passed.':'Geschlossen bleibt geschlossen. Mit „Wieder extra üben“ übt Big Quest es wieder extra, bis Sie „Nicht mehr extra üben“ wählen. Spätere Fehler geben einen Hinweis; das Learning goal bleibt geschlossen. Ein Learning goal endet nie durch Zeit.');

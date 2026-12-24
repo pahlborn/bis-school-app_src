@@ -77,7 +77,9 @@ async function clash(a,b,mine='A-2',theirs='Tab-B'){
 const keep='#kDisplayKeep',use='#kDisplayUse';
 async function expectConflict(p,lang,mine='A-2',theirs='Tab-B'){
   assert.equal(await p.locator(input).inputValue(),mine);
-  assert.equal(await p.locator('#kOwnName').evaluate((e,s)=>e.innerText.startsWith(s),theirs||'synthetic-parent'),true);
+  assert.equal(await p.locator('#kOwnName').count(),0);
+  assert.equal(await p.evaluate(()=>names.name()),theirs);
+  assert.equal(await p.locator('#kMeinProfilForm p b').innerText(),'synthetic-parent');
   assert.equal(await p.locator(submit).isVisible(),false);
   assert.equal(await p.locator(submit).isDisabled(),true);
   assert.equal(await p.locator('#kMeinProfilForm [role=status]').count(),1);
@@ -99,11 +101,11 @@ async function expectConflict(p,lang,mine='A-2',theirs='Tab-B'){
   assert.equal(await p.locator('#kMeinProfilForm img').count(),0);
 }
 async function outcome(t,a,b,wanted,count){
-  // Read effective name, field, header and the actual per-account log separately.
+  // Read effective name, field, account, header and the per-account log separately.
   const check=async p=>p.evaluate(value=>{
     const log=names.events();
     return {effective:names.name()===value,field:document.querySelector('#kDisplayName').value===value,
-      header:document.querySelector('#kOwnName').innerText.startsWith(value||'synthetic-parent'),
+      header:!document.querySelector('#kOwnName'),account:document.querySelector('#kMeinProfilForm p b').innerText,
       count:log.length,unique:new Set(log.map(e=>e.id)).size,clear:names.clean()};
   },wanted);
   await sync(a);await sync(b);await sync(a);
@@ -111,7 +113,14 @@ async function outcome(t,a,b,wanted,count){
     if(reload)for(const p of [a,b]){await p.reload();await profile(p);}
     const states=await Promise.all([check(a),check(b)]);
     t.diagnostic(JSON.stringify({reload,states}));
-    for(const state of states)assert.deepEqual(state,{effective:true,field:true,header:true,count,unique:count,clear:true});
+    for(const state of states)assert.deepEqual(state,{effective:true,field:true,header:true,account:'synthetic-parent',count,unique:count,clear:true});
+    if(reload)for(const p of [a,b]){
+      await p.locator('#pMenu').click();
+      await p.locator('#kMeinProfil').click();
+      assert.equal(await p.locator('#kPersonal small').innerText(),wanted||'synthetic-parent');
+      await p.locator('#kPersonal').click();
+      await profile(p);
+    }
   }
 }
 

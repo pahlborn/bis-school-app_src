@@ -3,7 +3,7 @@
 import {test,before,after} from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdir} from 'node:fs/promises';
-import {appServer,browserStarten,elternSeite} from './app-hilfen.mjs';
+import {appServer,browserStarten,elternMenueAktion,elternSeite} from './app-hilfen.mjs';
 import {githubNachbau} from './module/github-nachbau.mjs';
 import {githubSpeicher} from '../src/module/github.mjs';
 import {startcodeAusstellen,ersteAnmeldung} from '../src/module/konto.mjs';
@@ -22,24 +22,60 @@ async function device(){const ctx=await browser.newContext({viewport:{width:530,
 async function register(d,start){await d.page.goto(anmEinladungslink(server.url,{zugang:TOKEN,anmeldename:start.anmeldename,code:start.code,fingerabdruck:start.fingerabdruck}));await d.page.locator('#kontoNeuForm').waitFor();await d.page.locator('#kontoNeuPw').fill(PW);await d.page.locator('#kontoNeuGo').click();await d.page.locator('#recGo').waitFor();await d.page.locator('#recGo').click();await d.page.locator('#welcomeGo').click();await d.page.locator('#pMenu').waitFor();await sync(d);}
 async function sync(d){await d.page.evaluate(async()=>{await window.__display.kontoAbgleich();});}
 async function login(d,name){if(!await d.page.locator('#roleAdult').isVisible()){await d.page.goto(anmEinladungslink(server.url,{zugang:TOKEN}));}await d.page.locator('#roleAdult').click();await d.page.locator('#loginUser').fill(name);await d.page.locator('#loginPw').fill(PW);await d.page.locator('#loginGo').click();await d.page.locator('#pMenu').waitFor();await sync(d);}
-async function profile(d){await d.page.locator('#pMenu').click();await d.page.locator('#kMeinProfil').click();await d.page.locator('#kPersonal').click();await d.page.locator('#kDisplayName').waitFor();}
+async function profile(d,expected){
+ const p=d.page;
+ if(await p.locator('#kMeinProfilForm').isVisible()){
+   await p.locator('#kBack').click();
+   await p.locator('#kMeinProfilForm').waitFor({state:'hidden'});
+ }
+ await elternMenueAktion(p,'#kMeinProfil');
+ await p.locator('#kPersonal').waitFor();
+ const role=await p.evaluate(()=>__display.kontoIch().art);
+ if(role==='parent'){
+   assert.equal(await p.locator('#kOwnName').count(),0,'021 · no duplicate adult name under the child');
+   assert.equal(await p.locator('.phdr .bq-parent-kid').isVisible(),true);
+ }else{
+   assert.equal(await p.locator('#kOwnName').isVisible(),true,'retain non-parent label');
+ }
+ const label=p.locator('#kPersonal small');
+ if(expected!==undefined)assert.equal(await label.innerText(),expected);
+ assert.equal(await label.locator('img').count(),0,'profile label is literal text');
+ await p.locator('#kPersonal').click();
+ await p.locator('#kDisplayName').waitFor();
+}
 async function save(d,value){await d.page.locator('#kDisplayName').fill(value);await d.page.locator('#kMeinProfilForm button[type=submit]').click();await d.page.waitForFunction(()=>!!document.querySelector('#kDisplayStatus')?.textContent);}
 async function child(d,suffix){const qr=await d.page.evaluate(async suffix=>{const r=await window.__display.anmKindAnlegen({zugang:window.__display.kontoZugang(),ablage:localStorage,konto:window.__display.kontoIch(),anmeldename:'fixture.child.'+suffix,anzeigename:'Shared child',now:Date.now()});return{code:r.code};},suffix);const account=await ersteAnmeldung({zugang:z,code:qr.code,passwort:PW,now:Date.now()}),m=new Map(),ablage={getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,String(v))},id='d_fixtureChild'+suffix;ablage.setItem('bq2_evDevice',JSON.stringify(id));const childSync=()=>abgleichMitVerbindungen({ablage,zugang:githubSpeicher({repo:REPO,token:TOKEN,basis:mock.basis}).geraet(id),konten:[account],now:Date.now(),heute:new Date().toISOString().slice(0,10)});await childSync();await sync(d);await childSync();}
 
 test('Display labels: own profile, literal HTML, two families, two devices, account switch and all adult roles',async()=>{
  const A=await device(),B=await device(),A2=await device(),T=await device(),D=await device();
  await register(A,starts[0]);await register(B,starts[1]);
- assert.equal(await A.page.locator('#kOwnName').evaluate(e=>e.textContent.startsWith('Shared adult')),true,'invitation label becomes an actual own account label');
+ await profile(A,'Shared adult');
+ // End the no-child reading context before adding either confirmed child.
+ await A.page.locator('#kBack').click();
+ await A.page.locator('#kPersonal').waitFor();
+ await elternSeite(A.page,'home');
  await child(A,'a');await child(B,'b');
- const baseline=await A.page.evaluate(()=>JSON.stringify({connections:window.__display.kontoVerb(window.__display.kontoIch()),child:window.__display.evKindLog(window.__display.evPre()).stand()}));
- await profile(A);const literal='Admin <img src=x onerror=alert(1)> & "';await save(A,literal);
- assert.equal(await A.page.locator('#kOwnName').evaluate((e,s)=>e.textContent.startsWith(s),literal),true);
- assert.equal(await A.page.locator('#kOwnName img').count(),0,'HTML is literal text');
- assert.equal(await A.page.evaluate(before=>JSON.stringify({connections:window.__display.kontoVerb(window.__display.kontoIch()),child:window.__display.evKindLog(window.__display.evPre()).stand()})===before,baseline),true,'own edit leaves selected child and family untouched');
+ await A.page.locator('.phdr [data-selected-child]:not([data-selected-child=""])').waitFor();
+ const snapshot=()=>A.page.evaluate(()=>{
+   const {kontoVerb,kontoIch,evKindLog,evPre}=window.__display;
+   return {connections:kontoVerb(kontoIch()),child:evKindLog(evPre()).stand(),scope:evPre()};
+ });
+ const sameAs=(before,after)=>Object.fromEntries(Object.keys(before).map(key=>[key,JSON.stringify(before[key])===JSON.stringify(after[key])]));
+ const unchanged={connections:true,child:true,scope:true};
+ const baseline=await snapshot();
+ await profile(A);
+ const beforeSave=await snapshot();
+ assert.deepEqual(sameAs(baseline,beforeSave),unchanged,'opening the profile preserves the selected child and family');
+ const literal='Admin <img src=x onerror=alert(1)> & "';await save(A,literal);
+ await profile(A,literal);
+ assert.equal(await A.page.locator('#kDisplayName').inputValue(),literal);
+ assert.equal(await A.page.locator('#kMeinProfilForm img').count(),0,'HTML is literal text');
+ const after=await snapshot();
+ assert.deepEqual(sameAs(beforeSave,after),unchanged,'own edit leaves selected child and family untouched');
  await sync(A);await A2.page.goto(anmEinladungslink(server.url,{zugang:TOKEN}));await login(A2,starts[0].anmeldename);await profile(A2);
  assert.deepEqual(await Promise.all([A,A2].map(d=>d.page.evaluate(value=>({matches:window.__display.kontoEigenerName()===value,present:window.__display.evPersonLog(window.__display.kontoIch().kennung).liste().some(e=>e.type==='person_set'&&e.payload.field==='displayName'),reasons:window.__display.errors().length}),literal))),[{matches:true,present:true,reasons:0},{matches:true,present:true,reasons:0}],'second device fetches the actual encrypted own value');
  await save(A,'');await sync(A);await sync(A2);assert.equal(await A2.page.locator('#kDisplayName').inputValue(),'','clear travels to second device');
- assert.equal(await A2.page.locator('#kOwnName').evaluate(e=>!e.textContent.includes('Shared adult')&&!e.textContent.includes('<img')),true);
+ await profile(A2,starts[0].anmeldename);
  await profile(B);assert.equal(await B.page.locator('#kDisplayName').evaluate(e=>e.value==='Shared adult'),true,'other family stays unchanged');
  await save(A,'Shared adult');await sync(A);await A.page.locator('#parentClose').click();await login(A,starts[1].anmeldename);await profile(A);
  assert.deepEqual(await A.page.evaluate(()=>({state:window.__display.kontoEigenerName()==='Shared adult',ui:document.querySelector('#kDisplayName')?.value==='Shared adult',account:window.__display.kontoIch().anmeldename==='fixture.parent.b',errors:window.__display.errors().length})),{state:true,ui:true,account:true,errors:0});
@@ -104,5 +140,5 @@ test('Late initial-profile IDB callback cannot restore keys after logout and acc
  const count=()=>E.page.evaluate(()=>new Promise((resolve,reject)=>{const r=indexedDB.open('bq2_konto',1);r.onerror=()=>reject(Error('synthetic count failed'));r.onsuccess=()=>{const q=r.result.transaction('schluessel').objectStore('schluessel').count();q.onsuccess=()=>{resolve(q.result);r.result.close();};};}));
  await E.page.evaluate(()=>window.__display.parentAbmelden());assert.equal(await count(),0,'logout removes the initial account keys');
  await login(E,second.anmeldename);assert.equal(await count(),1,'only the next account is persisted');await E.page.evaluate(()=>window.__releaseInitial());await E.page.waitForTimeout(100);
- assert.equal(await count(),1,'the aborted initial operation cannot restore logged-out account keys');assert.equal(await E.page.locator('#kOwnName').evaluate(e=>e.textContent.trim()==='fixture.race.b'),true);await E.ctx.close();
+ assert.equal(await count(),1,'the aborted initial operation cannot restore logged-out account keys');await profile(E,'fixture.race.b');await E.ctx.close();
 });

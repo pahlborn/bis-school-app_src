@@ -215,7 +215,7 @@ test('SG-CR-007 · DE/EN-US distinguish reasons and rate limit hides the retry c
   assert.equal(await notice.locator('[data-parent-load-retry]').count(),0);
   assert.ok(await notice.locator('[data-parent-load-help]').isVisible());
   assert.match(await notice.locator('[data-sync-reason]').innerText(),/ab \d\d:\d\d erneut|after \d\d:\d\d/);
-  assert.doesNotMatch(await notice.innerText(),/BQ-\d{4}/);
+  assert.deepEqual((await notice.innerText()).match(/BQ-\d{4}/g),['BQ-3001']);assert.match(await notice.locator('[role=status]').innerText(),/^BQ-3001 · \S/);
   assert.deepEqual(errors,[]);
 });
 
@@ -294,7 +294,7 @@ for(const de of [true,false])test('SG-CR-007 · '+(de?'DE default':'EN-US')+' ·
     noticeStatus:notice?.querySelector('[role=status]')?.innerText,noticeReason:notice?.querySelector('[data-sync-reason]')?.innerText, live:region.map(e=>({area:e.id||e.getAttribute('aria-label'),explicitLang:e.lang,lang:e.closest('[lang]')?.lang,busyParent:!!e.closest('[aria-busy=true]'),text:e.innerText.slice(0,108)})),
     noticeLang:notice?.closest('[lang]')?.lang,
     spinner:[...document.querySelectorAll('[data-bq-spin]')].filter(visible).map(e=>getComputedStyle(e,'::before').display),
-    clipped:document.documentElement.scrollWidth>innerWidth,errorCode:/BQ-300[12]/.test(document.body.innerText),
+    clipped:document.documentElement.scrollWidth>innerWidth,codes:document.body.innerText.match(/BQ-\d{4}/g)||[],code:notice?.dataset.syncError,
     syncBusy:header?.getAttribute('aria-busy')};
   });
   records.push([phase,out]);
@@ -336,7 +336,14 @@ for(const de of [true,false])test('SG-CR-007 · '+(de?'DE default':'EN-US')+' ·
  assert.equal(messages[4].focus,'data-parent-load-retry');
  assert.equal(messages[6].focus,'kSync','D-01-T02 stays in the sync chapter');
  assert.equal(messages[0].exitLang,de?'de':'en-US');
- assert.ok(messages.every(x=>!x.errorCode&&!x.clipped));
+ for(const [phase,x] of records){
+   const failed=['invalid','before-enter','after-retry-invalid'].includes(phase);
+   const context=(de?'de':'en-US')+' · synthetic parent · '+phase;
+   assert.equal(x.clipped,false,context+' · horizontal overflow');
+   assert.deepEqual(x.codes,failed?['BQ-3001']:[],context+' · visible errors');
+   assert.equal(x.code,failed?'BQ-3001':undefined,context+' · error attribute');
+   if(failed)assert.match(x.noticeStatus,/^BQ-3001 · \S/,context);
+ }
  assert.ok(messages.every(x=>x.live.every(e=>!e.busyParent)));
  assert.equal(f.errors.length,0);
 });

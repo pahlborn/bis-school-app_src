@@ -62,19 +62,24 @@ test('modern sync rejection runs through the actual reader to BQ-3002; a later s
  const warning=page.locator('.phdr > #kSync + [data-parent-load-notice][data-sync-error="BQ-3001"]');
  await warning.locator('.bq-sync-message.bq-notice--error').waitFor();
  const de=await page.locator('.phdr [data-plang="en"]').count()===1;
- assert.equal(await count.innerText(),de?'1 Eintrag wurde zurückgewiesen.':'1 entry was rejected.');
+ assert.equal(await count.innerText(),de?'BQ-3002 · 1 Eintrag wurde zurückgewiesen.':'BQ-3002 · 1 entry was rejected.');
  await warning.locator('#pSyncHelp').click();
  await warning.locator('[data-sync-help-panel] [data-sync-help-code="BQ-3002"]').click();
  const issue=page.locator('[data-issue="BQ-3002"][open]');
  await issue.waitFor();
  const presentation=await issue.evaluate(article=>({shown:article.innerText,rows:article.querySelectorAll('[data-sync-current]').length,
   history:article.querySelectorAll('dd,[data-sync-history]').length,buttons:article.querySelectorAll('button').length,
+  detailText:[article.querySelector(':scope > .bq-inline-body > p'),article.querySelector('[data-sync-current] > p')].map(paragraph=>
+   paragraph?.checkVisibility()?paragraph.innerText:null),
   receipts:[...article.querySelectorAll('button[data-sync-ack]')].map(button=>({visible:button.checkVisibility(),text:button.innerText})),
   sequence:JSON.parse(localStorage.getItem('bq_abgleichBeobachtung')).folge}));
  assert.equal(presentation.sequence,report.folge,'article and warning refer to the same observation');
  assert.equal(presentation.rows,1);
  assert.match(presentation.shown,/could not be decrypted|nicht entschlüsselt/);
- assert.match(presentation.shown,/last observed|zuletzt beobachteten/);
+ assert.equal(presentation.detailText[0],de?'Hier sehen Sie, was nicht übernommen wurde.':'This shows what wasn’t accepted.');
+ const rejectedAt=await page.evaluate(({am,lang})=>new Date(am).toLocaleString(lang),{am:entry.am,lang:de?'de-DE':'en-US'});
+ const rejectionStatus=de?'Beim Abgleich zurückgewiesen.':'Rejected during sync.';
+ assert.equal(presentation.detailText[1],rejectedAt+' · '+rejectionStatus);
  assert.equal(presentation.history,0,'technical history is absent from parent DOM');
  assert.equal(presentation.buttons,1);
  assert.deepEqual(presentation.receipts,[{visible:true,text:de?'Ausblenden':'Hide'}],'L6 only adds the authorized reading receipt');
@@ -111,7 +116,7 @@ test('modern membership permits saved rejection diagnosis before child content i
  assert.equal(await page.locator('#pRouteUnavailable').count(),0,'cache absence is not a permission denial');
  const notice=page.locator('.phdr > #kSync + [data-parent-load-notice]');
  const de=await page.locator('.phdr [data-plang="en"]').count()===1;
- assert.equal(await notice.locator('.bq-sync-count').innerText(),de?'1 Eintrag wurde zurückgewiesen.':'1 entry was rejected.');
+ assert.equal(await notice.locator('.bq-sync-count').innerText(),de?'BQ-3002 · 1 Eintrag wurde zurückgewiesen.':'BQ-3002 · 1 entry was rejected.');
  await notice.locator('#pSyncHelp[data-sync-details]').click();
  const issue=page.locator('[data-issue="BQ-3002"][open]');
  await issue.waitFor();
