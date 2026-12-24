@@ -247,7 +247,7 @@ Peter hat den Einbau am 24.12. gewünscht (`bq20-auswahl.mjs`, Anzeige in `zuord
 
 ### Vorschläge für alle 129 Aufgabenarten
 
-Von Peter am 24.12. gewünscht (`bq20-vorschlag.mjs`). Es sind Vorschläge von Claude-BQ, keine Entscheidungen. Entschieden hat Peter bisher nur die sechs offenen Aufgaben.
+Von Peter am 24.12. gewünscht (`bq20-vorschlag.mjs`). Es sind Vorschläge von Claude-BQ, keine Entscheidungen. Entschieden hat Peter bisher nur die sechs offenen Aufgaben und die sechs mit echtem Material. „Nein“ schlägt die Liste nirgends mehr vor. Offen ist, wie BQ mit diesen zwölf umgeht.
 
 | Vorschlag | Anzahl | Grund |
 |---|---|---|
@@ -256,7 +256,7 @@ Von Peter am 24.12. gewünscht (`bq20-vorschlag.mjs`). Es sind Vorschläge von C
 | Später | 5 | nur in Ontario, eigene neue Quest nötig (Coding) |
 | Später | 3 | nur in einer der beiden Quellen, für den Einstieg nicht nötig |
 | Später | 6 | offene Aufgabe, nur ein Mensch kann sie beurteilen (Peters Entscheidung vom 24.12., vorher Nein) |
-| Nein | 6 | braucht echtes Material |
+| Später | 6 | am Bildschirm nur als Modell, gehört mit echtem Material gemacht (Peters Entscheidung vom 24.12., vorher Nein) |
 
 - Vorschläge erscheinen gestrichelt mit Grund und werden erst nach dem Bestätigen gespeichert, einzeln, je Thema oder alle übrigen auf einmal mit Rückfrage. Eigene Antworten bleiben stehen.
 - Die Liste lässt sich zusätzlich nach Antwort ordnen.
@@ -264,4 +264,4 @@ Von Peter am 24.12. gewünscht (`bq20-vorschlag.mjs`). Es sind Vorschläge von C
 - Die Einteilung stützt sich auf Quellenangaben, Prüfbarkeit und Aufbau der Aufgabenarten. Sie ist nicht mit einem Kind oder einer Lehrkraft erprobt.
 - Die Kopfzeile zeigt statt „Mock · R3“ jetzt das Datum des Stands.
 
-**Geprüft** (Chromium offline, lokal, Build 3.802.372 Byte): Auswahl und Seitenfenster ohne Fehler, 4 × 140 Fälle ohne Fehler, 3 × 2628 Ansichten ohne Seitenfehler, vier Modellprüfungen ohne Fehler. Kein CI-Lauf, kein iPad, kein Kindtest.
+**Geprüft** (Chromium offline, lokal, Build 3.802.538 Byte): Auswahl und Seitenfenster ohne Fehler, 4 × 140 Fälle ohne Fehler, 3 × 2628 Ansichten ohne Seitenfehler, vier Modellprüfungen ohne Fehler. Kein CI-Lauf, kein iPad, kein Kindtest.
