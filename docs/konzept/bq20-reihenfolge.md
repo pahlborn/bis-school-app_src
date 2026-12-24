@@ -1,47 +1,52 @@
-# Reihenfolge für BQ 2.0 (Vorschlag)
+# Reihenfolge für BQ 2.0 nach dem Schuljahr (Vorschlag)
 
-**Stand:** 24.12.2026 · **Status:** Vorschlag von Claude-BQ, von Peter **nicht** freigegeben. Kein Auftrag an Atlas, keine Änderung an BQ.
+**Stand:** 24.12.2026 · **Status:** Vorschlag von Claude-BQ, von Peter **nicht** freigegeben. Kein Auftrag an Atlas, keine Änderung an BQ. Ersetzt die erste Fassung vom selben Tag, die nach Bauaufwand geordnet war. Peter möchte die Reihenfolge eines Lehrplans für Grade 3 IB.
 
 Grundlage sind die 73 Aufgabenarten, die im Lernlabor 2 mit „Ja“ vorgeschlagen sind (`bq20-vorschlag.mjs`). Auch diese Auswahl ist noch nicht bestätigt.
 
-## Was die Reihenfolge meint
+## Es gibt keinen fertigen IB-Jahresplan
 
-Sie sagt, in welchen Schritten BQ wächst. Sie sagt **nicht**, was ein Kind zuerst üben muss, und sperrt nichts. Feste Voraussetzungen zwischen Quests hat Peter bisher nicht freigegeben (`voraussetzungen-entwurf.md`).
+- Die IB beschreibt Mathematik im PYP in vier Entwicklungsphasen und bewusst nicht nach festen Altersstufen. Schulen dürfen das Dokument an ihren Bedarf anpassen (IB, Mathematics scope and sequence, 2009, Abschnitt „How to use …“). Eine Monatsfolge für Grade 3 steht nicht darin.
+- Verbindlich ist deshalb nur die Jahresplanung der Schule. **Sie liegt uns nicht vor.**
+- Auch andere Schulen ordnen verschieden. Drei US-Pläne für Grade 3 (Common Core, keine IB-Pläne), Stand der gefundenen Dateien:
 
-## Regeln
+| Plan | Reihenfolge |
+|---|---|
+| [Havre](https://resources.finalsite.net/images/v1742420897/havrek12mtus/av3ikotmnzclftu83yvg/Grade3Math2021.pdf) | Stellenwert, Runden, Plus/Minus, Mal/Geteilt, Brüche, Volumen und Masse, Zeit, Daten, Umfang und Fläche, Formen |
+| [Harris County](https://resources.finalsite.net/images/v1725393338/harrisk12gaus/weucftkuuvxzkxur7rcg/Grade-3-Mathematics-Comprehensive-Grade-Level-Overview.pdf) | Mal, Geteilt, Stellenwert und Plus/Minus, zweischrittige Aufgaben und Zeit, Brüche, Länge, Umfang, Fläche, Formen |
+| [Fairfield](https://resources.finalsite.net/images/v1788889644/fairfieldschoolsorg/zf5hexnhgxroii6hpekp/Grade33.pdf) | Plus/Minus, Mal, Mal/Geteilt und Fläche, mehrstelliges Plus/Minus, Messen und Brüche, Geometrie, Mal und Brüche vertieft |
 
-1. Erst, was in bestehende Quests passt (51), dann, was neue Quests braucht (22).
-2. Nichts kommt vor dem, worauf es fachlich aufbaut (Einschätzung).
-3. Früh kommt, was viele schon gebaute Wege wiederverwendet.
-4. Ein Schritt ist ein Paket nach `fahrplan.md`: ein Auftrag, eine Freigabe, nacheinander.
+Gemeinsam ist allen drei: Rechnen zuerst, Brüche nach dem Einstieg in Mal, Formen spät.
 
-## Die elf Schritte
+## Vorschlag
 
-„Neue Wege“ zählt Wege aus dem Labor, die in keinem früheren Schritt vorkommen. Es ist ein grober Hinweis auf den Aufwand, keine Schätzung in Tagen.
+- Blöcke 1 bis 3 folgen den Schulkriterien, die BQ schon kennt (`src/module/standardkatalog.mjs`: M-N1 bis M-N6, M-D1, M-M1).
+- Blöcke 4 bis 10 folgen der Reihenfolge des Oxford-Buchs PYP 3 (Units 1 bis 10). Ein Buch nach Themen ist kein Zeitplan. Dieser Teil ist eine Annahme, bis die Jahresplanung der Schule vorliegt.
 
-| Schritt | Inhalt | Quest | Aufgabenarten | Neue Wege |
-|---|---|---|---|---|
-| 1 Zahlen verstehen | Zahlen lesen · Zahlen ordnen · In Schritten zählen · Zahlen umbenennen · Ziffer und Stellenwert · Stellenweise verändern · Gerade und ungerade | Time & Numbers | 7 | 10 |
-| 2 Plus, Minus, Runden | Additionssprünge · Subtraktionssprünge · Grundaufgaben erweitern · Durch Zerlegen rechnen · Über den Zehner · Plus-Minus-Familien · Runden · Ergebnisse schätzen | Time & Numbers, Number Combinations, Rounding Road | 8 | 4 |
-| 3 Mal, Geteilt, Sachaufgaben | Gleiche Gruppen multiplizieren · Malfakten herleiten · Gleich verteilen · Gleich große Päckchen · Mal-Geteilt-Familien · Veränderung rekonstruieren · Teile und Ganzes · Mengen vergleichen · Mehrere Schritte planen | Times Tables (Vorschau), Word Problems | 9 | 2 |
-| 4 Brüche | Ganze gleich teilen · Brüche lesen · Brüche vergleichen · Brüche auf der Zahlengeraden · Gleichwertige Brüche · Ganze und Reste verteilen | Fractions (Vorschau) | 6 | 4 |
-| 5 Uhr und Zeit | Den Stundenzeiger deuten · Eine Zeigeruhr ablesen · Eine Uhr stellen · Zeitangaben übersetzen · Stunden und Minuten verbinden · Eine Zeitdauer verfolgen | Time & Numbers, Time Passes (Vorschau) | 6 | 10 |
-| 6 Daten | Daten in Striche und Anzahlen übersetzen · Ein Bilddiagramm und seine Skala lesen · Ein Balkendiagramm bauen · Ein Bilddiagramm bauen · Daten vergleichen und Unterschiede berechnen · Modalwerte finden · Mit Schnittmenge und Außenbereich sortieren | Bar Graphs & Worksheets, Data Detective | 7 | 7 |
-| 7 Messen | Eine Länge messen · Längeneinheiten verbinden · Den ganzen Rand messen · Eine Fläche bedecken · Ganze und halbe Flächeneinheiten · mL und L verbinden · g und kg vergleichen · Eine Waagenskala lesen | Units & Measuring, Area & Perimeter (Vorschau), Mass & Capacity (Vorschau) | 8 | 15 |
-| 8 Schriftlich rechnen und Geld | Schriftlich addieren · Schriftlich subtrahieren · Münzen zählen · Geld auf mehrere Arten legen · Wechselgeld geben | neu: Add & Subtract, Money | 5 | 4 |
-| 9 Muster und Gleichungen | Musterkern finden · Rechenmuster ausführen · Zahlenmaschine · Wachsende Figuren · Unbekannte Zahl · Gleichungen ausgleichen | neu: Patterns & Equations | 6 | 3 |
-| 10 Formen und Karten | Merkmale ebener Formen · Prisma und Pyramide vergleichen · Winkel mit rechter Ecke vergleichen · Symmetrieachsen untersuchen · Eine Bewegung erkennen · Rasterfelder belegen · Eine Karte lesen · Einem Weg folgen | neu: Shapes & Solids, Maps & Moves | 8 | 12 |
-| 11 Zufall | Chancen sprachlich einordnen · Alle Kombinationen bilden · Ein Chancenmodell gestalten | neu: Chance | 3 | 5 |
+| Block | Inhalt | Anzahl | Woher |
+|---|---|---|---|
+| 1 Zahlen verstehen | Zahlen lesen · Zahlen ordnen · In Schritten zählen · Zahlen umbenennen · Ziffer und Stellenwert · Stellenweise verändern · Gerade und ungerade | 7 | Schulkriterien M-N1, M-N2 |
+| 2 Runden, Plus, Minus | Runden · Ergebnisse schätzen · Additionssprünge · Subtraktionssprünge · Grundaufgaben erweitern · Durch Zerlegen rechnen · Über den Zehner · Plus-Minus-Familien · Schriftlich addieren · Schriftlich subtrahieren · Veränderung rekonstruieren · Teile und Ganzes · Mengen vergleichen | 13 | Schulkriterien M-N3 bis M-N6 |
+| 3 Längen und Diagramme | Eine Länge messen · Längeneinheiten verbinden · Daten in Striche und Anzahlen übersetzen · Ein Bilddiagramm und seine Skala lesen · Ein Balkendiagramm bauen · Ein Bilddiagramm bauen · Daten vergleichen und Unterschiede berechnen | 7 | Schulkriterien M-M1, M-D1 |
+| 4 Mal und Geteilt | Gleiche Gruppen multiplizieren · Malfakten herleiten · Gleich verteilen · Gleich große Päckchen · Mal-Geteilt-Familien · Mehrere Schritte planen | 6 | Oxford Unit 1 |
+| 5 Brüche | Ganze gleich teilen · Brüche lesen · Brüche vergleichen · Brüche auf der Zahlengeraden · Gleichwertige Brüche · Ganze und Reste verteilen | 6 | Oxford Unit 2 |
+| 6 Geld | Münzen zählen · Geld auf mehrere Arten legen · Wechselgeld geben | 3 | Oxford Unit 3 |
+| 7 Muster und Gleichungen | Musterkern finden · Rechenmuster ausführen · Zahlenmaschine · Wachsende Figuren · Unbekannte Zahl · Gleichungen ausgleichen | 6 | Oxford Unit 4 |
+| 8 Fläche, Masse, Volumen, Zeit | Den ganzen Rand messen · Eine Fläche bedecken · Ganze und halbe Flächeneinheiten · mL und L verbinden · g und kg vergleichen · Eine Waagenskala lesen · Den Stundenzeiger deuten · Eine Zeigeruhr ablesen · Eine Uhr stellen · Zeitangaben übersetzen · Stunden und Minuten verbinden · Eine Zeitdauer verfolgen | 12 | Oxford Unit 5 |
+| 9 Formen und Karten | Merkmale ebener Formen · Prisma und Pyramide vergleichen · Winkel mit rechter Ecke vergleichen · Symmetrieachsen untersuchen · Eine Bewegung erkennen · Rasterfelder belegen · Eine Karte lesen · Einem Weg folgen | 8 | Oxford Units 6 bis 8 |
+| 10 Daten vertiefen, Zufall | Mit Schnittmenge und Außenbereich sortieren · Modalwerte finden · Chancen sprachlich einordnen · Alle Kombinationen bilden · Ein Chancenmodell gestalten | 5 | Oxford Units 9 und 10 |
 
-„Vorschau“ heißt: Die Quest gibt es in BQ, Eltern müssen sie aber erst freischalten. Von den 51 Aufgabenarten in bestehenden Quests liegen 32 in offenen Quests und 19 in Vorschau-Quests.
+Nicht alles davon steht in Oxford: Bei einigen Aufgabenarten ist nur Ontario die Quelle. Sie stehen beim passenden Thema.
 
-## Warum Schritt 1 die Probe ist
+Die Reihenfolge sperrt nichts. Feste Voraussetzungen zwischen Quests hat Peter bisher nicht freigegeben (`voraussetzungen-entwurf.md`).
 
-Zu allen sieben Aufgabenarten gibt es in BQ schon ähnliche Fragen. Neu sind nur die Wege. So lässt sich zuerst klären, ob ein Kind mit wählbaren Wegen in BQ zurechtkommt, bevor weitere Schritte folgen. Danach wird entschieden: weiter, ändern oder lassen.
+## Lücken gegenüber den Schulkriterien
+
+- **Zahlen bis 9999:** M-N1 und M-N2 reichen bis 9999, M-N3 rundet auch auf Tausender. Die Beispielaufgaben im Labor zu Stellenwert, Ordnen und Runden sind dreistellig. Auch Oxford PYP 3 arbeitet beim Stellenwert vierstellig.
+- **Liniendiagramme:** M-D1 nennt Balken- und Liniendiagramme. Im Labor gibt es dafür keine eigene Aufgabenart.
 
 ## Offen
 
-- Was darf vor BQ 2.0 noch aus dem laufenden Fahrplan fertig werden?
-- Schreibt die Schule eine andere Reihenfolge der Themen vor, lassen sich Schritt 4 bis 7 untereinander tauschen; sie bauen kaum aufeinander auf.
-- Schriftliches Rechnen steht wegen der neuen Quest erst in Schritt 8. Fachlich könnte es gleich nach Schritt 2 kommen.
+- Jahresplanung Mathematik der Schule für Grade 3. Danach werden Blöcke 4 bis 10 angepasst. Schulunterlagen kommen nicht in dieses öffentliche Repo, nur die daraus folgende Reihenfolge.
+- Sollen die Lücken (vierstellige Zahlen, Liniendiagramme) im Labor ergänzt werden?
 - Wie BQ mit den zwölf Aufgabenarten umgeht, die ein Mensch mitbeurteilen muss (alle auf „Später“).
