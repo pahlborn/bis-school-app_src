@@ -6,7 +6,7 @@ export function mountLernlabor2(DATA,registry){
  const local=value=>typeof value==='object'&&value!==null?(value[language]??value.en??value.de??''):String(value??'');
  const records=new Map(),variants=new Map(),panelReturns=new Map();let navOpen=false,allOpen=false,subjectCardsOpen=false,areaCardsOpen=false,filtersOpen=false,origin='all',query='',status='all',sequence=0;
  const meta=()=>registry.meta(selected);
- const map=createZuordnung({DATA,registry,select:id=>selectType(id)});
+ const choices=createBq20Auswahl(DATA.types.filter(t=>t.kind==='curriculum').map(t=>t.id)),map=createZuordnung({DATA,registry,select:id=>selectType(id),store:choices});
  let subject=meta().subject,area=meta().areaKey;
  const typeText=t=>registry.available(t.id)?R.text(t.id).types?.[t.id]||{}:{};
  const title=t=>local(typeText(t).title||t.title||t.learningGoal||t.id);
@@ -225,6 +225,6 @@ export function mountLernlabor2(DATA,registry){
  });
  root.addEventListener('toggle',e=>{if(!e.target.isConnected)return;if(e.target.id==='task-chooser')navOpen=e.target.open;if(e.target.id==='selection-filters')filtersOpen=e.target.open;if(e.target.id==='teacher-notes')teacherOpen=e.target.open;if(e.target.id==='adult-details'&&record())record().adultOpen=e.target.open;},true);
  root.addEventListener('keydown',e=>{if(e.key==='Escape'&&navOpen){navOpen=false;render();document.querySelector('#task-chooser>summary')?.focus();}});
- window.LERNLABOR2={version:DATA.integration.version,current:()=>JSON.parse(JSON.stringify(record())),snapshot:()=>JSON.parse(JSON.stringify({selected,language,variant:variants.get(selected)||0,filters:{subject,area,origin,query,status},records:Object.fromEntries(records)})),evidence,catalog:DATA.types.map(t=>({id:t.id,kind:t.kind,subject:t.subject,area:t.area,origins:t.origins,available:registry.available(t.id),examples:t.exampleCount,sourceRefs:t.sourceRefs})),select:selectType,model:N,metadata:DATA.integration};
+ window.LERNLABOR2={version:DATA.integration.version,choices:choices.all,current:()=>JSON.parse(JSON.stringify(record())),snapshot:()=>JSON.parse(JSON.stringify({selected,language,variant:variants.get(selected)||0,filters:{subject,area,origin,query,status},records:Object.fromEntries(records)})),evidence,catalog:DATA.types.map(t=>({id:t.id,kind:t.kind,subject:t.subject,area:t.area,origins:t.origins,available:registry.available(t.id),examples:t.exampleCount,sourceRefs:t.sourceRefs})),select:selectType,model:N,metadata:DATA.integration};
  render();
 }

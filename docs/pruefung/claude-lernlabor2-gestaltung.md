@@ -232,3 +232,15 @@ Peter hat am 24.12. eine einblendbare Zuordnungsliste gewünscht, weil die Begri
 - Units & Measuring und Bar Graphs & Worksheets stehen in BQ unter Science, die Labor-Themen darin unter Maths.
 
 **Geprüft** (Chromium offline, lokal, kein CI-Lauf; Skripte nicht im Repo): Fenster bei 1280, 1080, 820 und 390 px, deutsch und englisch; alle 129 Aufgabenarten daraus geöffnet (1280 px deutsch, 390 px englisch), sonst Stichprobe; kein Seitwärtsrollen, Aufgabe wird neben dem Fenster nicht verdeckt. Dazu erneut die 140 Fälle je Durchlauf und alle 129 Arten mit Hilfen: 0 durchgefallen. Nicht geprüft: iPad, Touch, Kind, Atlas' Browserskripte.
+
+### Auswahl für BQ 2.0 im Seitenfenster
+
+Peter hat den Einbau am 24.12. gewünscht (`bq20-auswahl.mjs`, Anzeige in `zuordnung.mjs`).
+
+- Oben im Fenster: „Kommt … in Big Quest 2.0?“ mit Ja, Später, Nein. Bei Ja und Später lassen sich einzelne Wege abwählen; ein Weg muss bleiben. Noch einmal tippen löscht die Antwort.
+- „Nächste offene Aufgabenart“, Fortschritt (n von 129), je Thema eine Antwort für alle noch offenen. Schon gegebene Antworten bleiben dabei stehen.
+- Speicherort: auf der privaten Seite deren Datenbank, in der HTML-Datei der Browser des Geräts. Klappt beides nicht, steht es da. „Auswahl kopieren“ gibt eine Textliste.
+- Es ist nichts vorausgewählt. Die Auswahl steuert nichts: Sie blendet im Labor nichts aus und ändert BQ nicht.
+- Die Zuordnung Thema → Quest lässt sich im Fenster noch nicht ändern.
+
+**Geprüft** (Chromium offline, lokal): alle 129 nacheinander beantwortet, neu geladen, Wege abgewählt, kopiert; mit nachgebauter Datenbank: gesperrt bis zum Laden, kein Schreiben beim Laden, Änderung von einem anderen Gerät, Ausfall und erneutes Speichern, sehr langsames Laden. 1280, 1080, 820, 390 px. Dazu erneut 140 Fälle je Durchlauf und die vier Modellprüfungen ohne Fehler.

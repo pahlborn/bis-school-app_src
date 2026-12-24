@@ -1,5 +1,6 @@
 import {WEGE_REGELN} from './wege-regeln.mjs';
 import {ZUORDNUNG,ZUORDNUNG_STYLE,createZuordnung} from './zuordnung.mjs';
+import {createBq20Auswahl} from './bq20-auswahl.mjs';
 import {createAuswahl12Support} from './auswahl12.mjs';
 import {createR2BAdapters,R2B_STYLE} from './r2-teil-b.mjs';
 import fs from 'node:fs/promises';
@@ -70,7 +71,7 @@ const css=source('styleguide/bausteine.css')+'\n'+await fs.readFile(path.join(he
 const json=JSON.stringify(data).replace(/</g,'\\u003c');
 const bqSpec=`{id:'bq-stock',texts:DATA.familyTexts['bq-stock'],createModel:()=>(${createBqModule.toString()})(DATA.inventory,DATA.studioData),createRenderer:(M,H,C)=>(${createBqRenderer.toString()})(M,H,C,((q,task)=>(${originalBqHint.toString()})(q,task,DATA.bqOriginalHints)),DATA.bqG3Links)}`;
 const specs=[bqSpec,...packages.map(p=>`{id:${JSON.stringify(p.id)},texts:DATA.familyTexts[${JSON.stringify(p.id)}],createModel:(${p.createModel.toString()}),createRenderer:(${p.createRenderer.toString()})}`)].join(',');
-const script=`'use strict';const createAuswahl12Support=(${createAuswahl12Support.toString()});const createR2BAdapters=(${createR2BAdapters.toString()});const createZuordnung=(${createZuordnung.toString()});const DATA=JSON.parse(document.getElementById('ll2-data').textContent);const materials=(${placeValueMaterials.toString()})();const registry=(${createFamilyDispatcher.toString()})(DATA,[${specs}],(${createHtmlHelpers.toString()}),materials);(${mountLernlabor2.toString()})(DATA,registry);`.replace(/<\/script/gi,'<\\/script');
+const script=`'use strict';const createAuswahl12Support=(${createAuswahl12Support.toString()});const createR2BAdapters=(${createR2BAdapters.toString()});const createBq20Auswahl=(${createBq20Auswahl.toString()});const createZuordnung=(${createZuordnung.toString()});const DATA=JSON.parse(document.getElementById('ll2-data').textContent);const materials=(${placeValueMaterials.toString()})();const registry=(${createFamilyDispatcher.toString()})(DATA,[${specs}],(${createHtmlHelpers.toString()}),materials);(${mountLernlabor2.toString()})(DATA,registry);`.replace(/<\/script/gi,'<\\/script');
 const html=`<!doctype html>\n<html lang="de" data-preset="peter" data-palette="honig" data-shadow="subtle" data-button="shadow" data-subjects="tiles" data-notice="strip"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>Lernlabor 2 · Mock R3</title><style>${css}</style></head><body class="bq"><noscript>Das Lernlabor braucht JavaScript. Lernlabor requires JavaScript.</noscript><div id="ll2-root"></div><script type="application/json" id="ll2-data">${json}</script><script>${script}</script></body></html>\n`;
 const protectedTerms=source('werkzeug/verbotene-woerter.txt').split(/\r?\n/).map(s=>s.trim()).filter(s=>s&&!s.startsWith('#'));
 const withoutFonts=html.replace(/url\(data:font\/woff2;base64,[A-Za-z0-9+/=]+\)/g,'url(data:font/woff2;base64,)');

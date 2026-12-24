@@ -43,6 +43,10 @@ export const ZUORDNUNG={
    tagHave:'in Big Quest',tagPreview:'in Big Quest, Vorschau',tagNew:'neu, Vorschlag',tagOpen:'offen',
    counts:'{topics} · {types}',topicOne:'1 Thema',topicMany:'{n} Themen',typeOne:'1 Aufgabenart',typeMany:'{n} Aufgabenarten',
    also:'Ginge auch: {q}',inSubject:'Steht in Big Quest unter {s}.',similar:'ähnlich in Big Quest',fresh:'neu',ways:'Wege',wayOne:'Weg',
+   pick:'Kommt „{name}“ in Big Quest 2.0?',ja:'Ja',spaeter:'Später',nein:'Nein',offen:'offen',pickWays:'Mit diesen Wegen:',pickLast:'Ein Weg muss bleiben.',pickHint:'Noch einmal tippen löscht die Antwort.',pickBq:'Auswählen kannst du hier nur die 129 Mathe-Aufgabenarten nach Oxford und Ontario.',
+   done:'{n} von {total} entschieden',doneParts:'{ja} ja · {spaeter} später · {nein} nein',next:'Nächste offene Aufgabenart',allDone:'Alle Aufgabenarten sind entschieden.',bulk:'Alle {n} offenen in diesem Thema:',
+   saveWait:'Deine Auswahl wird geladen …',saveLate:'Deine gespeicherte Auswahl lädt nicht. Öffne die Seite bitte neu.',saveBusy:'Wird gespeichert …',saveDb:'Gespeichert.',saveLocal:'Gespeichert, nur auf diesem Gerät.',saveMemory:'Wird nicht gespeichert. Kopiere die Auswahl, bevor du die Seite schließt.',saveFailed:'Nicht gespeichert.',retry:'Noch einmal speichern',
+   copy:'Auswahl kopieren',copied:'Kopiert.',copyManual:'Markiere den Text und kopiere ihn:',copyTitle:'Auswahl für Big Quest 2.0',without:'ohne',
    rest:'Diese Liste zeigt nur die 129 Mathe-Aufgabenarten nach Oxford und Ontario. Alles aus Big Quest findest du über „Andere Aufgabe wählen“.',
    legend:'„ähnlich in Big Quest“ heißt: Dort gibt es schon Fragen zum selben Lernschritt, oft leichter oder nur zum Auswählen.'},
   en:{open:'Overview',title:'What belongs where?',close:'Close overview',here:'You are here',
@@ -54,6 +58,10 @@ export const ZUORDNUNG={
    tagHave:'in Big Quest',tagPreview:'in Big Quest, preview',tagNew:'new, proposed',tagOpen:'open',
    counts:'{topics} · {types}',topicOne:'1 topic',topicMany:'{n} topics',typeOne:'1 task type',typeMany:'{n} task types',
    also:'Could also go in: {q}',inSubject:'Listed under {s} in Big Quest.',similar:'similar in Big Quest',fresh:'new',ways:'Ways',wayOne:'Way',
+   pick:'Should “{name}” be in Big Quest 2.0?',ja:'Yes',spaeter:'Later',nein:'No',offen:'open',pickWays:'With these ways:',pickLast:'One way has to stay.',pickHint:'Tap again to clear your answer.',pickBq:'You can only choose from the 129 math task types based on Oxford and Ontario here.',
+   done:'{n} of {total} decided',doneParts:'{ja} yes · {spaeter} later · {nein} no',next:'Next open task type',allDone:'All task types are decided.',bulk:'All {n} open ones in this topic:',
+   saveWait:'Loading your choices …',saveLate:'Your saved choices are not loading. Please reopen the page.',saveBusy:'Saving …',saveDb:'Saved.',saveLocal:'Saved on this device only.',saveMemory:'Not saved. Copy your choices before you close the page.',saveFailed:'Not saved.',retry:'Save again',
+   copy:'Copy choices',copied:'Copied.',copyManual:'Select the text and copy it:',copyTitle:'Choices for Big Quest 2.0',without:'without',
    rest:'This list shows only the 129 math task types based on Oxford and Ontario. Find everything from Big Quest under “Choose another task.”',
    legend:'“Similar in Big Quest” means it already has questions on the same learning step, often easier or multiple choice only.'}
  }
@@ -77,22 +85,33 @@ export const ZUORDNUNG_STYLE=`
 .ll2-map-type{display:grid;gap:1px;width:100%;min-height:44px;text-align:start;border:1px solid var(--bq-line);border-radius:9px;background:var(--bq-surface);color:var(--bq-ink);padding:7px 10px;cursor:pointer}
 .ll2-map-type strong{font-weight:800}.ll2-map-type[aria-current="true"]{border:2px solid var(--bq-accent);background:var(--bq-soft)}
 .ll2-map-type:focus-visible,.ll2-map-group>summary:focus-visible{outline:3px solid var(--bq-focus);outline-offset:2px}
+.ll2-map-pick{display:grid;gap:10px;margin-top:14px;padding:12px;border:2px solid var(--bq-accent);border-radius:12px}#ll2-map .ll2-map-pick h3{margin:0}
+.ll2-map-answers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.ll2-map-answers button{min-height:44px;border:1px solid var(--bq-button-line);border-radius:10px;background:var(--bq-surface);color:var(--bq-ink);font-weight:800;cursor:pointer}
+.ll2-map-answers button:disabled,.ll2-map-ways input:disabled{opacity:.55;cursor:default}.ll2-map-answers button[aria-pressed="true"]{color:#fff;border-color:transparent;background:var(--bq-success)}.ll2-map-answers button[data-map-answer="spaeter"][aria-pressed="true"]{background:var(--bq-warning)}.ll2-map-answers button[data-map-answer="nein"][aria-pressed="true"]{background:var(--bq-danger)}
+.ll2-map-ways{border:0;margin:0;padding:0;display:grid}.ll2-map-ways legend{padding:0;font-weight:800}.ll2-map-ways label{display:flex;align-items:center;gap:10px;min-height:44px}.ll2-map-ways input{width:22px;height:22px;flex:none;accent-color:var(--bq-accent)}
+.ll2-map-progress{display:grid;gap:8px;border-top:1px solid var(--bq-line);padding-top:10px}.ll2-map-bar{display:flex;height:8px;border-radius:9px;overflow:hidden;background:var(--bq-line)}.ll2-map-bar i{display:block;background:var(--bq-success)}.ll2-map-bar i+i{background:var(--bq-c)}.ll2-map-bar i+i+i{background:var(--bq-danger)}
+.ll2-map-tools{display:flex;gap:8px;flex-wrap:wrap}.ll2-map-tools textarea{width:100%;font-size:16px}.ll2-map-save[data-bad="true"]{color:var(--bq-danger)!important;font-weight:800}
+.ll2-map-hereblock>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-family:var(--bq-heading);font-size:17px;font-weight:600;margin-top:10px;list-style:none}.ll2-map-hereblock>summary::-webkit-details-marker{display:none}.ll2-map-hereblock>summary::after{content:'▾';color:var(--bq-accent);font-size:15px;transform:rotate(-90deg)}.ll2-map-hereblock[open]>summary::after{transform:none}
+.ll2-map-bulk{display:grid;gap:4px;margin-top:2px}
+.ll2-map-type>span{display:flex;justify-content:space-between;align-items:start;gap:8px}.ll2-map-state{flex:none;border-radius:999px;padding:1px 9px;font-size:13px;font-weight:800;border:1px solid var(--bq-line);color:var(--bq-muted)}
+.ll2-map-state[data-state="ja"]{background:var(--bq-success-bg);color:var(--bq-success);border-color:transparent}.ll2-map-state[data-state="spaeter"]{background:var(--bq-warning-bg);color:var(--bq-warning);border-color:transparent}.ll2-map-state[data-state="nein"]{background:var(--bq-danger-bg);color:var(--bq-danger);border-color:transparent}
+.ll2-map-answers button:focus-visible,.ll2-map-ways input:focus-visible,.ll2-map-hereblock>summary:focus-visible{outline:3px solid var(--bq-focus);outline-offset:2px}
 @media(min-width:1040px){body.ll2-map-open{padding-inline-end:418px}#ll2-map{box-shadow:none}}
 @media(min-width:1040px) and (max-width:1439px){body.ll2-map-open .ll2-layout[data-comparing="true"] .ll2-ways{grid-template-columns:minmax(0,1fr)}}
 @media print{#ll2-map,.ll2-header-tools{display:none!important}body.ll2-map-open{padding-inline-end:0}}
 `;
 // Eigenes Element neben #ll2-root: Neuzeichnen der Aufgabe verändert Rollstand und offene Gruppen nicht.
-export function createZuordnung({DATA,registry,select}){
+export function createZuordnung({DATA,registry,select,store}){
  const M=DATA.mapping,panel=document.createElement('aside'),wide=()=>matchMedia('(min-width:1040px)').matches;
  panel.id='ll2-map';panel.hidden=true;panel.setAttribute('aria-labelledby','ll2-map-title');document.body.append(panel);
  const lab=DATA.types.filter(t=>t.kind==='curriculum'),stock=DATA.types.filter(t=>t.kind==='bq'),similar=new Set(Object.values(DATA.bqG3Links).flat().map(l=>l.typeId));
  const quests=new Map(M.quests.map(q=>{const own=stock.find(t=>t.areaKey==='bq:'+q.key);return [q.key,own?{...q,name:own.area,subject:own.subject,preview:own.bqStatus==='preview'}:q];}));
  const topicOf=t=>M.themen[t.areaKey.replace(/^source:/,'')],ways=new Map(),opened=new Set();
- let ctx=null,view='quest',drawn='';
+ let ctx=null,view='quest',drawn='',hereOpen=true,copyState='';
  const esc=s=>ctx.esc(s),fill=(s,v)=>s.replace(/\{(\w+)\}/g,(m,k)=>v[k]??m),many=(T,k,n)=>n===1?T[k+'One']:fill(T[k+'Many'],{n});
  const name=q=>ctx.local(q.name),tag=(q,T)=>`<span class='ll2-map-tag' data-kind='${q.neu?'new':q.offen?'open':'have'}'>${esc(q.neu?T.tagNew:q.offen?T.tagOpen:q.preview?T.tagPreview:T.tagHave)}</span>`;
  function wayNames(t){
-  const key=ctx.language+t.id;if(!ways.has(key)){const task=registry.model.generate(t.id,0);ways.set(key,task.routes.map(r=>ctx.R.routeLabel(task,r)));}
+  const key=ctx.language+t.id;if(!ways.has(key)){const task=registry.model.generate(t.id,0);ways.set(key,task.routes.map(r=>({id:r,label:ctx.R.routeLabel(task,r)})));}
   return ways.get(key);
  }
  function hereView(T){
@@ -105,11 +124,36 @@ export function createZuordnung({DATA,registry,select}){
    const n=r.task.routes.indexOf(r.route),total=r.task.routes.length;
    rows.push(row('example',fill(T.of,{n:variant+1,total:t.exampleCount||1})),row('way',r.route?ctx.R.routeLabel(r.task,r.route):T.noWay,r.route&&total>1?`<span>${esc(fill(T.of,{n:n+1,total}))}</span>`:''));
   }
-  return `<h3>${esc(T.here)}</h3><dl class='ll2-map-here'>${rows.join('')}</dl>`;
+  return `<details class='ll2-map-hereblock' ${hereOpen?'open':''}><summary>${esc(T.here)}</summary><dl class='ll2-map-here'>${rows.join('')}</dl></details>`;
+ }
+ const kinds=['ja','spaeter','nein'],answers=(T,now)=>kinds.map(k=>`<button type='button' data-map-answer='${k}' ${now===undefined?'':`id='map-pick-${k}' aria-pressed='${now===k}'`} ${store.status().ready?'':'disabled'}>${esc(T[k])}</button>`).join('');
+ const openIn=key=>lab.filter(t=>t.areaKey===key&&!store.get(t.id).wahl);
+ // Nächste offene Aufgabenart in der Reihenfolge der sichtbaren Liste, nach dem Ende wieder von vorn.
+ function nextOpen(){const order=[...panel.querySelectorAll('[data-map-type]')].map(b=>b.dataset.mapType),i=order.indexOf(ctx.meta.id);return [...order.slice(i+1),...order.slice(0,i+1)].find(id=>id!==ctx.meta.id&&!store.get(id).wahl);}
+ function pickView(T){
+  const t=ctx.meta,s=store.status(),count=Object.fromEntries(kinds.map(k=>[k,lab.filter(x=>store.get(x.id).wahl===k).length])),n=count.ja+count.spaeter+count.nein,save=!s.ready?(s.late?T.saveLate:T.saveWait):s.failed?T.saveFailed:s.saving?T.saveBusy:s.mode==='memory'?T.saveMemory:n?(s.mode==='db'?T.saveDb:T.saveLocal):'';
+  let body=`<p>${esc(T.pickBq)}</p>`;
+  if(t.kind==='curriculum'){
+   const d=store.get(t.id),w=wayNames(t),kept=w.filter(v=>!d.ohne.includes(v.id));
+   body=`<h3>${esc(fill(T.pick,{name:ctx.title(t)}))}</h3><div class='ll2-map-answers' role='group' data-map-current>${answers(T,d.wahl)}</div>${['ja','spaeter'].includes(d.wahl)&&w.length>1?`<fieldset class='ll2-map-ways'><legend>${esc(T.pickWays)}</legend>${w.map((v,i)=>{const on=!d.ohne.includes(v.id);return `<label><input type='checkbox' id='map-way-${i}' data-map-way='${esc(v.id)}' ${on?'checked':''} ${!s.ready||on&&kept.length===1?'disabled':''}>${esc(v.label)}</label>`;}).join('')}${kept.length===1?`<small>${esc(T.pickLast)}</small>`:''}</fieldset>`:''}${d.wahl?`<small>${esc(T.pickHint)}</small>`:''}`;
+  }
+  const open=nextOpen();
+  return `${body}<div class='ll2-map-progress'><p><strong>${esc(fill(T.done,{n,total:lab.length}))}</strong>${n?`<br><small>${esc(fill(T.doneParts,count))}</small>`:''}</p><div class='ll2-map-bar' aria-hidden='true'>${kinds.map(k=>`<i style='width:${count[k]/lab.length*100}%'></i>`).join('')}</div><small class='ll2-map-save' role='status' data-bad='${s.failed||s.late||s.mode==='memory'}'>${esc(save)}</small><div class='ll2-map-tools'>${s.failed?`<button type='button' class='bq-button bq-button--secondary' id='map-retry' data-map-retry>${esc(T.retry)}</button>`:''}${open?`<button type='button' class='bq-button bq-button--secondary' id='map-next' data-map-next>${esc(T.next)} ›</button>`:s.ready&&n===lab.length?`<strong>${esc(T.allDone)}</strong>`:''}${n?`<button type='button' class='bq-button bq-button--secondary' id='map-copy' data-map-copy>${esc(T.copy)}</button>`:''}${copyState==='ok'?`<small role='status'>${esc(T.copied)}</small>`:copyState?`<label>${esc(T.copyManual)}<textarea id='map-copy-text' rows='5' readonly>${esc(copyState)}</textarea></label>`:''}</div></div>`;
+ }
+ function summary(T){
+  return [T.copyTitle,...[...quests.values()].flatMap(q=>{const rows=lab.filter(t=>quests.get(topicOf(t).quest)===q&&store.get(t.id).wahl).map(t=>{const d=store.get(t.id),off=wayNames(t).filter(w=>d.ohne.includes(w.id)).map(w=>w.label);return `- ${T[d.wahl]}: ${ctx.title(t)} (${t.id})${off.length&&d.wahl!=='nein'?`, ${T.without} ${off.join(', ')}`:''}`;});return rows.length?['',name(q),...rows]:[];})].join('\n');
+ }
+ // Nur Antworten neu zeichnen; Liste, Rollstand und offene Gruppen bleiben stehen.
+ function paint(){
+  if(panel.hidden||!ctx||!drawn)return;const T=M.texte[ctx.language],pick=panel.querySelector('#ll2-map-pick'),focus=pick.contains(document.activeElement)?document.activeElement.id:'';
+  pick.innerHTML=pickView(T);if(focus)(document.getElementById(focus)||pick.querySelector('button:not(:disabled)'))?.focus({preventScroll:true});
+  panel.querySelectorAll('[data-map-state]').forEach(e=>{const w=store.get(e.dataset.mapState).wahl||'offen';e.dataset.state=w;e.textContent=T[w];});
+  panel.querySelectorAll('[data-map-bulk]').forEach(e=>{const n=openIn(e.dataset.mapBulk).length;e.hidden=n<2;e.querySelector('small').textContent=fill(T.bulk,{n});e.querySelectorAll('button').forEach(b=>{b.disabled=!store.status().ready;});});
+  panel.querySelectorAll('[data-map-count]').forEach(e=>{const list=[...e.closest('details').querySelectorAll('[data-map-type]')];e.textContent=fill(T.done,{n:list.filter(b=>store.get(b.dataset.mapType).wahl).length,total:list.length});});
  }
  function topicView(list,T){
   const t=list[0],m=topicOf(t),parts=ctx.areaParts(t),q=quests.get(m.quest);
-  return `<section class='ll2-map-topic'><h4>${esc(parts.label)}</h4>${view==='quest'?`<small>${esc(T.section)}: ${esc(parts.group)}</small>`:`<span>${esc(q.offen?name(q):T.quest+': '+name(q))} ${tag(q,T)}</span>`}${m.auch?`<small>${esc(fill(T.also,{q:name(quests.get(m.auch))}))}</small>`:''}<ul>${list.map(x=>{const w=wayNames(x);return `<li><button type='button' class='ll2-map-type' data-map-type='${esc(x.id)}' aria-current='${x.id===ctx.meta.id}'><strong>${esc(ctx.title(x))}</strong><small>${esc(w.length>1?T.ways:T.wayOne)}: ${w.map(esc).join(' · ')}</small><small>${esc(similar.has(x.id)?T.similar:T.fresh)}</small></button></li>`;}).join('')}</ul></section>`;
+  return `<section class='ll2-map-topic'><h4>${esc(parts.label)}</h4>${view==='quest'?`<small>${esc(T.section)}: ${esc(parts.group)}</small>`:`<span>${esc(q.offen?name(q):T.quest+': '+name(q))} ${tag(q,T)}</span>`}${m.auch?`<small>${esc(fill(T.also,{q:name(quests.get(m.auch))}))}</small>`:''}<ul>${list.map(x=>{const w=wayNames(x);return `<li><button type='button' class='ll2-map-type' data-map-type='${esc(x.id)}' aria-current='${x.id===ctx.meta.id}'><span><strong>${esc(ctx.title(x))}</strong><span class='ll2-map-state' data-map-state='${esc(x.id)}'></span></span><small>${esc(w.length>1?T.ways:T.wayOne)}: ${w.map(v=>esc(v.label)).join(' · ')}</small><small>${esc(similar.has(x.id)?T.similar:T.fresh)}</small></button></li>`;}).join('')}</ul>${list.length>1?`<div class='ll2-map-bulk' data-map-bulk='${esc(t.areaKey)}'><small></small><div class='ll2-map-answers'>${answers(T)}</div></div>`:''}</section>`;
  }
  function listView(T){
   const topics=new Map();lab.forEach(t=>{if(!topics.has(t.areaKey))topics.set(t.areaKey,[]);topics.get(t.areaKey).push(t);});
@@ -119,16 +163,17 @@ export function createZuordnung({DATA,registry,select}){
   const count=f=>all.filter(l=>f(kind(l))).length;
   return `<h3>${esc(T.list)}</h3><div class='ll2-map-intro'><p>${esc(T.intro)}</p><p><strong>${esc(fill(T.sum,{topics:all.length,have:count(q=>!q.neu&&!q.offen),fresh:count(q=>q.neu),open:count(q=>q.offen)}))}</strong></p></div><div class='bq-segments' role='group' aria-label='${esc(T.viewLabel)}'>${['quest','section'].map(v=>`<button type='button' class='bq-button' data-map-view='${v}' aria-pressed='${view===v}'>${esc(v==='quest'?T.byQuest:T.bySection)}</button>`).join('')}</div>
   <div class='ll2-map-list'>${groups.map(g=>{const subject=g.q?.subject&&g.q.subject!=='maths'?DATA.subjects.find(s=>s.key===g.q.subject).name:'',why=[g.q?.why?ctx.local(g.q.why):'',subject?fill(T.inSubject,{s:subject}):''].filter(Boolean).join(' ');
-   return `<details class='ll2-map-group' data-map-group='${esc(g.key)}' ${opened.has(g.key)?'open':''}><summary><strong>${esc(g.title)}</strong>${g.q?tag(g.q,T):''}<small>${esc(fill(T.counts,{topics:many(T,'topic',g.lists.length),types:many(T,'type',g.lists.flat().length)}))}</small></summary><div class='ll2-map-body'>${why?`<p>${esc(why)}</p>`:''}${g.lists.map(l=>topicView(l,T)).join('')}</div></details>`;}).join('')}</div><p style='margin-top:12px'><small>${esc(T.legend)}</small></p><p style='margin-top:8px'><small>${esc(T.rest)}</small></p>`;
+   return `<details class='ll2-map-group' data-map-group='${esc(g.key)}' ${opened.has(g.key)?'open':''}><summary><strong>${esc(g.title)}</strong>${g.q?tag(g.q,T):''}<small>${esc(fill(T.counts,{topics:many(T,'topic',g.lists.length),types:many(T,'type',g.lists.flat().length)}))}</small><small data-map-count></small></summary><div class='ll2-map-body'>${why?`<p>${esc(why)}</p>`:''}${g.lists.map(l=>topicView(l,T)).join('')}</div></details>`;}).join('')}</div><p style='margin-top:12px'><small>${esc(T.legend)}</small></p><p style='margin-top:8px'><small>${esc(T.rest)}</small></p>`;
  }
  function draw(){
   if(panel.hidden||!ctx)return;const T=M.texte[ctx.language],key=ctx.language+view;
   if(drawn!==key){
-   const top=panel.scrollTop;panel.innerHTML=`<div class='ll2-map-head'><h2 id='ll2-map-title' tabindex='-1'>${esc(T.title)}</h2><button type='button' class='bq-button bq-button--secondary' data-map-close aria-label='${esc(T.close)}'>✕</button></div><section id='ll2-map-here'></section><section id='ll2-map-all'>${listView(T)}</section>`;
+   const top=panel.scrollTop;panel.innerHTML=`<div class='ll2-map-head'><h2 id='ll2-map-title' tabindex='-1'>${esc(T.title)}</h2><button type='button' class='bq-button bq-button--secondary' data-map-close aria-label='${esc(T.close)}'>✕</button></div><section class='ll2-map-pick' id='ll2-map-pick'></section><section id='ll2-map-here'></section><section id='ll2-map-all'>${listView(T)}</section>`;
    drawn=key;panel.scrollTop=top;
   }
   panel.querySelector('#ll2-map-here').innerHTML=hereView(T);
   panel.querySelectorAll('[data-map-type]').forEach(b=>b.setAttribute('aria-current',String(b.dataset.mapType===ctx.meta.id)));
+  paint();
  }
  function openCurrent(){if(ctx.meta.kind==='curriculum'){opened.clear();opened.add(topicOf(ctx.meta).quest);opened.add('s:'+ctx.meta.areaKey.split('/')[0]);}}
  function toggle(show=panel.hidden){
@@ -139,11 +184,20 @@ export function createZuordnung({DATA,registry,select}){
  }
  panel.addEventListener('click',e=>{
   const type=e.target.closest('[data-map-type]'),v=e.target.closest('[data-map-view]');
+  const answer=e.target.closest('[data-map-answer]'),bulk=e.target.closest('[data-map-bulk]');
+  if(!e.target.closest('[data-map-copy],#map-copy-text'))copyState='';
   if(e.target.closest('[data-map-close]'))toggle(false);
+  else if(answer&&bulk)openIn(bulk.dataset.mapBulk).forEach(t=>store.set(t.id,{wahl:answer.dataset.mapAnswer}));
+  else if(answer){const id=ctx.meta.id,k=answer.dataset.mapAnswer;store.set(id,{wahl:store.get(id).wahl===k?'':k});}
+  else if(e.target.closest('[data-map-retry]'))store.retry();
+  else if(e.target.closest('[data-map-next]')){const id=nextOpen();if(id){const top=panel.scrollTop;select(id);panel.scrollTop=top;(document.getElementById('map-next')||panel.querySelector('#ll2-map-title')).focus({preventScroll:true});}}
+  else if(e.target.closest('[data-map-copy]')){const text=summary(M.texte[ctx.language]),done=ok=>{copyState=ok?'ok':text;paint();if(!ok)document.getElementById('map-copy-text')?.select();};try{navigator.clipboard.writeText(text).then(()=>done(true),()=>done(false));}catch(_){done(false);}}
   else if(v){view=v.dataset.mapView;const top=v.getBoundingClientRect().top;draw();const again=panel.querySelector(`[data-map-view="${view}"]`);panel.scrollTop+=again.getBoundingClientRect().top-top;again.focus({preventScroll:true});}
   else if(type){if(!wide())toggle(false);select(type.dataset.mapType);}
  });
- panel.addEventListener('toggle',e=>{const k=e.target.dataset?.mapGroup;if(k&&e.target.isConnected)e.target.open?opened.add(k):opened.delete(k);},true);
+ panel.addEventListener('change',e=>{const way=e.target.dataset?.mapWay;if(!way)return;const id=ctx.meta.id,off=new Set(store.get(id).ohne);e.target.checked?off.delete(way):off.add(way);store.set(id,{ohne:[...off]});});
+ panel.addEventListener('toggle',e=>{if(e.target.matches('.ll2-map-hereblock')&&e.target.isConnected)hereOpen=e.target.open;const k=e.target.dataset?.mapGroup;if(k&&e.target.isConnected)e.target.open?opened.add(k):opened.delete(k);},true);
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden&&panel.contains(document.activeElement))toggle(false);});
+ store.start(paint);
  return {toggle,update(next){ctx=next;draw();},button:language=>`<button type='button' class='bq-button bq-button--secondary bq-button--small' id='open-map' data-action='map' aria-expanded='${!panel.hidden}' aria-controls='ll2-map'>${M.texte[language].open}</button>`};
 }
