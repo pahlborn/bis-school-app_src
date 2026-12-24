@@ -10,11 +10,16 @@ export function createBq20Auswahl(ids){
   catch(_){mode='memory';}
   changed();
  }
- async function save(id){
+ // Höchstens vier Schreibvorgänge zugleich und kurze Wiederholungen, damit viele Antworten auf einmal ankommen.
+ const queue=[];let running=0;const pause=ms=>new Promise(r=>setTimeout(r,ms));
+ function save(id){if(mode!=='db'){store(id);return;}if(!queue.includes(id))queue.push(id);pump();}
+ function pump(){while(running<4&&queue.length){running++;store(queue.shift()).finally(()=>{running--;pump();});}}
+ async function write(id,value){for(let i=0;;i++)try{return await db.doc(COLLECTION+'/'+id).set(value);}catch(e){if(i===2)throw e;await pause(i?2500:600);}}
+ async function store(id){
   if(mode==='local'){try{localStorage.setItem(KEY,JSON.stringify(data));dirty.clear();failed=false;}catch(_){failed=true;}changed();return;}
   if(mode==='memory'){dirty.delete(id);changed();return;}
   if(busy.has(id))return;busy.add(id);
-  try{let sent;do{sent=JSON.stringify(data[id]);await db.doc(COLLECTION+'/'+id).set(JSON.parse(sent));}while(sent!==JSON.stringify(data[id]));dirty.delete(id);if(!dirty.size)failed=false;}
+  try{let sent;do{sent=JSON.stringify(data[id]);await write(id,JSON.parse(sent));}while(sent!==JSON.stringify(data[id]));dirty.delete(id);if(!dirty.size)failed=false;}
   catch(_){failed=true;}
   busy.delete(id);changed();
  }
@@ -34,9 +39,10 @@ export function createBq20Auswahl(ids){
  return {
   start(fn){listener=fn;connect();},
   get:id=>data[id]||{wahl:'',ohne:[]},
-  set(id,patch){if(mode==='wait'||!known.has(id))return;data[id]=clean({...this.get(id),...patch});dirty.add(id);changed();save(id);},
+  set(id,patch){if(mode==='wait'||!known.has(id))return;this.setMany([[id,patch]]);},
+  setMany(list){if(mode==='wait')return;const ids=list.map(x=>x[0]).filter(x=>known.has(x));list.forEach(([id,patch])=>{if(known.has(id)){data[id]=clean({...this.get(id),...patch});dirty.add(id);}});changed();if(mode==='db')ids.forEach(save);else if(ids.length)save(ids[0]);if(mode==='memory'){dirty.clear();changed();}},
   retry(){[...dirty].forEach(save);},
-  status:()=>({ready:mode!=='wait',late,failed,saving:dirty.size>0,mode}),
+  status:()=>({ready:mode!=='wait',late,failed,saving:dirty.size,mode}),
   all:()=>JSON.parse(JSON.stringify(data))
  };
 }

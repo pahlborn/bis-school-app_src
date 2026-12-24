@@ -1,6 +1,6 @@
 export const SHELL_TEXTS = {
   "de": {
-    "mock": "Mock · R3",
+    "mock": "Mock · Stand 24.12.2026",
     "changeTask": "Andere Aufgabe wählen",
     "prevTask": "Vorige Aufgabe",
     "nextTask": "Nächste Aufgabe",
@@ -95,7 +95,7 @@ export const SHELL_TEXTS = {
     "withSupport": "Mit Unterstützung bearbeitet."
   },
   "en": {
-    "mock": "Mock · R3",
+    "mock": "Mock · Dec 24, 2026",
     "changeTask": "Choose another task",
     "prevTask": "Previous task",
     "nextTask": "Next task",

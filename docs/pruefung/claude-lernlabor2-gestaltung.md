@@ -240,7 +240,28 @@ Peter hat den Einbau am 24.12. gewünscht (`bq20-auswahl.mjs`, Anzeige in `zuord
 - Oben im Fenster: „Kommt … in Big Quest 2.0?“ mit Ja, Später, Nein. Bei Ja und Später lassen sich einzelne Wege abwählen; ein Weg muss bleiben. Noch einmal tippen löscht die Antwort.
 - „Nächste offene Aufgabenart“, Fortschritt (n von 129), je Thema eine Antwort für alle noch offenen. Schon gegebene Antworten bleiben dabei stehen.
 - Speicherort: auf der privaten Seite deren Datenbank, in der HTML-Datei der Browser des Geräts. Klappt beides nicht, steht es da. „Auswahl kopieren“ gibt eine Textliste.
-- Es ist nichts vorausgewählt. Die Auswahl steuert nichts: Sie blendet im Labor nichts aus und ändert BQ nicht.
+- Nichts gilt ohne Peters Bestätigung (Vorschläge siehe unten). Die Auswahl steuert nichts: Sie blendet im Labor nichts aus und ändert BQ nicht.
 - Die Zuordnung Thema → Quest lässt sich im Fenster noch nicht ändern.
 
 **Geprüft** (Chromium offline, lokal): alle 129 nacheinander beantwortet, neu geladen, Wege abgewählt, kopiert; mit nachgebauter Datenbank: gesperrt bis zum Laden, kein Schreiben beim Laden, Änderung von einem anderen Gerät, Ausfall und erneutes Speichern, sehr langsames Laden. 1280, 1080, 820, 390 px. Dazu erneut 140 Fälle je Durchlauf und die vier Modellprüfungen ohne Fehler.
+
+### Vorschläge für alle 129 Aufgabenarten
+
+Von Peter am 24.12. gewünscht (`bq20-vorschlag.mjs`). Es sind Vorschläge von Claude-BQ, keine Entscheidungen.
+
+| Vorschlag | Anzahl | Grund |
+|---|---|---|
+| Ja | 73 | Grundlage für die 3. Klasse (Einschätzung) |
+| Später | 36 | baut auf einer anderen Aufgabenart auf, die zuerst kommt |
+| Später | 5 | nur in Ontario, eigene neue Quest nötig (Coding) |
+| Später | 3 | nur in einer der beiden Quellen, für den Einstieg nicht nötig |
+| Nein | 6 | braucht echtes Material |
+| Nein | 6 | offene Aufgabe, nur ein Mensch kann sie beurteilen |
+
+- Vorschläge erscheinen gestrichelt mit Grund und werden erst nach dem Bestätigen gespeichert, einzeln, je Thema oder alle übrigen auf einmal mit Rückfrage. Eigene Antworten bleiben stehen.
+- Die Liste lässt sich zusätzlich nach Antwort ordnen.
+- Wege: überall sind alle angehakt, weil für die Wege bereits die Entscheidungen in `lernlabor2-wege-entscheidungen.md` gelten.
+- Die Einteilung stützt sich auf Quellenangaben, Prüfbarkeit und Aufbau der Aufgabenarten. Sie ist nicht mit einem Kind oder einer Lehrkraft erprobt.
+- Die Kopfzeile zeigt statt „Mock · R3“ jetzt das Datum des Stands.
+
+**Geprüft** (Chromium offline, lokal, Build 3.802.271 Byte): Auswahl und Seitenfenster ohne Fehler, 4 × 140 Fälle ohne Fehler, 3 × 2628 Ansichten ohne Seitenfehler, vier Modellprüfungen ohne Fehler. Kein CI-Lauf, kein iPad, kein Kindtest.
