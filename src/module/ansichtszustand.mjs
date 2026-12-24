@@ -143,13 +143,31 @@ export function observeSyncRejections(storage,report,now){
     // unrelated, failed, skipped or incomplete result cannot resolve a record.
     if(b?.vollstaendig===true&&b.ok===true&&!b.fehler&&!b.ausgelassen&&Array.isArray(b.verworfen)&&!b.verworfen.length)bereiche[area].erledigt=folge;
   }
+  // F-007: the last transport report and each area's last unresolved
+  // rejection are separate. Never recover parent notices from admin history.
+  const replaced=new Set(aktuell.map(row=>row.bereich));
+  for(const [area,status] of Object.entries(bereiche)){
+    if(!status||typeof status!=='object')continue;
+    if(status.erledigt===folge||replaced.has(area)){
+      delete status.offen;
+      continue;
+    }
+    const previous=old?.aktuell.filter(row=>row?.bereich===area);
+    if(previous?.length)status.offen=previous;
+  }
   if(aktuell.length){let history;try{history=JSON.parse(storage.getItem('bq_abgleichVerworfen')||'[]');}catch(e){history=[];}
     storage.setItem('bq_abgleichVerworfen',JSON.stringify((Array.isArray(history)?history:[]).concat(aktuell).slice(-1000)));
   }
   const next={v:1,folge,am,aktuell,bereiche};storage.setItem(syncObservationKey,JSON.stringify(next));return next;
 }
-export function currentSyncRejections(storage,allowedAreas=new Set()){
-  const observed=syncObservationRead(storage);return observed?observed.aktuell.filter(v=>v&&typeof v==='object'&&allowedAreas.has(v.bereich)):[];
+export function currentSyncRejections(storage,allowedAreas=new Set(),includePending=false){
+  const observed=syncObservationRead(storage);if(!observed)return [];
+  const rows=observed.aktuell.filter(v=>v&&typeof v==='object'&&allowedAreas.has(v.bereich));
+  if(includePending)for(const area of allowedAreas){
+    const pending=observed.bereiche[area]?.offen;
+    if(Array.isArray(pending))rows.push(...pending.filter(v=>v?.bereich===area));
+  }
+  return rows;
 }
 export function syncRejectionResolved(storage,record){
   const observed=syncObservationRead(storage),sequence=Number(record?.beobachtung);

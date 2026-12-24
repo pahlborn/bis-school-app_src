@@ -1,3 +1,4 @@
+import {openHelpSection} from './bq-417-hilfe.mjs';
 import {evaluationsListeNachBestaetigung} from './app-hilfen.mjs';
 // Bounded L6 addendum: real product fixture; only the served CSS test copy changes.
 import assert from 'node:assert/strict';
@@ -52,7 +53,7 @@ export async function geometry(page,scene){return page.evaluate(({selectors,view
  const buttons=[...document.querySelectorAll('#aboutBody button,#aboutBody a.bq-button,#home .today,#play button')].filter(visible).map(e=>({selector:e.id?'#'+e.id:e.dataset.plevel?'[data-plevel="'+e.dataset.plevel+'"]':e.tagName.toLowerCase()+'.'+[...e.classList].join('.'),...rect(e)}));
  return {columns,buttons,overflow:document.documentElement.scrollWidth>viewport||innerWidth>viewport,scrollWidth:document.documentElement.scrollWidth,innerWidth,viewport};
  },{selectors:sceneSelectors[scene],viewport:page.viewportSize().width});}
-export async function firstSteps(p){await elternSeite(p,'app');await p.locator('#pFirstSteps').waitFor();}
+export async function firstSteps(p){await elternSeite(p,'app');await p.locator('#pFirstSteps').waitFor();await openHelpSection(p,'pFirstSteps');}
 export async function profileForms(p){await elternSeite(p,'settings');await expand(p,'.pprofile-edit');}
 export function geometryFailures(g){return {columns:g.columns.filter(x=>x.width<120||x.usableContentWidth<120),buttons:g.buttons.filter(x=>x.height>x.width+.01),overflow:g.overflow};}
 export async function seedEvaluation(p,{historical=false}={}){

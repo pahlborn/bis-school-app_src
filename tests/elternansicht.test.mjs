@@ -1,3 +1,4 @@
+import {practiceManual,returnFromPracticeManual} from './bq-417-aufgabenhilfe.mjs';
 import {focusOeffnen,focusModus,focusQuest,elternMenueAktion,appServer,browserStarten,appOeffnen,elternOeffnen} from './app-hilfen.mjs';
 // Grown-ups view v2 (Peter, 31.10.): same structure as the child's page plus a careful summary in words.
 //   node --test tests/elternansicht.test.mjs
@@ -96,9 +97,9 @@ test('focus: "Automatic" (class topics + where support helps) or "Manual", each 
   assert.equal(await page.locator('[data-focus-quest=\"units\"]').evaluate(c=>String(c.checked)), 'true', 'own RS status → automatic focus without an evaluation');
   assert.equal(await page.getAttribute('[data-fmode="auto"]', 'aria-pressed'), 'true', 'automatic by default');
   assert.match(await page.textContent('.pfmode'), /Automatisch: Big Quest wählt\. Manuell: Sie wählen\./);   // E1: one sentence, the rest in ⓘ
-  await page.locator('.pfmode .info-btn[data-help="focusmode"]').click();
-  assert.match(await page.locator('#helpDlg').innerText(), /Big Quest wählt selbst[\s\S]*Sie legen selbst fest/);
-  await page.locator('#helpClose').click();
+  const chapter=await practiceManual(page,'de');
+  assert.match(await chapter.innerText(),/„Automatisch“ passt Big Quest den Fokus.*Bei „Manuell“ wählen Sie den Fokus für alle Fächer selbst/);
+  await returnFromPracticeManual(page);
   // a switch in automatic mode starts manual mode from the current choice
   await focusOeffnen(page);await focusQuest(page,'units');
   assert.equal(await page.getAttribute('[data-fmode="manual"]', 'aria-pressed'), 'true');

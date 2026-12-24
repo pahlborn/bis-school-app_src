@@ -307,11 +307,14 @@ test('legacy correction drafts preserve the current focus, a synced confirmation
   assert.equal(corrected.base, rounding.revision);
   assert.notEqual(corrected.revision, rounding.revision);
   assert.equal(corrected.focus, 'round-distance');
+  assert.deepEqual(corrected,{...rounding,base:rounding.revision,revision:corrected.revision,title:correctedTitle});
+  assert.equal(corrected.child,await P.page.evaluate(()=>__evaluationIntegration.schoolEvaluationTarget().id));
   await waitForRevision(K.page, corrected.revision);
   await checkRoundRevisions(K.page, [revision, corrected.revision], new Map([[corrected.revision, solveRounding]]));
 
   detail = await showDetails(P.page, correctedTitle);
-  assert.ok((await detail.innerText()).includes(roundingTitle), 'previous title is visible in the parent history');
+  assert.equal(await detail.locator('[data-eval-history]').count(),0);
+  assert.deepEqual((await evaluationEvents(P.page)).find(e=>e.payload.revision===rounding.revision).payload,rounding);
   await detail.getByRole('button', { name: 'Evaluation zurücknehmen', exact: true }).click();
   await form.getByRole('button', { name: 'Evaluation zurücknehmen', exact: true }).waitFor();
   assert.equal((await evaluationEvents(P.page)).length, 3);
@@ -326,8 +329,15 @@ test('legacy correction drafts preserve the current focus, a synced confirmation
   assert.equal((await evaluationEvents(K.page)).length, 4);
   await checkRoundRevisions(K.page, [revision], new Map([[revision, solveSubtraction]]));
   detail = await showDetails(P.page, correctedTitle);
-  assert.match(await detail.innerText(), /zurückgenommen/i);
-  assert.ok((await detail.innerText()).includes(roundingTitle), 'withdrawal retains the previous history');
+  assert.match(await detail.locator('xpath=ancestor::section[contains(@class,"psrow")]').locator('.bq-card-head p').innerText(),/zurückgenommen/i);
+  assert.equal(await detail.locator('[data-eval-history],[data-pseval-op]').count(),0);
+  assert.deepEqual(withdrawal,{...corrected,base:corrected.revision,revision:withdrawal.revision,withdrawn:true,focus:'none'});
+  for(const device of [P.page,K.page]){
+    const chain=(await evaluationEvents(device)).filter(e=>e.payload.evaluation===rounding.evaluation);
+    assert.equal(chain.length,3);
+    for(const old of [rounding,corrected,withdrawal])
+      assert.deepEqual(chain.filter(e=>e.payload.revision===old.revision).map(e=>e.payload),[old]);
+  }
   t.diagnostic('Observed exact sets of school-revision cards before confirmation, after correction sync, and after withdrawal sync.');
   assert.deepEqual(P.errors, []);
   assert.deepEqual(K.errors, []);
@@ -413,6 +423,36 @@ async function settledSchoolLayout(page) {
   });
 }
 
+// 050 · All original criterion records remain in storage. The ordinary
+// detail shows the active assessment rubric, without the extra revision list.
+async function checkStoredAssessments(page,details,expected){
+  const events=(await evaluationEvents(page)).filter(e=>e.payload.evaluation===expected[0].evaluation);
+  assert.equal(events.length,expected.length);
+  const childId=await page.evaluate(()=>__evaluationIntegration.schoolEvaluationTarget().id);
+  assert.ok(childId);
+  assert.equal(new Set(expected.map(x=>x.revision)).size,expected.length);
+  for(const [index,original] of expected.entries()){
+    if(index)assert.equal(original.base,expected[index-1].revision);
+    const matches=events.filter(e=>e.payload.revision===original.revision);
+    assert.equal(matches.length,1);
+    const {child,...stored}=matches[0].payload;
+    assert.equal(child,childId);
+    assert.deepEqual(stored,original);
+  }
+  assert.equal(await details.locator('[data-eval-history]').count(),0);
+  const footer=details.locator('[data-eval-history-owner]');
+  assert.equal(await footer.getAttribute('data-eval-history-owner'),expected.at(-1).evaluation);
+  assert.equal(await footer.getAttribute('data-eval-history-active'),expected.at(-1).revision);
+  const rows=details.locator('.psrub tbody tr');
+  const grades=['Extending (E)','Consolidating (C)','Requires support (RS)','–','Meeting expectations (M)'];
+  assert.equal(await rows.count(),5);
+  for(const [i,c] of expected.at(-1).assessment.criteria.entries()){
+    const cells=await rows.nth(i).locator('td').allInnerTexts();
+    assert.equal(cells[0],c.criterion);
+    assert.equal(cells[1],grades[i],'criterion '+i+' · original teacher grade, never technical N');
+  }
+}
+
 test('integration F1: stored criterion assessments show original grades, empty rating and none in revision history DE/EN', async t => {
   const { P } = await evaluationFamily(t);
   await elternSeite(P.page, 'school');
@@ -432,22 +472,16 @@ test('integration F1: stored criterion assessments show original grades, empty r
     await elternSeite(P.page, 'school');
     const details = await showDetails(P.page, correction.title);
     assert.doesNotMatch(await details.innerText(), /undefined/, 'all visible criterion history values are defined');
-    const history = details.locator('[data-eval-history]');
-    assert.equal(await history.count(), 2, 'original and correction remain in the existing history');
-    for (const revision of [original.revision, correction.revision]) {
-      const rows = details.locator(`[data-eval-history="${revision}"] .pseval-criteria > li`);
-      assert.equal(await rows.count(), 5);
-      for (let i = 0; i < INTEGRATION_CRITERIA.length; i++) assert.ok((await rows.nth(i).innerText()).includes(INTEGRATION_CRITERIA[i].criterion));
-      for (const [i, pattern] of (lang === 'de' ? [[0, /Extending \(E\)/], [1, /Consolidating \(C\)/], [2, /Requires support \(RS\)/], [3, /Keine Einstufung/], [4, /Kein passender Bereich.*Meeting expectations \(M\)/s]] : [[0, /Extending \(E\)/], [1, /Consolidating \(C\)/], [2, /Requires support \(RS\)/], [3, /Not rated/], [4, /No matching area.*Meeting expectations \(M\)/s]])) assert.match(await rows.nth(i).innerText(), pattern);
-    }
-    assert.deepEqual(await details.locator('.psrub tbody tr td:first-child').allTextContents(), INTEGRATION_CRITERIA.map(c => c.criterion));
-    assert.match(await history.nth(0).innerText(), lang === 'de' ? /Frühere Fassung/ : /Earlier revision/);
-    assert.match(await history.nth(1).innerText(), lang === 'de' ? /Aktive Fassung/ : /Active revision/);
+    await checkStoredAssessments(P.page,details,[original,correction]);
+    assert.equal(await details.locator('[data-eval-history-active]').getAttribute('data-eval-history-active'),correction.revision);
   }
   const withdrawn = { ...correction, base: correction.revision, revision: '8c97af5e-6e19-46b8-85c6-d3c950a77683', withdrawn: true };
   await storeIntegrationAssessment(P.page, withdrawn);
   const details = await showDetails(P.page, withdrawn.title);
-  assert.match(await details.locator('[data-eval-history]').last().innerText(), /Withdrawn/);
+  await checkStoredAssessments(P.page,details,[original,correction,withdrawn]);
+  assert.match(await details.locator('xpath=ancestor::section[contains(@class,"psrow")]').locator('.pseval-effect').innerText(),/withdrawn/i);
+  assert.match(await details.locator('xpath=ancestor::section[contains(@class,"psrow")]').locator('.bq-card-head p').innerText(),/withdrawn/i);
+  assert.equal(await details.locator('[data-pseval-op]').count(),0);
   assert.doesNotMatch(await details.innerText(), /undefined/);
   assert.equal((await evaluationEvents(P.page)).length, 3);
   assert.deepEqual(P.errors, []);
@@ -504,16 +538,8 @@ test('integration F1 unmapped: Test-11 history retains criterion grades without 
     await elternSeite(P.page, 'school');
     const details = await showDetails(P.page, payload.title);
     assert.doesNotMatch(await details.innerText(), /undefined/);
-    const rows = details.locator('.pseval-criteria > li');
-    assert.equal(await rows.count(), 5);
-    for (let i = 0; i < payload.assessment.criteria.length; i++) {
-      assert.ok((await rows.nth(i).innerText()).includes(payload.assessment.criteria[i].criterion));
-      assert.match(await rows.nth(i).innerText(), lang === 'de' ? /Kein zugeordneter Bereich/ : /No assigned area/);
-      assert.ok(!(await rows.nth(i).innerText()).endsWith(' · N'), 'technical N is not a criterion grade');
-    }
-    assert.match(await rows.nth(0).innerText(), lang === 'de' ? /Extending \(E\)/ : /Extending \(E\)/);
-    assert.match(await rows.nth(1).innerText(), lang === 'de' ? /Consolidating \(C\)/ : /Consolidating \(C\)/);
-    assert.match(await rows.nth(3).innerText(), lang === 'de' ? /Keine Einstufung/ : /Not rated/);
+    await checkStoredAssessments(P.page,details,[payload]);
+    assert.equal(payload.assessment.criteria.some(c=>Object.hasOwn(c,'standard')),false);
   }
   assert.deepEqual(P.errors, []);
 });

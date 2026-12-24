@@ -1,3 +1,4 @@
+import {compactHelp,openHelpSection} from '../bq-417-hilfe.mjs';
 // PI 08 · BQ-PI08-E01 · F-014-US01 R04, R07.5 / R07.18.
 // Real controller and local encrypted storage with synthetic accounts only.
 // The test reads the session clock and sync state, never assigns to them.
@@ -84,6 +85,7 @@ test('F-014-Z01/S01 · DE/US · confirmed times, passive status, Info and handbo
     assert.ok(await info.evaluate(e=>e===document.activeElement));
     await zoom.evaluate(e=>e.remove());
     await p.locator('#pHelp').tap();
+    await compactHelp(p);await openHelpSection(p,'pLearnMore');
     await p.locator('#pTopic-data').tap();
     const manual=await p.locator('[data-manual-chapter="data"]').innerText();
     for(const text of [help,manual]){

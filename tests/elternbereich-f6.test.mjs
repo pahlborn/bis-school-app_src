@@ -1,3 +1,4 @@
+import {compactHelp,openHelpSection} from './bq-417-hilfe.mjs';
 import {elternSeite,elternMenueAktion,browserStarten} from './app-hilfen.mjs';
 // Paket F6 (Konzept Elternbereich 7.0, 7.6, 7.9): Schlussdurchgang. Erfundene Schuldaten, keine echten.
 //  Gesammelt wird der sichtbare Text aller Elternseiten (Übersicht, alle Fächer, alle Kapitel, ⚙ mit allen Abschnitten,
@@ -34,14 +35,37 @@ const NUR_DATENSCHUTZ = ['Prüfwert', 'check value', 'zufälligen Kennung', 'ran
 const ID = (n) => server.konten.users.find((u) => u.user === n).id;
 
 /** visible text of every grown-ups page and every ⓘ, in the current language */
-async function allesSammeln(page) {
-  const seiten = [], infos = [], hilfetitel = new Set();
+async function allesSammeln(page,lang) {
+  const de=lang==='de';
+  const targets={
+    sheets:[['school','h1','Evaluations'],['sheets','#pPracticeSheets > h2',de?'Übungsblätter':'Practice sheets']],
+    school:[['school','#pEvaluations > h1','Evaluations']],
+    settings:[['storycap','.bq-setting-toggle strong',de?'Pisolala-Geschichten':'Pisolala stories'],
+              ['calendar','h2',de?'Kalender-Erinnerung':'Calendar reminder']],
+    about:[['version','#versionInfo',de?'Big Quest-Version':'Big Quest version']]
+  };
+  const seiten = [], infos = [], entries=[], hilfetitel = new Set();
   const auf = () => page.evaluate(() => document.querySelectorAll('#aboutBody details').forEach((d) => { d.open = true; }));
-  const infosLesen = async () => {
-    for (const k of await page.locator('#aboutBody .info-btn').evaluateAll((b) => [...new Set(b.map((x) => x.dataset.help))])) {
-      await page.locator(`#aboutBody .info-btn[data-help="${k}"]`).first().click();
-      infos.push(await page.locator('#helpDlg').innerText());
-      await page.locator('#helpClose').click();
+  const infosLesen = async (scene) => {
+    const expected=targets[scene]??[];
+    const keys=await page.locator('#aboutBody .info-btn').evaluateAll(xs=>xs.map(x=>x.dataset.help));
+    assert.deepEqual(keys.sort(),expected.map(([key])=>key).sort(),scene);
+    for(const [key,parent,title] of expected){
+      const entry=scene+'/'+key, origin=page.url();
+      const button=page.locator(`#aboutBody ${parent} > .info-btn[data-help="${key}"]`);
+      assert.equal(await button.count(),1,entry);
+      assert.equal(await button.isVisible(),true,entry);
+      await button.click();
+      const dialog=page.locator('#helpDlg[open]');
+      assert.equal(await dialog.locator('#helpTitle').innerText(),title,entry);
+      assert.ok((await dialog.locator('#helpText').innerText()).trim(),entry);
+      infos.push(await dialog.innerText());
+      await dialog.locator('#helpClose').click();
+      assert.equal(await dialog.count(),0,entry);
+      assert.equal(page.url(),origin,entry);
+      assert.equal(await button.isVisible(),true,entry);
+      assert.equal(await button.evaluate(e=>document.activeElement===e),true,entry);
+      entries.push(entry);
     }
   };
   if (await page.$('#pBack')) await page.locator('#pBack').click();
@@ -55,17 +79,40 @@ async function allesSammeln(page) {
     await page.locator('#pBack').click(); await page.waitForSelector('#pBack', { state: 'detached' });
   }
   await elternSeite(page,'concept');await auf();const conceptPrivacy=await page.locator('[data-parent-concept] > details').filter({has:page.locator(':scope > summary h2',{hasText:/^(Datenschutz|Privacy)$/})}).innerText();seiten.push((await page.locator('#aboutBody').innerText()).replace(conceptPrivacy,''));await infosLesen();await elternSeite(page,'home');
-  for(const view of ['sheets','school']){await elternSeite(page,view);await auf();seiten.push(await page.locator('#aboutBody').innerText());await infosLesen();}await elternSeite(page,'home');
+  for(const view of ['sheets','school']){await elternSeite(page,view);await auf();seiten.push(await page.locator('#aboutBody').innerText());await infosLesen(view);
+    if(view==='sheets'){
+      assert.equal(await page.locator('.pfmode .info-btn').count(),0);
+      assert.equal(await page.locator('.pfmode #pPracticeManual[data-parent-manual="practice-focus"]').isVisible(),true);
+    }
+  }await elternSeite(page,'home');
   await elternMenueAktion(page,'#pSettings'); await page.waitForSelector('#pSetBack');
   await auf();
-  seiten.push(await page.locator('#aboutBody').innerText());await infosLesen();
+  seiten.push(await page.locator('#aboutBody').innerText());await infosLesen('settings');
   await elternMenueAktion(page,'#pAbout');await page.locator('[data-about-toggle="privacy"]').click();await page.locator('[data-about-toggle="imprint"]').click();await page.locator('[data-about-toggle="notice"]').click();
-  const datenschutz=await page.locator('#pAbout-privacy').innerText();seiten.push((await page.locator('#aboutBody').innerText()).replace(datenschutz,''));await infosLesen();
+  const datenschutz=await page.locator('#pAbout-privacy').innerText();seiten.push((await page.locator('#aboutBody').innerText()).replace(datenschutz,''));await infosLesen('about');
   await page.locator('#pHelp').click(); await page.waitForSelector('#pHelpBack');
+  await compactHelp(page);
+  await openHelpSection(page,'pFirstSteps');
+  await openHelpSection(page,'pLearnMore');
   await auf();seiten.push(await page.locator('#aboutBody').innerText());
   const hilfe = await page.locator('.phelp-view').innerText();
+  // 044 removed the quoted destination from the reachable focus Info.
+  // Read the two visible help links and verify the actual destination.
+  const step=page.locator('#pFirstSteps a[data-help-go="practice"]');
+  const faq=page.locator('[data-faq="selection"] a[data-help-go="practice"]');
+  const label=await step.innerText(), heading=await faq.innerText();
+  assert.equal(label,de?'Aufgabensteuerung ›':'Practice settings ›');
+  assert.equal(heading,de?'Evaluations & Aufgabensteuerung':'Evaluations & Practice Settings');
+  const practice=label.slice(0,-2);
+  for(const a of [step,faq])assert.equal((await a.getAttribute('href')).split('?')[0],'#eltern/steuerung');
+  await step.click();
+  await page.locator('.pfmode #pPracticeManual').waitFor();
+  assert.equal(new URL(page.url()).hash.split('?')[0],'#eltern/steuerung');
+  assert.equal(await page.locator('.pfmode > .bq-row > h2').innerText(),practice);
+  assert.equal(await page.locator('#pPracticeBack').evaluate(e=>e.parentElement.nextElementSibling.firstChild.textContent.trim()),heading);
   await elternSeite(page,'home'); await page.waitForSelector('#pHelpBack', { state: 'detached' });
-  return { seiten: seiten.join('\n'), infos, hilfe, hilfetitel, datenschutz };
+  assert.deepEqual(entries.sort(),['about/version','school/school','settings/calendar','settings/storycap','sheets/school','sheets/sheets']);
+  return { seiten: seiten.join('\n'), infos, hilfe, hilfetitel, datenschutz, practice, heading };
 }
 
 test('T5/T12/T17 final pass over all grown-ups texts (DE/EN); activity summary once; pressed ? readable', async () => {
@@ -80,9 +127,9 @@ test('T5/T12/T17 final pass over all grown-ups texts (DE/EN); activity summary o
   await page.waitForSelector('#pMenu');
   for (const lang of ['de', 'en']) {
     await elternMenueAktion(page,`.phdr [data-plang="${lang}"]`);
-    const { seiten, infos, hilfe, hilfetitel, datenschutz } = await allesSammeln(page);
+    const { seiten, infos, hilfe, hilfetitel, datenschutz, practice, heading } = await allesSammeln(page,lang);
     const alles = seiten + '\n' + infos.join('\n');
-    assert.ok(infos.length >= 8, `${lang}: ⓘ texts collected (${infos.length})`);
+    assert.equal(infos.length,6, `${lang}: ⓘ texts collected (${infos.length})`);
     // T17
     const z = alles.match(ZEIT); assert.equal(z, null, `${lang}: time word: ${z && z[0]}`);
     assert.match(alles, lang === 'de' ? /die nächsten \d+ Aufgaben auf Klassenniveau im ersten Versuch ohne Hilfe richtig/ : /next \d+ grade-level questions correctly on the first try without help/, `${lang}: gap progress in tasks`);
@@ -99,6 +146,7 @@ test('T5/T12/T17 final pass over all grown-ups texts (DE/EN); activity summary o
     assert.doesNotMatch(hilfe, /💡 (So helfen Sie|How you can help)/);
     assert.ok(orte.includes(expected));
     const settings=lang==='de'?'Aufgabensteuerung':'Practice settings';
+    orte.push(practice,heading);
     assert.ok(orte.includes(settings));
     assert.ok(!orte.includes('🎯 '+settings));
     assert.ok(orte.length >= 3, `${lang}: places found in help/ⓘ: ${orte.join(' | ')}`);

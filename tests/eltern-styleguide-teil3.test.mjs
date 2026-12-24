@@ -17,6 +17,42 @@ const inventoryGroup=loc=>loc.evaluate(e=>Object.fromEntries(['display','flexWra
 const inventoryCaption=loc=>loc.evaluate(e=>{const s=getComputedStyle(e.querySelector(':scope > strong')||e);return Object.fromEntries(['fontFamily','fontSize','fontWeight','lineHeight','color'].map(k=>[k,s[k]]));});
 async function inventoryPlainCaption(actual,reference){assert.deepEqual(await inventoryCaption(actual),await inventoryCaption(reference),'actual plain caption matches original Guide16/normal');assert.equal(await actual.evaluate(e=>e.classList.contains('bq-field')&&!e.classList.contains('bq-dialog-field')&&!e.querySelector(':scope > strong')),true);await actual.evaluate(e=>{const n=document.createElement('strong');n.dataset.inventoryCaption='';for(const text of [...e.childNodes])if(text.nodeType===3)n.append(text);e.prepend(n);e.classList.add('bq-dialog-field');});assert.notDeepEqual(await inventoryCaption(actual),await inventoryCaption(reference),'old dialog-caption variant is rejected');await actual.evaluate(e=>{const n=e.querySelector('[data-inventory-caption]');n.replaceWith(...n.childNodes);e.classList.remove('bq-dialog-field');});assert.deepEqual(await inventoryCaption(actual),await inventoryCaption(reference));}
 async function inventoryPlainAction(actual,reference){assert.deepEqual(await inventoryControl(actual),await inventoryControl(reference),'actual normal one-action control matches Guide');const a=actual.locator('xpath=..'),r=reference.locator('xpath=..');assert.equal(await a.evaluate(e=>e.tagName==='DIV'&&e.classList.length===0),true,'required plain div');assert.deepEqual(await inventoryGroup(a),await inventoryGroup(r));await a.evaluate(e=>e.classList.add('bq-actions'));assert.notDeepEqual(await inventoryGroup(a),await inventoryGroup(r),'old flex-action wrapper is rejected');await a.evaluate(e=>e.classList.remove('bq-actions'));}
+// 030, 032 · The older Stand 6 scenes remain the reference for their
+// unchanged neighbours. R07.31 uses two secondary buttons in .bq-actions
+// and a single secondary removal button. Reproduce just those component
+// recipes on the Guide page, without changing its original controls.
+// 83d1a7b9b1f79a6d044041b428943847f72f8f6f, R07.31, lines 3504, 3877, 3892, 3911.
+async function deviceActionsR0731(guide){
+  await guide.evaluate(()=>{
+    if(document.querySelector('[data-reference-r0731]'))return;
+    const target=document.createElement('section');
+    target.dataset.referenceR0731='';
+    target.className='bq';
+    const button=text=>'<button type="button" class="bq-button bq-button--secondary">'+text+'</button>';
+    // The disabled demo cannot model activation. Compare enabled control
+    // styles and test the app's original behaviour independently.
+    target.innerHTML='<div class="bq-actions">'+button('QR-Code anzeigen')+button('Link kopieren')+'</div><div>'+button('Entfernen')+'</div>';
+    document.body.append(target);
+  });
+  return guide.locator('[data-reference-r0731]');
+}
+async function checkPair(page,guide){
+  const group=page.locator('.bq-actions:has(> #kVerbCopy)');
+  const reference=(await deviceActionsR0731(guide)).locator('.bq-actions');
+  assert.deepEqual(await group.locator(':scope > *').evaluateAll(xs=>xs.map(e=>e.id)),['kVerbShow','kVerbCopy']);
+  assert.deepEqual(await inventoryGroup(group),await inventoryGroup(reference));
+  for(const [i,id] of ['kVerbShow','kVerbCopy'].entries()){
+    const actual=page.locator('#'+id);
+    assert.ok(await actual.isVisible()&&await actual.isEnabled());
+    assert.ok(await actual.evaluate(e=>e.matches('button[type="button"].bq-button.bq-button--secondary:not(.bq-button--primary)')));
+    assert.deepEqual(await inventoryControl(actual),await inventoryControl(reference.locator('button').nth(i)));
+  }
+  const wrapper=page.locator('#kVerbCopy').locator('xpath=..');
+  await wrapper.evaluate(e=>e.classList.remove('bq-actions'));
+  assert.notDeepEqual(await inventoryGroup(wrapper),await inventoryGroup(reference),'single plain wrapper rejected');
+  await wrapper.evaluate(e=>e.classList.add('bq-actions'));
+  assert.deepEqual(await inventoryGroup(wrapper),await inventoryGroup(reference));
+}
 // The frozen Part 3 fixture executes the shared card and control recipes.
 // E3 (#451, 7d7666847e64fd4f66c3a56de94ac0d3755602b4) replaces disclosure
 // ancestry and compact local Back controls with named pages and full-width rows.
@@ -82,7 +118,7 @@ test('Teil3 exact additive inverse restores baseline and rejects old combined st
  for(const point of ["parentRoute()?.detail!=='grant'",'function grantLog','function parentKidAccess','function applyRestore','function recordAnswer','function kontoAbgleich']){assert.ok(raw.includes(point));assert.throws(()=>invertLieferung6Source(raw.replace(point,point+'FORBIDDEN')),assert.AssertionError,point);}
  assertC20ProtectedGuide(new URL('../',import.meta.url),teil3Pin.baseline);
  const root=new URL('../',import.meta.url);
- const displayModules=['src/module/ableitung.mjs','src/module/anmeldung.mjs','src/module/einladung.mjs','src/module/ereignisse.mjs','src/module/geraeteabgleich.mjs','src/module/github.mjs','src/module/inhaltsfeedback.mjs','src/module/kinddaten.mjs','src/module/konto.mjs','src/module/lesen.mjs','src/module/parent-loading.mjs','src/module/tagesinhalte.mjs'];assert.deepEqual(execFileSync('git',['diff',teil3Pin.baseline,'--name-only','--','src/module/'],{cwd:root,encoding:'utf8'}).trim().split('\n').filter(Boolean),displayModules,'only the exactly pinned N02, display-name, feedback, sync and daily-content modules');for(const file of displayModules)assert.equal(invertDisplayNameFile(file,readFileSync(new URL(file,root),'utf8')),execFileSync('git',['show',teil3Pin.baseline+':'+file],{cwd:root,encoding:'utf8'}),'every original module byte after only the exact authorized inverse');
+ const displayModules=['src/module/ableitung.mjs','src/module/anmeldung.mjs','src/module/ansichtszustand.mjs','src/module/einladung.mjs','src/module/ereignisse.mjs','src/module/geraeteabgleich.mjs','src/module/github.mjs','src/module/inhaltsfeedback.mjs','src/module/kinddaten.mjs','src/module/konto.mjs','src/module/lesen.mjs','src/module/parent-loading.mjs','src/module/tagesinhalte.mjs'];assert.deepEqual(execFileSync('git',['diff',teil3Pin.baseline,'--name-only','--','src/module/'],{cwd:root,encoding:'utf8'}).trim().split('\n').filter(Boolean),displayModules,'only the exactly pinned I04, N02, display-name, feedback, sync and daily-content modules');for(const file of displayModules)assert.equal(invertDisplayNameFile(file,readFileSync(new URL(file,root),'utf8')),execFileSync('git',['show',teil3Pin.baseline+':'+file],{cwd:root,encoding:'utf8'}),'every original module byte after only the exact authorized inverse');
  for(const [file,pin]of Object.entries(c20GuidePin.guideFiles)){
   const old=execFileSync('git',['show',teil3Pin.baseline+':'+file],{cwd:new URL('../',import.meta.url),encoding:'utf8'});assert.equal(invertC20GuideFile(file,old),old,'unchanged old Guide remains valid');let approved=old;
   for(const edit of pin.edits){assert.equal(approved.split(edit.before).length,2,'one exact original guide hunk');approved=approved.replace(edit.before,()=>edit.after);}
@@ -250,7 +286,12 @@ test('Teil3 private device/renewal/real child QR recipes preserve actual payload
  const {part2Guide}=await import('./eltern-styleguide-teil2-hilfen.mjs');
  // Read-only instrumentation lives in the test fixture closure. Actual values/SVG/pixels
  // remain inside the browser; assertions and diagnostics receive booleans/dimensions only.
- const source=raw.replace(/\}\)\(\);\s*<\/script>/,()=>`window.__part3Private={refresh:kontoQrStatus,async qr(){
+ const source=raw.replace(/\}\)\(\);\s*<\/script>/,()=>`window.__part3Private={refresh:kontoQrStatus,deviceMatches(){
+   const link=anmEinladungslink(location.href,{zugang:anmZugangscode(KONTO_SPEICHER,localStorage)});
+   const ref=document.createElement('div');ref.innerHTML=anmQr(link,'');
+   const path=document.querySelector('#kVerbQr svg path')?.getAttribute('d');
+   return !!path&&document.querySelector('#kVerbLink').value===link&&path===ref.querySelector('svg path')?.getAttribute('d');
+ },async qr(){
   const b=kontoBlatt,svg=document.querySelector('#kQr svg'),panel=svg.closest('.bq-inset--panel'),r=svg.getBoundingClientRect(),pr=panel.getBoundingClientRect(),css=getComputedStyle(panel),text=new XMLSerializer().serializeToString(svg),n=Math.round(r.width),h=Math.round(r.height),url=URL.createObjectURL(new Blob([text],{type:'image/svg+xml'}));
   let decoded;try{const image=new Image();image.src=url;await image.decode();const canvas=document.createElement('canvas');canvas.width=n;canvas.height=h;const c=canvas.getContext('2d');c.drawImage(image,0,0,n,h);decoded=anmQrLesen(c.getImageData(0,0,n,h).data,n,h);}finally{URL.revokeObjectURL(url);}
   const expected=anmEinladungslink(location.href,{zugang:anmZugangscode(KONTO_SPEICHER,localStorage),anmeldename:b.login,code:b.code,fingerabdruck:b.fp});
@@ -267,11 +308,35 @@ test('Teil3 private device/renewal/real child QR recipes preserve actual payload
   assert.notDeepEqual(await inventoryGroup(nav),await inventoryGroup(normal.locator('xpath=..')),'superseded plain-div wrapper is rejected');
   await nav.evaluate(e=>e.classList.add('bq-flow-nav'));
   assert.deepEqual(await backPaint(back),await backPaint(normal));
-  if(panel==='device-connect')await inventoryPlainAction(p.locator('#kVerbCopy'),g.locator('[data-l4-panel="device-connect"] [data-l4-copy]'));else{for(const [i,id]of['kErnAlt','kErnNeu1','kErnNeu2'].entries()){await inventoryPlainCaption(p.locator('label[for="'+id+'"]'),g.locator('[data-l4-panel="device-renew"] > label.bq-field').nth(i));assert.equal(await p.locator('#'+id).getAttribute('type'),'password');assert.equal(await p.locator('#'+id).getAttribute('autocomplete'),i?'new-password':'current-password');assert.equal(await p.locator('#'+id).evaluate(e=>e.labels.length===1&&e.labels[0].htmlFor===e.id),true);}await inventoryPlainAction(p.locator('#kErnGo'),g.locator('[data-l4-panel="device-renew"] > div:last-child > button'));}await reference.click();};
+  if(panel==='device-connect')await checkPair(p,g);else{for(const [i,id]of['kErnAlt','kErnNeu1','kErnNeu2'].entries()){await inventoryPlainCaption(p.locator('label[for="'+id+'"]'),g.locator('[data-l4-panel="device-renew"] > label.bq-field').nth(i));assert.equal(await p.locator('#'+id).getAttribute('type'),'password');assert.equal(await p.locator('#'+id).getAttribute('autocomplete'),i?'new-password':'current-password');assert.equal(await p.locator('#'+id).evaluate(e=>e.labels.length===1&&e.labels[0].htmlFor===e.id),true);}await inventoryPlainAction(p.locator('#kErnGo'),g.locator('[data-l4-panel="device-renew"] > div:last-child > button'));}await reference.click();};
  const props=['fontFamily','fontSize','fontWeight','lineHeight','color','display','gap','paddingTop','paddingRight','paddingBottom','paddingLeft'],paint=l=>l.evaluate((e,props)=>Object.fromEntries(props.map(k=>[k,getComputedStyle(e)[k]])),props);
  for(const lang of['de','en']){
   await elternSeite(p,'devices');await elternMenueAktion(p,'[data-plang="'+lang+'"]');const before=await grantState(p);
-  await p.locator('#kVerbindenQr').click();await deviceBackProof('device-connect');assert.equal(await p.locator('#kBack').evaluate(e=>e.classList.contains('bq-button--small')),false,'Settings/device Back stays normal');await p.locator('#kVerbLink').waitFor();
+  await p.locator('#kVerbindenQr').click();await deviceBackProof('device-connect');assert.equal(await p.locator('#kBack').evaluate(e=>e.classList.contains('bq-button--small')),false,'Settings/device Back stays normal');assert.equal(await p.locator('#kVerbLink').isVisible(),false);
+  assert.equal(await p.locator('#kVerbQr').isVisible(),false);
+  assert.equal(await p.locator('#kVerbShow').innerText(),lang==='de'?'QR-Code anzeigen':'Show QR code');
+  assert.equal(await p.locator('#kVerbCopy').innerText(),lang==='de'?'Link kopieren':'Copy link');
+  const show=p.locator('#kVerbShow'),status=p.locator('#kVerbCopyStatus');
+  assert.equal(await show.getAttribute('aria-expanded'),'false');
+  assert.equal(await show.getAttribute('aria-controls'),'kVerbQr');
+  await p.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{
+    writeText:async text=>{window.__copyMatches=!!text&&text===document.querySelector('#kVerbLink').value;}
+  }}));
+  await p.locator('#kVerbCopy').click();
+  assert.equal(await status.innerText(),lang==='de'?'Link kopiert.':'Link copied.');
+  assert.equal(await p.evaluate(()=>window.__copyMatches),true);
+  assert.equal(await p.locator('#kVerbLink').isVisible(),false);
+  assert.equal(await p.locator('#kVerbQr').isVisible(),false);
+  await p.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined,configurable:true}));
+  await p.locator('#kVerbCopy').click();
+  await p.locator('#kVerbLink').waitFor();
+  assert.equal(await status.innerText(),lang==='de'?'Link ist markiert: Kopieren wählen.':'Link selected: choose Copy.');
+  assert.ok(await p.locator('#kVerbLink').evaluate(e=>e===document.activeElement&&e.selectionStart===0&&e.selectionEnd===e.value.length));
+  assert.equal(await p.locator('#kVerbQr').isVisible(),false);
+  await p.locator('#kVerbShow').click();
+  await p.locator('#kVerbQr svg').waitFor();
+  assert.equal(await show.getAttribute('aria-expanded'),'true');
+  assert.ok(await p.evaluate(()=>window.__part3Private.deviceMatches()));
   assert.deepEqual(await paint(p.locator('label[for="kVerbLink"]')),await paint(g.locator('[data-l4-panel="device-connect"] label.bq-field')),'ordinary canonical readonly-link caption');assert.equal(await p.locator('#kVerbLink').evaluate(e=>e.readOnly&&e.autocomplete==='off'),true);await p.locator('#kBack').click();assert.equal(await grantState(p),before,'connection Back writes no events/grants');
   await p.locator('[data-psec="devices"]').waitFor();
   assert.equal(await p.locator('#kErneuern').count(),0);
@@ -293,7 +358,10 @@ test('Teil3 private device/renewal/real child QR recipes preserve actual payload
 
  // Finish the actual one-use admission on another isolated device; do not synthesize success.
  const {anmEinladungslink}=await import('../src/module/anmeldung.mjs'),{register}=await import('./paket3-schritt2-hilfen.mjs');const code=(await p.locator('#kCode').textContent()).trim(),sibling=await f.newDevice();await sibling.page.goto(anmEinladungslink(f.baseUrl,{zugang:'synthetic-local-p3-fix-access',anmeldename:'synthetic-private',code,fingerabdruck:f.parentFingerprint}));await register(sibling.page);await sibling.page.locator('#home:not([hidden])').waitFor();await sibling.page.evaluate(()=>window.__step2.kontoAbgleich());await p.evaluate(()=>window.__step2.kontoAbgleich());await p.waitForFunction(()=>document.querySelector('#kQrStatus')?.classList.contains('bq-notice--success'));assert.equal(await p.locator('#kQrStatus').evaluate(e=>!!e.textContent&&e.textContent.includes('Synthetic Private')),true,'genuine first login alone earns the success notice');assert.equal(await p.locator('#kQrWeg').count(),0);
- for(const lang of['de','en']){await elternMenueAktion(p,'[data-plang="'+lang+'"]');assert.equal(await p.locator('.bq-qr-row > p').textContent(),lang==='de'?'Auf dem Gerät Ihres Kindes die Kamera auf den Code richten oder in Big Quest „📷 QR-Code scannen“ tippen.':'On your child’s device, point the camera at the code or tap “📷 Scan QR code” in Big Quest.');assert.equal(await p.evaluate(de=>window.__part3Private.childCodeCopy(de),lang==='de'),true,'actual escaped login/code form the exact no-camera sentence; no values exported');assert.equal(await p.locator('[data-child-password-helper]').textContent(),lang==='de'?'Wählen Sie zusammen ein Passwort.':'Choose a password together.');}
+ for(const lang of['de','en']){await elternMenueAktion(p,'[data-plang="'+lang+'"]');
+  assert.equal(await p.locator('h1.e8head[data-account-title]').innerText(),lang==='de'?'Startcode für Synthetic Private':'Start code for Synthetic Private');
+  assert.equal(await p.locator('[data-account-panel="qr"] > p:first-child').innerText(),lang==='de'?'Jetzt meldet sich Ihr Kind zum ersten Mal an und wählt ein eigenes Passwort. Wählen Sie, wo Ihr Kind übt.':'Your child logs in for the first time and chooses a password. Choose where your child practices.');
+  assert.equal(await p.locator('.bq-qr-row > p').textContent(),lang==='de'?'Auf dem Gerät Ihres Kindes die Kamera auf den Code richten oder in Big Quest „📷 QR-Code scannen“ tippen.':'On your child’s device, point the camera at the code or tap “📷 Scan QR code” in Big Quest.');assert.equal(await p.evaluate(de=>window.__part3Private.childCodeCopy(de),lang==='de'),true,'actual escaped login/code form the exact no-camera sentence; no values exported');assert.equal(await p.locator('[data-child-password-helper]').textContent(),lang==='de'?'Wählen Sie zusammen ein Passwort.':'Choose a password together.');}
  assert.deepEqual(f.errors,[]);
 });
 
@@ -350,7 +418,40 @@ test('Teil3 complete primary control groups retain native fields and sinks while
  await links.evaluate(e=>e.classList.remove('bq-actions'));
  assert.notDeepEqual(await inventoryGroup(wrapper),await inventoryGroup(reference),'plain wrapper is rejected');
  await wrapper.evaluate(e=>e.classList.add('bq-actions'));
- await retainedActualSync(f.K.page);await retainedActualSync(p);await elternSeite(p,'devices');const dev=page6.locator('[data-l4-id="6.2"]');await open(dev);await p.locator('[data-kweg]').first().click();await dev.locator('[data-l4-open="device-child-remove"]').click();const ref=dev.locator('[data-l4-panel="device-child-remove"] [data-l4-open="device-child-removed"]');await inventoryPlainAction(p.locator('#kWegJa'),ref);const unchanged=await grantState(p);await p.locator('#kBack').click();assert.equal(await grantState(p),unchanged,'device confirmation Back invokes no removal');assert.deepEqual(f.errors,[]);
+ await retainedActualSync(f.K.page);await retainedActualSync(p);await elternSeite(p,'devices');const dev=page6.locator('[data-l4-id="6.2"]');await open(dev);const childId=await p.evaluate(()=>window.__step2.selectedId());
+ assert.ok(childId);
+ const remove=p.locator('[data-device-group] button[data-kweg^="'+childId+'|"]').first();
+ const device=await remove.evaluate(e=>e.closest('.e8item').querySelector('strong').innerText);
+ const groupTitle=await remove.evaluate(e=>e.closest('[data-device-group]').querySelector('h2').innerText);
+ const child=groupTitle.match(/^(?:Geräte von (.+)|(.+)s Geräte)$/);
+ assert.ok(device&&child);
+ const name=child[1]||child[2];
+ await dev.locator('[data-l4-open="device-child-remove"]').click();const ref=dev.locator('[data-l4-panel="device-child-remove"] [data-l4-open="device-child-removed"]');const secondary=(await deviceActionsR0731(g)).locator('div:last-child > button');
+ for(const de of [true,false]){
+  if(!de)await elternMenueAktion(p,'[data-plang="en"]');
+  const unchanged=await grantState(p);
+  await remove.click();
+  const panel=p.locator('[data-account-panel="wegkind"]');
+  assert.equal(await p.locator('h1[data-account-title]').innerText(),de?'Gerät entfernen':'Remove device');
+  assert.deepEqual(await panel.locator(':scope > p:not(#kMsg)').allInnerTexts(),de?[
+    `„${device}“ von ${name} entfernen? Nach dem Abgleich nimmt Big Quest in den betroffenen Bereichen keine neuen Einträge über diese Geräteverbindung mehr an.`,
+    'Wer dieselbe Gerätekennung im betroffenen Bereich nutzt, muss sich möglicherweise ebenfalls neu anmelden. Bereits gespeicherte Daten werden auf dem Gerät nicht aus der Ferne gelöscht.',
+    'Der Lernstand bleibt erhalten. Das entfernte Gerät kann weiterhin neue Daten lesen, bis mit einem neuen Startcode ein neues Passwort gewählt wurde und der Abgleich abgeschlossen ist. Wählen Sie bei einem verlorenen, verkauften oder unbekannten Gerät einen neuen Startcode und lassen Sie damit ein neues Passwort festlegen.'
+  ]:[
+    `Remove “${device}” from ${name}’s account? After the sync, Big Quest no longer accepts new entries from this connection in the affected areas.`,
+    'Other people who use the same device ID in this area may also need to sign in again. Data already stored on the device is not erased remotely.',
+    'Learning progress is kept. The removed device may still read new data until a new password has been set using a new start code and the sync has completed. If the device is lost, sold, or unfamiliar, choose a new start code and use it to set a new password.'
+  ]);
+  assert.equal(await panel.locator('button#kWegJa.bq-button--secondary:not(.bq-button--primary)').innerText(),de?'Entfernen':'Remove');
+  assert.equal(await p.locator('#kWegJa').isEnabled(),true);
+  await inventoryPlainAction(p.locator('#kWegJa'),secondary);
+  assert.notDeepEqual(await inventoryControl(p.locator('#kWegJa')),await inventoryControl(ref),'former primary button rejected');
+  assert.equal(await grantState(p),unchanged);
+  await p.locator('#kBack').click();
+  await remove.waitFor();
+  assert.equal(await grantState(p),unchanged,'device confirmation Back invokes no removal');
+ }
+ assert.deepEqual(f.errors,[]);
 });
 
 test('Family invitations keep the optional label, distinct login and selected export language together',async t=>{

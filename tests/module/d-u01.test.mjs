@@ -87,11 +87,13 @@ test('#456 · QA-T04/05 D-01-T02 · combined sync notice opens both authorized h
   const {report}=await actualRejection(f,{format:true});
   assert.equal(report.bericht.verworfen.length,1);
   assert.equal((await p.evaluate(()=>window.__step2.syncRevision())).state,'teilweise');
-  assert.equal(await notice.locator('.bq-sync-count').innerText(),'1 Eintrag wurde zurückgewiesen.');
+  assert.equal(await notice.locator('.bq-sync-count').innerText(),'BQ-3002 · 1 Eintrag wurde zurückgewiesen.');
   assert.equal(await notice.locator('[data-parent-load-retry]:enabled').count(),1);
-  assert.equal(await notice.locator('.bq-sync-actions > button:has(svg[aria-hidden=true])').count(),2);
+  assert.equal(await notice.locator('.bq-sync-actions > button').count(),2);
+  assert.equal(await notice.locator('.bq-sync-actions > button[data-parent-load-retry]:has(svg[aria-hidden=true])').count(),1);
+  assert.match(await notice.locator('[role=status]').innerText(),/^BQ-3001 · \S/);
   assert.equal(await notice.locator('a').count(),0,'the notice presents one help action');
-  assert.equal(await help.getAttribute('aria-label'),'Hilfe zur Synchronisierung und zu zurückgewiesenen Einträgen öffnen');
+  assert.equal(await help.and(p.getByRole('button',{name:'Details und Lösung ›',exact:true})).isVisible(),true);
   const frame=await inspectPresentation(p);
   assert.deepEqual(failures(frame),{targets:[],inline:[],text:[],closed:[],overflow:false,canvas:false});
   const choice=p.locator('[data-sync-help-panel]');

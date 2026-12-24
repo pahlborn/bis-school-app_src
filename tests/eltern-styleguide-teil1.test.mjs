@@ -1,3 +1,4 @@
+import {compactHelp,openHelpSection} from './bq-417-hilfe.mjs';
 // Real rendered application; isolated, labelled synthetic product data and local transport only.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
@@ -87,11 +88,21 @@ test('Teil1 Areas-of-Development-only Quest links to its original Evaluation wit
 test('Teil1 visible in-body Concept link and Back retain the actual Help reading origin; import action preserves English and actual route',async t=>{
  const {styledFixture}=await import('./paket-s-teil3-schritt1-hilfen.mjs');const f=await styledFixture(t),p=f.page;
  await p.locator('#pHelp').click();await elternMenueAktion(p,'.phdr [data-plang="de"]');
+ await compactHelp(p);await openHelpSection(p,'pFirstSteps');
+ const originHash=new URL(p.url()).hash;
+ const selected=await p.evaluate(()=>window.__step2.selectedId());
+ assert.ok(selected);
+ assert.equal(new URLSearchParams(originHash.split('?')[1]).get('kind'),selected);
  const action=p.locator('#pFirstSteps [data-evaluation-new]');assert.equal(await action.innerText(),'Evaluations ›');assert.equal((await action.getAttribute('href')).split('?')[0],'#eltern/evaluations');
- await elternMenueAktion(p,'.phdr [data-plang="en"]');assert.equal(await action.innerText(),'Bring in an evaluation ›','unchanged existing English action words');await action.click();await p.locator('#pSchoolEvaluation [name="source"]').waitFor();await p.goBack();await p.locator('#pFirstSteps').waitFor();
+ await elternMenueAktion(p,'.phdr [data-plang="en"]');await openHelpSection(p,'pFirstSteps');assert.equal(await action.innerText(),'Bring in an evaluation ›','unchanged existing English action words');await action.click();await p.locator('#pSchoolEvaluation [name="source"]').waitFor();assert.equal(await p.evaluate(()=>window.__step2.selectedId()),selected);
+ await p.goBack();await p.locator('details.phelp-section#pFirstSteps[open]').waitFor();
+ assert.equal(new URL(p.url()).hash,originHash);
+ assert.equal(await action.innerText(),'Bring in an evaluation ›');
  await expand(p,'#pQuickAnswers');await expand(p,'[data-faq="support"]');const link=p.locator('[data-faq="support"] [data-phelp-concept]');await link.scrollIntoViewIfNeeded();
  const origin=await link.evaluate(e=>{const r=e.getBoundingClientRect();return{scrollY,top:r.top,bottom:r.bottom,viewport:innerHeight};});assert.ok(origin.top>=-1&&origin.bottom<=origin.viewport+1,'actual in-body link already visible before clicking '+JSON.stringify(origin));
  await link.click();await p.locator('[data-parent-concept]').waitFor();await p.locator('#pConceptBack').click();await link.waitFor();const restored=await link.evaluate(e=>({scrollY,top:e.getBoundingClientRect().top}));
+ assert.equal(new URL(p.url()).hash,originHash);
+ assert.equal(await p.evaluate(()=>window.__step2.selectedId()),selected);
  assert.ok(Math.abs(restored.scrollY-origin.scrollY)<3);assert.ok(Math.abs(restored.top-origin.top)<3);assert.equal(await p.locator('[data-faq="support"]').evaluate(e=>e.open),true);assert.deepEqual(f.errors,[]);
 });
 

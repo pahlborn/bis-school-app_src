@@ -48,9 +48,16 @@ test('V02-N04 · exact approved example in the assembled app and actual syntheti
   t.diagnostic(JSON.stringify({good,failed,picture}));
   assert.equal(picture.header,'Zuletzt synchronisiert um 19:44:12 Uhr');
   assert.equal(picture.inside,true);
-  assert.equal(picture.copy,'Die um 19:44:40 Uhr gestartete Datensynchronisierung konnte nicht abgeschlossen werden. Die angezeigten Daten sind möglicherweise nicht aktuell.\n1 Eintrag wurde zurückgewiesen.');
+  assert.equal(await notice.locator('[role=status]').innerText(),'BQ-3001 · Die um 19:44:40 Uhr gestartete Datensynchronisierung konnte nicht abgeschlossen werden. Die angezeigten Daten sind möglicherweise nicht aktuell.');
+  assert.equal(await notice.locator('.bq-sync-count').innerText(),'BQ-3002 · 1 Eintrag wurde zurückgewiesen.');
+  assert.equal(await notice.locator('#pSyncHelp').innerText(),'Details und Lösung ›');
+  assert.equal(await notice.getByRole('button',{name:'Details und Lösung ›',exact:true}).isVisible(),true);
+  assert.equal(picture.copy.replace(/\s+/g,' '),'BQ-3001 · Die um 19:44:40 Uhr gestartete Datensynchronisierung konnte nicht abgeschlossen werden. Die angezeigten Daten sind möglicherweise nicht aktuell. BQ-3002 · 1 Eintrag wurde zurückgewiesen. Details und Lösung ›');
   assert.equal(picture.links,0);
-  assert.deepEqual(picture.buttons.map(({label,w,h})=>[label,w,h]),[['Erneut prüfen',44,44],['Hilfe zur Synchronisierung und zu zurückgewiesenen Einträgen öffnen',44,44]]);
+  assert.equal(picture.buttons.length,2);
+  const [retry,details]=picture.buttons;
+  assert.deepEqual([retry.label,retry.w,retry.h],['Erneut prüfen',44,44]);
+  assert.ok(details.w>=44&&details.h>=44&&details.x>=0&&details.x+details.w<=390);
   await p.locator('[data-parent-load-retry]').focus();
   await p.keyboard.press('Enter');
   await notice.waitFor({state:'detached'});

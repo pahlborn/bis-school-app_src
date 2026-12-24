@@ -9,6 +9,7 @@
 //   const n = await githubNachbau({ token, repos: ['o/r'] });  n.basis, n.zaehler, n.log, n.stoerung(...), n.dateien(repo), n.schliessen()
 //   stoerung({ status, header, methode, pfad, anzahl, abbruch }) - die naechsten passenden Anfragen bekommen diese Antwort
 //   (ohne Wirkung) bzw. die Verbindung bricht ab (abbruch: true -> fetch wirft).
+//   warten(roh): Promise haelt die passende Anfrage vor ihrer normalen Verarbeitung an.
 
 import http from 'node:http';
 import crypto from 'node:crypto';
@@ -64,7 +65,7 @@ export async function githubNachbau({ token, repos = ['pahlborn/bis-school-app-t
   const server = http.createServer((req, res) => {
     let roh = '';
     req.on('data', (c) => { roh += c; });
-    req.on('end', () => {
+    req.on('end', async () => {
       if (req.method === 'OPTIONS') {   // Vorabfrage des Browsers, zaehlt nicht
         res.writeHead(204, { ...CORS, 'access-control-allow-methods': 'GET, PUT, DELETE', 'access-control-allow-headers': 'Authorization, Content-Type, If-None-Match, X-GitHub-Api-Version', 'access-control-max-age': '600' });
         res.end();
@@ -77,8 +78,12 @@ export async function githubNachbau({ token, repos = ['pahlborn/bis-school-app-t
       const s = stoerungen.find((x) => x.anzahl > 0 && (!x.methode || x.methode === req.method) && (!x.pfad || decodeURIComponent(url.pathname).includes(x.pfad)));
       if (s) {
         s.anzahl--;
-        if (s.abbruch) { req.socket.destroy(); return; }
-        return antwort(res, s.status, { message: 'gestoert' }, s.header || {});
+        if (s.warten) {
+          await s.warten(roh);
+        } else {
+          if (s.abbruch) { req.socket.destroy(); return; }
+          return antwort(res, s.status, { message: 'gestoert' }, s.header || {});
+        }
       }
       if (req.headers.authorization !== 'Bearer ' + token) return antwort(res, 401, { message: 'Bad credentials' });
       const m = /^\/repos\/([^/]+\/[^/]+)\/(contents|git\/trees)\/?(.*)$/.exec(url.pathname);

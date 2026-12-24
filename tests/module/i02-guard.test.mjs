@@ -63,3 +63,47 @@ test('#477 I02 · combined bodies invert exactly and retain single-byte mutation
   assert.notEqual(changedLoading,loading,'the Info class mutation changes the live function');
   assert.equal(invertU03Functions({parentLoadingHTML:changedLoading}).parentLoadingHTML,changedLoading);
 });
+
+import {appSandbox} from '../app-sandbox.mjs';
+import {moduleEinsetzen} from '../../werkzeug/module.mjs';
+import pin417 from '../fixtures/bq-417-i03.json' with {type:'json'};
+import {without417,restore417,invert417Functions} from '../bq-417-i03-inversen.mjs';
+
+test('#473 I03 · restore every Build 417 byte, independently check each changed function and reject foreign changes',()=>{
+  const file='index.html',now=source(),before=git('show',pin417.baseline+':'+file);
+  assert.ok(now!==before&&without417(file,now)===before);
+  assert.ok(without417('other.html',now)===now);
+  const transport='src/module/github.mjs';
+  const client=readFileSync(new URL(transport,root),'utf8');
+  assert.ok(without417(transport,client)===git('show',pin417.baseline+':'+transport));
+  for(const key of ['status===401', "ursache:'geraetezugang'",'status>=500']){
+    const changed=client.replace(key,key+' ');
+    assert.ok(changed!==client&&without417(transport,changed)===changed,key);
+  }
+  assert.ok(without417(file,client)===client);
+
+  const lines=now.split('\n');
+  for(const [id,,,line] of pin417.edits){
+    const changed=lines.with(line-1,lines[line-1]+' ').join('\n');
+    assert.ok(without417(file,changed)===changed,id+' '+line);
+    assert.throws(()=>restore417(changed),{name:'AssertionError'},id+' '+line);
+  }
+  const foreign=now.replace('function standOf(','function standOf( ');
+  assert.ok(foreign!==now&&without417(file,foreign)===foreign);
+  assert.throws(()=>restore417(foreign),/foreign byte/);
+
+  const read=text=>{
+    const {holen}=appSandbox({bauart:'live',anpassen:()=>moduleEinsetzen(text)});
+    return name=>holen('typeof '+name+'==="function"?'+name+'.toString():null');
+  };
+  const names=text=>Array.from(text.matchAll(/^(?:async )?function ([\w$]+)\(/gm),m=>m[1]);
+  const old=read(before),current=read(now),changed=[];
+  for(const name of new Set([...names(before),...names(now)])){
+    const a=old(name),b=current(name);
+    if(a===b)continue;
+    changed.push(name);
+    assert.equal(invert417Functions({[name]:b})[name],a,name);
+    assert.equal(invert417Functions({[name]:b+' '})[name],b+' ',name);
+  }
+  assert.deepEqual(changed.sort(),[...Object.keys(pin417.functions),'scopedSyncRejections','syncRejectionsHTML'].sort());
+});
