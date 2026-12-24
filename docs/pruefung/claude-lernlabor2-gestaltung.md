@@ -212,3 +212,23 @@ Peter hat am 23.12. alle Vorschläge aus den [Entscheidungen je Aufgabenart](../
 
 - Richtig/falsch im Weg „Zwei Befehlsstreifen bauen“ und in den Wegen, die unverändert blieben (Zahlkarten bei „Zahlen ordnen“, Papierweg der Waage).
 - iPad, Touch, Kind, Testerin. Atlas' Browserskripte (Pfade seines Rechners). Skripte, die entfallene Wege anklicken, schlagen voraussichtlich fehl.
+
+## Nachtrag 24.12.: Seitenfenster „Übersicht“ mit Zuordnung zu den Quests
+
+Peter hat am 24.12. eine einblendbare Zuordnungsliste gewünscht, weil die Begriffe und die Zuordnung durcheinandergehen. Das Lernlabor ist die Vorstufe: Hier wird ausgewählt, was in BQ 2.0 kommt. BQ selbst ist unverändert.
+
+**Eingebaut** (`zuordnung.mjs`, Knopf „Übersicht“ oben)
+
+- **„Du bist hier“:** Fach, Quest, Bereich, Thema, Aufgabenart, Beispiel und Weg der offenen Aufgabe, je mit einem Satz Erklärung. Läuft beim Wechseln mit.
+- **„Alle Zuordnungen“:** alle 53 Themen mit 129 Aufgabenarten und ihren Wegen, geordnet nach Quest oder nach Bereich. Antippen öffnet die Aufgabenart.
+- Ab 1040 px Breite steht das Fenster neben der Aufgabe, darunter liegt es darüber und schließt nach der Auswahl.
+- Angepasste Wörter: „Bereich / Quest“ heißt in der Auswahl jetzt „Thema“, „Aufgabe 1 von 5“ heißt „Aufgabenart 1 von 5“.
+
+**Zuordnung (Vorschlag, noch nicht von Peter entschieden)**
+
+- 30 Themen passen zu 12 vorhandenen Quests, 22 Themen brauchen eine von sieben neuen Quests (Add & Subtract, Money, Patterns & Equations, Shapes & Solids, Maps & Moves, Coding, Chance), „Modellieren“ ist offen.
+- Bei 21 Themen steht eine zweite denkbare Quest dabei („Ginge auch“).
+- Grundlage: Namen und Beschreibungen der BQ-Quests sowie die schon geprüften Verweise zwischen BQ-Gruppen und Aufgabenarten. „ähnlich in Big Quest“ kommt nur aus diesen Verweisen.
+- Units & Measuring und Bar Graphs & Worksheets stehen in BQ unter Science, die Labor-Themen darin unter Maths.
+
+**Geprüft** (Chromium offline, lokal, kein CI-Lauf; Skripte nicht im Repo): Fenster bei 1280, 1080, 820 und 390 px, deutsch und englisch; alle 129 Aufgabenarten daraus geöffnet (1280 px deutsch, 390 px englisch), sonst Stichprobe; kein Seitwärtsrollen, Aufgabe wird neben dem Fenster nicht verdeckt. Dazu erneut die 140 Fälle je Durchlauf und alle 129 Arten mit Hilfen: 0 durchgefallen. Nicht geprüft: iPad, Touch, Kind, Atlas' Browserskripte.
