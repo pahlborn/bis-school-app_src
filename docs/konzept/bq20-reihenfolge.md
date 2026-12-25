@@ -44,10 +44,11 @@ Die Reihenfolge sperrt nichts. Feste Voraussetzungen zwischen Quests hat Peter b
 
 ## Lücken gegenüber dem BQ-Katalog
 
-- **Zahlen bis 9999:** M-N1 und M-N2 reichen bis 9999, M-N3 rundet auch auf Tausender. Die Beispielaufgaben im Labor zu Stellenwert, Ordnen und Runden sind dreistellig. Auch Oxford PYP 3 arbeitet beim Stellenwert vierstellig.
+- **Zahlen bis 9999:** M-N1 und M-N2 reichen bis 9999, M-N3 rundet auch auf Tausender. Die Beispielaufgaben im Labor zu Stellenwert, Ordnen und Runden sind dreistellig. Auch Oxford PYP 3 arbeitet beim Stellenwert vierstellig. **Entschieden (Peter, 25.12.): Dreistellig reicht.** Das Labor wird hier nicht erweitert; Ontario verlangt für Grade 3 Zahlen bis 1000 (B1.1).
 - **Liniendiagramme:** M-D1 nennt Balken- und Liniendiagramme. Im Labor gibt es dafür keine eigene Aufgabenart.
 
 ## Offen
 
-- Sollen die Lücken (vierstellige Zahlen, Liniendiagramme) im Labor ergänzt werden?
+- BQ stellt heute schon vierstellige Fragen (Time & Numbers: `placeValue`, `expandedZeroQ`; Rounding Road: `roundThousandQ`). Die Wege aus dem Labor passen dort nicht. Vorschlag: Diese Fragen bleiben, wie sie sind, ohne Wege.
+- Soll das Labor eine Aufgabenart für Liniendiagramme bekommen (Block 3)?
 - Wie BQ mit den zwölf Aufgabenarten umgeht, die ein Mensch mitbeurteilen muss (alle auf „Später“).
