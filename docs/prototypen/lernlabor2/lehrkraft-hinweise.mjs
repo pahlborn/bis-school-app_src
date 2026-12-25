@@ -1,26 +1,26 @@
 // Kurzhinweise für Erwachsene je Aufgabenart. Quelleninhalte sind in eigenen Worten wiedergegeben,
 // mit Seitenverweis; nichts aus den Büchern wird wörtlich übernommen.
 // Platzhalter: {number} sowie {h} {z} {e} (Ziffern von seed.number) und {hv} {zv} (Stellenwerte,
-// z. B. 600 und 0) werden zur Laufzeit ersetzt.
+// z. B. 600 und 0) werden zur Laufzeit ersetzt. Ab 1000 kommen {m} und {mv} dazu; Text in [[…]] erscheint nur dann.
 export const TEACHER_NOTES = {
  'G3-NUM-READ': {
   de: {
    title: 'Kurz für Erwachsene',
    aboutLabel: 'Worum es geht:',
-   about: 'Ein Zahlwort in Ziffern übersetzen und die Zahl nach Stellenwerten zeigen. In {number} stecken {h} Hunderter, {z} Zehner und {e} Einer. Die Null hält die leere Stelle frei.',
+   about: 'Ein Zahlwort in Ziffern übersetzen und die Zahl nach Stellenwerten zeigen. In {number} stecken [[{m} Tausender, ]]{h} Hunderter, {z} Zehner und {e} Einer. Die Null hält die leere Stelle frei.',
    waysLabel: 'Wege:',
    ways: 'Das Kind wählt einen Weg; alle führen zur selben Zahl. Danach schreibt es die Zahl in Ziffern. Wer mag, zeigt sie noch auf einem zweiten Weg. Dahinter stecken zwei Denkwege: Stellen füllen (Material, Tafel) oder Teile zusammenrechnen (Plusaufgabe). Die Plusaufgabe ist der schwierigste Weg; bei Oxford kommt sie erst zum Schluss. Jeden Weg kann das Kind auch auf Papier oder mit echtem Material gehen. Die Eingaben am Bildschirm prüft die App; was auf Papier entsteht, prüft ein Erwachsener.',
    childLabel: 'Was das Kind tut:',
    child: {
-    material: 'Mit Stellenwertmaterial: {h} Hunderter, {z} Zehner und {e} Einer legen, dann {number} aufschreiben.',
-    chart: 'Stellenwerttafel: {h} | {z} | {e} eintragen, dann {number} aufschreiben.',
-    expanded: 'Als Plusaufgabe (erweiterte Form): {hv} + {zv} + {e} aufschreiben, dann zusammenrechnen: {number}. Der Zehner-Teil darf leer bleiben.',
+    material: 'Mit Stellenwertmaterial: [[{m} Tausender, ]]{h} Hunderter, {z} Zehner und {e} Einer legen, dann {number} aufschreiben.',
+    chart: 'Stellenwerttafel: [[{m} | ]]{h} | {z} | {e} eintragen, dann {number} aufschreiben.',
+    expanded: 'Als Plusaufgabe (erweiterte Form): [[{mv} + ]]{hv} + {zv} + {e} aufschreiben, dann zusammenrechnen: {number}. Der Zehner-Teil darf leer bleiben.',
     paperAll: 'Auf Papier, zu jedem Weg: Spalten oder Tafel zeichnen oder die Plusaufgabe aufschreiben, die Zahl darunter schreiben und die leere Stelle erklären.'
    },
    solutionLabel: 'Lösung:',
-   solution: '{number} = {hv} + {zv} + {e}',
+   solution: '{number} = [[{mv} + ]]{hv} + {zv} + {e}',
    watchLabel: 'Worauf achten:',
-   watch: 'Schreibt das Kind {h}{e} oder {h}00{e}? Dann ist die Null verloren gegangen, oder das Kind hat {hv} und {e} aneinandergehängt statt addiert. Die Plusaufgabe macht das sichtbar. Hilft: Stelle für Stelle legen lassen und fragen „Wie viele Zehner hörst du?“',
+   watch: 'Schreibt das Kind [[{m}]]{h}{e} oder [[{m}]]{h}00{e}? Dann ist die Null verloren gegangen, oder das Kind hat [[{m}]]{hv} und {e} aneinandergehängt statt addiert. Die Plusaufgabe macht das sichtbar. Hilft: Stelle für Stelle legen lassen und fragen „Wie viele Zehner hörst du?“',
    watchNote: '(eigene Ergänzung, steht so nicht in den Quellen)',
    sourcesLabel: 'Aus den Quellen:',
    sources: [
@@ -31,20 +31,20 @@ export const TEACHER_NOTES = {
   en: {
    title: 'In short for grown-ups',
    aboutLabel: 'What it is about:',
-   about: 'Turn a number word into digits and show the number by place value. {number} has {h} hundreds, {z} tens and {e} ones. The zero keeps the empty place.',
+   about: 'Turn a number word into digits and show the number by place value. {number} has [[{m} thousands, ]]{h} hundreds, {z} tens and {e} ones. The zero keeps the empty place.',
    waysLabel: 'Ways:',
    ways: 'The child picks one way; all lead to the same number. Then the child writes the number in digits. If they like, they show it a second way too. Behind them are two ways of thinking: filling places (materials, chart) or adding parts (addition). The addition is the hardest way; Oxford brings it in last. The child can also do each way on paper or with real materials. The app checks what is entered on screen; an adult checks what is done on paper.',
    childLabel: 'What the child does:',
    child: {
-    material: 'With place-value materials: place {h} hundreds, {z} tens and {e} ones, then write {number}.',
-    chart: 'Place-value chart: enter {h} | {z} | {e}, then write {number}.',
-    expanded: 'As an addition (expanded form): write {hv} + {zv} + {e}, then add: {number}. The tens part may stay empty.',
+    material: 'With place-value materials: place [[{m} thousands, ]]{h} hundreds, {z} tens and {e} ones, then write {number}.',
+    chart: 'Place-value chart: enter [[{m} | ]]{h} | {z} | {e}, then write {number}.',
+    expanded: 'As an addition (expanded form): write [[{mv} + ]]{hv} + {zv} + {e}, then add: {number}. The tens part may stay empty.',
     paperAll: 'On paper, for any way: draw the columns or the chart, or write the addition, write the number below and explain the empty place.'
    },
    solutionLabel: 'Answer:',
-   solution: '{number} = {hv} + {zv} + {e}',
+   solution: '{number} = [[{mv} + ]]{hv} + {zv} + {e}',
    watchLabel: 'Watch for:',
-   watch: 'Does the child write {h}{e} or {h}00{e}? Then the zero got lost, or the child joined {hv} and {e} side by side instead of adding them. The addition way makes this visible. Helps: build place by place and ask “How many tens do you hear?”',
+   watch: 'Does the child write [[{m}]]{h}{e} or [[{m}]]{h}00{e}? Then the zero got lost, or the child joined [[{m}]]{hv} and {e} side by side instead of adding them. The addition way makes this visible. Helps: build place by place and ask “How many tens do you hear?”',
    watchNote: '(our own addition, not stated in the sources)',
    sourcesLabel: 'From the sources:',
    sources: [

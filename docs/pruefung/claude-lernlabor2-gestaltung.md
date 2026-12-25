@@ -265,3 +265,26 @@ Von Peter am 24.12. gewünscht (`bq20-vorschlag.mjs`). Es sind Vorschläge von C
 - Die Kopfzeile zeigt statt „Mock · R3“ jetzt das Datum des Stands.
 
 **Geprüft** (Chromium offline, lokal, Build 3.802.538 Byte): Auswahl und Seitenfenster ohne Fehler, 4 × 140 Fälle ohne Fehler, 3 × 2628 Ansichten ohne Seitenfehler, vier Modellprüfungen ohne Fehler. Kein CI-Lauf, kein iPad, kein Kindtest.
+
+### Zahlen bis 9999
+
+Peter hat am 25.12. vierstellige Zahlen entschieden (vorher „Dreistellig reicht“). Beispiel 1 bleibt dreistellig, Beispiel 2 ist vierstellig:
+
+| Aufgabenart | Beispiel 2 |
+|---|---|
+| Zahlen lesen | 2305 |
+| Zahlen umbenennen | 3124, ein Tausender wird zu zehn Hundertern |
+| Ziffer und Stellenwert | die beiden 3 in 3032 |
+| Zahlen ordnen | 3725, 3752, 3705; Bezug 3800 |
+| Stellenweise verändern | 4583 → 4083 |
+| In Schritten zählen | 3250 bis 4050 in 200er-Schritten |
+| Runden | 1627 auf Hunderter und Tausender |
+
+- „Zahlen mit Bedingungen“ und „Gerade und ungerade“ hatten schon vierstellige Zahlen.
+- Alle Wege haben jetzt eine Tausenderstelle: Material mit Tausenderwürfel, Tafel, Plusaufgabe, Ziffernkarten, Zahlenstrahl. Hinweise, Papierauftrag, Lösung und Erwachsenenhinweis sind angepasst, deutsch und englisch.
+- „Zeig mir ein Beispiel“ zeigt eine Zahl mit gleich vielen Stellen wie die eigene Aufgabe.
+- Nebenbei behoben: überlappende Beschriftungen am Zahlenstrahl beim Runden und Ordnen.
+- `auswahl12-pruefen.mjs` erwartete dreistellige Zahlen und ist angepasst: Das andere Beispiel muss gleich viele Stellen haben. Das Skript selbst lief hier nicht.
+- Der Weg „Bündel vergleichen“ braucht für 1627 zusammen 36 Tipper (Beispiel 1: 80).
+
+**Geprüft** (Chromium offline, lokal, Build 3.811.715 Byte): sieben Aufgabenarten auf allen 15 Wegen, beide Beispiele, richtig und falsch, bei 390 und 820 px deutsch sowie 390 und 1280 px englisch: 4 × 30 Fälle ohne Fehler. Dazu erneut 4 × 140 Fälle, 3 × 2628 Ansichten, Auswahl, Seitenfenster und vier Modellprüfungen ohne Fehler. Kein CI-Lauf, kein iPad, kein Kindtest.

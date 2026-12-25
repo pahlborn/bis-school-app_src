@@ -24,11 +24,11 @@ export const NUMERIK_GELD_TYPES = [
    {
     "seed": {
      "mode": "read",
-     "number": 805
+     "number": 2305
     },
     "prompt": {
-     "de": "Schreibe „achthundertfünf“ als Zahl und baue sie mit Material.",
-     "en": "Write “eight hundred five” as a numeral and build it with materials."
+     "de": "Schreibe „zweitausenddreihundertfünf“ als Zahl und baue sie mit Material.",
+     "en": "Write “two thousand three hundred five” as a numeral and build it with materials."
     }
    }
   ],
@@ -37,13 +37,46 @@ export const NUMERIK_GELD_TYPES = [
    "en": "Read numbers"
   },
   "paper": {
-   "de": "Zeichne eine Stellenwerttafel. Nutze kleine Quadrate als Einer, Zehnerstreifen und Hunderterflächen; notiere jeden wertgleichen Tausch.",
-   "en": "Draw a place-value chart. Use unit squares, ten-strips and hundred-flats; record each value-preserving exchange."
+   "de": "Zeichne eine Stellenwerttafel. Nutze kleine Quadrate als Einer, Zehnerstreifen, Hunderterflächen und für jeden Tausender einen Würfel; notiere jeden wertgleichen Tausch.",
+   "en": "Draw a place-value chart. Use unit squares, ten-strips, hundred-flats and a cube for each thousand; record each value-preserving exchange."
   },
   "solutionMode": "worked"
  },
  {
   "id": "G3-NUM-RENAME",
+  "helpExamples": [
+   {
+    "seed": {
+     "mode": "rename",
+     "number": 241,
+     "counts": [
+      2,
+      4,
+      1
+     ]
+    },
+    "prompt": {
+     "de": "Lege 241. Tausche einen Hunderter gegen Zehner und notiere beide Darstellungen.",
+     "en": "Build 241. Exchange one hundred for tens and record both representations."
+    }
+   },
+   {
+    "seed": {
+     "mode": "rename",
+     "number": 4213,
+     "counts": [
+      4,
+      2,
+      1,
+      3
+     ]
+    },
+    "prompt": {
+     "de": "Lege 4213. Tausche einen Tausender gegen Hunderter und notiere beide Darstellungen.",
+     "en": "Build 4213. Exchange one thousand for hundreds and record both representations."
+    }
+   }
+  ],
   "family": "numerik-geld",
   "modelKind": "place",
   "routes": [
@@ -70,16 +103,17 @@ export const NUMERIK_GELD_TYPES = [
    {
     "seed": {
      "mode": "rename",
-     "number": 241,
+     "number": 3124,
      "counts": [
+      3,
+      1,
       2,
-      4,
-      1
+      4
      ]
     },
     "prompt": {
-     "de": "Lege 241. Tausche einen Hunderter gegen Zehner und notiere beide Darstellungen.",
-     "en": "Build 241. Exchange one hundred for tens and record both representations."
+     "de": "Lege 3124. Tausche einen Tausender gegen Hunderter und notiere beide Darstellungen.",
+     "en": "Build 3124. Exchange one thousand for hundreds and record both representations."
     }
    }
   ],
@@ -88,13 +122,44 @@ export const NUMERIK_GELD_TYPES = [
    "en": "Rename numbers"
   },
   "paper": {
-   "de": "Zeichne eine Stellenwerttafel. Nutze kleine Quadrate als Einer, Zehnerstreifen und Hunderterflächen; notiere jeden wertgleichen Tausch.",
-   "en": "Draw a place-value chart. Use unit squares, ten-strips and hundred-flats; record each value-preserving exchange."
+   "de": "Zeichne eine Stellenwerttafel. Nutze kleine Quadrate als Einer, Zehnerstreifen, Hunderterflächen und für jeden Tausender einen Würfel; notiere jeden wertgleichen Tausch.",
+   "en": "Draw a place-value chart. Use unit squares, ten-strips, hundred-flats and a cube for each thousand; record each value-preserving exchange."
   },
   "solutionMode": "worked"
  },
  {
   "id": "G3-NUM-DIGIT",
+  "helpExamples": [
+   {
+    "seed": {
+     "number": 303,
+     "digits": [
+      3,
+      0,
+      3
+     ]
+    },
+    "prompt": {
+     "de": "Welche Werte haben die beiden 3 in 303? Zeige den Unterschied.",
+     "en": "What values do the two 3s have in 303? Show the difference."
+    }
+   },
+   {
+    "seed": {
+     "number": 4041,
+     "digits": [
+      4,
+      0,
+      4,
+      1
+     ]
+    },
+    "prompt": {
+     "de": "Welche Werte haben die beiden 4 in 4041? Zeige den Unterschied.",
+     "en": "What values do the two 4s have in 4041? Show the difference."
+    }
+   }
+  ],
   "family": "numerik-geld",
   "modelKind": "digit-value",
   "routes": [
@@ -119,16 +184,17 @@ export const NUMERIK_GELD_TYPES = [
    },
    {
     "seed": {
-     "number": 303,
+     "number": 3032,
      "digits": [
       3,
       0,
-      3
+      3,
+      2
      ]
     },
     "prompt": {
-     "de": "Welche Werte haben die beiden 3 in 303? Zeige den Unterschied.",
-     "en": "What values do the two 3s have in 303? Show the difference."
+     "de": "Welche Werte haben die beiden 3 in 3032? Zeige den Unterschied.",
+     "en": "What values do the two 3s have in 3032? Show the difference."
     }
    }
   ],
@@ -137,13 +203,43 @@ export const NUMERIK_GELD_TYPES = [
    "en": "Digits and place value"
   },
   "paper": {
-   "de": "Zeichne eine Stellenwerttafel. Nutze kleine Quadrate als Einer, Zehnerstreifen und Hunderterflächen; notiere jeden wertgleichen Tausch.",
-   "en": "Draw a place-value chart. Use unit squares, ten-strips and hundred-flats; record each value-preserving exchange."
+   "de": "Zeichne eine Stellenwerttafel. Nutze kleine Quadrate als Einer, Zehnerstreifen, Hunderterflächen und für jeden Tausender einen Würfel; notiere jeden wertgleichen Tausch.",
+   "en": "Draw a place-value chart. Use unit squares, ten-strips, hundred-flats and a cube for each thousand; record each value-preserving exchange."
   },
   "solutionMode": "worked"
  },
  {
   "id": "G3-NUM-ORDER",
+  "helpExamples": [
+   {
+    "seed": {
+     "numbers": [
+      725,
+      752,
+      705
+     ],
+     "benchmark": 800
+    },
+    "prompt": {
+     "de": "Ordne 725, 752 und 705 aufsteigend und absteigend. Welche liegt zwischen den anderen beiden? Welche liegt näher an 800: 725 oder 752?",
+     "en": "Order 725, 752 and 705 from least to greatest and from greatest to least. Which is between the other two? Which is closer to 800: 725 or 752?"
+    }
+   },
+   {
+    "seed": {
+     "numbers": [
+      2468,
+      2486,
+      2406
+     ],
+     "benchmark": 2500
+    },
+    "prompt": {
+     "de": "Ordne 2468, 2486 und 2406 aufsteigend und absteigend. Welche liegt zwischen den anderen beiden? Welche liegt näher an 2500: 2468 oder 2486?",
+     "en": "Order 2468, 2486 and 2406 from least to greatest and from greatest to least. Which is between the other two? Which is closer to 2500: 2468 or 2486?"
+    }
+   }
+  ],
   "family": "numerik-geld",
   "modelKind": "order",
   "routes": [
@@ -169,15 +265,15 @@ export const NUMERIK_GELD_TYPES = [
    {
     "seed": {
      "numbers": [
-      725,
-      752,
-      705
+      3725,
+      3752,
+      3705
      ],
-     "benchmark": 800
+     "benchmark": 3800
     },
     "prompt": {
-     "de": "Ordne 725, 752 und 705 aufsteigend und absteigend. Welche liegt zwischen den anderen beiden? Welche liegt näher an 800: 725 oder 752?",
-     "en": "Order 725, 752 and 705 from least to greatest and from greatest to least. Which is between the other two? Which is closer to 800: 725 or 752?"
+     "de": "Ordne 3725, 3752 und 3705 aufsteigend und absteigend. Welche liegt zwischen den anderen beiden? Welche liegt näher an 3800: 3725 oder 3752?",
+     "en": "Order 3725, 3752 and 3705 from least to greatest and from greatest to least. Which is between the other two? Which is closer to 3800: 3725 or 3752?"
     }
    }
   ],
@@ -242,6 +338,30 @@ export const NUMERIK_GELD_TYPES = [
  },
  {
   "id": "G3-NUM-CHANGE",
+  "helpExamples": [
+   {
+    "seed": {
+     "mode": "remove",
+     "number": 583,
+     "end": 503
+    },
+    "prompt": {
+     "de": "Verändere 583 zu 503 mit genau einer Subtraktion. Welche Menge nimmst du weg?",
+     "en": "Change 583 to 503 with one subtraction. What quantity do you remove?"
+    }
+   },
+   {
+    "seed": {
+     "mode": "remove",
+     "number": 5672,
+     "end": 5072
+    },
+    "prompt": {
+     "de": "Verändere 5672 zu 5072 mit genau einer Subtraktion. Welche Menge nimmst du weg?",
+     "en": "Change 5672 to 5072 with one subtraction. What quantity do you remove?"
+    }
+   }
+  ],
   "family": "numerik-geld",
   "modelKind": "place",
   "routes": [
@@ -264,12 +384,12 @@ export const NUMERIK_GELD_TYPES = [
    {
     "seed": {
      "mode": "remove",
-     "number": 583,
-     "end": 503
+     "number": 4583,
+     "end": 4083
     },
     "prompt": {
-     "de": "Verändere 583 zu 503 mit genau einer Subtraktion. Welche Menge nimmst du weg?",
-     "en": "Change 583 to 503 with one subtraction. What quantity do you remove?"
+     "de": "Verändere 4583 zu 4083 mit genau einer Subtraktion. Welche Menge nimmst du weg?",
+     "en": "Change 4583 to 4083 with one subtraction. What quantity do you remove?"
     }
    }
   ],
@@ -278,13 +398,37 @@ export const NUMERIK_GELD_TYPES = [
    "en": "Change place-value amounts"
   },
   "paper": {
-   "de": "Zeichne eine Stellenwerttafel. Nutze kleine Quadrate als Einer, Zehnerstreifen und Hunderterflächen; notiere jeden wertgleichen Tausch.",
-   "en": "Draw a place-value chart. Use unit squares, ten-strips and hundred-flats; record each value-preserving exchange."
+   "de": "Zeichne eine Stellenwerttafel. Nutze kleine Quadrate als Einer, Zehnerstreifen, Hunderterflächen und für jeden Tausender einen Würfel; notiere jeden wertgleichen Tausch.",
+   "en": "Draw a place-value chart. Use unit squares, ten-strips, hundred-flats and a cube for each thousand; record each value-preserving exchange."
   },
   "solutionMode": "worked"
  },
  {
   "id": "G3-NUM-COUNT",
+  "helpExamples": [
+   {
+    "seed": {
+     "start": 125,
+     "step": 200,
+     "count": 4
+    },
+    "prompt": {
+     "de": "Beginne bei 125 und zähle in 200er-Schritten bis 925.",
+     "en": "Start at 125 and count in steps of 200 up to 925."
+    }
+   },
+   {
+    "seed": {
+     "start": 4350,
+     "step": 200,
+     "count": 4
+    },
+    "prompt": {
+     "de": "Beginne bei 4350 und zähle in 200er-Schritten bis 5150.",
+     "en": "Start at 4350 and count in steps of 200 up to 5150."
+    }
+   }
+  ],
   "family": "numerik-geld",
   "modelKind": "count",
   "routes": [
@@ -306,13 +450,13 @@ export const NUMERIK_GELD_TYPES = [
    },
    {
     "seed": {
-     "start": 125,
+     "start": 3250,
      "step": 200,
      "count": 4
     },
     "prompt": {
-     "de": "Beginne bei 125 und zähle in 200er-Schritten bis 925.",
-     "en": "Start at 125 and count in steps of 200 up to 925."
+     "de": "Beginne bei 3250 und zähle in 200er-Schritten bis 4050.",
+     "en": "Start at 3250 and count in steps of 200 up to 4050."
     }
    }
   ],
@@ -328,6 +472,38 @@ export const NUMERIK_GELD_TYPES = [
  },
  {
   "id": "G3-NUM-ROUND",
+  "helpExamples": [
+   {
+    "seed": {
+     "number": 627,
+     "units": [
+      10,
+      100
+     ]
+    },
+    "prompt": {
+     "de": "Runde 627 auf Zehner und Hunderter. Zeige jeweils beide Nachbarn und die Mitte. Bei gleicher Nähe runde auf.",
+     "en": "Round 627 to the nearest ten and hundred. Show each pair of neighbors and its midpoint. At a tie, round up."
+    }
+   },
+   {
+    "seed": {
+     "number": 2384,
+     "units": [
+      100,
+      1000
+     ]
+    },
+    "prompt": {
+     "de": "Runde 2384 auf Hunderter und Tausender. Zeige jeweils beide Nachbarn und die Mitte. Bei gleicher Nähe runde auf.",
+     "en": "Round 2384 to the nearest hundred and thousand. Show each pair of neighbors and its midpoint. At a tie, round up."
+    }
+   }
+  ],
+  "learningGoal": {
+   "de": "Auf Zehner, Hunderter oder Tausender mit Abständen und Mittelpunkt runden.",
+   "en": "Round to tens, hundreds or thousands using distances and the midpoint."
+  },
   "family": "numerik-geld",
   "modelKind": "round",
   "routes": [
@@ -351,15 +527,15 @@ export const NUMERIK_GELD_TYPES = [
    },
    {
     "seed": {
-     "number": 627,
+     "number": 1627,
      "units": [
-      10,
-      100
+      100,
+      1000
      ]
     },
     "prompt": {
-     "de": "Runde 627 auf Zehner und Hunderter. Zeige jeweils beide Nachbarn und die Mitte. Bei gleicher Nähe runde auf.",
-     "en": "Round 627 to the nearest ten and hundred. Show each pair of neighbors and its midpoint. At a tie, round up."
+     "de": "Runde 1627 auf Hunderter und Tausender. Zeige jeweils beide Nachbarn und die Mitte. Bei gleicher Nähe runde auf.",
+     "en": "Round 1627 to the nearest hundred and thousand. Show each pair of neighbors and its midpoint. At a tie, round up."
     }
    }
   ],

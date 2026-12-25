@@ -49,7 +49,7 @@ function dataNumbers(task){
  // The word-time seed encodes e.g. 19:40 as "twenty to eight".
  // Its given data are 20 and 8, not just the already translated 19 and 40.
  if(task.typeId==='G3-TIME-TRANSLATE'){const minute=s.time%60,hour=Math.floor(s.time/60);values.push(minute>30?60-minute:minute,((hour+(minute>30?1:0))%12)||12);}
- if(task.typeId==='G3-NUM-READ')values.push(Math.floor(s.number/100),Math.floor(s.number/10)%10,s.number%10);
+ if(task.typeId==='G3-NUM-READ')values.push(...String(s.number).split('').map(Number));
  // A subtraction hint refers to the given ones/tens/hundreds, not necessarily
  // to the full written operands (4 ones and 8 ones in 604 minus 278).
  if(task.typeId==='G3-OPS-COLUMN-SUB')for(const n of [s.a,s.b])values.push(Math.floor(n/100),Math.floor(n/10)%10,n%10);
@@ -75,7 +75,7 @@ function assertNoCompleteAnswer(task,text){
 function assertSameStructure(a,b){
  const x=a.seed,y=b.seed,id=a.typeId;assert.equal(a.typeId,b.typeId);assert.equal(a.modelKind||a.kind,b.modelKind||b.kind);
  if(id.startsWith('G3-TIME-')){assert.notEqual(y.time%60,x.time%60,'Parallel minutes disclose own clock');assert.notEqual(Math.floor(y.time/60)%12,Math.floor(x.time/60)%12,'Parallel hour unchanged');if(id==='G3-TIME-TRANSLATE'){assert.equal(y.time%60>30,x.time%60>30,'Before/past structure changed');assert.equal(y.time>=720,x.time>=720,'Morning/evening changed');}}
- if(id==='G3-NUM-READ'){assert.equal(Math.floor(y.number/10)%10,0);assert(y.number>=100&&y.number<=999);}
+ if(id==='G3-NUM-READ'){assert.equal(Math.floor(y.number/10)%10,0);assert.equal(String(y.number).length,String(x.number).length);}
  if(id==='G3-OPS-COMPENSATE'){assert.equal(y.mode,x.mode);assert.equal(y.b%10,9);assert(y.a>=10&&y.a<100);}
  if(id==='G3-OPS-COLUMN-SUB'){assert.equal(y.op,'sub');assert.equal(Math.floor(y.a/10)%10,0);assert(y.a%10<y.b%10);assert(y.a>=100&&y.a<=999&&y.b>=100&&y.b<y.a);}
  if(id==='G3-FRAC-READ'){assert.equal(y.d,x.d);assert(y.n>0&&y.n<y.d);}

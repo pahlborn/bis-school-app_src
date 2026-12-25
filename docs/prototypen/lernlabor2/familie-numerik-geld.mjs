@@ -4,8 +4,10 @@ export function createNumerikGeldModule(typesSubset){
  const copy=x=>JSON.parse(JSON.stringify(x));
  const freeze=x=>{if(x&&typeof x==='object'){Object.values(x).forEach(freeze);Object.freeze(x);}return x;};
  const sum=a=>a.reduce((x,y)=>x+y,0),weights=[100,10,1];
- const digits=n=>[Math.floor(n/100),Math.floor(n/10)%10,n%10];
- const value=a=>sum(a.map((n,i)=>n*weights[i]));
+ // Ab 1000 vier Stellen (Tausender zuerst), sonst drei. weightsOf richtet sich nach der Länge der Stellenliste.
+ const weightsOf=a=>[1000,100,10,1].slice(4-a.length),chartKeys=n=>n>=1000?['t','h','z','e']:['h','z','e'];
+ const digits=n=>n>=1000?[Math.floor(n/1000),Math.floor(n/100)%10,Math.floor(n/10)%10,n%10]:[Math.floor(n/100),Math.floor(n/10)%10,n%10];
+ const value=a=>sum(a.map((n,i)=>n*weightsOf(a)[i]));
  const num=x=>typeof x==='string'&&x.trim()===''?NaN:Number(String(x).replace(',','.'));
  const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  const integer=(n,min=0,max=10000)=>Number.isSafeInteger(n)&&n>=min&&n<=max;
@@ -19,9 +21,15 @@ export function createNumerikGeldModule(typesSubset){
   const v=variant%t.examples.length,e=t.examples[v];
   return freeze({id:`${typeId}:${variant}`,typeId,variant,goalId:typeId,family:'numerik-geld',solutionMode:t.solutionMode||'worked',modelKind:t.modelKind,seed:copy(e.seed),prompt:copy(e.prompt),paper:{de:e.prompt.de+' '+t.paper.de,en:e.prompt.en+' '+t.paper.en},routes:copy(t.routes),defaultRoute:t.routes[0],exampleIndex:v});
  }
+ // „Zeig mir ein Beispiel“: eigenes Hilfebeispiel mit gleicher Stellenzahl, sonst das andere Aufgabenbeispiel.
+ function parallel(task){
+  const other=generate(task.typeId,task.variant===0?1:0),e=types.get(task.typeId).helpExamples?.[task.exampleIndex];
+  if(!e)return other;const t=types.get(task.typeId);
+  return freeze({...copy(other),id:task.typeId+':other:'+task.variant,variant:2+task.variant,exampleIndex:null,parallelOf:task.id,seed:copy(e.seed),prompt:copy(e.prompt),paper:{de:e.prompt.de+' '+t.paper.de,en:e.prompt.en+' '+t.paper.en}});
+ }
  function jumpConfig(t,r){
   const s=t.seed,k=t.modelKind;
-  if(k==='count')return {start:s.start,change:s.step*s.count,answer:s.start+s.step*s.count,axis:[0,1100]};
+  if(k==='count')return {start:s.start,change:s.step*s.count,answer:s.start+s.step*s.count,axis:s.start>=1000?[Math.floor(s.start/1000)*1000,Math.ceil((s.start+s.step*(s.count+1))/s.step)*s.step]:[0,1100]};
   if(k==='pattern-ops')return {start:s.start,change:sum(Array.from({length:s.count},(_,i)=>s.ops[i%s.ops.length])),answer:0,axis:[0,80]};
   if(k==='place')return {start:0,change:s.number,answer:s.number,axis:[0,1100]};
   if(k==='arithmetic'){
@@ -41,8 +49,8 @@ export function createNumerikGeldModule(typesSubset){
   const fields=(keys)=>Object.fromEntries(keys.map(x=>[x,'']));
   if(r==='paper')return b;
   if(jumpRoute(r))return {...b,paths:Array.from({length:k==='money'&&p.mode==='change'?2:1},()=>[]),drafts:Array.from({length:k==='money'&&p.mode==='change'?2:1},()=>''),start:String(jumpConfig(t,r).start),fields:k==='pattern-ops'?{}:k==='array'?fields(['reverse']):{},...(p.mode==='bridge'?{frameHelp:t.exampleIndex===0}:{})};
-  if(k==='place')return {...b,counts:[p.mode==='rename'||p.mode==='remove'?digits(p.number):[0,0,0]],removed:[0,0,0],exchanges:[],fields:fields(['h','z','e','h2','z2','e2'])};
-  if(k==='digit-value')return {...b,counts:[[0,0,0],[0,0,0]],cardPlaces:['',''],fields:fields(['v0','v1'])};
+  if(k==='place')return {...b,counts:[p.mode==='rename'||p.mode==='remove'?digits(p.number):digits(p.number).map(()=>0)],removed:digits(p.number).map(()=>0),exchanges:[],fields:fields([...chartKeys(p.number),...chartKeys(p.number).map(x=>x+'2')])};
+  if(k==='digit-value')return {...b,counts:[p.digits.map(()=>0),p.digits.map(()=>0)],cardPlaces:['',''],fields:fields(['v0','v1'])};
   if(k==='order')return {...b,order:p.numbers.map((_,i)=>i),direction:'asc',orders:{},fields:fields(['nearest','between','d0','d1','p0','p1','p2'])};
   if(k==='digit-order')return {...b,order:p.digits.map((_,i)=>i),fields:fields(['d0','d1','d2','d3'])};
   if(k==='count'||k==='pattern-ops')return {...b,fields:fields(Array.from({length:p.count},(_,i)=>'v'+i))};
@@ -124,10 +132,10 @@ export function createNumerikGeldModule(typesSubset){
     if(s.combined||!['arithmetic','column'].includes(k)||k==='column'&&p.op==='sub')return fail();
     remember();const extra=digits(p.b);s.counts[0]=s.counts[0].map((n,j)=>n+extra[j]);s.combined=true;return s;
    }
-   if(!idx(i,3))return fail();const c=s.counts[board];
+   const c=s.counts[board];if(!idx(i,c.length))return fail();
    if(a.type==='exchange'){
     if(a.direction==='group'){if(i===0||c[i]<10)return fail('exchange');remember();c[i]-=10;c[i-1]++;}
-    else if(a.direction==='split'){if(i===2||c[i]<1||c[i+1]+10>40)return fail('exchange');remember();c[i]--;c[i+1]+=10;}
+    else if(a.direction==='split'){if(i===c.length-1||c[i]<1||c[i+1]+10>40)return fail('exchange');remember();c[i]--;c[i+1]+=10;}
     else return fail();
     if(s.exchanges)s.exchanges.push({index:i,direction:a.direction});return s;
    }
@@ -142,7 +150,7 @@ export function createNumerikGeldModule(typesSubset){
    remember();c[i]+=a.delta;return s;
   }
   if(a.type==='card-place'&&k==='digit-value'){
-   if(!idx(a.index,2)||!idx(a.place,3))return fail();remember();s.cardPlaces[a.index]=a.place;return s;
+   if(!idx(a.index,2)||!idx(a.place,p.digits.length))return fail();remember();s.cardPlaces[a.index]=a.place;return s;
   }
   if(k==='order'&&a.type==='order-direction'){if(r!=='number-cards'||!['asc','desc'].includes(a.direction))return fail();remember();s.direction=a.direction;return s;}
   if(k==='order'&&a.type==='order-tap'){
@@ -298,7 +306,7 @@ export function createNumerikGeldModule(typesSubset){
   if(k==='place')return p.mode==='remove'?p.number-p.end:p.number;
   if(k==='order')return [...p.numbers].sort((a,b)=>a-b);
   if(k==='digit-order'){const d=[...p.digits].sort((a,b)=>a-b),i=d.findIndex(x=>x!==0);[d[0],d[i]]=[d[i],d[0]];return Number(d.join(''));}
-  if(k==='digit-value')return [p.digits[0]*100,p.digits[2]];
+  if(k==='digit-value')return [0,2].map(i=>p.digits[i]*weightsOf(p.digits)[i]);
   if(k==='related')return [(p.a+p.b)*10,p.offset+p.a+p.b];
   if(k==='count')return p.start+p.step*p.count;
   if(k==='arithmetic')return p.mode==='subtract'?p.a-p.b:p.a+p.b;
@@ -362,13 +370,13 @@ export function createNumerikGeldModule(typesSubset){
     const target=p.mode==='remove'?p.end:p.number;
     if(value(s.counts[0])!==target)return out('revise','revise');
     if(p.mode==='rename'&&!s.exchanges.some(x=>x.index===0&&x.direction==='split'))return out('revise','exchange');
-    if(p.mode==='remove'&&(value(s.removed)!==p.number-p.end||s.removed[0]||s.removed[2]))return out('revise','subtract');
+    if(p.mode==='remove'&&!eq(s.removed,digits(p.number).map((n,i)=>n-digits(p.end)[i])))return out('revise','subtract');
    }else if(r==='chart'){
-    if(!all(['h','z','e']))return out('incomplete','need');
-    const counts=['h','z','e'].map(N);if(counts.some(n=>!integer(n,0,40))||value(counts)!==p.number)return out('revise','revise');
+    const keys=chartKeys(p.number);if(!all(keys))return out('incomplete','need');
+    const counts=keys.map(N);if(counts.some(n=>!integer(n,0,40))||value(counts)!==p.number)return out('revise','revise');
     if(p.mode==='rename'){
-     if(!all(['h2','z2','e2']))return out('incomplete','need');const c2=['h2','z2','e2'].map(N);
-     if(c2.some(n=>!integer(n,0,40))||value(c2)!==p.number||c2[0]!==counts[0]-1||c2[1]!==counts[1]+10||c2[2]!==counts[2])return out('revise','exchange');
+     const keys2=keys.map(x=>x+'2');if(!all(keys2))return out('incomplete','need');const c2=keys2.map(N);
+     if(c2.some(n=>!integer(n,0,40))||value(c2)!==p.number||!eq(c2,counts.map((n,i)=>i===0?n-1:i===1?n+10:n)))return out('revise','exchange');
     }
    }else if(r==='equations'&&p.mode==='remove')return ok(true);
    return ok();
@@ -590,10 +598,11 @@ export function createNumerikGeldModule(typesSubset){
  function solution(t){
   const p=t.seed,k=t.modelKind,result=expected(t),lines=[],push=(de,en=de)=>lines.push({de,en});
   if(k==='place'){
-   if(p.mode==='read'){push(`${p.number} = ${digits(p.number).map((n,i)=>n*weights[i]).join(' + ')}. Die Null hält eine freie Stelle.`,`${p.number} = ${digits(p.number).map((n,i)=>n*weights[i]).join(' + ')}. Zero keeps an empty place.`);}
-   if(p.mode==='rename'){const c=digits(p.number),d=[c[0]-1,c[1]+10,c[2]],label=(xs,lang)=>xs.map((n,i)=>`${n} ${lang==='de'?['Hunderter','Zehner','Einer'][i]:['hundreds','tens','ones'][i]}`).join(' + ');push(`${label(c,'de')} → ${label(d,'de')}; ein Hunderter wird zu zehn Zehnern. Der Wert bleibt ${p.number}.`,`${label(c,'en')} → ${label(d,'en')}; one hundred becomes ten tens. The value stays ${p.number}.`);}
-   if(p.mode==='remove')push(`${p.number} − ${result} = ${p.end}. Es werden ${result/10} Zehner entfernt.`,`${p.number} − ${result} = ${p.end}. Remove ${result/10} tens.`);
-  }else if(k==='digit-value')push(`${p.digits[0]} Hunderter = ${result[0]}; ${p.digits[2]} Einer = ${result[1]}. Die Größen unterscheiden sich um den Faktor 100.`,`${p.digits[0]} hundreds = ${result[0]}; ${p.digits[2]} ones = ${result[1]}. The sizes differ by a factor of 100.`);
+   const ds=digits(p.number),w=weightsOf(ds),names={de:['Tausender','Hunderter','Zehner','Einer'].slice(4-ds.length),en:['thousands','hundreds','tens','ones'].slice(4-ds.length)},one={Tausender:'thousand',Hunderter:'hundred',Zehner:'ten'};
+   if(p.mode==='read'){const parts=ds.map((n,i)=>n*w[i]).join(' + ');push(`${p.number} = ${parts}. Die Null hält eine freie Stelle.`,`${p.number} = ${parts}. Zero keeps an empty place.`);}
+   if(p.mode==='rename'){const d=ds.map((n,i)=>i===0?n-1:i===1?n+10:n),label=(xs,lang)=>xs.map((n,i)=>`${n} ${lang==='en'&&n===1?names.en[i].slice(0,-1):names[lang][i]}`).join(' + ');push(`${label(ds,'de')} → ${label(d,'de')}; ein ${names.de[0]} wird zu zehn ${names.de[1]}n. Der Wert bleibt ${p.number}.`,`${label(ds,'en')} → ${label(d,'en')}; one ${one[names.de[0]]} becomes ten ${names.en[1]}. The value stays ${p.number}.`);}
+   if(p.mode==='remove'){const at=ds.findIndex((n,i)=>n!==digits(p.end)[i]);push(`${p.number} − ${result} = ${p.end}. Es werden ${result/w[at]} ${names.de[at]} entfernt.`,`${p.number} − ${result} = ${p.end}. Remove ${result/w[at]} ${names.en[at]}.`);}
+  }else if(k==='digit-value'){const de=['Tausender','Hunderter','Zehner','Einer'].slice(4-p.digits.length),en=['thousands','hundreds','tens','ones'].slice(4-p.digits.length);push(`${p.digits[0]} ${de[0]} = ${result[0]}; ${p.digits[2]} ${de[2]} = ${result[1]}. Die Größen unterscheiden sich um den Faktor 100.`,`${p.digits[0]} ${en[0]} = ${result[0]}; ${p.digits[2]} ${en[2]} = ${result[1]}. The sizes differ by a factor of 100.`);}
   else if(k==='order'){push(`${result.join(' < ')}; ${[...result].reverse().join(' > ')}.`);push(`${result[1]} liegt zwischen ${result[0]} und ${result[2]}.`,`${result[1]} is between ${result[0]} and ${result[2]}.`);push(`${p.numbers[0]}: ${Math.abs(p.benchmark-p.numbers[0])}; ${p.numbers[1]}: ${Math.abs(p.benchmark-p.numbers[1])}. Der kleinere Abstand liegt näher an ${p.benchmark}.`,`${p.numbers[0]}: ${Math.abs(p.benchmark-p.numbers[0])}; ${p.numbers[1]}: ${Math.abs(p.benchmark-p.numbers[1])}. The smaller distance is closer to ${p.benchmark}.`);}
   else if(k==='digit-order')push(`${result}. Zuerst die kleinste Ziffer außer null; dann die übrigen aufsteigend.`,`${result}. Start with the smallest nonzero digit, then place the others in increasing order.`);
   else if(k==='count'||k==='pattern-ops'){let n=p.start;const ns=[n];for(let i=0;i<p.count;i++){n+=k==='count'?p.step:p.ops[i%p.ops.length];ns.push(n);}push(ns.join(' → '));push('Der Start ist kein zusätzlicher Schritt.','The starting value is not an extra step.');}
@@ -655,8 +664,8 @@ export function createNumerikGeldModule(typesSubset){
   else if(k==='context')push(`${p.number} zählt einzelne ${p.item.de}. Eine mögliche Frage: Reicht ein Stück für jede von ${p.number} Figuren? Eigene Fragen werden besprochen.`,`${p.number} counts individual ${p.item.en}. One possible question: is there one for each of ${p.number} figures? Discuss your own questions.`);
   else if(k==='estimate'){const rr=p.numbers.map(n=>Math.floor(n/p.unit+.5)*p.unit);push(`${p.numbers.join(' + ')} ≈ ${rr.join(' + ')} = ${result}. Das ist eine Schätzung der Größenordnung, keine exakte Summe.`,`${p.numbers.join(' + ')} ≈ ${rr.join(' + ')} = ${result}. This estimates the scale; it is not the exact sum.`);}
   let visual=null;
-  if(k==='place')visual={kind:'material',boards:p.mode==='read'?[digits(p.number)]:p.mode==='remove'?[digits(p.number),digits(p.end)]:[digits(p.number),[digits(p.number)[0]-1,digits(p.number)[1]+10,digits(p.number)[2]]]};
-  if(k==='digit-value')visual={kind:'material',boards:[[p.digits[0],0,0],[0,0,p.digits[2]]]};
+  if(k==='place')visual={kind:'material',boards:p.mode==='read'?[digits(p.number)]:p.mode==='remove'?[digits(p.number),digits(p.end)]:[digits(p.number),digits(p.number).map((n,i)=>i===0?n-1:i===1?n+10:n)]};
+  if(k==='digit-value')visual={kind:'material',boards:[0,2].map(at=>p.digits.map((n,i)=>i===at?n:0))};
   if(k==='arithmetic'){
    let path;if(p.mode==='subtract')path=[-Math.floor(p.b/10)*10,-p.b%10];else if(p.mode==='strategy'){const gap=Math.ceil(p.a/100)*100-p.a;path=[gap,p.b-gap];}else if(p.mode==='compensate')path=[Math.ceil(p.b/10)*10,p.b-Math.ceil(p.b/10)*10];else if(p.mode==='bridge')path=[10-p.a%10,p.b-(10-p.a%10)];else path=digits(p.b).map((n,i)=>n*weights[i]).filter(Boolean);
    visual={kind:'jumps',start:p.a,path:path.filter(n=>n!==0),axis:jumpConfig(t,'jumps').axis};
@@ -688,5 +697,5 @@ export function createNumerikGeldModule(typesSubset){
   }
   return {kind:k,answer:result,lines,visual};
  }
- return {generate,initial,reduce,evaluate,solution,jumpConfig,value,sum};
+ return {generate,parallel,initial,reduce,evaluate,solution,jumpConfig,value,sum};
 }

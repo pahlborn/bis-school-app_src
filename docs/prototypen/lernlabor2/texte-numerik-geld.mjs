@@ -49,7 +49,7 @@ export const NUMERIK_GELD_TEXTS = {
      "Vergleiche die Stellen. Wie viel ist ein Stück in jeder Spalte wert?",
      "Beim Tauschen muss die Gesamtmenge gleich bleiben. Zehn kleinere Stücke ersetzen ein größeres."
     ],
-    "paper": "Zeichne eine Stellenwerttafel. Nutze kleine Quadrate als Einer, Zehnerstreifen und Hunderterflächen; notiere jeden wertgleichen Tausch.",
+    "paper": "Zeichne eine Stellenwerttafel. Nutze kleine Quadrate als Einer, Zehnerstreifen, Hunderterflächen und für jeden Tausender einen Würfel; notiere jeden wertgleichen Tausch.",
     "assessmentBoundary": "Zahl und Darstellung werden geprüft. Deine Erklärung wird gemeinsam besprochen."
    },
    "G3-NUM-RENAME": {
@@ -60,7 +60,7 @@ export const NUMERIK_GELD_TEXTS = {
      "Vergleiche die Stellen. Wie viel ist ein Stück in jeder Spalte wert?",
      "Beim Tauschen muss die Gesamtmenge gleich bleiben. Zehn kleinere Stücke ersetzen ein größeres."
     ],
-    "paper": "Zeichne eine Stellenwerttafel. Nutze kleine Quadrate als Einer, Zehnerstreifen und Hunderterflächen; notiere jeden wertgleichen Tausch.",
+    "paper": "Zeichne eine Stellenwerttafel. Nutze kleine Quadrate als Einer, Zehnerstreifen, Hunderterflächen und für jeden Tausender einen Würfel; notiere jeden wertgleichen Tausch.",
     "assessmentBoundary": "Zahl und Darstellung werden geprüft. Deine Erklärung wird gemeinsam besprochen."
    },
    "G3-NUM-DIGIT": {
@@ -70,9 +70,9 @@ export const NUMERIK_GELD_TEXTS = {
     "hints": [
      "Beachte die Spalte der Ziffer, nicht nur ihr Zeichen.",
      "Baue jede der beiden Ziffern mit Stücken ihrer eigenen Größe.",
-     "Die Null hält die Zehnerspalte frei. Beim Verschieben um eine Spalte ändert sich der Wert um den Faktor zehn."
+     "Die Null hält eine Spalte frei. Beim Verschieben um eine Spalte ändert sich der Wert um den Faktor zehn."
     ],
-    "paper": "Zeichne eine Stellenwerttafel. Nutze kleine Quadrate als Einer, Zehnerstreifen und Hunderterflächen; notiere jeden wertgleichen Tausch.",
+    "paper": "Zeichne eine Stellenwerttafel. Nutze kleine Quadrate als Einer, Zehnerstreifen, Hunderterflächen und für jeden Tausender einen Würfel; notiere jeden wertgleichen Tausch.",
     "assessmentBoundary": "Zahl und Darstellung werden geprüft. Deine Erklärung wird gemeinsam besprochen."
    },
    "G3-NUM-ORDER": {
@@ -105,7 +105,7 @@ export const NUMERIK_GELD_TEXTS = {
      "Vergleiche die Stellen. Wie viel ist ein Stück in jeder Spalte wert?",
      "Beim Tauschen muss die Gesamtmenge gleich bleiben. Zehn kleinere Stücke ersetzen ein größeres."
     ],
-    "paper": "Zeichne eine Stellenwerttafel. Nutze kleine Quadrate als Einer, Zehnerstreifen und Hunderterflächen; notiere jeden wertgleichen Tausch.",
+    "paper": "Zeichne eine Stellenwerttafel. Nutze kleine Quadrate als Einer, Zehnerstreifen, Hunderterflächen und für jeden Tausender einen Würfel; notiere jeden wertgleichen Tausch.",
     "assessmentBoundary": "Zahl und Darstellung werden geprüft. Deine Erklärung wird gemeinsam besprochen."
    },
    "G3-NUM-COUNT": {
@@ -114,7 +114,7 @@ export const NUMERIK_GELD_TEXTS = {
     "prompt": "Beginne bei 150 und zähle in 200er-Schritten bis 950.",
     "hints": [
      "Jeder Sprung hat dieselbe Größe. Der Start ist noch kein Sprung.",
-     "Prüfe jeden Übergang, auch wenn eine Hundertergrenze überschritten wird."
+     "Prüfe jeden Übergang, auch wenn eine Hunderter- oder Tausendergrenze überschritten wird."
     ],
     "paper": "Zeichne eine offene Zahlengerade und eine Rechentabelle. Beschrifte Start, selbst gewählte Schritte und Zwischengrößen; begründe jede Veränderung.",
     "assessmentBoundary": "Zahl und Darstellung werden geprüft. Deine Erklärung wird gemeinsam besprochen."
@@ -973,7 +973,7 @@ export const NUMERIK_GELD_TEXTS = {
      "Compare the places. What is one piece in each column worth?",
      "An exchange must preserve the total. Ten smaller pieces replace one larger piece."
     ],
-    "paper": "Draw a place-value chart. Use unit squares, ten-strips and hundred-flats; record each value-preserving exchange.",
+    "paper": "Draw a place-value chart. Use unit squares, ten-strips, hundred-flats and a cube for each thousand; record each value-preserving exchange.",
     "assessmentBoundary": "The number and model can be checked. Discuss your explanation together."
    },
    "G3-NUM-RENAME": {
@@ -984,7 +984,7 @@ export const NUMERIK_GELD_TEXTS = {
      "Compare the places. What is one piece in each column worth?",
      "An exchange must preserve the total. Ten smaller pieces replace one larger piece."
     ],
-    "paper": "Draw a place-value chart. Use unit squares, ten-strips and hundred-flats; record each value-preserving exchange.",
+    "paper": "Draw a place-value chart. Use unit squares, ten-strips, hundred-flats and a cube for each thousand; record each value-preserving exchange.",
     "assessmentBoundary": "The number and model can be checked. Discuss your explanation together."
    },
    "G3-NUM-DIGIT": {
@@ -994,9 +994,9 @@ export const NUMERIK_GELD_TEXTS = {
     "hints": [
      "Look at the digit’s column, not just its symbol.",
      "Build each repeated digit with pieces of its own size.",
-     "Zero keeps the tens column empty. Moving one column changes the value by a factor of ten."
+     "Zero keeps a column empty. Moving one column changes the value by a factor of ten."
     ],
-    "paper": "Draw a place-value chart. Use unit squares, ten-strips and hundred-flats; record each value-preserving exchange.",
+    "paper": "Draw a place-value chart. Use unit squares, ten-strips, hundred-flats and a cube for each thousand; record each value-preserving exchange.",
     "assessmentBoundary": "The number and model can be checked. Discuss your explanation together."
    },
    "G3-NUM-ORDER": {
@@ -1029,7 +1029,7 @@ export const NUMERIK_GELD_TEXTS = {
      "Compare the places. What is one piece in each column worth?",
      "An exchange must preserve the total. Ten smaller pieces replace one larger piece."
     ],
-    "paper": "Draw a place-value chart. Use unit squares, ten-strips and hundred-flats; record each value-preserving exchange.",
+    "paper": "Draw a place-value chart. Use unit squares, ten-strips, hundred-flats and a cube for each thousand; record each value-preserving exchange.",
     "assessmentBoundary": "The number and model can be checked. Discuss your explanation together."
    },
    "G3-NUM-COUNT": {
@@ -1038,7 +1038,7 @@ export const NUMERIK_GELD_TEXTS = {
     "prompt": "Start at 150 and count in steps of 200 up to 950.",
     "hints": [
      "Every jump has the same size. The start is not a jump.",
-     "Check every transition, including across a hundred boundary."
+     "Check every transition, including across a hundred or thousand boundary."
     ],
     "paper": "Draw an open number line and a calculation table. Label the start, your own steps and intermediate quantities; explain each change.",
     "assessmentBoundary": "The number and model can be checked. Discuss your explanation together."

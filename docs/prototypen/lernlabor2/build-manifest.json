@@ -5,7 +5,7 @@
     "previousTask": "BQ-LL2-NACHARBEIT-AUSWAHL12-20261217",
     "source": {
       "file": "docs/prototypen/lernlabor2/auswahl12.mjs",
-      "sha256": "a30425758839f7d8cbede612f2925b81b8f06dcfaae65c4740441eec2b6e2b56"
+      "sha256": "7718485eb5483d6836898f8c536cf31f196bb1ef998bbcfcd26b44ef2683f784"
     }
   },
   "partB": {
@@ -39,19 +39,19 @@
   "moduleSourceHashes": [
     {
       "file": "docs/prototypen/lernlabor2/familie-numerik-geld.mjs",
-      "sha256": "7eef71b74c29529d4e3fba038bc2d36b3cffd4f1fe5275c5f3ed090cb4ec57be"
+      "sha256": "5502c13c038c91b0969703b16b426405ec6aa63009e0a5652f1e9f8ff74dfe33"
     },
     {
       "file": "docs/prototypen/lernlabor2/renderer-numerik-geld.mjs",
-      "sha256": "ff8634fc77ce564a6a278a3adf0752f752ed3ed48a55cbd8f452bc166f1f24c4"
+      "sha256": "1ef3bfcf3c445944ce1eefbb9a82fd1dc93eeba21593a9b1c94d40b0ecccc778"
     },
     {
       "file": "docs/prototypen/lernlabor2/texte-numerik-geld.mjs",
-      "sha256": "00af5fcedc18a19754490dd1fc5f932feb0e9fc23b45b53bb7efcd44c3abe04b"
+      "sha256": "dc23639f229674b5bf39a571c155550503c8399a5e59fd2d8c34829892800207"
     },
     {
       "file": "docs/prototypen/lernlabor2/arten-numerik-geld.mjs",
-      "sha256": "6438717dcb4bd6b11542a006c115f0c0866e2914369c6fa9fd45b2fa75718d1e"
+      "sha256": "344a2ff264d3c596fdb9afa03a61bc1750666385905e44b92b8ba6bba124b20b"
     },
     {
       "file": "docs/prototypen/lernlabor2/familie-raum-messen.mjs",
@@ -113,8 +113,8 @@
   },
   "html": {
     "file": "docs/prototypen/lernlabor2.html",
-    "bytes": 3802538,
-    "sha256": "6089e17efd8d7945bc581462882ee6665181c20a47c6cf79ba59fdfec570ad06"
+    "bytes": 3811715,
+    "sha256": "e5b61c7c67b73b4a7c0659aef185ed21cfef4c2715014f89a68ac9a39ae93d93"
   },
   "cssSourceSha256": "3efdec7043b6cb63ebe1bcb6d81dfc81a859bb92bcb921a5784a63384a3a64c6",
   "checks": {

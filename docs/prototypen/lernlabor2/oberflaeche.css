@@ -118,6 +118,7 @@ body.bq{padding:18px}button,input,textarea,select{font:inherit}button{touch-acti
 .ll2-step-title{display:flex;align-items:center;gap:8px;margin:6px 0 0;font-weight:800;font-size:16px}
 .ll2-step-title>span{display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--bq-accent);color:var(--bq-on-accent);font-size:15px}
 .ll2-pv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ll2-pv--4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .ll2-pv-col{display:grid;align-content:start;gap:8px;padding:10px 8px;border:1px solid var(--bq-line);border-radius:10px;min-width:0}
 .ll2-pv-head{margin:0;display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-weight:800;font-size:15px}
 .ll2-pv-head strong{font-family:var(--bq-heading);font-size:28px;line-height:1}
@@ -131,9 +132,10 @@ html{overflow-anchor:none}
 .ll2-frame .ll2-pv-pieces{align-content:flex-start;align-items:flex-start;justify-content:flex-start}
 .ll2-frame [data-placeholder]{visibility:hidden}
 .ll2-sum{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:6px}
+.ll2-sum--4{grid-template-columns:minmax(0,1.25fr) auto minmax(0,1fr) auto minmax(0,.9fr) auto minmax(0,.8fr)}
 .ll2-sum-plus{font-family:var(--bq-heading);font-size:28px;font-weight:800;padding-bottom:18px}
 .ll2-sum-tip{margin:0;font-size:14px}
 .ll2-paper-hint{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-top:6px;padding-top:10px;border-top:1px dashed var(--bq-border,#c9c2b4)}
 .ll2-paper-hint p{margin:0;flex:1 1 240px;font-size:14px}
 .ll2-sum .ll2-sum-part{font-size:28px}
-@media(max-width:460px){.ll2-pv{gap:5px}.ll2-pv-col{padding:8px 5px}.ll2-pv-head{flex-direction:column;align-items:start}.ll2-pv-col .bq-button{font-size:13px;padding-inline:4px}}
+@media(max-width:460px){.ll2-sum--4{gap:3px}.ll2-sum--4 .ll2-sum-plus{font-size:18px;padding-bottom:22px}.ll2-sum--4 .ll2-pv-col{padding:8px 3px}.ll2-sum--4 .ll2-pv-head,.ll2-pv--4 .ll2-pv-head{font-size:12px}.ll2-sum--4 .ll2-sum-part{font-size:20px;padding-inline:2px}.ll2-pv{gap:5px}.ll2-pv-col{padding:8px 5px}.ll2-pv-head{flex-direction:column;align-items:start}.ll2-pv-col .bq-button{font-size:13px;padding-inline:4px}}
