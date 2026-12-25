@@ -4,8 +4,7 @@ export function createDatenLogikModule(typesSubset){
  "G3-CODE-TRACE": {
   "kind": "code-trace",
   "routes": [
-   "code-trace",
-   "trace-table"
+   "code-trace"
   ],
   "seeds": [
    {
@@ -117,8 +116,7 @@ export function createDatenLogikModule(typesSubset){
  "G3-CODE-CONCURRENT": {
   "kind": "code-concurrent",
   "routes": [
-   "parallel-tracks",
-   "beat-table"
+   "parallel-tracks"
   ],
   "seeds": [
    {
@@ -196,8 +194,7 @@ export function createDatenLogikModule(typesSubset){
  "G3-DATA-QUESTION": {
   "kind": "question",
   "routes": [
-   "data-plan",
-   "table-plan"
+   "data-plan"
   ],
   "seeds": [
    {
@@ -257,8 +254,8 @@ export function createDatenLogikModule(typesSubset){
    }
   ],
   "prompts": [
-   "Beobachte jeden der zehn Bausteine im Modellbild. Trage seine Farbe einzeln ein und kennzeichne Methode und Quelle. Das Bild ist synthetisch.",
-   "Observe each of the ten blocks in the model picture. Record each color and label the method and source. The picture is synthetic."
+   "Beobachte zehn Dinge. Trage jedes einzeln ein und nenne Methode und Quelle.",
+   "Observe ten things. Record each one separately and name the method and source."
   ]
  },
  "G3-DATA-TALLY": {
@@ -302,8 +299,8 @@ export function createDatenLogikModule(typesSubset){
    }
   ],
   "prompts": [
-   "Ordne die Modellliste in Kategorien. Setze für jeden Wert genau einen Strich und trage die Häufigkeiten ein.",
-   "Organize the model list into categories. Make exactly one tally for each value and record the frequencies."
+   "Ordne die Modellliste in Kategorien. Wie oft kommt jede Farbe vor?",
+   "Organize the model list into categories. How often does each color appear?"
   ]
  },
  "G3-DATA-TWOWAY": {
@@ -514,8 +511,8 @@ export function createDatenLogikModule(typesSubset){
    }
   ],
   "prompts": [
-   "Baue alle Kombinationen aus Form, Farbe und Größe. Ergänze jeden Endpfad nur einmal. Wie viele Kombinationen sind möglich?",
-   "Build every combination of shape, color and size. Record each end path once. How many combinations are possible?"
+   "Baue alle Kombinationen aus Form, Farbe und Größe, jede nur einmal. Wie viele sind möglich?",
+   "Build every combination of shape, color and size, each one only once. How many are possible?"
   ]
  },
  "G3-DATA-GRAPH-READ": {
@@ -544,8 +541,8 @@ export function createDatenLogikModule(typesSubset){
  "G3-DATA-BAR-BUILD": {
   "kind": "build-graph",
   "routes": [
-   "bar-graph",
-   "data-strips"
+   "data-strips",
+   "bar-graph"
   ],
   "seeds": [
    {
@@ -585,8 +582,8 @@ export function createDatenLogikModule(typesSubset){
  "G3-DATA-PICTO-BUILD": {
   "kind": "build-graph",
   "routes": [
-   "pictograph",
-   "data-strips"
+   "data-strips",
+   "pictograph"
   ],
   "seeds": [
    {
@@ -1021,8 +1018,7 @@ export function createDatenLogikModule(typesSubset){
  "G3-CHANCE-DESIGN": {
   "kind": "design",
   "routes": [
-   "spinner-builder",
-   "bag-builder"
+   "spinner-builder"
   ],
   "seeds": [
    {
@@ -1504,9 +1500,11 @@ export function createDatenLogikModule(typesSubset){
     if(!integer(state.keyAnswer,1,100)||!integer(state.answer,0,100))return need();
     if(!numeric(state.keyAnswer,route==='bar-graph'?s.key/2:s.key))return revise('key-revise');if(!numeric(state.answer,s.key*s.pictures))return revise('read-revise');return closed();
    case 'build-graph':{
+    // Stapel sind der Einstieg. Geprüft werden nur die Mengen; das Diagramm entsteht im nächsten Weg.
+    if(route==='data-strips')return same(state.units,s.values)?result('match','stacks-ready','lead-in-amounts-only-graph-not-built'):state.units.some(Boolean)?revise('stacks-revise'):need('stacks-needed');
     if(!integer(state.key,1,20))return need('scale-needed');const wantedKey=route==='bar-graph'&&s.chart==='translate'?s.barKey:s.key;
     if(Number(state.key)!==wantedKey)return revise('key-revise');
-    const values=route==='data-strips'?state.units:state.heights.map(n=>n*Number(state.key)/(route==='pictograph'?2:1));
+    const values=state.heights.map(n=>n*Number(state.key)/(route==='pictograph'?2:1));
     if(!same(values,s.values))return revise('graph-revise');
     if(!['title','xLabel','yLabel','source'].every(k=>text(state.fields[k])))return need('graph-labels');return result('discuss','graph-discuss','values-and-scale-checked-label-meaning-unassessed');
    }

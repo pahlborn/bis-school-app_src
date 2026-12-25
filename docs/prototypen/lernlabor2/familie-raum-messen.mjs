@@ -35,11 +35,11 @@ export function createRaumMessenModule(typesSubset = []) {
    case 'G3-MEASURE-CAPACITY-METRIC': kind='capacity-metric'; seed={amounts:v?[200,500,800]:[250,400,750],target:1000}; routes=['combine-capacity','capacity-line','paper']; break;
    case 'G3-MEASURE-MASS-BALANCE': kind='balance'; seed={modelUnits:v?7:9}; routes=['balance','paper']; break;
    case 'G3-MEASURE-MASS-METRIC': kind='mass-metric'; seed={grams:v?[500,1000,1500]:[750,1000,1250]}; routes=['mass-order','mass-reference','paper']; break;
-   case 'G3-MEASURE-SCALE': kind='scale'; seed={maximum:v?200:100,divisions:4,pointer:v?1:3,unit:'g'}; routes=['scale-dial','scale-line','paper']; break;
+   case 'G3-MEASURE-SCALE': kind='scale'; seed={maximum:v?200:100,divisions:4,pointer:v?1:3,unit:'g'}; routes=['scale-line','scale-dial','paper']; break;
    case 'G3-MEASURE-UNIT-INVARIANCE': kind='invariance'; seed={length:v?12:16}; routes=['repeat-unit','paper']; break;
    case 'G3-TIME-HOUR': kind='hour'; seed={time:v?555:270}; routes=['hour-predict','clock-copy','paper']; break;
    case 'G3-TIME-READ': kind='read'; seed={time:v?137:398}; routes=['clock-read','clock-copy','paper']; break;
-   case 'G3-TIME-SET': kind='set'; seed={time:v?195:347}; routes=['clock-set','time-fields','paper']; break;
+   case 'G3-TIME-SET': kind='set'; seed={time:v?195:347}; routes=['time-fields','paper']; break;
    case 'G3-TIME-TRANSLATE': kind='translate'; seed={time:v?1095:1180,word:v?'quarter-past-six-evening':'twenty-to-eight-evening'}; routes=['translate-clock','day-line','paper']; break;
    case 'G3-TIME-UNITS': kind='time-units'; seed={hours:1,quarters:v?3:1}; routes=['time-parts','time-jumps','paper']; break;
    case 'G3-TIME-ELAPSED': kind='elapsed'; seed={start:v?650:886,duration:v?25:28}; routes=['time-jumps','elapsed-clock','paper']; break;
@@ -356,8 +356,8 @@ export function createRaumMessenModule(typesSubset = []) {
    case 'mass-metric':return eq(m.order,[0,1,2])&&(route!=='mass-reference'||eq(m.bins,['less','equal','greater']))?explain():revise('mass-revise');
    case 'scale':return number(f.gap)===s.maximum/s.divisions&&answer(s.maximum/s.divisions*s.pointer)&&m.marks.length>=2?match():revise('scale-gaps');
    case 'invariance':return m.records[1]===s.length&&m.records[2]===s.length/2&&f.choice==='same'?explain():revise('units-same-object');
-   case 'hour':if(route==='hour-predict'){const t=parseTime(st.answer);return Number.isFinite(t)&&Math.abs(t-s.time)<=10?explain():revise('clock-revise');}return m.touched&&Math.abs(m.minutes-s.time)<=10?explain():revise('clock-revise');
-   case 'read':return (route==='clock-read'?mod(parseTime(st.answer),720)===s.time:m.touched&&m.minutes===s.time)?match():revise('clock-revise');
+   case 'hour':if(route==='hour-predict'){const t=parseTime(st.answer);return Number.isFinite(t)&&Math.abs(t-s.time)<=10?explain():revise('clock-revise');}if(!m.touched||Math.abs(m.minutes-s.time)>10)return revise('clock-revise');if(!st.answer.trim())return pending('answer-needed');return Math.abs(mod(parseTime(st.answer),720)-s.time)<=10?explain():revise('time-mismatch');
+   case 'read':if(route==='clock-copy'){if(!m.touched||m.minutes!==s.time)return revise('clock-revise');if(!st.answer.trim())return pending('answer-needed');}return mod(parseTime(st.answer),720)===s.time?match():revise(route==='clock-copy'?'time-mismatch':'clock-revise');
    case 'set':return m.touched&&m.minutes===s.time?match():revise('clock-revise');
    case 'translate':return (route==='translate-clock'?m.touched&&m.minutes===s.time%720&&m.period==='pm':m.dayHour!==null&&m.dayHour*60+number(f.minute)===s.time&&integer(number(f.minute),0,59))?explain():revise('time-translate');
    case 'time-units':return answer(s.hours*60+s.quarters*15)&&(route==='time-parts'?m.hours===s.hours&&m.quarters===s.quarters:sum(m.path)===s.hours*60+s.quarters*15&&m.path.length>=2)?match():revise('time-units');

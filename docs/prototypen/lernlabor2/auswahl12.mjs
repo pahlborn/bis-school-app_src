@@ -4,17 +4,29 @@ export function createAuswahl12Support(){
  const ids=new Set(['G3-TIME-READ','G3-TIME-SET','G3-TIME-TRANSLATE','G3-NUM-READ','G3-OPS-COMPENSATE','G3-OPS-COLUMN-SUB','G3-FRAC-READ','G3-MONEY-CHANGE','G3-MEASURE-SCALE','G3-DATA-GRAPH-READ','G3-DATA-VENN','G3-DATA-POPULATION']);
  const selected=t=>ids.has(typeof t==='string'?t:t.typeId),copy=x=>JSON.parse(JSON.stringify(x));
  const freeze=x=>{if(x&&typeof x==='object'){Object.values(x).forEach(freeze);Object.freeze(x);}return x;};
+ // Zahlen lesen: Papier ist kein eigener Weg, sondern zu jedem Weg möglich (Leitfaden „Wege“, Abschnitt 2).
+ const PAPER_READ=n=>{const four=n>=1000;return {
+  material:{short:`Zeichne die Teile in ${four?'vier':'drei'} Spalten oder lege echtes Material. Schreib die Zahl darunter.`,shortEn:`Draw the pieces in ${four?'four':'three'} columns or use real materials. Write the number below.`,
+   de:[four?'Zeichne vier Spalten: Tausender, Hunderter, Zehner, Einer.':'Zeichne drei Spalten: Hunderter, Zehner, Einer.','Lies das Zahlwort in der Aufgabe.',(four?'Zeichne für jeden Tausender einen Würfel. ':'')+'Zeichne Hunderterflächen, Zehnerstangen und einzelne Einer in die Spalten. Mit echtem Material kannst du die Teile auch legen.','Schreibe die Zahl darunter. Erkläre die leere Stelle.'],
+   en:[four?'Draw four columns: thousands, hundreds, tens, ones.':'Draw three columns: hundreds, tens, ones.','Read the number word in the task.',(four?'Draw a cube for each thousand. ':'')+'Draw hundred squares, ten sticks and single ones in the columns. You can also lay out real pieces.','Write the number below. Explain the empty place.']},
+  chart:{short:`Zeichne eine Tafel mit ${four?'T, ':''}H, Z und E und schreib die Ziffern hinein.`,shortEn:four?'Draw a chart with Th, H, T and O and write the digits in it.':'Draw a chart with H, T and O and write the digits in it.',
+   de:[four?'Zeichne eine Tafel mit vier Spalten: T, H, Z, E.':'Zeichne eine Tafel mit drei Spalten: H, Z, E.','Lies das Zahlwort in der Aufgabe.','Schreibe in jede Spalte eine Ziffer. Eine leere Stelle bekommt eine 0.','Schreibe die Zahl darunter.'],
+   en:[four?'Draw a chart with four columns: Th, H, T, O.':'Draw a chart with three columns: H, T, O.','Read the number word in the task.','Write one digit in each column. An empty place gets a 0.','Write the number below.']},
+  expanded:{short:'Schreib die Plusaufgabe auf und rechne sie zusammen.',shortEn:'Write the addition and work it out.',
+   de:['Lies das Zahlwort in der Aufgabe.','Schreibe jeden Teil mit seinem ganzen Wert auf, zum Beispiel 300 für „dreihundert“. Ein leerer Teil ist 0.','Schreibe + zwischen die Teile und rechne zusammen.','Schreibe die Zahl darunter.'],
+   en:['Read the number word in the task.','Write each part with its whole value, for example 300 for “three hundred”. An empty part is 0.','Write + between the parts and add them up.','Write the number below.']}
+ };};
  const num=x=>String(x??'').trim()===''?NaN:Number(String(x).replace(',','.').replace('−','-'));
- const sum=a=>a.reduce((x,y)=>x+y,0),digits=n=>[Math.floor(n/100),Math.floor(n/10)%10,n%10];
+ const sum=a=>a.reduce((x,y)=>x+y,0),digits=n=>n>=1000?[Math.floor(n/1000),Math.floor(n/100)%10,Math.floor(n/10)%10,n%10]:[Math.floor(n/100),Math.floor(n/10)%10,n%10];
  const clock=n=>`${Math.floor(n/60)}:${String(n%60).padStart(2,'0')}`;
  const out=(status,de,en)=>({status,code:'auswahl12-'+status,message:{de,en},evidence:'selected-synthetic-exemplar-only'});
  const need=(de='Ergänze deine Einträge oder zeige deinen ersten Schritt.',en='Add your entries or show your first step.')=>out('incomplete',de,en);
  const revise=(de,en)=>out('revise',de,en);
- const word=(n,l)=>{const a=l==='de'?['null','eins','zwei','drei','vier','fünf','sechs','sieben','acht','neun']:['zero','one','two','three','four','five','six','seven','eight','nine'];return l==='de'?`${Math.floor(n/100)===1?'ein':a[Math.floor(n/100)]}hundert${a[n%10]}`:`${a[Math.floor(n/100)]} hundred ${a[n%10]}`;};
+ const word=(n,l)=>{const a=l==='de'?['null','eins','zwei','drei','vier','fünf','sechs','sieben','acht','neun']:['zero','one','two','three','four','five','six','seven','eight','nine'];const m=Math.floor(n/1000),h=Math.floor(n/100)%10;return l==='de'?`${m?(m===1?'ein':a[m])+'tausend':''}${h===1?'ein':a[h]}hundert${a[n%10]}`:`${m?a[m]+' thousand ':''}${a[h]} hundred ${a[n%10]}`;};
  function prompt(t,l){
   const p=t.seed;
   switch(t.typeId){
-   case 'G3-NUM-READ':return l==='de'?`Schreibe „${word(p.number,l)}“ als Zahl. Zeige die Zahl in der Tafel oder mit Material.`:`Write “${word(p.number,l)}” as a number. Show it on the chart or with materials.`;
+   case 'G3-NUM-READ':return l==='de'?`Schreibe „${word(p.number,l)}“ als Zahl. Zeige die Zahl mit Material, in der Tafel oder als Plusaufgabe.`:`Write “${word(p.number,l)}” as a number. Show it with materials, on the chart or as an addition.`;
    case 'G3-OPS-COMPENSATE':return l==='de'?`Rechne ${p.a} + ${p.b} über ${p.a} + ${Math.ceil(p.b/10)*10}. Was kommt danach?`:`Work out ${p.a} + ${p.b} using ${p.a} + ${Math.ceil(p.b/10)*10}. What comes next?`;
    case 'G3-OPS-COLUMN-SUB':return l==='de'?`Rechne ${p.a} − ${p.b}. Zeige jeden Tausch in der Tafel oder mit Material.`:`Work out ${p.a} − ${p.b}. Show each trade on the chart or with materials.`;
    case 'G3-FRAC-READ':return l==='de'?`${p.n} von ${p.d} Punkten sind markiert. Welcher Bruch ist das? Zeige ihn auch in einem Rechteck.`:`${p.n} of ${p.d} dots are shaded. What fraction is that? Show it in a rectangle too.`;
@@ -36,22 +48,23 @@ export function createAuswahl12Support(){
  function hints(t,l,route){
   const p=t.seed,de=l==='de',d=digits(p.number||0);
   switch(t.typeId){
-   case 'G3-NUM-READ':return de?[`Im Zahlwort stecken ${d[0]} Hunderter. Welche Stelle kommt danach?`,'Hörst du Zehner im Zahlwort?']:[`The number word names ${d[0]} hundreds. Which place comes next?`,'Do you hear any tens in the number word?'];
+   case 'G3-NUM-READ':return de?[`Im Zahlwort stecken ${d[0]} ${d.length===4?'Tausender':'Hunderter'}. Welche Stelle kommt danach?`,'Hörst du Zehner im Zahlwort?']:[`The number word names ${d[0]} ${d.length===4?'thousands':'hundreds'}. Which place comes next?`,'Do you hear any tens in the number word?'];
    case 'G3-OPS-COMPENSATE':{const f=Math.ceil(p.b/10)*10;return de?[`${p.b} ist fast ${f}. Rechne zuerst ${p.a} + ${f}.`,`Du hast mehr als ${p.b} dazugetan. Wie viel musst du wieder wegnehmen?`]:[`${p.b} is close to ${f}. Try ${p.a} + ${f} first.`,`You added more than ${p.b}. How much do you need to take back?`];}
    case 'G3-OPS-COLUMN-SUB':return de?[`Schau auf die Einer. Kannst du von ${p.a%10} Einern ${p.b%10} Einer wegnehmen?`,`Es sind noch keine Zehner zum Tauschen da. Tausche zuerst einen Hunderter in Zehner. Tausche dann einen Zehner in Einer.`]:[`Look at the ones. Can you take ${p.b%10} ones from ${p.a%10} ones?`,`There are no tens to trade yet. Trade one hundred for tens first. Then trade one ten for ones.`];
    case 'G3-FRAC-READ':return de?[route==='area'?`Die ganze Form hat ${p.d} gleich große Teile. Schau auf die markierten Teile.`:`Alle ${p.d} Kreise zusammen sind ein Ganzes. Schau auf die markierten Kreise.`,route==='area'?'Zähle alle Teile und dann die markierten. Welche Anzahl kommt unter den Bruchstrich? Welche darüber?':'Zähle alle Kreise und dann die markierten. Welche Anzahl kommt unter den Bruchstrich? Welche darüber?']:[route==='area'?`The whole shape has ${p.d} equal parts. Look at the marked parts.`:`All ${p.d} circles together make one whole. Look at the marked circles.`,route==='area'?'Count all the parts, then the marked ones. Which count goes below the line? Which goes above?':'Count all the circles, then the marked ones. Which count goes below the line? Which goes above?'];
    case 'G3-MONEY-CHANGE':return de?[`Du gibst ${p.paid} Cent für einen Preis von ${p.price} Cent. Suche den Weg vom Preis zum bezahlten Betrag.`,`Zähle von ${p.price} bis ${p.paid} weiter. Lege die dazugekommenen Cent dann mit anderen Münzen noch einmal.`]:[`You pay ${p.paid} cents for a price of ${p.price} cents. Find the gap from the price to what you paid.`,`Count up from ${p.price} to ${p.paid}. Make the added cents again with different coins.`];
    case 'G3-MEASURE-SCALE':return de?[`Schau auf 0 und ${p.maximum} g. Dazwischen liegen ${p.divisions} gleich große Abstände.`,`Teile ${p.maximum} g durch ${p.divisions}. Zähle dann, wie viele Abstände der Zeiger von 0 entfernt ist.`]:[`Look at 0 and ${p.maximum} g. There are ${p.divisions} equal gaps between them.`,`Divide ${p.maximum} g by ${p.divisions}. Then count the gaps from 0 to the pointer.`];
    case 'G3-TIME-READ':{const h=Math.floor(p.time/60)%12||12,next=h%12+1;return de?[`Der kurze Zeiger steht zwischen ${h} und ${next}. Welche Stunde hat er zuletzt passiert?`,'Zähle vom Strich bei der 12 in Fünferschritten bis zum langen Zeiger. Zähle dann die einzelnen Minutenstriche dazu.']:[`The short hand is between ${h} and ${next}. Which hour has it passed?`,'Follow the long hand from 12 in fives. Then count the extra minute marks.'];}
-   case 'G3-TIME-SET':{const m=p.time%60;return de?[`Bei dieser Zeit sind ${m} Minuten nach der vollen Stunde vergangen. Welcher Zeiger zeigt Minuten?`,route==='time-fields'?'Trage die Minuten ein. Zeige deine Eingaben auf der Uhr und prüfe beide Zeiger.':route==='clock-set'?'Nutze die Knöpfe für Stunden und Minuten. Prüfe den langen Zeiger an den Minutenstrichen. Beobachte auch den kurzen Zeiger.':'Ziehe den langen Zeiger in 5-Minuten-Schritten weiter. Nutze für einzelne Minuten die kleinen Striche. Beobachte den kurzen Zeiger.']:[`This time is ${m} minutes after the hour. Which hand shows minutes?`,route==='time-fields'?'Enter the minutes. Show your entries on the clock and check both hands.':route==='clock-set'?'Use the hour and minute buttons. Check the long hand against the minute marks. Watch the short hand too.':'Move the long hand in steps of 5 minutes. Use the small marks for single minutes. Watch the short hand move.'];}
+   case 'G3-TIME-SET':{const m=p.time%60;return de?[`Bei dieser Zeit sind ${m} Minuten nach der vollen Stunde vergangen. Welcher Zeiger zeigt Minuten?`,route==='time-fields'?'Trage die Minuten ein. Zeige deine Eingaben auf der Uhr und prüfe beide Zeiger.':'Ziehe den langen Zeiger in 5-Minuten-Schritten weiter. Nutze für einzelne Minuten die kleinen Striche. Beobachte den kurzen Zeiger.']:[`This time is ${m} minutes after the hour. Which hand shows minutes?`,route==='time-fields'?'Enter the minutes. Show your entries on the clock and check both hands.':'Move the long hand in steps of 5 minutes. Use the small marks for single minutes. Watch the short hand move.'];}
    case 'G3-TIME-TRANSLATE':{const m=p.time%60,n=m>30?60-m:m,deBefore=m>30;return de?[deBefore?`„${n} vor“ heißt: Die nächste Stunde ist noch nicht erreicht. Gehe von ihr ${n} Minuten zurück.`:`„${n} nach“ heißt: Die Stunde hat schon begonnen. Gehe von ihr ${n} Minuten weiter.`,`„${p.time>=720?'Am Abend':'Am Vormittag'}“ ist wichtig. ${p.time>=720?'Zähle bei der Stundenzahl 12 dazu, um die Zeit mit 24 Stunden zu schreiben.':'Nutze bei 24 Stunden dieselbe Stundenzahl.'}`]:[deBefore?`“${n} to” means the next hour has not started yet. Go back ${n} minutes from it.`:`“${n} past” means the hour has started. Move ${n} minutes on from it.`,`“In the ${p.time>=720?'evening':'morning'}” matters. ${p.time>=720?'Add 12 to the hour number to write 24-hour time.':'Use the same hour number in 24-hour time.'}`];}
    case 'G3-DATA-GRAPH-READ':return route==='bar-graph'?(de?['Schau an die Skala: Wie viel zählt ein Abstand?','Gehe vom Balkenende zur Skala hinüber. Zähle die Abstände.']:['Look at the scale: What is the value of one gap?','Follow the end of the bar across to the scale. Count the gaps.']):(de?['Schau in die Legende: Wie viele Pflanzen zeigt ein ganzes Bild?','Zähle die Pflanzen der ganzen Bilder. Nimm dann die Pflanzen des halben Bildes dazu.']:['Look at the key: How many plants does one whole picture show?','Count the plants shown by the whole pictures. Then add the plants shown by the half picture.']);
    case 'G3-DATA-VENN':return de?[`Schau dir zuerst die Karte ${p.numbers[0]} an. Prüfe jede der zwei Regeln für sich.`,`Für „durch 3 teilbar“ kannst du in 3er-Schritten zählen. Passt eine Zahl zu beiden Regeln, zu einer oder zu keiner?`]:[`Look at card ${p.numbers[0]} first. Check each of the two rules on its own.`,`To check “divisible by 3”, count in steps of 3. Does a number fit both rules, one rule, or neither?`];
    case 'G3-DATA-POPULATION':return de?[`Für Gruppe A stehen die Zahlen ${p.a.join(', ')}. Stell dir vor, du verteilst die Würfel gleichmäßig. Wie viele bekäme jede Figur?`,`Welche Zahl kommt bei A am häufigsten vor? Notiere, was du für B erwartest, mit einem Grund. Decke B erst danach auf.`]:[`The numbers for group A are ${p.a.join(', ')}. Imagine sharing the cubes equally. How many would each figure get?`,`Which number appears most often in A? Record what you expect for B, with a reason, before you reveal B.`];
   }
  }
- function paper(t,l){
+ function paper(t,l,route){
   const p=t.seed,de=l==='de';let lines;
+  if(t.typeId==='G3-NUM-READ'&&PAPER_READ(p.number)[route])return PAPER_READ(p.number)[route][de?'de':'en'].map((s,i)=>`${i+1}. ${s}`).join(' ');
   switch(t.typeId){
    case 'G3-NUM-READ':lines=de?['Zeichne drei Spalten: Hunderter, Zehner, Einer.','Lies das Zahlwort in der Aufgabe.','Zeichne Hunderterflächen, Zehnerstangen und einzelne Einer in die Spalten.','Schreibe die Zahl darunter. Erkläre die leere Stelle.']:['Draw three columns: hundreds, tens, ones.','Read the number word in the task.','Draw hundred squares, ten sticks and single ones in the columns.','Write the number below. Explain the empty place.'];break;
    case 'G3-OPS-COMPENSATE':lines=de?[`Zeichne einen Zahlenstrahl mit Start bei ${p.a}.`,`Zeichne einen Sprung für plus ${Math.ceil(p.b/10)*10}.`,'Rechne den Landepunkt selbst aus.','Zeichne den nötigen Sprung zurück.','Schreibe deine Antwort und erkläre den Rücksprung.']: [`Draw a number line starting at ${p.a}.`,`Make a jump for adding ${Math.ceil(p.b/10)*10}.`,'Work out where you land.','Draw the jump back that you need.','Write your answer and explain the jump back.'];break;
@@ -71,7 +84,7 @@ export function createAuswahl12Support(){
   const other=copy(t),p=other.seed;
   other.id=t.typeId+':other:'+t.variant;other.variant=2+t.variant;other.exampleIndex=null;other.parallelOf=t.id;
   switch(t.typeId){
-   case 'G3-NUM-READ':p.number=((Math.floor(p.number/100)+2)%8+1)*100+(p.number%10+2)%9+1;break;
+   case 'G3-NUM-READ':{const h=Math.floor(p.number/100)%10,m=Math.floor(p.number/1000);p.number=(m?((m+2)%8+1)*1000:0)+((h+2)%8+1)*100+(p.number%10+2)%9+1;}break;
    case 'G3-OPS-COMPENSATE':p.a-=5;p.b+=10;break;
    case 'G3-OPS-COLUMN-SUB':p.a=(Math.floor(p.a/100)+1)*100+(p.a%10===4?2:1);p.b+=t.variant%2?78:67;break;
    case 'G3-FRAC-READ':p.n+=2;break;
@@ -92,8 +105,8 @@ export function createAuswahl12Support(){
   return freeze(other);
  }
  function wrapModel(M){
-  function generate(id,v=0){const t=M.generate(id,v);if(!selected(id))return t;const x=copy(t);if(id==='G3-TIME-SET'){x.routes=['clock-drag',...x.routes];x.defaultRoute='clock-drag';}x.prompt={de:prompt(x,'de'),en:prompt(x,'en')};x.paper={de:paper(x,'de'),en:paper(x,'en')};return freeze(x);}
-  function initial(t,r){const s=M.initial(t,r);return t.typeId==='G3-OPS-COMPENSATE'&&r==='jumps'?{...s,landings:[[]],landingDrafts:['']}:s;}
+  function generate(id,v=0){const t=M.generate(id,v);if(!selected(id))return t;const x=copy(t);if(id==='G3-TIME-SET'){x.routes=['clock-drag',...x.routes];x.defaultRoute='clock-drag';}if(id==='G3-NUM-READ'){x.chooseRoute=true;x.paperInWays=true;}if(id==='G3-NUM-READ'&&!x.routes.includes('expanded')){const i=x.routes.indexOf('paper');x.routes=i<0?[...x.routes,'expanded']:[...x.routes.slice(0,i),'expanded',...x.routes.slice(i)];}if(x.paperInWays)x.routes=x.routes.filter(r=>r!=='paper');x.prompt={de:prompt(x,'de'),en:prompt(x,'en')};x.paper={de:paper(x,'de'),en:paper(x,'en')};return freeze(x);}
+  function initial(t,r){const s=M.initial(t,r);if(t.typeId==='G3-NUM-READ'&&r==='expanded')return {...s,fields:Object.fromEntries(digits(t.seed.number).map((_,i)=>['p'+i,'']))};return t.typeId==='G3-OPS-COMPENSATE'&&r==='jumps'?{...s,landings:[[]],landingDrafts:['']}:s;}
   function reduce(t,r,old,a){
    if(!selected(t))return M.reduce(t,r,old,a);
    if(a.type==='reset')return initial(t,r);
@@ -133,9 +146,20 @@ export function createAuswahl12Support(){
      break;
     }
     case 'G3-NUM-READ':{
-     const ds=digits(p.number),names=[['Hunderter','Zehner','Einer'],['hundreds','tens','ones']];
-     if(r==='chart')for(const [i,k]of ['h','z','e'].entries())if(f[k]!==''&&n(k)!==ds[i])return wrong(`Schau noch einmal auf die ${names[0][i]} im Zahlwort.`,`Look again at the ${names[1][i]} in the number word.`);
-     if(r==='material'&&M.value(s.counts[0])!==p.number)for(let i=0;i<3;i++)if(s.counts[0][i]!==ds[i])return wrong(`Schau noch einmal auf die ${names[0][i]} im Zahlwort.`,`Look again at the ${names[1][i]} in the number word.`);
+     const ds=digits(p.number),len=ds.length,names=[['Tausender','Hunderter','Zehner','Einer'].slice(4-len),['thousands','hundreds','tens','ones'].slice(4-len)];
+     if(r==='expanded'){
+      const w=[1000,100,10,1].slice(4-len),parts=ds.map((d,i)=>d*w[i]);
+      for(let i=0;i<len;i++){const v=f['p'+i];if(v===''||v===undefined)continue;const x=n('p'+i);if(x===parts[i])continue;
+       if(i<len-1&&x===ds[i]&&ds[i]!==0)return wrong(`Wie viel sind ${ds[i]} ${names[0][i]}? Schreibe den ganzen Wert, nicht nur die Ziffer.`,`How much are ${ds[i]} ${names[1][i]}? Write the whole value, not just the digit.`);
+       return wrong(`Schau noch einmal auf die ${names[0][i]} im Zahlwort.`,`Look again at the ${names[1][i]} in the number word.`);}
+      for(let i=0;i<len;i++)if(ds[i]!==0&&(f['p'+i]===''||f['p'+i]===undefined))return need(`Ergänze den Teil für die ${names[0][i]}.`,`Add the part for the ${names[1][i]}.`);
+      if(s.answer==='')return need('Rechne die Teile zusammen und schreibe die Zahl.','Add the parts and write the number.');
+      const glued=parts.filter(x=>x!==0).map(String).join('');
+      if(s.answer!==''&&String(s.answer).trim()===glued&&num(glued)!==p.number)return wrong(`Du hast die Teile aneinandergehängt. Rechne sie zusammen: ${parts.filter(x=>x!==0).join(' + ')}.`,`You joined the parts side by side. Add them: ${parts.filter(x=>x!==0).join(' + ')}.`);
+      if(s.answer!==''&&num(s.answer)!==p.number)return wrong('Rechne deine Teile zusammen und vergleiche mit deiner Zahl.','Add your parts and compare with your number.');
+     }
+     if(r==='chart')for(const [i,k]of ['t','h','z','e'].slice(4-len).entries())if(f[k]!==''&&n(k)!==ds[i])return wrong(`Schau noch einmal auf die ${names[0][i]} im Zahlwort.`,`Look again at the ${names[1][i]} in the number word.`);
+     if(r==='material'&&M.value(s.counts[0])!==p.number)for(let i=0;i<len;i++)if(s.counts[0][i]!==ds[i])return wrong(`Schau noch einmal auf die ${names[0][i]} im Zahlwort.`,`Look again at the ${names[1][i]} in the number word.`);
      if(s.answer!==''&&num(s.answer)!==p.number)return wrong('Vergleiche jede Stelle deiner Zahl mit dem Zahlwort.','Compare each place in your number with the number word.');
      break;
     }
@@ -160,7 +184,7 @@ export function createAuswahl12Support(){
     }
     case 'G3-TIME-READ':{
      if(r!=='clock-read'&&s.model.touched){if(Math.floor(s.model.minutes/60)!==Math.floor(p.time/60))return wrong('Prüfe den kurzen Zeiger deiner nachgebauten Uhr.','Check the short hand on your copied clock.');if(s.model.minutes%60!==p.time%60)return wrong('Prüfe den langen Zeiger deiner nachgebauten Uhr.','Check the long hand on your copied clock.');}
-     if(r==='clock-read'&&s.answer.trim()){const a=M.parseTime(s.answer);if(!Number.isFinite(a))return wrong('Schreibe eine Stunde und zwei Minutenziffern, zum Beispiel 1:05.','Write an hour and two minute digits, such as 1:05.');if(Math.floor(a/60)%12!==Math.floor(p.time/60)%12)return wrong('Schau auf die Stunde, die der kurze Zeiger zuletzt passiert hat.','Look at the hour the short hand has passed.');if(a%60!==p.time%60)return wrong('Zähle beim langen Zeiger erst die Fünferschritte, dann die einzelnen Striche.','For the long hand, count the fives first, then the single marks.');}
+     if(s.answer.trim()){const a=M.parseTime(s.answer);if(!Number.isFinite(a))return wrong('Schreibe eine Stunde und zwei Minutenziffern, zum Beispiel 1:05.','Write an hour and two minute digits, such as 1:05.');if(Math.floor(a/60)%12!==Math.floor(p.time/60)%12)return wrong('Schau auf die Stunde, die der kurze Zeiger zuletzt passiert hat.','Look at the hour the short hand has passed.');if(a%60!==p.time%60)return wrong('Zähle beim langen Zeiger erst die Fünferschritte, dann die einzelnen Striche.','For the long hand, count the fives first, then the single marks.');}
      break;
     }
     case 'G3-TIME-SET':{
@@ -204,11 +228,11 @@ export function createAuswahl12Support(){
    if(t.typeId==='G3-TIME-SET'&&r==='clock-drag'&&result.status==='match')return {...result,message:{de:'Deine Uhr zeigt die gesuchte Zeit.',en:'Your clock shows the requested time.'}};
    if(['match','discuss'].includes(result.status))return result;
    const specific={
-    'G3-NUM-READ':['Prüfe Hunderter, Zehner und Einer einzeln. Ergänze dann deine Zahl.','Check hundreds, tens and ones separately. Then add your number.'],
+    'G3-NUM-READ':['Prüfe jede Stelle einzeln. Ergänze dann deine Zahl.','Check each place on its own. Then add your number.'],
     'G3-OPS-COLUMN-SUB':['Schau auf die Stelle, an der du noch tauschen oder etwas wegnehmen musst.','Look at the place where you still need to trade or take something away.'],
     'G3-FRAC-READ':['Zeige erst alle gleich großen Teile. Markiere dann den Anteil aus der Aufgabe.','Show all the equal parts first. Then shade the fraction in the task.'],
     'G3-MONEY-CHANGE':['Lege zwei verschiedene Münzreihen für dasselbe Wechselgeld.','Make two different coin rows for the same change.'],
-    'G3-TIME-READ':['Ergänze deine gelesene Zeit oder stelle beide Zeiger passend ein.','Add the time you read or set both hands to match.'],
+    'G3-TIME-READ':r==='clock-copy'?['Stelle beide Zeiger passend ein. Schreibe dann die Uhrzeit auf.','Set both hands to match. Then write the time.']:['Schreibe die Zeit auf, die du abliest.','Write the time you read.'],
     'G3-TIME-SET':['Ergänze Stunde und Minuten und stelle damit die Uhr ein.','Add the hour and minutes and use them to set the clock.'],
     'G3-TIME-TRANSLATE':['Prüfe die Zeiger und ergänze Vormittag oder Abend.','Check the hands and add morning or evening.'],
     'G3-MEASURE-SCALE':['Markiere zwei Nachbarstriche. Ergänze den Wert eines Abstands und die Grammzahl.','Mark two neighboring lines. Add the value of one gap and the grams.'],
@@ -247,8 +271,21 @@ export function createAuswahl12Support(){
  function wrapRenderer(R,M,H,C){
   const l=H.language==='de'?'de':'en',de=l==='de',esc=H.esc,btn=(r,a,label)=>H.button(r,a,label),input=(r,type,value,label)=>`<label class="bq-field nmg-field">${esc(label)}<input class="bq-input" data-route="${r}" data-input="${type}" data-render="true" value="${esc(value)}" inputmode="text" autocomplete="off" id="auswahl12-${r}-${type}"></label>`;
   const check=r=>`<button class="bq-button bq-button--primary" data-action="check" data-route="${r}">${esc(r==='jumps'?C.nmg.check:(de?'Prüfen':'Check'))}</button><div id="feedback-${r}" role="status" aria-live="polite"></div>`;
+  const pvAll=de?['Tausender','Hunderter','Zehner','Einer']:['Thousands','Hundreds','Tens','Ones'],pvOneAll=de?pvAll:['thousand','hundred','ten','one'];
+  const stepTitle=(n,text)=>`<p class="ll2-step-title"><span aria-hidden="true">${n}</span>${esc(text)}</p>`;
+  const pvPiece=(at,len)=>{const i=at-(len-3);if(i<0)return `<svg class="nmg-piece-m" viewBox="0 0 130 130" aria-hidden="true"><g fill="var(--bq-accent-soft,#f7d581)" stroke="currentColor"><path d="M.5 29.5L29.5 .5H129.5L100.5 29.5Z"/><path d="M100.5 29.5L129.5 .5V100.5L100.5 129.5Z"/><rect x=".5" y="29.5" width="100" height="100"/></g><g fill="none" stroke="currentColor" stroke-width=".7">${Array.from({length:9},(_,n)=>`<path d="M${(n+1)*10} 29.5v100M0 ${(n+1)*10+29.5}h100.5l29-29M${(n+1)*10} 29.5l29-29M${100.5+(n+1)*2.9} ${29.5-(n+1)*2.9}v100M${(n+1)*2.9} ${29.5-(n+1)*2.9}h100"/>`).join('')}</g></svg>`;const size=i===0?[100,100]:i===1?[10,100]:[10,10],lines=i===0?Array.from({length:9},(_,n)=>`<path d="M${(n+1)*10} 0v100M0 ${(n+1)*10}h100"/>`).join(''):i===1?Array.from({length:9},(_,n)=>`<path d="M0 ${(n+1)*10}h10"/>`).join(''):'';return `<svg class="nmg-piece-${['h','t','o'][i]}" viewBox="0 0 ${size[0]} ${size[1]}" aria-hidden="true"><rect x=".5" y=".5" width="${size[0]-1}" height="${size[1]-1}" fill="var(--bq-accent-soft,#f7d581)" stroke="currentColor"/><g stroke="currentColor" stroke-width=".7">${lines}</g></svg>`;};
+  function numRead(t,r,s){
+   const err=s.error?`<p class="nmg-error" role="status">${esc(C.feedback?.[s.error]||C.feedback?.['nmg-invalid']||'')}</p>`:'';
+   const len=digits(t.seed.number).length,pvUnits=pvAll.slice(4-len),pvOne=pvOneAll.slice(4-len),four=len===4;
+   let work;
+   if(r==='material'){const c=s.counts[0];work=stepTitle(1,de?'Lege die Zahl mit Material.':'Build the number with materials.')+`<div class="ll2-pv${four?' ll2-pv--4':''}">${c.map((n,i)=>`<div class="ll2-pv-col"><p class="ll2-pv-head">${esc(pvUnits[i])} <strong>${n}</strong></p>${H.button(r,{type:'piece',board:0,index:i,delta:1},four?'+ 1':'+ 1 '+pvOne[i],four?`aria-label="+ 1 ${esc(pvOne[i])}"`:'')}<div class="ll2-pv-more">${H.button(r,{type:'piece',board:0,index:i,delta:-1},four?'− 1':de?'1 wegnehmen':'take 1 away',n>0?(four?`aria-label="${esc(de?'1 '+pvOne[i]+' wegnehmen':'take away 1 '+pvOne[i])}"`:''):'aria-hidden="true" tabindex="-1" data-placeholder="true"',n===0)}${H.button(r,{type:'exchange',board:0,index:i,direction:'group'},C.nmg.group,i>0&&n>=10?'':'aria-hidden="true" tabindex="-1" data-placeholder="true"',!(i>0&&n>=10))}</div><div class="nmg-pieces ll2-pv-pieces${four?' nmg-pieces--4':''}" role="img" aria-label="${esc(n+' '+pvUnits[i])}">${Array.from({length:n},()=>pvPiece(i,len)).join('')}</div></div>`).join('')}</div>`;}
+   else if(r==='expanded')work=stepTitle(1,de?'Zerlege das Zahlwort in Teile.':'Split the number word into parts.')+`<p class="bq-muted ll2-sum-tip">${esc(de?'Schreibe für jeden Teil den ganzen Wert, zum Beispiel 300 für „dreihundert“. Ein leerer Teil ist 0.':'Write the whole value for each part, for example 300 for “three hundred”. An empty part is 0.')}</p><div class="ll2-sum${four?' ll2-sum--4':''}">${pvUnits.map((_,i)=>i).map(i=>`${i?'<span class="ll2-sum-plus" aria-hidden="true">+</span>':''}<label class="ll2-pv-col" for="auswahl12-expanded-p${i}"><span class="ll2-pv-head">${esc(pvUnits[i])}</span><input class="bq-input ll2-pv-digit ll2-sum-part" id="auswahl12-expanded-p${i}" data-route="${r}" data-input="field" data-extra="${esc(JSON.stringify({key:'p'+i}))}" inputmode="numeric" maxlength="4" autocomplete="off" value="${esc(s.fields?.['p'+i]??'')}"></label>`).join('')}</div>`;
+   else work=stepTitle(1,de?'Trage die Ziffern in die Tafel ein.':'Write the digits in the chart.')+`<div class="ll2-pv${four?' ll2-pv--4':''}">${['t','h','z','e'].slice(4-len).map((k,i)=>`<label class="ll2-pv-col" for="auswahl12-chart-${k}"><span class="ll2-pv-head">${esc(pvUnits[i])}</span><input class="bq-input ll2-pv-digit" id="auswahl12-chart-${k}" data-route="${r}" data-input="field" data-extra="${esc(JSON.stringify({key:k}))}" inputmode="numeric" maxlength="2" autocomplete="off" value="${esc(s.fields?.[k]??'')}"></label>`).join('')}</div>`;
+   return `<section class="ll2-way nmg-way bq-stack ll2-steps" data-way="${r}"><h3>${esc(C.routes?.[r]||r)}</h3>${work}${stepTitle(2,de?'Schreibe die Zahl.':'Write the number.')}<label class="nmg-field" for="auswahl12-${r}-answer"><span>${esc(C.nmg.answer)}</span><input class="bq-input" id="auswahl12-${r}-answer" data-route="${r}" data-input="answer" inputmode="decimal" autocomplete="off" value="${esc(s.answer??'')}"></label>${err}${stepTitle(3,de?'Prüfe deine Antwort.':'Check your answer.')}<button class="bq-button bq-button--primary" type="button" data-action="check" data-route="${r}">${esc(C.nmg.check)}</button><div id="feedback-${r}" role="status" aria-live="polite"></div><div class="nmg-row">${s.history?.length?btn(r,{type:'undo'},C.nmg.undo):''}${btn(r,{type:'reset'},C.nmg.reset)}</div><div class="ll2-paper-hint"><p><strong>${esc(de?'Auf Papier:':'On paper:')}</strong> ${esc(PAPER_READ(t.seed.number)[r][de?'short':'shortEn'])}</p><button class="bq-button bq-button--text ll2-text-button" type="button" data-action="paper" id="open-paper-${r}">${esc(C.paper)}</button></div></section>`;
+  }
   function route(t,r,s){
    if(!selected(t))return R.route(t,r,s);
+   if(t.typeId==='G3-NUM-READ'&&(r==='material'||r==='chart'||r==='expanded'))return numRead(t,r,s);
    if(r==='paper')return `<section class="ll2-way bq-stack" data-way="paper"><h3>${de?'Auf Papier':'On paper'}</h3><p>${esc(paper(t,l))}</p>${input(r,t.family==='numerik-geld'?'notes':'note',s.notes||s.note||'',de?'Mein Weg':'My work')}${check(r)}</section>`;
    if(t.typeId==='G3-OPS-COMPENSATE'&&r==='jumps'){
     const start=t.seed.a,points=[start,...s.landings[0]],goodEnd=t.seed.a+Math.ceil(t.seed.b/10)*10,lo=Math.floor(start/10)*10,hi=Math.ceil(goodEnd/10)*10+10,x=n=>24+(n-lo)/(hi-lo)*432;
@@ -283,8 +320,8 @@ export function createAuswahl12Support(){
    }
    return R.worked(t);
   }
-  return {...R,prompt:t=>selected(t)?prompt(t,l):R.prompt(t),paper:t=>selected(t)?paper(t,l):R.paper?.(t),hint:(t,i,...args)=>selected(t)?`<p>${esc(hints(t,l,args[0])[i===1?1:0])}</p>`:R.hint(t,i,...args),hintCount:t=>selected(t)?2:R.hintCount(t),route,worked};
+  return {...R,prompt:t=>selected(t)?prompt(t,l):R.prompt?.(t),paper:(t,route)=>selected(t)?paper(t,l,route):R.paper?.(t),hint:(t,i,...args)=>selected(t)?`<p>${esc(hints(t,l,args[0])[i===1?1:0])}</p>`:R.hint(t,i,...args),hintCount:t=>selected(t)?2:R.hintCount(t),route,worked};
  }
- const texts=(C,l)=>({...C,routes:{...C.routes,'clock-drag':l==='de'?'Minutenzeiger ziehen':'Drag the minute hand'}});
+ const texts=(C,l)=>({...C,routes:{...C.routes,'clock-drag':l==='de'?'Minutenzeiger ziehen':'Drag the minute hand',expanded:l==='de'?'Als Plusaufgabe':'As an addition'}});
  return {selected,wrapModel,wrapRenderer,texts,hints,prompt,paper,parallel};
 }

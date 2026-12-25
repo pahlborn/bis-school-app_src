@@ -9,6 +9,8 @@ export const NUMERIK_GELD_TEXTS = {
    "positions": "Positionen und Abstände",
    "equations": "Zahlensätze bauen",
    "jumps": "Eigene Sprünge",
+   "fill-up": "Erst bis zum Hunderter",
+   "by-place": "Nach Stellen rechnen",
    "sequence": "Folgentabelle",
    "round-line": "Nachbarn und Mitte",
    "round-material": "Bündel vergleichen",
@@ -47,7 +49,7 @@ export const NUMERIK_GELD_TEXTS = {
      "Vergleiche die Stellen. Wie viel ist ein Stück in jeder Spalte wert?",
      "Beim Tauschen muss die Gesamtmenge gleich bleiben. Zehn kleinere Stücke ersetzen ein größeres."
     ],
-    "paper": "Zeichne eine Stellenwerttafel. Nutze kleine Quadrate als Einer, Zehnerstreifen und Hunderterflächen; notiere jeden wertgleichen Tausch.",
+    "paper": "Zeichne eine Stellenwerttafel. Nutze kleine Quadrate als Einer, Zehnerstreifen, Hunderterflächen und für jeden Tausender einen Würfel; notiere jeden wertgleichen Tausch.",
     "assessmentBoundary": "Zahl und Darstellung werden geprüft. Deine Erklärung wird gemeinsam besprochen."
    },
    "G3-NUM-RENAME": {
@@ -58,19 +60,19 @@ export const NUMERIK_GELD_TEXTS = {
      "Vergleiche die Stellen. Wie viel ist ein Stück in jeder Spalte wert?",
      "Beim Tauschen muss die Gesamtmenge gleich bleiben. Zehn kleinere Stücke ersetzen ein größeres."
     ],
-    "paper": "Zeichne eine Stellenwerttafel. Nutze kleine Quadrate als Einer, Zehnerstreifen und Hunderterflächen; notiere jeden wertgleichen Tausch.",
+    "paper": "Zeichne eine Stellenwerttafel. Nutze kleine Quadrate als Einer, Zehnerstreifen, Hunderterflächen und für jeden Tausender einen Würfel; notiere jeden wertgleichen Tausch.",
     "assessmentBoundary": "Zahl und Darstellung werden geprüft. Deine Erklärung wird gemeinsam besprochen."
    },
    "G3-NUM-DIGIT": {
     "title": "Ziffer und Stellenwert",
     "goal": "Ziffer und Stellenwert",
-    "prompt": "Welche Werte haben die beiden 4 in 404? Zeige den Unterschied mit Material.",
+    "prompt": "Welche Werte haben die beiden 4 in 404? Zeige den Unterschied.",
     "hints": [
      "Beachte die Spalte der Ziffer, nicht nur ihr Zeichen.",
      "Baue jede der beiden Ziffern mit Stücken ihrer eigenen Größe.",
-     "Die Null hält die Zehnerspalte frei. Beim Verschieben um eine Spalte ändert sich der Wert um den Faktor zehn."
+     "Die Null hält eine Spalte frei. Beim Verschieben um eine Spalte ändert sich der Wert um den Faktor zehn."
     ],
-    "paper": "Zeichne eine Stellenwerttafel. Nutze kleine Quadrate als Einer, Zehnerstreifen und Hunderterflächen; notiere jeden wertgleichen Tausch.",
+    "paper": "Zeichne eine Stellenwerttafel. Nutze kleine Quadrate als Einer, Zehnerstreifen, Hunderterflächen und für jeden Tausender einen Würfel; notiere jeden wertgleichen Tausch.",
     "assessmentBoundary": "Zahl und Darstellung werden geprüft. Deine Erklärung wird gemeinsam besprochen."
    },
    "G3-NUM-ORDER": {
@@ -103,7 +105,7 @@ export const NUMERIK_GELD_TEXTS = {
      "Vergleiche die Stellen. Wie viel ist ein Stück in jeder Spalte wert?",
      "Beim Tauschen muss die Gesamtmenge gleich bleiben. Zehn kleinere Stücke ersetzen ein größeres."
     ],
-    "paper": "Zeichne eine Stellenwerttafel. Nutze kleine Quadrate als Einer, Zehnerstreifen und Hunderterflächen; notiere jeden wertgleichen Tausch.",
+    "paper": "Zeichne eine Stellenwerttafel. Nutze kleine Quadrate als Einer, Zehnerstreifen, Hunderterflächen und für jeden Tausender einen Würfel; notiere jeden wertgleichen Tausch.",
     "assessmentBoundary": "Zahl und Darstellung werden geprüft. Deine Erklärung wird gemeinsam besprochen."
    },
    "G3-NUM-COUNT": {
@@ -112,7 +114,7 @@ export const NUMERIK_GELD_TEXTS = {
     "prompt": "Beginne bei 150 und zähle in 200er-Schritten bis 950.",
     "hints": [
      "Jeder Sprung hat dieselbe Größe. Der Start ist noch kein Sprung.",
-     "Prüfe jeden Übergang, auch wenn eine Hundertergrenze überschritten wird."
+     "Prüfe jeden Übergang, auch wenn eine Hunderter- oder Tausendergrenze überschritten wird."
     ],
     "paper": "Zeichne eine offene Zahlengerade und eine Rechentabelle. Beschrifte Start, selbst gewählte Schritte und Zwischengrößen; begründe jede Veränderung.",
     "assessmentBoundary": "Zahl und Darstellung werden geprüft. Deine Erklärung wird gemeinsam besprochen."
@@ -177,8 +179,8 @@ export const NUMERIK_GELD_TEXTS = {
     "goal": "Über den Zehner",
     "prompt": "Berechne 46+8 über den nächsten Zehner.",
     "hints": [
-     "Zerlege die Veränderung in selbst gewählte Schritte.",
-     "Du kannst über ein günstiges Bündel hinausgehen und passend zurückspringen. Prüfe die Summe deiner Änderungen."
+     "Wie viele fehlen bis zum nächsten vollen Zehner?",
+     "Zerlege die Zahl, die dazukommt: erst der Teil bis zum Zehner, dann der Rest."
     ],
     "paper": "Zeichne eine offene Zahlengerade und eine Rechentabelle. Beschrifte Start, selbst gewählte Schritte und Zwischengrößen; begründe jede Veränderung.",
     "assessmentBoundary": "Zahl und Darstellung werden geprüft. Deine Erklärung wird gemeinsam besprochen."
@@ -210,8 +212,8 @@ export const NUMERIK_GELD_TEXTS = {
     "goal": "Rechenwege vergleichen",
     "prompt": "Löse 298+146 auf zwei Wegen. Welcher Weg nutzt die Nähe zu 300?",
     "hints": [
-     "Zerlege die Veränderung in selbst gewählte Schritte.",
-     "Du kannst über ein günstiges Bündel hinausgehen und passend zurückspringen. Prüfe die Summe deiner Änderungen."
+     "Welche Zahl liegt ganz nah an einem vollen Hunderter?",
+     "Rechne die Aufgabe auch noch einmal mit Hundertern, Zehnern und Einern. Welcher Weg hat weniger Schritte?"
     ],
     "paper": "Zeichne eine offene Zahlengerade und eine Rechentabelle. Beschrifte Start, selbst gewählte Schritte und Zwischengrößen; begründe jede Veränderung.",
     "assessmentBoundary": "Zahl und Darstellung werden geprüft. Deine Erklärung wird gemeinsam besprochen."
@@ -219,7 +221,7 @@ export const NUMERIK_GELD_TEXTS = {
    "G3-OPS-LINE-ADD": {
     "title": "Additionssprünge",
     "goal": "Additionssprünge",
-    "prompt": "Zeige 137+26 auf einem offenen Zahlenstrahl.",
+    "prompt": "Rechne 137+26. Zeige deinen Weg.",
     "hints": [
      "Zerlege die Veränderung in selbst gewählte Schritte.",
      "Du kannst über ein günstiges Bündel hinausgehen und passend zurückspringen. Prüfe die Summe deiner Änderungen."
@@ -241,7 +243,7 @@ export const NUMERIK_GELD_TEXTS = {
    "G3-OPS-COLUMN-ADD": {
     "title": "Schriftlich addieren",
     "goal": "Schriftlich addieren",
-    "prompt": "Addiere 268+157. Zeige mit Material, wo Überträge entstehen.",
+    "prompt": "Addiere 268+157. Zeige, wo Überträge entstehen.",
     "hints": [
      "Richte gleiche Einheiten untereinander aus.",
      "Addiere die Mengen derselben Spalte. Kannst du zehn Stücke zu einem Stück der nächsthöheren Stelle bündeln?"
@@ -296,7 +298,7 @@ export const NUMERIK_GELD_TEXTS = {
    "G3-OPS-GROUP-MULT": {
     "title": "Gleiche Gruppen multiplizieren",
     "goal": "Gleiche Gruppen multiplizieren",
-    "prompt": "Lege 4 Reihen mit je 7 Plättchen und schreibe zwei passende Malgleichungen.",
+    "prompt": "4 Reihen mit je 7 Plättchen: Wie viele sind es? Schreibe zwei passende Malgleichungen.",
     "hints": [
      "Unterscheide die Zahl der Reihen von der Zahl je Reihe.",
      "Dasselbe Feld kann aus zwei Richtungen gelesen werden."
@@ -340,7 +342,7 @@ export const NUMERIK_GELD_TEXTS = {
    "G3-OPS-SPLIT-MULT": {
     "title": "Teilprodukte verbinden",
     "goal": "Teilprodukte verbinden",
-    "prompt": "Löse 4×23 mit 4×20 und 4×3. Zeige die Teilprodukte in einem Raster.",
+    "prompt": "Löse 4×23 mit 4×20 und 4×3. Zeige die Teilprodukte.",
     "hints": [
      "Die beiden Teilbreiten ergeben zusammen die ganze Breite.",
      "Zähle für jedes Teilfeld Reihen mal Spalten. Verbinde danach die Teilprodukte."
@@ -386,8 +388,8 @@ export const NUMERIK_GELD_TEXTS = {
     "goal": "Mengen vergleichen",
     "prompt": "Team A sammelt 684 Punkte. Das sind 127 mehr als Team B. Wie viele hat Team B?",
     "hints": [
-     "Markiere die bekannte Menge und die gesuchte Größe.",
-     "Zeige, wo der bekannte Teil im Ganzen liegt. Ein Mengenbalken kann die Beziehung zeigen."
+     "Welches Team hat mehr? Zeichne für jedes Team einen Balken.",
+     "Der kürzere Balken ist genau um den Unterschied kürzer."
     ],
     "paper": "Zeichne eine offene Zahlengerade und eine Rechentabelle. Beschrifte Start, selbst gewählte Schritte und Zwischengrößen; begründe jede Veränderung.",
     "assessmentBoundary": "Zahl und Darstellung werden geprüft. Deine Erklärung wird gemeinsam besprochen."
@@ -428,7 +430,7 @@ export const NUMERIK_GELD_TEXTS = {
    "G3-FRAC-COMPARE": {
     "title": "Brüche vergleichen",
     "goal": "Brüche vergleichen",
-    "prompt": "Vergleiche 1/3 und 1/6 mit gleichlangen Streifen. Welcher Anteil ist größer?",
+    "prompt": "Vergleiche 1/3 und 1/6. Welcher Anteil ist größer?",
     "hints": [
      "Die beiden Ganzen müssen gleich groß sein.",
      "Vergleiche die Länge eines Anteils auf derselben Einheitsstrecke."
@@ -439,7 +441,7 @@ export const NUMERIK_GELD_TEXTS = {
    "G3-FRAC-LINE": {
     "title": "Brüche auf der Zahlengeraden",
     "goal": "Brüche auf der Zahlengeraden",
-    "prompt": "Markiere 7/4 auf einer Zahlengeraden von 0 bis 2 und schreibe die gemischte Zahl.",
+    "prompt": "Zeige 7/4 und schreibe die gemischte Zahl.",
     "hints": [
      "Der Nenner bestimmt die Größe eines Stücks, der Zähler zählt Stücke.",
      "Bündle vollständige Ganze und halte die übrigen Stücke getrennt fest."
@@ -450,7 +452,7 @@ export const NUMERIK_GELD_TEXTS = {
    "G3-FRAC-EQUIV": {
     "title": "Gleichwertige Brüche",
     "goal": "Gleichwertige Brüche",
-    "prompt": "Zeige mit Streifen, warum 3/5 und 6/10 gleich viel sind.",
+    "prompt": "Zeige, warum 3/5 und 6/10 gleich viel sind.",
     "hints": [
      "Halte die Gesamtlänge beim Weiterteilen gleich.",
      "Teile jedes alte Stück auf dieselbe Weise. Beobachte, was mit der Zahl der markierten Stücke passiert."
@@ -582,7 +584,7 @@ export const NUMERIK_GELD_TEXTS = {
    "G3-PAT-TRANSLATE": {
     "title": "Muster übertragen",
     "goal": "Muster übertragen",
-    "prompt": "Ersetze das Muster 2,2,5,2,2,5 durch ein Formmuster mit demselben Kern.",
+    "prompt": "Zeige das Muster 2, 2, 5, 2, 2, 5 auf andere Art, mit demselben Kern.",
     "hints": [
      "Suche eine möglichst kurze Folge, die sich vollständig wiederholt.",
      "Beim Übertragen müssen gleiche Ausgangszeichen gleiche neue Zeichen erhalten."
@@ -615,7 +617,7 @@ export const NUMERIK_GELD_TEXTS = {
    "G3-PAT-GROW": {
     "title": "Wachsende Figuren",
     "goal": "Wachsende Figuren",
-    "prompt": "Figur 1 hat 3 Plättchen, jede nächste Figur 3 mehr. Baue Figur 4 und die Tabelle für 1 bis 4.",
+    "prompt": "Figur 1 hat 3 Plättchen, jede nächste Figur 3 mehr. Wie viele haben die Figuren 1 bis 4?",
     "hints": [
      "Die Termnummer bezeichnet die Figur, der Termwert ihre Menge.",
      "Baue die nächste Stufe aus der vorherigen und derselben zusätzlichen Gruppe."
@@ -624,6 +626,7 @@ export const NUMERIK_GELD_TEXTS = {
     "assessmentBoundary": "Zahl und Darstellung werden geprüft. Deine Erklärung wird gemeinsam besprochen."
    },
    "G3-PAT-PREDICT": {
+    "routes": {"function-table": "Mit Gruppen und Rest rechnen"},
     "title": "Ferne Position vorhersagen",
     "goal": "Ferne Position vorhersagen",
     "prompt": "Im wiederholten Kern Stern–Kreis–Kreis: Welches Zeichen steht an Position 20? Begründe ohne 20 Zeichen zu zeichnen.",
@@ -712,6 +715,8 @@ export const NUMERIK_GELD_TEXTS = {
    "nmg-subtract": "Tausche bei Bedarf zuerst. Ziehe in jeder Stelle genau die vorgegebene Menge ab.",
    "nmg-path": "Prüfe Start, Richtung und Summe deiner Sprünge. Ein einzelner Ergebnissprung zeigt die Zerlegung noch nicht.",
    "nmg-bridge": "Dein Weg braucht einen selbst gesetzten Landepunkt auf dem nächsten Zehner.",
+   "nmg-fill-up": "Springe zuerst genau bis zum nächsten Hunderter.",
+   "nmg-by-place": "Zerlege die zweite Zahl in Hunderter, Zehner und Einer. Jeder Sprung gehört zu einer Stelle.",
    "nmg-compensate": "Zeige den vereinfachten Schritt und danach den passenden Ausgleich in der Gegenrichtung.",
    "nmg-limit": "Für dieses Werkzeug ist die Grenze erreicht. Nimm einen Schritt zurück oder wähle größere sinnvolle Schritte.",
    "nmg-equalGroups": "Verteile die gesamte Menge und prüfe, ob die Gruppen gleich groß sind.",
@@ -731,6 +736,17 @@ export const NUMERIK_GELD_TEXTS = {
    "nmg-function-discuss": "Die Additionszahl passt zu beiden Paaren, und deine Ein- und Ausgaben stimmen damit überein. Besprich deine Begründung mit einer erwachsenen Person."
   },
   "nmg": {
+   "frameShow": "Zehnerfeld als Hilfe zeigen",
+   "exampleFirst": "Schau dir zuerst dieses Beispiel an:",
+   "exampleTooMuch": "50 ist 1 mehr als 49. Also 1 wieder wegnehmen.",
+   "splitFirst": "Ist das noch schwer?",
+   "splitPractice": "Erst Zerlegen üben",
+   "frameHide": "Zehnerfeld ausblenden",
+   "frameState": "{here} liegen da. {wait} kommen noch dazu.",
+   "fillUp": "Springe zuerst bis {n}. Rechne dann den Rest dazu.",
+   "byPlace": "Zerlege {n} in Hunderter, Zehner und Einer. Springe mit jedem Teil einzeln.",
+   "difference": "Unterschied",
+   "tapOrder": "Tippe die Zahlen in dieser Reihenfolge an.",
    "answer": "Meine Antwort",
    "check": "Meine Antwort prüfen",
    "undo": "Schritt zurück",
@@ -917,6 +933,8 @@ export const NUMERIK_GELD_TEXTS = {
    "positions": "Positions and distances",
    "equations": "Build number sentences",
    "jumps": "My own jumps",
+   "fill-up": "First to the next hundred",
+   "by-place": "Add by place value",
    "sequence": "Sequence table",
    "round-line": "Neighbors and midpoint",
    "round-material": "Compare bundles",
@@ -955,7 +973,7 @@ export const NUMERIK_GELD_TEXTS = {
      "Compare the places. What is one piece in each column worth?",
      "An exchange must preserve the total. Ten smaller pieces replace one larger piece."
     ],
-    "paper": "Draw a place-value chart. Use unit squares, ten-strips and hundred-flats; record each value-preserving exchange.",
+    "paper": "Draw a place-value chart. Use unit squares, ten-strips, hundred-flats and a cube for each thousand; record each value-preserving exchange.",
     "assessmentBoundary": "The number and model can be checked. Discuss your explanation together."
    },
    "G3-NUM-RENAME": {
@@ -966,19 +984,19 @@ export const NUMERIK_GELD_TEXTS = {
      "Compare the places. What is one piece in each column worth?",
      "An exchange must preserve the total. Ten smaller pieces replace one larger piece."
     ],
-    "paper": "Draw a place-value chart. Use unit squares, ten-strips and hundred-flats; record each value-preserving exchange.",
+    "paper": "Draw a place-value chart. Use unit squares, ten-strips, hundred-flats and a cube for each thousand; record each value-preserving exchange.",
     "assessmentBoundary": "The number and model can be checked. Discuss your explanation together."
    },
    "G3-NUM-DIGIT": {
     "title": "Digits and place value",
     "goal": "Digits and place value",
-    "prompt": "What values do the two 4 s have in 404? Show the difference using materials.",
+    "prompt": "What values do the two 4s have in 404? Show the difference.",
     "hints": [
      "Look at the digit’s column, not just its symbol.",
      "Build each repeated digit with pieces of its own size.",
-     "Zero keeps the tens column empty. Moving one column changes the value by a factor of ten."
+     "Zero keeps a column empty. Moving one column changes the value by a factor of ten."
     ],
-    "paper": "Draw a place-value chart. Use unit squares, ten-strips and hundred-flats; record each value-preserving exchange.",
+    "paper": "Draw a place-value chart. Use unit squares, ten-strips, hundred-flats and a cube for each thousand; record each value-preserving exchange.",
     "assessmentBoundary": "The number and model can be checked. Discuss your explanation together."
    },
    "G3-NUM-ORDER": {
@@ -1011,7 +1029,7 @@ export const NUMERIK_GELD_TEXTS = {
      "Compare the places. What is one piece in each column worth?",
      "An exchange must preserve the total. Ten smaller pieces replace one larger piece."
     ],
-    "paper": "Draw a place-value chart. Use unit squares, ten-strips and hundred-flats; record each value-preserving exchange.",
+    "paper": "Draw a place-value chart. Use unit squares, ten-strips, hundred-flats and a cube for each thousand; record each value-preserving exchange.",
     "assessmentBoundary": "The number and model can be checked. Discuss your explanation together."
    },
    "G3-NUM-COUNT": {
@@ -1020,7 +1038,7 @@ export const NUMERIK_GELD_TEXTS = {
     "prompt": "Start at 150 and count in steps of 200 up to 950.",
     "hints": [
      "Every jump has the same size. The start is not a jump.",
-     "Check every transition, including across a hundred boundary."
+     "Check every transition, including across a hundred or thousand boundary."
     ],
     "paper": "Draw an open number line and a calculation table. Label the start, your own steps and intermediate quantities; explain each change.",
     "assessmentBoundary": "The number and model can be checked. Discuss your explanation together."
@@ -1085,8 +1103,8 @@ export const NUMERIK_GELD_TEXTS = {
     "goal": "Bridge a ten",
     "prompt": "Calculate 46+8 by bridging to the next ten.",
     "hints": [
-     "Partition the change into steps you choose.",
-     "You can overshoot a friendly bundle and compensate by jumping back. Check the total change."
+     "How many are missing to the next full ten?",
+     "Split the number you are adding: first the part up to the ten, then the rest."
     ],
     "paper": "Draw an open number line and a calculation table. Label the start, your own steps and intermediate quantities; explain each change.",
     "assessmentBoundary": "The number and model can be checked. Discuss your explanation together."
@@ -1118,8 +1136,8 @@ export const NUMERIK_GELD_TEXTS = {
     "goal": "Compare strategies",
     "prompt": "Solve 298+146 in two ways. Which method uses its closeness to 300?",
     "hints": [
-     "Partition the change into steps you choose.",
-     "You can overshoot a friendly bundle and compensate by jumping back. Check the total change."
+     "Which number is very close to a full hundred?",
+     "Also work it out with hundreds, tens and ones. Which way takes fewer steps?"
     ],
     "paper": "Draw an open number line and a calculation table. Label the start, your own steps and intermediate quantities; explain each change.",
     "assessmentBoundary": "The number and model can be checked. Discuss your explanation together."
@@ -1127,7 +1145,7 @@ export const NUMERIK_GELD_TEXTS = {
    "G3-OPS-LINE-ADD": {
     "title": "Addition jumps",
     "goal": "Addition jumps",
-    "prompt": "Show 137+26 on an open number line.",
+    "prompt": "Calculate 137+26. Show your way.",
     "hints": [
      "Partition the change into steps you choose.",
      "You can overshoot a friendly bundle and compensate by jumping back. Check the total change."
@@ -1149,7 +1167,7 @@ export const NUMERIK_GELD_TEXTS = {
    "G3-OPS-COLUMN-ADD": {
     "title": "Column addition",
     "goal": "Column addition",
-    "prompt": "Add 268+157. Show where regrouping occurs using materials.",
+    "prompt": "Add 268+157. Show where regrouping occurs.",
     "hints": [
      "Align equal units in the same columns.",
      "Add the quantities in the same column. Can you exchange ten pieces for one in the next place?"
@@ -1204,7 +1222,7 @@ export const NUMERIK_GELD_TEXTS = {
    "G3-OPS-GROUP-MULT": {
     "title": "Multiply equal groups",
     "goal": "Multiply equal groups",
-    "prompt": "Build 4 rows of 7 counters and write two matching multiplication equations.",
+    "prompt": "4 rows of 7 counters: how many are there? Write two matching multiplication equations.",
     "hints": [
      "Distinguish the number of rows from the number in each row.",
      "The same array can be read in two directions."
@@ -1248,7 +1266,7 @@ export const NUMERIK_GELD_TEXTS = {
    "G3-OPS-SPLIT-MULT": {
     "title": "Connect partial products",
     "goal": "Connect partial products",
-    "prompt": "Solve 4×23 using 4×20 and 4×3. Show the partial products on a grid.",
+    "prompt": "Solve 4×23 using 4×20 and 4×3. Show the partial products.",
     "hints": [
      "The two partial widths make the whole width.",
      "For each partial array, use rows times columns. Then combine the partial products."
@@ -1294,8 +1312,8 @@ export const NUMERIK_GELD_TEXTS = {
     "goal": "Compare quantities",
     "prompt": "Team A scores 684 points, 127 more than Team B. How many points does Team B score?",
     "hints": [
-     "Identify the known quantity and what is unknown.",
-     "Show where the known part lies in the whole. A bar can show the relationship."
+     "Which team has more? Draw one bar for each team.",
+     "The shorter bar is shorter by exactly the difference."
     ],
     "paper": "Draw an open number line and a calculation table. Label the start, your own steps and intermediate quantities; explain each change.",
     "assessmentBoundary": "The number and model can be checked. Discuss your explanation together."
@@ -1336,7 +1354,7 @@ export const NUMERIK_GELD_TEXTS = {
    "G3-FRAC-COMPARE": {
     "title": "Compare fractions",
     "goal": "Compare fractions",
-    "prompt": "Compare 1/3 and 1/6 using equal-length strips. Which share is larger?",
+    "prompt": "Compare 1/3 and 1/6. Which share is larger?",
     "hints": [
      "The two wholes must be equal in size.",
      "Compare each share on the same unit length."
@@ -1347,7 +1365,7 @@ export const NUMERIK_GELD_TEXTS = {
    "G3-FRAC-LINE": {
     "title": "Fractions on a number line",
     "goal": "Fractions on a number line",
-    "prompt": "Mark 7/4 on a number line from 0 to 2 and write the mixed number.",
+    "prompt": "Show 7/4 and write the mixed number.",
     "hints": [
      "The denominator determines piece size; the numerator counts pieces.",
      "Group complete wholes and record the leftover pieces separately."
@@ -1358,7 +1376,7 @@ export const NUMERIK_GELD_TEXTS = {
    "G3-FRAC-EQUIV": {
     "title": "Equivalent fractions",
     "goal": "Equivalent fractions",
-    "prompt": "Use strips to show why 3/5 and 6/10 represent the same amount.",
+    "prompt": "Show why 3/5 and 6/10 represent the same amount.",
     "hints": [
      "Keep the total length unchanged when subdividing.",
      "Subdivide every old piece in the same way. Observe what happens to the number of shaded pieces."
@@ -1490,7 +1508,7 @@ export const NUMERIK_GELD_TEXTS = {
    "G3-PAT-TRANSLATE": {
     "title": "Translate a pattern",
     "goal": "Translate a pattern",
-    "prompt": "Translate 2, 2, 5, 2, 2, 5 into a shape pattern with the same core.",
+    "prompt": "Show the pattern 2, 2, 5, 2, 2, 5 in another way, with the same core.",
     "hints": [
      "Look for the shortest sequence that repeats completely.",
      "In a translation, equal source symbols must receive equal new symbols."
@@ -1523,7 +1541,7 @@ export const NUMERIK_GELD_TEXTS = {
    "G3-PAT-GROW": {
     "title": "Growing figures",
     "goal": "Growing figures",
-    "prompt": "Figure 1 has 3 tiles and each next figure has 3 more. Build figure 4 and the table for 1 to 4.",
+    "prompt": "Figure 1 has 3 tiles and each next figure has 3 more. How many do figures 1 to 4 have?",
     "hints": [
      "The term position names a figure; the term value counts its elements.",
      "Build the next stage from the previous one and the same added group."
@@ -1532,6 +1550,7 @@ export const NUMERIK_GELD_TEXTS = {
     "assessmentBoundary": "The number and model can be checked. Discuss your explanation together."
    },
    "G3-PAT-PREDICT": {
+    "routes": {"function-table": "Use groups and a remainder"},
     "title": "Predict a distant term",
     "goal": "Predict a distant term",
     "prompt": "For the repeating core star–circle–circle, what is at position 20? Justify without drawing 20 symbols.",
@@ -1620,6 +1639,8 @@ export const NUMERIK_GELD_TEXTS = {
    "nmg-subtract": "Exchange first if needed. Subtract exactly the given quantity in each place.",
    "nmg-path": "Check the start, direction and total of your jumps. A single result jump does not yet show a partition.",
    "nmg-bridge": "Your path needs a landing point you set on the next ten.",
+   "nmg-fill-up": "Jump exactly to the next hundred first.",
+   "nmg-by-place": "Split the second number into hundreds, tens and ones. Each jump belongs to one place.",
    "nmg-compensate": "Show the friendly-number step, then the matching compensation in the opposite direction.",
    "nmg-limit": "This tool has reached its limit. Undo a step or choose larger useful steps.",
    "nmg-equalGroups": "Share the entire quantity and check whether the groups are equal.",
@@ -1639,6 +1660,17 @@ export const NUMERIK_GELD_TEXTS = {
    "nmg-function-discuss": "The addition number fits both pairs, and your inputs and outputs agree with it. Discuss your explanation with a grown-up."
   },
   "nmg": {
+   "frameShow": "Show ten-frames as help",
+   "exampleFirst": "Look at this example first:",
+   "exampleTooMuch": "50 is 1 more than 49. So take 1 away again.",
+   "splitFirst": "Is this still hard?",
+   "splitPractice": "Practice splitting first",
+   "frameHide": "Hide ten-frames",
+   "frameState": "{here} are here. {wait} still to add.",
+   "fillUp": "Jump to {n} first. Then add the rest.",
+   "byPlace": "Split {n} into hundreds, tens and ones. Jump with each part separately.",
+   "difference": "Difference",
+   "tapOrder": "Tap the numbers in this order.",
    "answer": "My answer",
    "check": "Check my answer",
    "undo": "Undo a step",
