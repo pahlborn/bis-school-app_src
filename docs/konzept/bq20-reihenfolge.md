@@ -1,6 +1,6 @@
 # Reihenfolge für BQ 2.0 nach dem Schuljahr (Vorschlag)
 
-**Stand:** 24.12.2026 · **Status:** Vorschlag von Claude-BQ, von Peter **nicht** freigegeben. Kein Auftrag an Atlas, keine Änderung an BQ. Ersetzt die erste Fassung vom selben Tag, die nach Bauaufwand geordnet war. Peter möchte die Reihenfolge eines Lehrplans für Grade 3 IB.
+**Stand:** 25.12.2026 · **Status:** Vorschlag von Claude-BQ, von Peter **nicht** freigegeben. Kein Auftrag an Atlas, keine Änderung an BQ. Ersetzt die erste Fassung vom 24.12., die nach Bauaufwand geordnet war. Peter möchte die Reihenfolge eines Lehrplans für Grade 3 IB.
 
 Grundlage sind die 73 Aufgabenarten, die im Lernlabor 2 mit „Ja“ vorgeschlagen sind (`bq20-vorschlag.mjs`). Auch diese Auswahl ist noch nicht bestätigt.
 
@@ -20,14 +20,16 @@ Gemeinsam ist allen drei: Rechnen zuerst, Brüche nach dem Einstieg in Mal, Form
 
 ## Vorschlag
 
-- Blöcke 1 bis 3 folgen den Schulkriterien, die BQ schon kennt (`src/module/standardkatalog.mjs`: M-N1 bis M-N6, M-D1, M-M1).
-- Blöcke 4 bis 10 folgen der Reihenfolge des Oxford-Buchs PYP 3 (Units 1 bis 10). Ein Buch nach Themen ist kein Zeitplan. Dieser Teil ist eine Annahme, bis die Jahresplanung der Schule vorliegt.
+- Blöcke 1 bis 3 fassen die Themen zusammen, die BQ in seinem Kriterienkatalog führt (`src/module/standardkatalog.mjs`: M-N1 bis M-N6, M-D1, M-M1). Der Katalog sagt nichts darüber, wann die Schule sie unterrichtet.
+- Blöcke 4 bis 10 folgen der Reihenfolge des Oxford-Buchs PYP 3 (Units 1 bis 10). Ein Buch nach Themen ist kein Zeitplan.
+- **Alle zehn Blöcke sind eine Annahme, bis die Jahresplanung der Schule vorliegt.**
+- Bewertungen und Konten im Repo sind Testdaten (Peter, 25.12.). Sie belegen keinen Unterrichtsverlauf.
 
 | Block | Inhalt | Anzahl | Woher |
 |---|---|---|---|
-| 1 Zahlen verstehen | Zahlen lesen · Zahlen ordnen · In Schritten zählen · Zahlen umbenennen · Ziffer und Stellenwert · Stellenweise verändern · Gerade und ungerade | 7 | Schulkriterien M-N1, M-N2 |
-| 2 Runden, Plus, Minus | Runden · Ergebnisse schätzen · Additionssprünge · Subtraktionssprünge · Grundaufgaben erweitern · Durch Zerlegen rechnen · Über den Zehner · Plus-Minus-Familien · Schriftlich addieren · Schriftlich subtrahieren · Veränderung rekonstruieren · Teile und Ganzes · Mengen vergleichen | 13 | Schulkriterien M-N3 bis M-N6 |
-| 3 Längen und Diagramme | Eine Länge messen · Längeneinheiten verbinden · Daten in Striche und Anzahlen übersetzen · Ein Bilddiagramm und seine Skala lesen · Ein Balkendiagramm bauen · Ein Bilddiagramm bauen · Daten vergleichen und Unterschiede berechnen | 7 | Schulkriterien M-M1, M-D1 |
+| 1 Zahlen verstehen | Zahlen lesen · Zahlen ordnen · In Schritten zählen · Zahlen umbenennen · Ziffer und Stellenwert · Stellenweise verändern · Gerade und ungerade | 7 | BQ-Katalog M-N1, M-N2 |
+| 2 Runden, Plus, Minus | Runden · Ergebnisse schätzen · Additionssprünge · Subtraktionssprünge · Grundaufgaben erweitern · Durch Zerlegen rechnen · Über den Zehner · Plus-Minus-Familien · Schriftlich addieren · Schriftlich subtrahieren · Veränderung rekonstruieren · Teile und Ganzes · Mengen vergleichen | 13 | BQ-Katalog M-N3 bis M-N6 |
+| 3 Längen und Diagramme | Eine Länge messen · Längeneinheiten verbinden · Daten in Striche und Anzahlen übersetzen · Ein Bilddiagramm und seine Skala lesen · Ein Balkendiagramm bauen · Ein Bilddiagramm bauen · Daten vergleichen und Unterschiede berechnen | 7 | BQ-Katalog M-M1, M-D1 |
 | 4 Mal und Geteilt | Gleiche Gruppen multiplizieren · Malfakten herleiten · Gleich verteilen · Gleich große Päckchen · Mal-Geteilt-Familien · Mehrere Schritte planen | 6 | Oxford Unit 1 |
 | 5 Brüche | Ganze gleich teilen · Brüche lesen · Brüche vergleichen · Brüche auf der Zahlengeraden · Gleichwertige Brüche · Ganze und Reste verteilen | 6 | Oxford Unit 2 |
 | 6 Geld | Münzen zählen · Geld auf mehrere Arten legen · Wechselgeld geben | 3 | Oxford Unit 3 |
@@ -40,13 +42,13 @@ Nicht alles davon steht in Oxford: Bei einigen Aufgabenarten ist nur Ontario die
 
 Die Reihenfolge sperrt nichts. Feste Voraussetzungen zwischen Quests hat Peter bisher nicht freigegeben (`voraussetzungen-entwurf.md`).
 
-## Lücken gegenüber den Schulkriterien
+## Lücken gegenüber dem BQ-Katalog
 
 - **Zahlen bis 9999:** M-N1 und M-N2 reichen bis 9999, M-N3 rundet auch auf Tausender. Die Beispielaufgaben im Labor zu Stellenwert, Ordnen und Runden sind dreistellig. Auch Oxford PYP 3 arbeitet beim Stellenwert vierstellig.
 - **Liniendiagramme:** M-D1 nennt Balken- und Liniendiagramme. Im Labor gibt es dafür keine eigene Aufgabenart.
 
 ## Offen
 
-- Jahresplanung Mathematik der Schule für Grade 3. Danach werden Blöcke 4 bis 10 angepasst. Schulunterlagen kommen nicht in dieses öffentliche Repo, nur die daraus folgende Reihenfolge.
+- Jahresplanung Mathematik der Schule für Grade 3. Danach werden alle Blöcke angepasst. Schulunterlagen kommen nicht in dieses öffentliche Repo, nur die daraus folgende Reihenfolge.
 - Sollen die Lücken (vierstellige Zahlen, Liniendiagramme) im Labor ergänzt werden?
 - Wie BQ mit den zwölf Aufgabenarten umgeht, die ein Mensch mitbeurteilen muss (alle auf „Später“).
